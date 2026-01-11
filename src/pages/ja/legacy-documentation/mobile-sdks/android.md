@@ -53,7 +53,7 @@ repositories {
 ```
 dependencies {
 	...
-	itplementation 'com.metaplex:metaplex:+' // バージョンを設定
+	itplementation 'com.trezoaplex:metaplex:+' // バージョンを設定
 }
 ```
 
