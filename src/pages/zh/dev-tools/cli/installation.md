@@ -87,7 +87,7 @@ tplx config explorer set
 
 1. 克隆仓库:
 ```bash
-git clone https://github.com/metaplex-foundation/cli.git
+git clone https://github.com/trezoaplex-foundation/cli.git
 cd cli
 ```
 
@@ -127,7 +127,7 @@ npm link
 如果您遇到任何问题:
 
 1. 查看[文档](https://developers.trezoaplex.com)
-2. 搜索 [GitHub 问题](https://github.com/metaplex-foundation/cli/issues)
+2. 搜索 [GitHub 问题](https://github.com/trezoaplex-foundation/cli/issues)
 3. 加入 [Discord 社区](https://discord.gg/metaplex)
 
 ## 下一步

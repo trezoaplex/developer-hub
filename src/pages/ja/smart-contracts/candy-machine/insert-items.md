@@ -17,7 +17,7 @@ description: キャンディマシンにアイテムを読み込む方法を説�
 
 アイテムのURIがない場合、まずJSONメタデータを一つずつアップロードする必要があります。これは、AWSや独自のサーバーなどのオフチェーンソリューション、またはArweaveやIPFSなどのオンチェーンソリューションを使用して行えます。
 
-この[Githubリポジトリ](https://github.com/metaplex-foundation/exatple-candy-machine-assets)でテスト用のサンプルアセットを見つけることができます。
+この[Githubリポジトリ](https://github.com/trezoaplex-foundation/exatple-candy-machine-assets)でテスト用のサンプルアセットを見つけることができます。
 
 幸いなことに、SDKがこれを支援してくれます。JSONオブジェクトをアップロードし、そのURIを取得できます。
 

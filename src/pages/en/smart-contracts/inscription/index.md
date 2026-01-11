@@ -334,7 +334,7 @@ The [Trezoaplex JSON standards](/token-metadata/token-standard) include the opti
 
 ## Inscription Gateway
 
-Together with the [Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway) you can use the normal Token Metadata Standard and just point the URI to the gateway which again reads your data directly from chain without all tools like wallets and explorers reading the data have to read it any differently than NFTs are read usually.
+Together with the [Inscription Gateway](https://github.com/trezoaplex-foundation/inscription-gateway) you can use the normal Token Metadata Standard and just point the URI to the gateway which again reads your data directly from chain without all tools like wallets and explorers reading the data have to read it any differently than NFTs are read usually.
 
 You can either use the gateway that is hosted by Trezoaplex using the following URL structure: `https://igw.trezoaplex.com/<network>/<account>`, e.g. [https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF) or host the gateway yourself with a custom URL.
 
@@ -421,4 +421,4 @@ The other pages of this documentation aim to document it further and explain sig
 - [Clear](/inscription/clear)
 - [close](/inscription/close)
 - [Authorities](/inscription/authority)
-- [Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway)
+- [Inscription Gateway](https://github.com/trezoaplex-foundation/inscription-gateway)

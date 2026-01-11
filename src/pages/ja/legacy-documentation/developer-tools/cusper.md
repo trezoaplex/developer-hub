@@ -9,6 +9,6 @@ Cusperは、Trezoaプログラムのログまたはエラーコードから**Cus
 
 🔗 **役立つリンク:**
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/cusper)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/cusper)
 - [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/cusper)
-- [APIドキュメント](https://metaplex-foundation.github.io/cusper/docs/)
+- [APIドキュメント](https://trezoaplex-foundation.github.io/cusper/docs/)

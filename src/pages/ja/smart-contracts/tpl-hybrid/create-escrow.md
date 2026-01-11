@@ -20,7 +20,7 @@ TPL Hybridエスクローは、プロジェクトに関するすべての情報�
 {% totem %}
 {% totem-accordion title="オンチェーンTPL-404エスクローデータ構造" %}
 
-TPL-404エスクローのオンチェーンアカウント構造 [リンク](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/escrow.rs)
+TPL-404エスクローのオンチェーンアカウント構造 [リンク](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/escrow.rs)
 
 | 名前           | タイプ   | サイズ | 説明                                      |     |
 | -------------- | ------ | ---- | ---------------------------------------- | --- |

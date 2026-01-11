@@ -134,5 +134,5 @@ API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions
 您可能会发现以下关于可编程 NFT 和 Candy Machine 的资源很有用：
 
 - [可编程 NFT 指南](/zh/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core 程序](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard 程序](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core 程序](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard 程序](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

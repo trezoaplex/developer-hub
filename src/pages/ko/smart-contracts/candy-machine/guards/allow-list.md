@@ -279,7 +279,7 @@ Allow List 가드는 다음 민팅 설정을 포함합니다:
 
 민팅할 수 있기 전에 **Merkle Proof를 제공하여 민팅 지갑을 검증해야 합니다**. 자세한 내용은 아래의 [Merkle Proof 검증](#validate-a-merkle-proof)을 참조하세요.
 
-또한 SDK의 도움 없이 명령어를 구성할 계획이라면 민팅 명령어의 나머지 계정에 Allow List Proof PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
+또한 SDK의 도움 없이 명령어를 구성할 계획이라면 민팅 명령어의 나머지 계정에 Allow List Proof PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
 
 {% dialect-switcher title="Allow List 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}

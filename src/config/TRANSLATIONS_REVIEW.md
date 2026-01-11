@@ -128,7 +128,7 @@ After making changes:
 ## Contact
 
 For questions about the translation system or review process:
-- File an issue: `https://github.com/metaplex-foundation/developer-hub/issues`
+- File an issue: `https://github.com/trezoaplex-foundation/developer-hub/issues`
 - Tag with: `translations`, `i18n`, `needs-review`
 
 ## Timeline

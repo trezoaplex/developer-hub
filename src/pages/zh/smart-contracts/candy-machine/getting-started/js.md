@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Candy Machine
 description: 使用 JavaScript 开始使用 Candy Machine
 ---
 
-Trezoaplex 提供了一个可用于与 Candy Machine 交互的 JavaScript 库。得益于 [Umi 框架](https://github.com/metaplex-foundation/umi)，它不附带许多固执己见的依赖项，因此提供了一个可在任何 JavaScript 项目中使用的轻量级库。
+Trezoaplex 提供了一个可用于与 Candy Machine 交互的 JavaScript 库。得益于 [Umi 框架](https://github.com/trezoaplex-foundation/umi)，它不附带许多固执己见的依赖项，因此提供了一个可在任何 JavaScript 项目中使用的轻量级库。
 
-要开始使用，您需要[安装 Umi 框架](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)和 Candy Machine JavaScript 库。
+要开始使用，您需要[安装 Umi 框架](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)和 Candy Machine JavaScript 库。
 
 ```sh
 npm install \
@@ -44,7 +44,7 @@ const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 
 🔗 **有用链接：**
 
-- [Umi 框架](https://github.com/metaplex-foundation/umi)
-- [GitHub 仓库](https://github.com/metaplex-foundation/tpl-candy-machine)
+- [Umi 框架](https://github.com/trezoaplex-foundation/umi)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/tpl-candy-machine)
 - [NPM 包](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-machine)
 - [API 参考](https://tpl-candy-machine.typedoc.trezoaplex.com/)

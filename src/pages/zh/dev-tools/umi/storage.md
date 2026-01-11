@@ -91,7 +91,7 @@ const myJsonObject = await umi.downloader.downloadJson<Person>(myUri);
 
 Umi 提供了一个模拟存储辅助类，同时充当上传器和下载器。它可用于测试您的应用程序，而无需设置真实的存储服务。上传到模拟存储的任何内容都将缓存在内存中，以便稍后可以下载。
 
-模拟存储辅助函数作为[独立包](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)提供，必须单独安装。
+模拟存储辅助函数作为[独立包](https://github.com/trezoaplex-foundation/umi/tree/main/packages/umi-storage-mock)提供，必须单独安装。
 
 ```sh
 npm install @trezoaplex-foundation/umi-storage-mock

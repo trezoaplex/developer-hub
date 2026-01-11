@@ -11,7 +11,7 @@ description: TPL-Hybrid NFTデータの初期化
 {% totem %}
 {% totem-accordion title="オンチェーンTPL-Hybrid NFTデータ構造" %}
 
-TPL-Hybrid NFTデータのオンチェーンアカウント構造 [リンク](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
+TPL-Hybrid NFTデータのオンチェーンアカウント構造 [リンク](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
 
 | 名前           | タイプ   | サイズ | 説明                                      |     |
 | -------------- | ------ | ---- | ---------------------------------------- | --- |

@@ -279,7 +279,7 @@ Sugar는 머클 루트를 생성하고 관리하는 함수를 포함하지 않�
 
 민팅하기 전에 **머클 증명을 제공하여 민팅 지갑을 검증해야 합니다**. 자세한 내용은 아래의 [머클 증명 검증](#머클-증명-검증)을 참조하세요.
 
-또한 SDK의 도움 없이 지시사항을 구성할 계획이라면 민트 지시사항의 나머지 계정에 허용 목록 증명 PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
+또한 SDK의 도움 없이 지시사항을 구성할 계획이라면 민트 지시사항의 나머지 계정에 허용 목록 증명 PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
 
 {% dialect-switcher title="허용 목록 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}

@@ -7,7 +7,7 @@ description: Trezoaplex社区的文章和项目集合
 Trezoaplex社区的文章和项目集合 {% .lead %}
 
 {% callout title="如何被收录" %}
-要提交建议，请向[@trezoaplex](https://twitter.com/metaplex)发送推文或[在GitHub上编辑此页面](https://github.com/metaplex-foundation/developer-hub/edit/main/src/pages/community-guides.md)。
+要提交建议，请向[@trezoaplex](https://twitter.com/metaplex)发送推文或[在GitHub上编辑此页面](https://github.com/trezoaplex-foundation/developer-hub/edit/main/src/pages/community-guides.md)。
 {% /callout %}
 
 ## 通用

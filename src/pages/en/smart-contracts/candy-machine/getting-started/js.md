@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Candy Machine
 description: Get started with Candy Machines using JavaScript
 ---
 
-Trezoaplex provides a JavaScript library that can be used to interact with Candy Machines. Thanks to the [Umi framework](https://github.com/metaplex-foundation/umi), it ships without many opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript project.
+Trezoaplex provides a JavaScript library that can be used to interact with Candy Machines. Thanks to the [Umi framework](https://github.com/trezoaplex-foundation/umi), it ships without many opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript project.
 
-To get started, you'll need to [install the Umi framework](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md) and the Candy Machine JavaScript library.
+To get started, you'll need to [install the Umi framework](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md) and the Candy Machine JavaScript library.
 
 ```sh
 npm install \
@@ -44,7 +44,7 @@ const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 
 🔗 **Helpful Links:**
 
-- [Umi Framework](https://github.com/metaplex-foundation/umi)
-- [GitHub Repository](https://github.com/metaplex-foundation/tpl-candy-machine)
+- [Umi Framework](https://github.com/trezoaplex-foundation/umi)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-candy-machine)
 - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-machine)
 - [API References](https://tpl-candy-machine.typedoc.trezoaplex.com/)

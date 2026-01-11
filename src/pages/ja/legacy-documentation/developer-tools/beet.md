@@ -9,6 +9,6 @@ description: 厳密なborsh互換のde/serializerおよび関連拡張機能
 
 🔗 **役立つリンク:**
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/beet)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/beet)
 - [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/beet-trezoa)
-- [APIドキュメント](https://metaplex-foundation.github.io/beet/docs/beet/)
+- [APIドキュメント](https://trezoaplex-foundation.github.io/beet/docs/beet/)

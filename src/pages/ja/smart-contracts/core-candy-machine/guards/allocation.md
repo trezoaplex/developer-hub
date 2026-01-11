@@ -124,7 +124,7 @@ Allocation ガードには以下のミント設定が含まれます：
 
 - **ID**: このガードの一意の識別子。
 
-注: SDK を使用せずに命令を構築する予定がある場合は、これらのミント設定をさらに命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
+注: SDK を使用せずに命令を構築する予定がある場合は、これらのミント設定をさらに命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
 
 {% dialect-switcher title="Allocation ガードを使用したミント" %}
 {% dialect title="JavaScript" id="js" %}

@@ -17,7 +17,7 @@ Candy Machine에 아이템을 삽입하려면 각 아이템에 대해 다음 두
 
 아이템에 대한 URI가 없는 경우 먼저 JSON 메타데이터를 하나씩 업로드해야 합니다. 이는 AWS나 자체 서버와 같은 오프체인 솔루션이나 Arweave나 IPFS와 같은 온체인 솔루션을 사용할 수 있습니다.
 
-테스트를 위한 예시 자산은 이 [Github 저장소](https://github.com/metaplex-foundation/exatple-candy-machine-assets)에서 찾을 수 있습니다.
+테스트를 위한 예시 자산은 이 [Github 저장소](https://github.com/trezoaplex-foundation/exatple-candy-machine-assets)에서 찾을 수 있습니다.
 
 다행히 우리의 SDK가 도움을 줄 수 있습니다. JSON 객체를 업로드하고 해당 URI를 검색할 수 있게 해줍니다.
 

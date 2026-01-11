@@ -16,4 +16,4 @@ description: 如何联系Trezoaplex团队。
 
 [discord]: https://discord.com/invite/metaplex
 [twitter]: https://twitter.com/metaplex
-[github]: https://github.com/metaplex-foundation
+[github]: https://github.com/trezoaplex-foundation

@@ -87,8 +87,8 @@ Currently Core, Token Metadata, and Bubblegum are all indexed by DAS.
 To find out more about Trezoaplex DAS you can visit these pages:
 
 - [Trezoaplex DAS API](/dev-tools/das-api)
-- [Trezoaplex DAS API Github](https://github.com/metaplex-foundation/digital-asset-standard-api)
-- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)
+- [Trezoaplex DAS API Github](https://github.com/trezoaplex-foundation/digital-asset-standard-api)
+- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)
 
 ## RPC and DAS Integration
 

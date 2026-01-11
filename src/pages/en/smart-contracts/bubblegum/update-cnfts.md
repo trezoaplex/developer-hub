@@ -4,7 +4,7 @@ metaTitle: Updating Compressed NFTs | Bubblegum
 description: Learn how to update compressed NFTs on Bubblegum
 ---
 
-The **Update** instruction can be used to modify the metadata of a Compressed NFT. The Merkle root is updated to reflect the propagated hash of the data, and RPC providers who conform to the [Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api) will update their index of the cNFTs.
+The **Update** instruction can be used to modify the metadata of a Compressed NFT. The Merkle root is updated to reflect the propagated hash of the data, and RPC providers who conform to the [Trezoaplex DAS API](https://github.com/trezoaplex-foundation/digital-asset-standard-api) will update their index of the cNFTs.
 
 The metadata can be updated by one of two authorities, depending on if the compressed NFT is a verified item in a collection.
 

@@ -11,7 +11,7 @@ description: 初始化TPL-Hybrid NFT数据
 {% totem %}
 {% totem-accordion title="链上TPL-Hybrid NFT数据结构" %}
 
-TPL-Hybrid NFT数据的链上账户结构 [链接](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
+TPL-Hybrid NFT数据的链上账户结构 [链接](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
 
 | 名称           | 类型   | 大小 | 描述                                      |     |
 | -------------- | ------ | ---- | ------------------------------------------------ | --- |

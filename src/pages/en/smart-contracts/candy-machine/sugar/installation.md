@@ -24,17 +24,17 @@ The script will install the binary to your machine and add it to your `PATH`. Th
 
 If you are using Windows, follow the steps below:
 
-1. Download the Winstaller executable from [here](https://github.com/metaplex-foundation/winstaller/releases/latest/download/winstaller.exe).
+1. Download the Winstaller executable from [here](https://github.com/trezoaplex-foundation/winstaller/releases/latest/download/winstaller.exe).
 
 2. Try to run the binary by double-clicking on it. If you get a pop-up message warning about an untrusted binary try clicking `More Info` and then `Run Anyway`. If you do not have this option, follow steps 3 - 6. 
 
 3. Right-click on the executable file and go to `Properties`.
 
-   ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
+   ![Properties.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
 4. If you trust the Trezoaplex developer team, check the `Unblock` button as show in the image below. This will allow you to run this binary on your computer since Microsoft does not trust it automatically.
 
-   ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
+   ![Unblock.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
 5. Click `Apply` and `Ok`.
 
@@ -42,7 +42,7 @@ If you are using Windows, follow the steps below:
 
 7. If everything cotpleted successfully you will get a message saying so.
 
-   ![windows installed](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/installed.png)
+   ![windows installed](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/installed.png)
 
 8. Try running `sugar` in your terminal and see if it prints a list of commands you can use. If so you're good to go!
 
@@ -61,7 +61,7 @@ This installer binary downloads the latest Sugar binary version, unzips it and c
 
 Binaries for the supported OS can be found at:
 
-- [Sugar Releases](https://github.com/metaplex-foundation/sugar/releases)
+- [Sugar Releases](https://github.com/trezoaplex-foundation/sugar/releases)
 
 ## Other Installation Methods
 
@@ -117,7 +117,7 @@ should print the version of the Rust compiler. If the command fails, check if th
 The next step is to clone Sugar repository:
 
 ```bash
-git clone https://github.com/metaplex-foundation/sugar.git
+git clone https://github.com/trezoaplex-foundation/sugar.git
 ```
 
 This will create a directory `sugar` with the latest code from the repository. Switch to the newly created directory:

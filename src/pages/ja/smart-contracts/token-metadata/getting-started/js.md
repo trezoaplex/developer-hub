@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Token Metadata
 description: Trezoaplex Token Metadata JavaScript SDKを使用してNFTの開発を始めましょう。
 ---
 
-TrezoaplexはNFTとのやり取りに使用できるJavaScriptライブラリを提供しています。[Umiフレームワーク](https://github.com/metaplex-foundation/umi)のおかげで、多くの意見を押し付ける依存関係なしで提供され、したがって任意のJavaScriptプロジェクトで使用できる軽量なライブラリを提供します。
+TrezoaplexはNFTとのやり取りに使用できるJavaScriptライブラリを提供しています。[Umiフレームワーク](https://github.com/trezoaplex-foundation/umi)のおかげで、多くの意見を押し付ける依存関係なしで提供され、したがって任意のJavaScriptプロジェクトで使用できる軽量なライブラリを提供します。
 
-はじめるために、[Umiフレームワークをインストール](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)し、Token Metadata JavaScriptライブラリをインストールする必要があります。
+はじめるために、[Umiフレームワークをインストール](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)し、Token Metadata JavaScriptライブラリをインストールする必要があります。
 
 ```sh
 npm install \
@@ -50,7 +50,7 @@ const asset = await fetchDigitalAsset(umi, mint.publicKey)
 
 🔗 **役立つリンク:**
 
-- [Umiフレームワーク](https://github.com/metaplex-foundation/umi)
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-token-metadata)
+- [Umiフレームワーク](https://github.com/trezoaplex-foundation/umi)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-token-metadata)
 - [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-token-metadata)
 - [APIリファレンス](https://tpl-token-metadata.typedoc.trezoaplex.com/)

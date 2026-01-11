@@ -19,6 +19,6 @@ Fixed-Price Saleプログラムは、コレクションによるゲーティン�
 
 🔗 **役立つリンク:**
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
 - [自動生成API](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-fixed-price-sale)
 - [Rustクレート](https://crates.io/crates/tpl-fixed-price-sale)

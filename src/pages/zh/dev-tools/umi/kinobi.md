@@ -5,7 +5,7 @@ description: 通过 Kinobi 生成 Umi 客户端
 ---
 Umi 框架为在 JavaScript 中构建 Trezoa 客户端提供了基础。当程序提供与 Umi 兼容的库时，它变得更加强大，因为它允许最终用户只需将他们的 Umi 实例插入到这些库提供的任何辅助函数中。为了简化和自动化创建与 Umi 兼容库的过程，Umi 提供了一个强大的代码生成器，称为 Kinobi。
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi) 引入了 Trezoa 客户端的语言无关表示，可以由一个或多个程序组成。它通过使用可被 `Visitor` 类访问的节点树来实现这一点。访问者可用于更新树的任何方面，允许开发者根据需要定制客户端。一旦树符合开发者的需求，就可以使用特定语言的访问者来为目标语言或框架生成代码。
+[Kinobi](https://github.com/trezoaplex-foundation/kinobi) 引入了 Trezoa 客户端的语言无关表示，可以由一个或多个程序组成。它通过使用可被 `Visitor` 类访问的节点树来实现这一点。访问者可用于更新树的任何方面，允许开发者根据需要定制客户端。一旦树符合开发者的需求，就可以使用特定语言的访问者来为目标语言或框架生成代码。
 
 好消息是 Kinobi 附带了一个 `RenderJavaScriptVisitor`，可以为我们生成与 Umi 兼容的库。
 
@@ -15,7 +15,7 @@ Umi 框架为在 JavaScript 中构建 Trezoa 客户端提供了基础。当程�
 
 ## Kinobi 入门
 
-您可能想查看 [Kinobi 文档](https://github.com/metaplex-foundation/kinobi)以了解更多详细信息，但以下是如何开始使用 Kinobi 的快速概述。
+您可能想查看 [Kinobi 文档](https://github.com/trezoaplex-foundation/kinobi)以了解更多详细信息，但以下是如何开始使用 Kinobi 的快速概述。
 
 首先，您需要安装 Kinobi：
 
@@ -23,7 +23,7 @@ Umi 框架为在 JavaScript 中构建 Trezoa 客户端提供了基础。当程�
 npm install @trezoaplex-foundation/kinobi
 ```
 
-然后，您需要创建一个 JavaScript 文件——例如 `kinobi.js`——来创建和渲染 Kinobi 树。这是通过创建一个 `Kinobi` 实例并向其传递 IDL 文件路径数组来完成的。您可能想查看 [Shank JS 库](https://github.com/metaplex-foundation/shank-js)来生成您的 IDL 文件。然后，您可以使用访问者来更新树，并通过 `RenderJavaScriptVisitor` 将其渲染为与 Umi 兼容的库。以下是一个示例。
+然后，您需要创建一个 JavaScript 文件——例如 `kinobi.js`——来创建和渲染 Kinobi 树。这是通过创建一个 `Kinobi` 实例并向其传递 IDL 文件路径数组来完成的。您可能想查看 [Shank JS 库](https://github.com/trezoaplex-foundation/shank-js)来生成您的 IDL 文件。然后，您可以使用访问者来更新树，并通过 `RenderJavaScriptVisitor` 将其渲染为与 Umi 兼容的库。以下是一个示例。
 
 ```ts
 import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";

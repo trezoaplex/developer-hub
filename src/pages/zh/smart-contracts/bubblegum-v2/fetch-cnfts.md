@@ -44,7 +44,7 @@ umi.use(dasApi());
 
 {% totem-prose %}
 
-您可以在其[代码库](https://github.com/metaplex-foundation/digital-asset-standard-api)中找到有关Trezoaplex DAS API可用方法的更多信息。
+您可以在其[代码库](https://github.com/trezoaplex-foundation/digital-asset-standard-api)中找到有关Trezoaplex DAS API可用方法的更多信息。
 
 {% /totem-prose %}
 {% /totem %}

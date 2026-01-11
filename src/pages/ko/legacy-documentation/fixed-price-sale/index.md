@@ -19,6 +19,6 @@ Fixed-Price Sale 프로그램은 컬렉션별 게이팅도 지원합니다. 따�
 
 🔗 **유용한 링크:**
 
-- [GitHub 저장소](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
+- [GitHub 저장소](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
 - [자동 생성 API](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-fixed-price-sale)
 - [Rust 크레이트](https://crates.io/crates/tpl-fixed-price-sale)

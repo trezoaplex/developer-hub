@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | キャンディマシン
 description: JavaScriptを使ってキャンディマシンを始めましょう
 ---
 
-Trezoaplexは、キャンディマシンとやり取りするために使用できるJavaScriptライブラリを提供しています。[Umiフレームワーク](https://github.com/metaplex-foundation/umi)のおかげで、多くの主観的な依存関係なしで提供され、任意のJavaScriptプロジェクトで使用できる軽量なライブラリを提供します。
+Trezoaplexは、キャンディマシンとやり取りするために使用できるJavaScriptライブラリを提供しています。[Umiフレームワーク](https://github.com/trezoaplex-foundation/umi)のおかげで、多くの主観的な依存関係なしで提供され、任意のJavaScriptプロジェクトで使用できる軽量なライブラリを提供します。
 
-始めるには、[Umiフレームワークをインストール](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)し、キャンディマシンJavaScriptライブラリをインストールする必要があります。
+始めるには、[Umiフレームワークをインストール](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)し、キャンディマシンJavaScriptライブラリをインストールする必要があります。
 
 ```sh
 npm install \
@@ -44,7 +44,7 @@ const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 
 🔗 **役立つリンク:**
 
-- [Umiフレームワーク](https://github.com/metaplex-foundation/umi)
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-candy-machine)
+- [Umiフレームワーク](https://github.com/trezoaplex-foundation/umi)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-candy-machine)
 - [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-candy-machine)
 - [APIリファレンス](https://tpl-candy-machine.typedoc.trezoaplex.com/)

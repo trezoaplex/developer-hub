@@ -59,13 +59,13 @@ Core 자산 계정은 디지털 자산을 위한 최소한의 데이터를 나�
 {% totem %}
 {% totem-accordion title="온체인 자산 계정 구조" %}
 
-TPL Core 자산의 온체인 계정 구조입니다. [링크](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
+TPL Core 자산의 온체인 계정 구조입니다. [링크](https://github.com/trezoaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 이름             | 타입            | 크기 | 설명                                                      |                                                                                                                            |
 | ---------------- | --------------- | ---- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | 계정 타입의 구분자                                         |                                                                                                                            |
 | owner            | pubKey          | 32   | 자산의 소유자                                              |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | 새 자산의 권한 또는 CollectionID                           | [링크](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | 새 자산의 권한 또는 CollectionID                           | [링크](https://github.com/trezoaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | 자산의 이름                                                |                                                                                                                            |
 | uri              | string          | 204  | 오프체인 데이터를 가리키는 자산의 URI                       |                                                                                                                            |
 | seq              | string          |      | 압축과 함께 색인화에 사용되는 시퀀스 번호                   |                                                                                                                            |

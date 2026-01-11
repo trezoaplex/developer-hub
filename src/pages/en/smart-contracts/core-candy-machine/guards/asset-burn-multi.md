@@ -116,7 +116,7 @@ The Asset Burn Multi guard contains the following Mint Settings:
 - **Required Collection**: The mint address of the required Collection.
 - **[Address]**: An Array of Addresses of the Asset(s) to burn. These must be part of the required collection and must belong to the minter.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn) for more details.
 
 {% dialect-switcher title="Mint with the Asset Burn Multi Guard" %}
 {% dialect title="JavaScript" id="js" %}

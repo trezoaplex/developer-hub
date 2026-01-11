@@ -34,7 +34,7 @@ iOS 및 Swift를 지원하는 다른 Apple 플랫폼에서 모두 작동합니�
 Xcode 11부터 [Swift Package Manager](https://swift.org/package-manager/)를 사용하여 프로젝트에 Trezoa.swift를 추가할 수 있습니다.
 
 - File > Swift Packages > Add Package Dependency
-- `https://github.com/metaplex-foundation/metaplex-ios` 추가
+- `https://github.com/trezoaplex-foundation/metaplex-ios` 추가
 - "master"와 함께 "branch" 선택
 - Trezoaplex 선택
 
@@ -182,8 +182,8 @@ URLShared 네트워킹을 사용합니다. 기본 iOS 네트워킹 구현입니�
 
 SDK에는 [샘플 앱][satple]이 함께 제공됩니다. 휴대폰에서 복제하여 실행하고 도움이 될 수 있는 것을 가져가세요.
 
-[github]: https://github.com/metaplex-foundation/metaplex-ios
-[docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/metaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
 
 

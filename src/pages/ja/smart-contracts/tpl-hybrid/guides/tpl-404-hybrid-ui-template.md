@@ -22,15 +22,15 @@ Trezoaplex TPL-404 Hybrid UIテンプレートは、開発者とユーザーに�
 
 このUIテンプレートは、ベースとなるTrezoaplex UIテンプレートを使用して作成されています。追加のドキュメントは以下で見つけることができます
 
-ベーステンプレートGithubリポジトリ - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+ベーステンプレートGithubリポジトリ - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
 
 ## インストール
 
 ```shell
-git clone https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn.git
+git clone https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn.git
 ```
 
-Githubリポジトリ - [https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
+Githubリポジトリ - [https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
 
 
 ## セットアップ
@@ -85,4 +85,4 @@ const useUmiStore = create<UmiState>()((set) => ({
 
 このテンプレートが構築されているヘルパーと機能を理解するために、ベーステンプレートのドキュメントをさらに読むことをお勧めします
 
-Githubリポジトリ - [https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
+Githubリポジトリ - [https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)

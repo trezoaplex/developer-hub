@@ -46,4 +46,4 @@ DAS API 가이드에 오신 것을 환영합니다! 이 실용적인 예제는 T
 - [API 메서드](/ko/dev-tools/das-api/methods) - 완전한 메서드 참조
 - [Core 확장](/ko/dev-tools/das-api/core-extension) - 고급 SDK 기능
 - [DAS API UMI typedoc](https://digital-asset-standard-api-js-docs.vercel.app) - DAS API용 UMI typedoc
-- [GitHub 저장소](https://github.com/metaplex-foundation/digital-asset-standard-api) - 소스 코드 및 이슈
+- [GitHub 저장소](https://github.com/trezoaplex-foundation/digital-asset-standard-api) - 소스 코드 및 이슈

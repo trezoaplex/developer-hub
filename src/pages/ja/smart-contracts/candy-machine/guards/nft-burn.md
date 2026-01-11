@@ -126,7 +126,7 @@ NFT Burnガードには以下のミント設定が含まれます：
 - **Token Standard**: バーンするNFTのトークン標準。
 - **Token Account** (オプション): NFTとその所有者を明示的にリンクするトークンアカウントをオプションで提供できます。デフォルトでは、支払者の関連トークンアカウントが使用されます。
 
-注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftburn)を参照してください。
+注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftburn)を参照してください。
 
 {% dialect-switcher title="NFT Burnガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}

@@ -11,7 +11,7 @@ Explain what data is stored and what role that data has for the user.
 {% totem %}
 {% totem-accordion title="On Chain TPL-Hybrid NFT Data Structure" %}
 
-The onchain account structure of an TPL-Hybrid NFT Data [Link](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
+The onchain account structure of an TPL-Hybrid NFT Data [Link](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
 
 | Name           | Type   | Size | Description                                      |     |
 | -------------- | ------ | ---- | ------------------------------------------------ | --- |

@@ -4,7 +4,7 @@ metaTitle: 更新压缩NFT | Bubblegum V2
 description: 了解如何在Bubblegum上更新压缩NFT。
 ---
 
-**updateMetadataV2**指令可用于修改压缩NFT的元数据。默克尔根会更新以反映数据的传播哈希，符合[Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)的RPC提供商将更新其cNFT索引。
+**updateMetadataV2**指令可用于修改压缩NFT的元数据。默克尔根会更新以反映数据的传播哈希，符合[Trezoaplex DAS API](https://github.com/trezoaplex-foundation/digital-asset-standard-api)的RPC提供商将更新其cNFT索引。
 
 元数据可以由两个权限之一更新，具体取决于压缩NFT是否是集合中的已验证项目。
 

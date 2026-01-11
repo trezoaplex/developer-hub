@@ -13,7 +13,7 @@ export const candyMachine = {
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/candy-machine',
   icon: <Square2StackIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-candy-machine',
+  github: 'https://github.com/trezoaplex-foundation/tpl-candy-machine',
   className: 'accent-pink',
   heroes: [{ path: '/smart-contracts/candy-machine', component: Hero }],
   deprecated: true,

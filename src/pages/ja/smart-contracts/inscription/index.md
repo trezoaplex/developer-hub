@@ -334,7 +334,7 @@ await builder.sendAndConfirm(umi, { confirm: { commitment: 'finalized' } })
 
 ## Inscription Gateway
 
-[Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway)と一緒に、通常のToken Metadata Standardを使用し、URIをゲートウェイに向けるだけで、ウォレットやエクスプローラーなどのすべてのツールがデータを通常NFTが読まれるのと違う方法でデータを読む必要なく、直接チェーンからデータを読み取ることができます。
+[Inscription Gateway](https://github.com/trezoaplex-foundation/inscription-gateway)と一緒に、通常のToken Metadata Standardを使用し、URIをゲートウェイに向けるだけで、ウォレットやエクスプローラーなどのすべてのツールがデータを通常NFTが読まれるのと違う方法でデータを読む必要なく、直接チェーンからデータを読み取ることができます。
 
 Trezoaplexがホストする以下のURL構造のゲートウェイを使用できます：`https://igw.trezoaplex.com/<network>/<account>`（例：[https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF)）、またはカスタムURLでゲートウェイを自分でホストすることができます。
 
@@ -421,4 +421,4 @@ shards.forEach((shard) => {
 - [Clear](/ja/smart-contracts/inscription/clear)
 - [close](/ja/smart-contracts/inscription/close)
 - [Authorities](/ja/smart-contracts/inscription/authority)
-- [Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway)
+- [Inscription Gateway](https://github.com/trezoaplex-foundation/inscription-gateway)

@@ -133,7 +133,7 @@ Asset Paymentガードには以下のミント設定が含まれます:
 - **Collection Address**: 支払いに使用されるコレクションのアドレス。
 - **Destination**: すべてのアセットを受け取るウォレットのアドレス。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)を参照してください。
 
 {% dialect-switcher title="Asset Paymentガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}

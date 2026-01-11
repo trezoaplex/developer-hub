@@ -12,7 +12,7 @@ export const inscription = {
   path: 'smart-contracts/inscription',
   icon: <PencilSquareIcon />,
   navigationMenuCatergory: 'Smart Contracts',
-  github: 'https://github.com/metaplex-foundation/tpl-inscription',
+  github: 'https://github.com/trezoaplex-foundation/tpl-inscription',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/inscription', component: Hero }],
   sections: [

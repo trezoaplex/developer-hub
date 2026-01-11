@@ -9,7 +9,7 @@ export const coreCandyMachine = {
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/core-candy-machine',
   icon: <Square3Stack3DIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-core-candy-machine',
+  github: 'https://github.com/trezoaplex-foundation/tpl-core-candy-machine',
   className: 'accent-pink',
   heroes: [{ path: '/smart-contracts/core-candy-machine', component: Hero }],
   sections: [

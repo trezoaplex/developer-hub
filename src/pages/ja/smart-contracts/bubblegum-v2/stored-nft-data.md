@@ -6,7 +6,7 @@ description: BubblegumでNFTデータがどのように保存されるかにつ�
 
 [概要](/ja/smart-contracts/bubblegum#read-api)で述べたように、圧縮NFT（cNFT）が作成または変更されるたびに、対応するトランザクションが台帳にオンチェーンで記録されますが、cNFTの状態データはアカウントスペースに保存されません。これがcNFTの大幅なコスト削減の理由ですが、利便性と使いやすさのために、cNFTの状態データはRPCプロバイダーによってインデックス化され、**Trezoaplex DAS API**を通じて利用できます。
 
-Trezoaplexは、DAS APIの[参考実装](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)を作成しており、一部のRPCプロバイダーは特定の実装にこのコードの一部またはすべてを使用していますが、他のRPCプロバイダーは独自のものを作成しています。Trezoaplex DAS APIをサポートする他のRPCプロバイダーのリストについては、["Trezoaplex DAS API RPC"](/ja/rpc-providers)ページを参照してください。
+Trezoaplexは、DAS APIの[参考実装](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)を作成しており、一部のRPCプロバイダーは特定の実装にこのコードの一部またはすべてを使用していますが、他のRPCプロバイダーは独自のものを作成しています。Trezoaplex DAS APIをサポートする他のRPCプロバイダーのリストについては、["Trezoaplex DAS API RPC"](/ja/rpc-providers)ページを参照してください。
 
 Trezoaplexのリファレンス実装であるDAS APIには、以下の主要な項目が含まれています：
 * Trezoaノーヴォートバリデーター - このバリデーターは、コンセンサスの下でバリデーター台帳とアカウントデータへの安全なアクセスのみを持つように構成されています。

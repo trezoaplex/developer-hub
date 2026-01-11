@@ -19,6 +19,6 @@ Trezoaplex 的固定价格销售程序是一个 Trezoa 程序,供品牌创建可
 
 🔗 **有用的链接:**
 
-- [GitHub 仓库](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/fixed-price-sale)
 - [自动生成的 API](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-fixed-price-sale)
 - [Rust Crate](https://crates.io/crates/tpl-fixed-price-sale)

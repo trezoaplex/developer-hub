@@ -35,7 +35,7 @@ Shank integrates seamlessly with other Trezoaplex tools:
 
 ## Resources
 
-- [GitHub Repository](https://github.com/metaplex-foundation/shank)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/shank)
 - [Rust Crate](https://docs.rs/shank)
 - [CLI Crate](https://docs.rs/shank-cli)
 - [Discord Community](https://discord.gg/metaplex)

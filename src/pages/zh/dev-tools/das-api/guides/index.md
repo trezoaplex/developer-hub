@@ -46,4 +46,4 @@ description: DAS API 常见用例的实用指南
 - [API 方法](/zh/dev-tools/das-api/methods) - 完整的方法参考
 - [Core 扩展](/zh/dev-tools/das-api/core-extension) - 高级 SDK 功能
 - [DAS API UMI typedoc](https://digital-asset-standard-api-js-docs.vercel.app) - DAS API 的 UMI typedoc
-- [GitHub 仓库](https://github.com/metaplex-foundation/digital-asset-standard-api) - 源代码和问题
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/digital-asset-standard-api) - 源代码和问题

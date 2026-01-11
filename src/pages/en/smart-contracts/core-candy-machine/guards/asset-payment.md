@@ -135,7 +135,7 @@ The Asset Payment guard contains the following Mint Settings:
 - **Collection Address**: The Address of the Collection that is used for payment.
 - **Destination**: The address of the wallet that will receive all Assets.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment) for more details.
 
 {% dialect-switcher title="Set up a Candy Machine using the Asset Payment Guard" %}
 {% dialect title="JavaScript" id="js" %}

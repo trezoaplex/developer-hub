@@ -91,7 +91,7 @@ const myJsonObject = await umi.downloader.downloadJson<Person>(myUri);
 
 Umiは、アップローダーとダウンローダーの両方として機能するモックストレージヘルパークラスを提供します。実際のストレージサービスを設定することなく、アプリケーションをテストするために使用できます。モックストレージにアップロードされたものは、後でダウンロードできるようにメモリにキャッシュされます。
 
-モックストレージヘルパーは[スタンドアロンパッケージ](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)として利用可能で、個別にインストールする必要があります。
+モックストレージヘルパーは[スタンドアロンパッケージ](https://github.com/trezoaplex-foundation/umi/tree/main/packages/umi-storage-mock)として利用可能で、個別にインストールする必要があります。
 
 ```sh
 npm install @trezoaplex-foundation/umi-storage-mock

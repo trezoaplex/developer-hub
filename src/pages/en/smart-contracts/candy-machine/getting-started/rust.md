@@ -11,10 +11,10 @@ This can be helpful if you are developing a Rust client or if you want to make [
 Since candy machines are composed of two programs, you will need to install two libraries.
 
 - **Candy Machine Core**
-  - [GitHub Repository](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+  - [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
   - [Crate Page](https://crates.io/crates/tpl-candy-machine-core)
   - [API References](https://docs.rs/tpl-candy-machine-core/0.1.0/tpl_candy_machine_core/)
 - **Candy Guard**
-  - [GitHub Repository](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+  - [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
   - [Crate Page](https://crates.io/crates/tpl-candy-guard)
   - [API References](https://docs.rs/tpl-candy-guard/0.1.0/tpl_candy_guard/)

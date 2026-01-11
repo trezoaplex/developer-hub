@@ -8,6 +8,6 @@ description: 严格的 borsh 兼容反/序列化器及相关扩展
 
 🔗 **有用的链接:**
 
-- [GitHub 仓库](https://github.com/metaplex-foundation/beet)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/beet)
 - [NPM 包](https://www.npmjs.com/package/@trezoaplex-foundation/beet-trezoa)
-- [API 文档](https://metaplex-foundation.github.io/beet/docs/beet/)
+- [API 文档](https://trezoaplex-foundation.github.io/beet/docs/beet/)

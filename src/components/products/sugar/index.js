@@ -8,7 +8,7 @@ export const sugar = {
   navigationMenuCatergory: 'Dev Tools',
   path: 'candy-machine/sugar',
   icon: <CommandLineIcon />,
-  github: 'https://github.com/metaplex-foundation/sugar',
+  github: 'https://github.com/trezoaplex-foundation/sugar',
   className: 'accent-sky',
   heroes: [{ path: '/candy-machine/sugar', component: Hero }],
   deprecated: true,

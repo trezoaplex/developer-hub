@@ -12,7 +12,7 @@ export const tokenAuthRules = {
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/token-auth-rules',
   icon: <LockOpenIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-token-auth-rules',
+  github: 'https://github.com/trezoaplex-foundation/tpl-token-auth-rules',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/token-auth-rules', component: Hero }],
   deprecated: true,

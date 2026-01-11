@@ -167,7 +167,7 @@ Trezoaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 この標準は上記の**非Fungible**標準と似ていますが、基礎となるトークンアカウントが常時フリーズされ、Token Metadataプログラムを通さずに誰もプログラマブルNFTを転送、ロック、またはバーンできないようになっている点が異なります。これにより、クリエイターは2次売買のロイヤルティを強制するなど、NFTのカスタム認可ルールを定義できます。
 
-[プログラマブルNFTについてはこちらで詳しく読むことができます](https://github.com/metaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
+[プログラマブルNFTについてはこちらで詳しく読むことができます](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
 
 {% partial file="token-standard-full.md" /%}
 

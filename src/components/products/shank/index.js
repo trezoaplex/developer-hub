@@ -11,7 +11,7 @@ export const shank = {
   path: 'dev-tools/shank',
   icon: <MapIcon />,
   navigationMenuCatergory: 'Dev Tools',
-  github: 'https://github.com/metaplex-foundation/shank',
+  github: 'https://github.com/trezoaplex-foundation/shank',
   className: 'accent-orange',
   heroes: [{ path: '/dev-tools/shank', component: Hero }],
   sections: [

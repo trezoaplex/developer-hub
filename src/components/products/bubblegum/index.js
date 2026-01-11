@@ -13,7 +13,7 @@ export const bubblegum = {
   path: 'smart-contracts/bubblegum',
   navigationMenuCatergory: 'Smart Contracts',
   icon: <ArchiveBoxIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-bubblegum',
+  github: 'https://github.com/trezoaplex-foundation/tpl-bubblegum',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/bubblegum', component: Hero }],
   protocolFees: {

@@ -116,7 +116,7 @@ Asset Burn Multiガードには以下のミント設定が含まれます:
 - **Required Collection**: 必要なコレクションのミントアドレス。
 - **[Address]**: バーンするアセットのアドレスの配列。これらは、必要なコレクションの一部であり、ミンターに属している必要があります。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)を参照してください。
 
 {% dialect-switcher title="Asset Burn Multiガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}

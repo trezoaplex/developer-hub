@@ -134,7 +134,7 @@ NFT Payment 守卫包含以下铸造设置：
 - **Token Account**（可选）：您可以选择显式提供将 NFT 与其所有者链接的代币账户。默认情况下，将使用付款人的关联代币账户。
 - **Rule Set**（可选）：如果我们使用带有 Rule Set 的可编程 NFT 进行支付，则为用于支付的 NFT 的 Rule Set。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)。
 
 {% dialect-switcher title="使用 NFT Payment 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}

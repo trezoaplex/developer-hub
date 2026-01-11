@@ -20,7 +20,7 @@ TPL Hybrid托管是程序的核心，存储有关项目的所有信息。
 {% totem %}
 {% totem-accordion title="链上TPL-404托管数据结构" %}
 
-TPL-404托管的链上账户结构 [链接](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/escrow.rs)
+TPL-404托管的链上账户结构 [链接](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/escrow.rs)
 
 | 名称           | 类型   | 大小 | 描述                                      |     |
 | -------------- | ------ | ---- | ------------------------------------------------ | --- |

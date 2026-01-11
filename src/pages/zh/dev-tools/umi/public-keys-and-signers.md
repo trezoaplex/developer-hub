@@ -98,7 +98,7 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-请注意，在大多数情况下，程序会提供辅助方法来查找特定的 PDA。例如，使用 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 生成库的 `findMetadataPda` 方法，上面的代码片段可以简化为以下内容。
+请注意，在大多数情况下，程序会提供辅助方法来查找特定的 PDA。例如，使用 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/trezoaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 生成库的 `findMetadataPda` 方法，上面的代码片段可以简化为以下内容。
 
 ```ts
 import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';

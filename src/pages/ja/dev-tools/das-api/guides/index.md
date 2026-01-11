@@ -46,4 +46,4 @@ DAS APIガイドへようこそ！これらの実践的な例は、Trezoa上の�
 - [APIメソッド](/ja/dev-tools/das-api/methods) - 完全なメソッドリファレンス
 - [Core拡張機能](/ja/dev-tools/das-api/core-extension) - 高度なSDK機能
 - [DAS API UMI typedoc](https://digital-asset-standard-api-js-docs.vercel.app) - DAS API用のUMI typedoc
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/digital-asset-standard-api) - ソースコードとイシュー
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/digital-asset-standard-api) - ソースコードとイシュー

@@ -127,7 +127,7 @@ NFT 게이트 가드는 다음 민팅 설정을 포함합니다:
 - **Mint**: 지불자가 필요한 컬렉션의 NFT를 소유하고 있다는 증명으로 제공할 NFT의 민트 주소입니다.
 - **Token Account** (선택사항): NFT와 소유자를 명시적으로 연결하는 토큰 계정을 선택적으로 제공할 수 있습니다. 기본적으로 지불자의 연관 토큰 계정이 사용됩니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftgate)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftgate)를 참조하세요.
 
 {% dialect-switcher title="NFT 게이트 가드를 사용하여 Candy Machine 설정" %}
 {% dialect title="JavaScript" id="js" %}

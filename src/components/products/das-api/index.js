@@ -12,7 +12,7 @@ export const das = {
     'A DAS API Client to access Digital Asset data on chain',
   path: 'dev-tools/das-api',
   icon: <TableCellsIcon />,
-  github: 'https://github.com/metaplex-foundation/digital-asset-standard-api',
+  github: 'https://github.com/trezoaplex-foundation/digital-asset-standard-api',
   navigationMenuCatergory: 'Dev Tools',
   className: 'accent-sky',
   heroes: [{ path: '/dev-tools/das-api', component: Hero }],

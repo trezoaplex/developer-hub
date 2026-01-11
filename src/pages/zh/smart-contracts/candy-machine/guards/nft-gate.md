@@ -127,7 +127,7 @@ NFT Gate 守卫包含以下铸造设置：
 - **Mint（铸币账户）**：要提供作为付款人拥有所需集合中 NFT 证明的 NFT 的铸币地址。
 - **Token Account（代币账户）**（可选）：您可以选择显式提供将 NFT 与其所有者链接的代币账户。默认情况下，将使用付款人的关联代币账户。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftgate)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftgate)。
 
 {% dialect-switcher title="使用 NFT Gate 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}

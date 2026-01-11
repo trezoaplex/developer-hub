@@ -114,7 +114,7 @@ Asset Gate 守卫包含以下铸造设置：
 - **Asset Address**：用于证明所有权的资产地址。此资产必须属于必需的 collection 且必须属于铸造者。
 - **Collection Address**：用于证明所有权的 Collection 地址。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)。
 
 {% dialect-switcher title="使用 Asset Gate 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}

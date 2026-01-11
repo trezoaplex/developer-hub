@@ -134,5 +134,5 @@ Candy Guard 프로그램에서 제공하는 일부 가드도 프로그래밍 가
 프로그래밍 가능한 NFT와 Candy Machine에 대한 다음 리소스들이 유용할 수 있습니다:
 
 - [프로그래밍 가능한 NFT 가이드](/ko/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core Program](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard Program](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

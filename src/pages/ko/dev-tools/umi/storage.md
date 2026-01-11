@@ -91,7 +91,7 @@ const myJsonObject = await umi.downloader.downloadJson<Person>(myUri);
 
 Umi는 업로더와 다운로더 역할을 모두 하는 모의 스토리지 헬퍼 클래스를 제공합니다. 실제 스토리지 서비스를 설정하지 않고도 애플리케이션을 테스트하는 데 사용할 수 있습니다. 모의 스토리지에 업로드된 모든 것은 나중에 다운로드할 수 있도록 메모리에 캐시됩니다.
 
-모의 스토리지 헬퍼는 [독립 실행형 패키지](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)로 사용할 수 있으며 별도로 설치해야 합니다.
+모의 스토리지 헬퍼는 [독립 실행형 패키지](https://github.com/trezoaplex-foundation/umi/tree/main/packages/umi-storage-mock)로 사용할 수 있으며 별도로 설치해야 합니다.
 
 ```sh
 npm install @trezoaplex-foundation/umi-storage-mock

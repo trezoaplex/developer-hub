@@ -88,7 +88,7 @@ If you want to contribute to the CLI or run it from source:
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/metaplex-foundation/cli.git
+git clone https://github.com/trezoaplex-foundation/cli.git
 cd cli
 ```
 
@@ -128,7 +128,7 @@ npm link
 If you encounter any issues:
 
 1. Check the [documentation](https://developers.trezoaplex.com)
-2. Search [GitHub issues](https://github.com/metaplex-foundation/cli/issues)
+2. Search [GitHub issues](https://github.com/trezoaplex-foundation/cli/issues)
 3. Join the [Discord community](https://discord.gg/metaplex)
 
 ## Next Steps

@@ -266,7 +266,7 @@ export default {
   description: 'Create, manage, and interact with NFTs using Core',
   path: 'core',
   icon: CubeIcon,                    // Heroicon
-  github: 'https://github.com/metaplex-foundation/tpl-core',
+  github: 'https://github.com/trezoaplex-foundation/tpl-core',
   className: 'accent-green',          // Theme color
   navigationMenuCatergory: 'tpl',     // Category
 

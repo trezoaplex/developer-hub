@@ -145,7 +145,7 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 - **Expire On Use**: NFT가 민팅된 후 민팅 지갑의 게이트웨이 토큰을 만료된 것으로 표시할지 여부입니다.
 - **Token Account** (선택사항): 작은 면책 조항으로, 이 설정을 제공해야 하는 경우는 매우 드물지만 필요한 경우를 위해 여기 있습니다. 이것은 지불자와 게이트키퍼 네트워크에서 파생된 게이트웨이 토큰 PDA를 참조하며, 지불자의 민팅 자격을 확인하는 데 사용됩니다. 이 PDA 주소는 SDK에서 추론할 수 있으므로 제공할 필요가 없습니다. 그러나 일부 게이트키퍼 네트워크는 동일한 지갑에 여러 게이트웨이 토큰을 발행할 수 있습니다. PDA 주소를 구분하기 위해 기본값이 `[0, 0, 0, 0, 0, 0, 0, 0]`인 **Seeds** 배열을 사용합니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#gatekeeper)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#gatekeeper)를 참조하세요.
 
 {% dialect-switcher title="게이트키퍼 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}

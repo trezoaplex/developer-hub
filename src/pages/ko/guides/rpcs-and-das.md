@@ -87,8 +87,8 @@ DAS는 블록체인에 전송되는 특정 생명주기 지시사항 중에 데�
 Trezoaplex DAS에 대해 더 알아보려면 다음 페이지를 방문하세요:
 
 - [Trezoaplex DAS API](/ko/dev-tools/das-api)
-- [Trezoaplex DAS API Github](https://github.com/metaplex-foundation/digital-asset-standard-api)
-- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)
+- [Trezoaplex DAS API Github](https://github.com/trezoaplex-foundation/digital-asset-standard-api)
+- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)
 
 ## RPC와 DAS 통합
 

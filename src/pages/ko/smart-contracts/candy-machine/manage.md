@@ -114,7 +114,7 @@ API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/
 
 이 마지막 섹션은 의도적으로 프로그램에서 역직렬화되지 않지만 우리의 SDK가 사람에게 친숙한 형식으로 모든 데이터를 파싱해 줍니다.
 
-Candy Machine 계정에 대한 더 자세한 정보는 [프로그램의 API 참조](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)를 확인하세요.
+Candy Machine 계정에 대한 더 자세한 정보는 [프로그램의 API 참조](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)를 확인하세요.
 
 {% dialect-switcher title="Candy Machine 계정 내부" %}
 {% dialect title="JavaScript" id="js" %}

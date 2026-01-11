@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Token Metadata
 description: 使用 Trezoaplex Token Metadata JavaScript SDK 开始使用 NFT。
 ---
 
-Trezoaplex 提供了一个可用于与 NFT 交互的 JavaScript 库。借助 [Umi 框架](https://github.com/metaplex-foundation/umi),它没有许多固执己见的依赖项,因此提供了一个可在任何 JavaScript 项目中使用的轻量级库。
+Trezoaplex 提供了一个可用于与 NFT 交互的 JavaScript 库。借助 [Umi 框架](https://github.com/trezoaplex-foundation/umi),它没有许多固执己见的依赖项,因此提供了一个可在任何 JavaScript 项目中使用的轻量级库。
 
-首先,您需要[安装 Umi 框架](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)和 Token Metadata JavaScript 库。
+首先,您需要[安装 Umi 框架](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)和 Token Metadata JavaScript 库。
 
 ```sh
 npm install \
@@ -49,7 +49,7 @@ const asset = await fetchDigitalAsset(umi, mint.publicKey)
 
 🔗 **有用的链接:**
 
-- [Umi 框架](https://github.com/metaplex-foundation/umi)
-- [GitHub 仓库](https://github.com/metaplex-foundation/tpl-token-metadata)
+- [Umi 框架](https://github.com/trezoaplex-foundation/umi)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/tpl-token-metadata)
 - [NPM 包](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-token-metadata)
 - [API 参考](https://tpl-token-metadata.typedoc.trezoaplex.com/)

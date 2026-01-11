@@ -125,7 +125,7 @@ Token Burnガードには以下のミント設定が含まれます：
 
 - **Mint**: バーンしたいSPLトークンを定義するミントアカウントのアドレス。
 
-注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenburn)を参照してください。
+注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenburn)を参照してください。
 
 {% dialect-switcher title="Token Burnガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}

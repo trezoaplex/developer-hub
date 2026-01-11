@@ -87,8 +87,8 @@ DASには、ブロックチェーンに送信される特定のライフサイ�
 Trezoaplex DASの詳細については、以下のページを参照してください：
 
 - [Trezoaplex DAS API](/ja/dev-tools/das-api)
-- [Trezoaplex DAS API Github](https://github.com/metaplex-foundation/digital-asset-standard-api)
-- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)
+- [Trezoaplex DAS API Github](https://github.com/trezoaplex-foundation/digital-asset-standard-api)
+- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)
 
 ## RPCとDASの統合
 

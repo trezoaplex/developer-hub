@@ -90,7 +90,7 @@ CLIに貢献したい、またはソースから実行したい場合：
 
 1. リポジトリをクローン：
 ```bash
-git clone https://github.com/metaplex-foundation/cli.git
+git clone https://github.com/trezoaplex-foundation/cli.git
 cd cli
 ```
 
@@ -130,7 +130,7 @@ npm link
 問題が発生した場合：
 
 1. [ドキュメント](https://developers.trezoaplex.com)を確認
-2. [GitHubの課題](https://github.com/metaplex-foundation/cli/issues)を検索
+2. [GitHubの課題](https://github.com/trezoaplex-foundation/cli/issues)を検索
 3. [Discordコミュニティ](https://discord.gg/metaplex)に参加
 
 ## 次のステップ

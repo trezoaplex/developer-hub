@@ -160,7 +160,7 @@ Token Paymentガードには以下のミント設定が含まれます：
 - **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。
 
-注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。
+注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。
 
 {% dialect-switcher title="Token Paymentガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}

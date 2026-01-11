@@ -11,7 +11,7 @@ description: TPL-Hybrid NFT 데이터 초기화
 {% totem %}
 {% totem-accordion title="온체인 TPL-Hybrid NFT 데이터 구조" %}
 
-TPL-Hybrid NFT 데이터의 온체인 계정 구조 [링크](https://github.com/metaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
+TPL-Hybrid NFT 데이터의 온체인 계정 구조 [링크](https://github.com/trezoaplex-foundation/tpl-hybrid/blob/main/programs/tpl-hybrid/src/state/nft_data.rs)
 
 | 이름           | 타입   | 크기 | 설명                                      |     |
 | -------------- | ------ | ---- | ----------------------------------------- | --- |

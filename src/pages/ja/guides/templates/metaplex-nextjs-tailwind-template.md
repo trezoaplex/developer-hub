@@ -25,18 +25,18 @@ Nextjsとは、使いやすくするために Trezoaplex Umi、Trezoa WalletAdap
 ### Tailwind
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate.git
+git clone https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate.git
 ```
 
-Github Repo - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
 
 ### Tailwind + Shadcn
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate.git
+git clone https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate.git
 ```
 
-Github Repo - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate)
+Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate)
 
 _以下のセクションは、このページにリストされているすべてのテンプレートで共有される共通機能をカバーしています。テンプレート固有の機能はここに含まれていません。個々のテンプレートの詳細なドキュメントについては、それぞれのGitHubリポジトリを参照してください。_
 

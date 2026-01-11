@@ -39,7 +39,7 @@ Gumdropは、請求可能なエアドロップの作成を可能にするTrezoa�
 Gumdrop CLIをインストールします：
 
 ```bash
-git clone https://github.com/metaplex-foundation/gumdrop
+git clone https://github.com/trezoaplex-foundation/gumdrop
 yarn install
 ```
 
@@ -168,4 +168,4 @@ Gumdropを実装する際は：
 
 - サポートについては[Discord](https://discord.gg/metaplex)にご参加ください
 - [Trezoaplex Gumdrop Docs](https://developers.trezoaplex.com/legacy-documentation/gumdrop)を確認してください
-- [ソースコード](https://github.com/metaplex-foundation/gumdrop)をレビューしてください
+- [ソースコード](https://github.com/trezoaplex-foundation/gumdrop)をレビューしてください

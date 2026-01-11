@@ -13,7 +13,7 @@ export const umi = {
   navigationMenuCatergory: 'Dev Tools',
   path: 'dev-tools/umi',
   icon: <CodeBracketSquareIcon />,
-  github: 'https://github.com/metaplex-foundation/umi',
+  github: 'https://github.com/trezoaplex-foundation/umi',
   className: 'accent-pink',
   heroes: [{ path: '/dev-tools/umi', component: Hero }],
   sections: [

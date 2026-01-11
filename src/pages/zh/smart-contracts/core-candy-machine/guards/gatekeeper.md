@@ -145,7 +145,7 @@ Gatekeeper 守卫接受以下铸造设置：
 - **Expire On Use**：铸造 NFT 后是否应将铸造钱包的 Gateway Token 标记为过期。
 - **Token Account**（可选）：作为一个小免责声明，您很少需要提供此设置，但如果需要可以使用。这指的是从付款人和 Gatekeeper 网络派生的 Gateway Token PDA，用于验证付款人是否有资格铸造。我们的 SDK 可以推断此 PDA 地址，因此您不需要提供它。但是，某些 Gatekeeper 网络可能会向同一钱包发放多个 Gateway Token。为了区分它们的 PDA 地址，它使用 **Seeds** 数组，默认为 `[0, 0, 0, 0, 0, 0, 0, 0]`。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)。
 
 {% dialect-switcher title="使用 Gatekeeper 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}

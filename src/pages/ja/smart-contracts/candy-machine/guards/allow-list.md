@@ -279,7 +279,7 @@ Allow Listガードには以下のミント設定が含まれます：
 
 ミントできるようになる前に、**Merkle Proofを提供してミントウォレットを検証する必要があります**。詳細については、下記の[Merkle Proofを検証する](#validate-a-merkle-proof)を参照してください。
 
-また、SDK の助けなしで命令を構築する予定の場合、ミント命令の残りのアカウントにAllow List Proof PDAを追加する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)を参照してください。
+また、SDK の助けなしで命令を構築する予定の場合、ミント命令の残りのアカウントにAllow List Proof PDAを追加する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)を参照してください。
 
 {% dialect-switcher title="Allow Listガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}

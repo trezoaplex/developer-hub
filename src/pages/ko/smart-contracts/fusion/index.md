@@ -16,8 +16,8 @@ Trifle 프로그램은 Token Metadata의 Escrow 확장 위에 구축되었습니
 
 🔗 **도움이 되는 링크:**
 
-- [Token Metadata Escrow](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion Program](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
+- [Token Metadata Escrow](https://github.com/trezoaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion Program](https://github.com/trezoaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Trifle 프로그램이 제공하는 계정과 명령어를 살펴보며 더 자세히 알아보겠습니다.
 

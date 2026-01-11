@@ -11,10 +11,10 @@ description: 使用 Rust 开始使用 Candy Machine
 由于 candy machine 由两个程序组成，您需要安装两个库。
 
 - **Candy Machine Core**
-  - [GitHub 仓库](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+  - [GitHub 仓库](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
   - [Crate 页面](https://crates.io/crates/tpl-candy-machine-core)
   - [API 参考](https://docs.rs/tpl-candy-machine-core/0.1.0/tpl_candy_machine_core/)
 - **Candy Guard**
-  - [GitHub 仓库](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+  - [GitHub 仓库](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
   - [Crate 页面](https://crates.io/crates/tpl-candy-guard)
   - [API 参考](https://docs.rs/tpl-candy-guard/0.1.0/tpl_candy_guard/)

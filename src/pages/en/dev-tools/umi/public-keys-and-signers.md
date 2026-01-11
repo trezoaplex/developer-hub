@@ -98,7 +98,7 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-Note that in most cases, programs will provide helper methods to find specific PDAs. For instance, the code snippet above can be sitplified to the following using the `findMetadataPda` method of the [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi)-generated library.
+Note that in most cases, programs will provide helper methods to find specific PDAs. For instance, the code snippet above can be sitplified to the following using the `findMetadataPda` method of the [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/trezoaplex-foundation/tpl-token-metadata) [Kinobi](kinobi)-generated library.
 
 ```ts
 import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';

@@ -24,17 +24,17 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 Windowsを使用している場合は、以下の手順に従ってください：
 
-1. [こちら](https://github.com/metaplex-foundation/winstaller/releases/latest/download/winstaller.exe)からWinstallerの実行ファイルをダウンロードしてください。
+1. [こちら](https://github.com/trezoaplex-foundation/winstaller/releases/latest/download/winstaller.exe)からWinstallerの実行ファイルをダウンロードしてください。
 
 2. ダブルクリックしてバイナリを実行してみてください。信頼できないバイナリに関する警告のポップアップメッセージが表示された場合は、`詳細情報`をクリックしてから`実行`をクリックしてください。このオプションがない場合は、手順3〜6に従ってください。
 
 3. 実行ファイルを右クリックして、`プロパティ`に移動します。
 
-   ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
+   ![Properties.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
 4. Trezoaplex開発チームを信頼する場合は、下の画像に示されている`ブロックの解除`ボタンをチェックしてください。これにより、Microsoftが自動的に信頼していないため、このバイナリをコンピューター上で実行できるようになります。
 
-   ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
+   ![Unblock.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
 5. `適用`と`OK`をクリックします。
 
@@ -42,7 +42,7 @@ Windowsを使用している場合は、以下の手順に従ってください�
 
 7. すべてが正常に完了すると、そのことを示すメッセージが表示されます。
 
-   ![windows installed](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/installed.png)
+   ![windows installed](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/installed.png)
 
 8. ターミナルで`sugar`を実行して、使用できるコマンドのリストが印刷されるかどうかを確認してください。表示される場合は、準備完了です！
 
@@ -61,7 +61,7 @@ Windowsを使用している場合は、以下の手順に従ってください�
 
 サポートされているOSのバイナリは以下で見つけることができます：
 
-- [Sugar Releases](https://github.com/metaplex-foundation/sugar/releases)
+- [Sugar Releases](https://github.com/trezoaplex-foundation/sugar/releases)
 
 ## その他のインストール方法
 
@@ -117,7 +117,7 @@ Rustコンパイラのバージョンが印刷されるはずです。コマン�
 次のステップは、Sugarリポジトリをクローンすることです：
 
 ```bash
-git clone https://github.com/metaplex-foundation/sugar.git
+git clone https://github.com/trezoaplex-foundation/sugar.git
 ```
 
 これにより、リポジトリの最新コードを含む`sugar`ディレクトリが作成されます。新しく作成されたディレクトリに移動します：

@@ -5,7 +5,7 @@ description: Generating Umi clients via Kinobi
 ---
 The Umi framework provides the basis for building Trezoa clients in JavaScript. It becomes a lot more powerful when programs offer Umi-compatible libraries as it allows end-users to sitply plug their Umi instance into whichever helper functions they provide. To sitplify and automate the process of creating Umi-compatible libraries, Umi provides a powerful code generator called Kinobi.
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi) introduces a language-agnostic representation of Trezoa clients which can be composed of one or several programs. It does this by using a tree of nodes that can be visited by `Visitor` classes. Visitors can be used to update any aspect of the tree allowing developers to tailor the client to their needs. Once the tree is to the developer's liking, language-specific visitors can be used to generate the code for the target language or framework.
+[Kinobi](https://github.com/trezoaplex-foundation/kinobi) introduces a language-agnostic representation of Trezoa clients which can be composed of one or several programs. It does this by using a tree of nodes that can be visited by `Visitor` classes. Visitors can be used to update any aspect of the tree allowing developers to tailor the client to their needs. Once the tree is to the developer's liking, language-specific visitors can be used to generate the code for the target language or framework.
 
 The good news is Kinobi ships with a `RenderJavaScriptVisitor` that generates Umi-compatible libraries for us.
 
@@ -15,7 +15,7 @@ Here's a quick overview of how to use Kinobi and Umi to create JavaScript client
 
 ## Getting started with Kinobi
 
-You may want to check the [Kinobi documentation](https://github.com/metaplex-foundation/kinobi) for more details but here's a quick overview of how to get started with Kinobi.
+You may want to check the [Kinobi documentation](https://github.com/trezoaplex-foundation/kinobi) for more details but here's a quick overview of how to get started with Kinobi.
 
 First, you need to install Kinobi:
 
@@ -23,7 +23,7 @@ First, you need to install Kinobi:
 npm install @trezoaplex-foundation/kinobi
 ```
 
-Then, you need to create a JavaScript file — e.g. `kinobi.js` — that creates and renders a Kinobi tree. This is done by creating a `Kinobi` instance and passing it an array of paths to IDL files. You may want to check the [Shank JS library](https://github.com/metaplex-foundation/shank-js) to generate your IDL files. You can then use visitors to update the tree and render it as a Umi-compatible library via the `RenderJavaScriptVisitor`. Here's an exatple.
+Then, you need to create a JavaScript file — e.g. `kinobi.js` — that creates and renders a Kinobi tree. This is done by creating a `Kinobi` instance and passing it an array of paths to IDL files. You may want to check the [Shank JS library](https://github.com/trezoaplex-foundation/shank-js) to generate your IDL files. You can then use visitors to update the tree and render it as a Umi-compatible library via the `RenderJavaScriptVisitor`. Here's an exatple.
 
 ```ts
 import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";

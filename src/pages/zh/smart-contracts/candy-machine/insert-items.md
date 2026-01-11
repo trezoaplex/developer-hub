@@ -17,7 +17,7 @@ description: 解释如何将项目加载到Candy Machine中。
 
 如果您的项目没有URI,则首先需要逐个上传其JSON元数据。这可以使用链下解决方案——例如AWS或您自己的服务器——或链上解决方案——例如Arweave或IPFS。
 
-您可以在此[Github仓库](https://github.com/metaplex-foundation/exatple-candy-machine-assets)中找到用于测试的示例资产。
+您可以在此[Github仓库](https://github.com/trezoaplex-foundation/exatple-candy-machine-assets)中找到用于测试的示例资产。
 
 幸运的是,我们的SDK可以帮助您。它们允许您上传JSON对象并检索其URI。
 

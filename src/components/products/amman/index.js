@@ -12,7 +12,7 @@ export const amman = {
   path: 'dev-tools/amman',
   navigationMenuCatergory: 'Dev Tools',
   icon: <ServerIcon />,
-  github: 'https://github.com/metaplex-foundation/amman',
+  github: 'https://github.com/trezoaplex-foundation/amman',
   className: 'accent-sky',
   heroes: [{ path: '/dev-tools/amman', component: Hero }],
   sections: [

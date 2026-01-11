@@ -5,7 +5,7 @@ description: Kinobi를 통한 Umi 클라이언트 생성
 ---
 Umi 프레임워크는 JavaScript에서 Trezoa 클라이언트를 구축하는 기반을 제공합니다. 프로그램이 Umi 호환 라이브러리를 제공할 때 훨씬 더 강력해집니다. 이를 통해 최종 사용자는 자신의 Umi 인스턴스를 제공하는 헬퍼 함수에 간단히 연결할 수 있습니다. Umi 호환 라이브러리 생성 프로세스를 단순화하고 자동화하기 위해 Umi는 Kinobi라는 강력한 코드 생성기를 제공합니다.
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi)는 하나 또는 여러 프로그램으로 구성될 수 있는 Trezoa 클라이언트의 언어에 구애받지 않는 표현을 도입합니다. 이는 `Visitor` 클래스가 방문할 수 있는 노드 트리를 사용하여 이를 수행합니다. 방문자는 트리의 모든 측면을 업데이트하는 데 사용할 수 있어 개발자가 자신의 요구에 맞게 클라이언트를 조정할 수 있습니다. 트리가 개발자의 취향에 맞으면 언어별 방문자를 사용하여 대상 언어나 프레임워크용 코드를 생성할 수 있습니다.
+[Kinobi](https://github.com/trezoaplex-foundation/kinobi)는 하나 또는 여러 프로그램으로 구성될 수 있는 Trezoa 클라이언트의 언어에 구애받지 않는 표현을 도입합니다. 이는 `Visitor` 클래스가 방문할 수 있는 노드 트리를 사용하여 이를 수행합니다. 방문자는 트리의 모든 측면을 업데이트하는 데 사용할 수 있어 개발자가 자신의 요구에 맞게 클라이언트를 조정할 수 있습니다. 트리가 개발자의 취향에 맞으면 언어별 방문자를 사용하여 대상 언어나 프레임워크용 코드를 생성할 수 있습니다.
 
 좋은 소식은 Kinobi가 우리를 위해 Umi 호환 라이브러리를 생성하는 `RenderJavaScriptVisitor`와 함께 제공된다는 것입니다.
 
@@ -15,7 +15,7 @@ Umi 프레임워크는 JavaScript에서 Trezoa 클라이언트를 구축하는 �
 
 ## Kinobi 시작하기
 
-자세한 내용은 [Kinobi 문서](https://github.com/metaplex-foundation/kinobi)를 확인하고 싶을 수 있지만, Kinobi를 시작하는 방법에 대한 간단한 개요는 다음과 같습니다.
+자세한 내용은 [Kinobi 문서](https://github.com/trezoaplex-foundation/kinobi)를 확인하고 싶을 수 있지만, Kinobi를 시작하는 방법에 대한 간단한 개요는 다음과 같습니다.
 
 먼저 Kinobi를 설치해야 합니다:
 
@@ -23,7 +23,7 @@ Umi 프레임워크는 JavaScript에서 Trezoa 클라이언트를 구축하는 �
 npm install @trezoaplex-foundation/kinobi
 ```
 
-그런 다음 Kinobi 트리를 생성하고 렌더링하는 JavaScript 파일(예: `kinobi.js`)을 생성해야 합니다. 이는 `Kinobi` 인스턴스를 생성하고 IDL 파일 경로 배열을 전달하여 수행됩니다. IDL 파일을 생성하려면 [Shank JS 라이브러리](https://github.com/metaplex-foundation/shank-js)를 확인해보고 싶을 수 있습니다. 그런 다음 방문자를 사용하여 트리를 업데이트하고 `RenderJavaScriptVisitor`를 통해 Umi 호환 라이브러리로 렌더링할 수 있습니다. 다음은 예시입니다.
+그런 다음 Kinobi 트리를 생성하고 렌더링하는 JavaScript 파일(예: `kinobi.js`)을 생성해야 합니다. 이는 `Kinobi` 인스턴스를 생성하고 IDL 파일 경로 배열을 전달하여 수행됩니다. IDL 파일을 생성하려면 [Shank JS 라이브러리](https://github.com/trezoaplex-foundation/shank-js)를 확인해보고 싶을 수 있습니다. 그런 다음 방문자를 사용하여 트리를 업데이트하고 `RenderJavaScriptVisitor`를 통해 Umi 호환 라이브러리로 렌더링할 수 있습니다. 다음은 예시입니다.
 
 ```ts
 import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";

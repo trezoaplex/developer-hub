@@ -17,6 +17,6 @@ Gumdrop 프로그램은 높은 초기 임대 비용 없이 손쉬운 토큰 에�
 
 🔗 **유용한 링크:**
 
-- [Gumdrop CLI/UI](https://github.com/metaplex-foundation/gumdrop)
-- [GitHub 저장소](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/gumdrop)
+- [Gumdrop CLI/UI](https://github.com/trezoaplex-foundation/gumdrop)
+- [GitHub 저장소](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/gumdrop)
 - [Mark Sackerberg의 Gumdrop 가이드](https://www.sackerberg.dev/blog/gumdrop)

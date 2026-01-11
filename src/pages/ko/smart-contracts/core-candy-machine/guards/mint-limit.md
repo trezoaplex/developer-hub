@@ -110,7 +110,7 @@ Mint Limit 가드에는 다음 민팅 설정이 포함됩니다:
 
 - **ID**: 이 가드의 고유 식별자입니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)를 참조하세요.
 
 {% dialect-switcher title="Mint Limit 가드로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}

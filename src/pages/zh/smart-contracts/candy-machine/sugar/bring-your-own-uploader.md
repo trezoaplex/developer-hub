@@ -11,7 +11,7 @@ Sugar 具有可扩展的架构，可以轻松实现新的上传方法，只需�
 
 不同 trait 的使用在下面的上传架构概述中说明：
 
-![Uploader architecture](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
+![Uploader architecture](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
 
 要实现您的上传器，第一步是决定您是否需要完全控制上传过程，或者您的方法是否支持并行上传。这将决定要实现哪个 trait。无论您实现哪个 trait，需要上传的资产（文件）都由 `AssetInfo` 结构表示：
 
@@ -36,7 +36,7 @@ pub struct AssetInfo {
 
 ## Traits
 
-> 有关 trait 实现的更多详细信息，请参阅 Sugar 的[源代码](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs)。
+> 有关 trait 实现的更多详细信息，请参阅 Sugar 的[源代码](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs)。
 
 ### Uploader
 
@@ -108,9 +108,9 @@ async fn prepare(
 
 ## 配置
 
-在实现上传方法的逻辑后，您需要将您的方法集成到 Sugar 的配置文件中。首先，您需要向 `UploadMethod` [枚举](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)添加一个新值来标识您的上传方法。其次，您需要修改 `initialize` [工厂方法](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)，以在配置文件中指定时创建 `Uploader` 对象。
+在实现上传方法的逻辑后，您需要将您的方法集成到 Sugar 的配置文件中。首先，您需要向 `UploadMethod` [枚举](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)添加一个新值来标识您的上传方法。其次，您需要修改 `initialize` [工厂方法](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)，以在配置文件中指定时创建 `Uploader` 对象。
 
-如果您的上传方法需要额外的参数，您需要修改 `ConfigData` [结构](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)。例如，`aws` 上传方法要求用户指定上传的存储桶名称。在 `ConfigData` 结构中，您会找到一个 `aws_s3_bucket` 字段，它对应于配置文件中的 `awsS3Bucket` 属性。
+如果您的上传方法需要额外的参数，您需要修改 `ConfigData` [结构](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)。例如，`aws` 上传方法要求用户指定上传的存储桶名称。在 `ConfigData` 结构中，您会找到一个 `aws_s3_bucket` 字段，它对应于配置文件中的 `awsS3Bucket` 属性。
 
 完成上传方法 trait 实现并将其详细信息添加到 Sugar 的配置文件后，就可以使用它来上传资产了。
 
@@ -122,4 +122,4 @@ async fn prepare(
 
 ## 后续步骤
 
-Sugar 目前有六种[上传方法](https://github.com/metaplex-foundation/sugar/tree/main/src/upload/methods)可用——查看它们的源代码以了解有关资产上传如何工作的更多详细信息，以及实现您自己的上传方法的设计思路。
+Sugar 目前有六种[上传方法](https://github.com/trezoaplex-foundation/sugar/tree/main/src/upload/methods)可用——查看它们的源代码以了解有关资产上传如何工作的更多详细信息，以及实现您自己的上传方法的设计思路。

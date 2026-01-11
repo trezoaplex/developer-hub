@@ -134,5 +134,5 @@ The guards affected by these changes are:
 You may find the following resources about Programmable NFTs and Candy Machines useful:
 
 - [Programmable NFTs Guide](/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core Program](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard Program](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

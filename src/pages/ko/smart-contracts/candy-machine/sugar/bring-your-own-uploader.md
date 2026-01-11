@@ -11,7 +11,7 @@ Sugar는 최소한의 노력으로 새로운 업로드 방법을 쉽게 구현�
 
 다양한 trait의 사용은 아래의 업로드 아키텍처 개요에 설명되어 있습니다:
 
-![Uploader architecture](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
+![Uploader architecture](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
 
 업로더를 구현하려면, 먼저 업로드 프로세스에 대한 완전한 제어가 필요한지 또는 방법이 병렬 업로드를 지원하는지 결정해야 합니다. 이것이 구현할 trait을 결정합니다. 구현하는 trait과 관계없이 업로드가 필요한 자산(파일)은 `AssetInfo` 구조체로 표현됩니다:
 
@@ -37,7 +37,7 @@ pub struct AssetInfo {
 
 ## Traits
 
-> trait 구현에 대한 자세한 내용은 Sugar의 [소스 코드](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs)에서 확인할 수 있습니다.
+> trait 구현에 대한 자세한 내용은 Sugar의 [소스 코드](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs)에서 확인할 수 있습니다.
 
 ### Uploader
 
@@ -109,9 +109,9 @@ async fn prepare(
 
 ## 구성
 
-업로드 방법의 로직을 구현한 후에는 Sugar의 구성 파일에 해당 방법을 통합해야 합니다. 먼저, 업로드 방법을 식별하기 위해 `UploadMethod` [enum](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)에 새 값을 추가해야 합니다. 둘째, 구성 파일에 지정된 경우 `Uploader` 객체를 생성하도록 `initialize` [팩토리 메서드](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)를 수정해야 합니다.
+업로드 방법의 로직을 구현한 후에는 Sugar의 구성 파일에 해당 방법을 통합해야 합니다. 먼저, 업로드 방법을 식별하기 위해 `UploadMethod` [enum](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)에 새 값을 추가해야 합니다. 둘째, 구성 파일에 지정된 경우 `Uploader` 객체를 생성하도록 `initialize` [팩토리 메서드](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)를 수정해야 합니다.
 
-업로드 방법에 추가 매개변수가 필요한 경우 `ConfigData` [구조체](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)를 수정해야 합니다. 예를 들어, `aws` 업로드 방법은 사용자가 업로드를 위한 버킷 이름을 지정해야 합니다. `ConfigData` 구조체에서 구성 파일의 `awsS3Bucket` 속성에 해당하는 `aws_s3_bucket` 필드를 찾을 수 있습니다.
+업로드 방법에 추가 매개변수가 필요한 경우 `ConfigData` [구조체](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)를 수정해야 합니다. 예를 들어, `aws` 업로드 방법은 사용자가 업로드를 위한 버킷 이름을 지정해야 합니다. `ConfigData` 구조체에서 구성 파일의 `awsS3Bucket` 속성에 해당하는 `aws_s3_bucket` 필드를 찾을 수 있습니다.
 
 업로드 방법 trait 구현을 완료하고 Sugar의 구성 파일에 세부 정보를 추가하면 자산을 업로드하는 데 사용할 준비가 된 것입니다.
 
@@ -123,4 +123,4 @@ Sugar의 저장소에 PR을 제출하여 구현을 Sugar의 코드베이스에 �
 
 ## 다음 단계
 
-Sugar는 현재 6개의 [업로드 방법](https://github.com/metaplex-foundation/sugar/tree/main/src/upload/methods)을 사용할 수 있습니다&mdash;자산 업로드 작동 방식 및 자체 업로드 방법을 구현하기 위한 디자인 아이디어에 대한 자세한 내용은 소스 코드를 확인하세요.
+Sugar는 현재 6개의 [업로드 방법](https://github.com/trezoaplex-foundation/sugar/tree/main/src/upload/methods)을 사용할 수 있습니다&mdash;자산 업로드 작동 방식 및 자체 업로드 방법을 구현하기 위한 디자인 아이디어에 대한 자세한 내용은 소스 코드를 확인하세요.

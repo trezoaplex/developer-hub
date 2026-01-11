@@ -59,13 +59,13 @@ Core Assetアカウントは、デジタルアセットに必要な最小限の�
 {% totem %}
 {% totem-accordion title="オンチェーンアセットアカウント構造" %}
 
-TPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
+TPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/trezoaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 名前             | 型              | サイズ | 説明                                               |                                                                                                                            |
 | ---------------- | --------------- | ---- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | アカウントタイプの識別子                               |                                                                                                                            |
 | owner            | pubKey          | 32   | アセットの所有者                                      |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | 新しいアセットの権限またはCollectionID                | [リンク](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | 新しいアセットの権限またはCollectionID                | [リンク](https://github.com/trezoaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | アセットの名前                                        |                                                                                                                            |
 | uri              | string          | 204  | オフチェーンデータを指すアセットのURI                   |                                                                                                                            |
 | seq              | string          |      | 圧縮を使用したインデックス化のために使用されるシーケンス番号 |                                                                                                                            |

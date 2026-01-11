@@ -279,7 +279,7 @@ Allow List 守卫包含以下铸造设置：
 
 注意，在能够铸造之前，**我们必须通过提供 Merkle Proof 来验证铸造钱包**。详情请参阅下面的[验证 Merkle Proof](#validate-a-merkle-proof)。
 
-另外注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将 Allow List Proof PDA 添加到铸造指令的剩余账户中。详情请参阅 [Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allowlist)。
+另外注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将 Allow List Proof PDA 添加到铸造指令的剩余账户中。详情请参阅 [Candy Guard 的程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allowlist)。
 
 {% dialect-switcher title="使用 Allow List 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}

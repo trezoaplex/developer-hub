@@ -34,7 +34,7 @@ iOSおよびSwiftをサポートする他のAppleプラットフォームで動�
 Xcode 11から、[Swift Package Manager](https://swift.org/package-manager/)を使用してTrezoa.swiftをプロジェクトに追加できます。
 
 - File > Swift Packages > Add Package Dependency
-- `https://github.com/metaplex-foundation/metaplex-ios`を追加
+- `https://github.com/trezoaplex-foundation/metaplex-ios`を追加
 - 「branch」を選択し、「master」を選択
 - Trezoaplexを選択
 
@@ -182,6 +182,6 @@ public protocol StorageDriver {
 
 SDKには[サンプルアプリ][satple]が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
-[github]: https://github.com/metaplex-foundation/metaplex-ios
-[docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/metaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple

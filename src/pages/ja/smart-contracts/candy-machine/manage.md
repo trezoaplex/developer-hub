@@ -114,7 +114,7 @@ APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com
 
 この最後のセクションは意図的にプログラム上で逆シリアル化されませんが、SDKがすべてのデータを人間に優しい形式で解析します。
 
-キャンディマシンアカウントの詳細な情報については、[プログラムのAPIリファレンス](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)をご確認ください。
+キャンディマシンアカウントの詳細な情報については、[プログラムのAPIリファレンス](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)をご確認ください。
 
 {% dialect-switcher title="キャンディマシンアカウント内部" %}
 {% dialect title="JavaScript" id="js" %}

@@ -22,15 +22,15 @@ The Trezoaplex TPL-404 Hybrid UI Tetplate has been built to give developers and 
 
 This UI Tetplate is created using the base Trezoaplex UI Tetplate. Aditional documentation can be found at the following
 
-Base Tetplate Github Repo - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+Base Tetplate Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
 
 ## Installation
 
 ```shell
-git clone https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn.git
+git clone https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn.git
 ```
 
-Github Repo - [https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
+Github Repo - [https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
 
 
 ## Setup
@@ -85,4 +85,4 @@ const useUmiStore = create<UmiState>()((set) => ({
 
 It is recommended to further read the documentation for the base tetplate to understand the helpers and functionality this tetplate is built with
 
-Github Repo - [https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/metaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)
+Github Repo - [https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn](https://github.com/trezoaplex-foundation/tpl-hybrid-404-ui-tetplate-nextjs-tailwind-shadcn)

@@ -124,7 +124,7 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 - **ID**: 이 가드의 고유 식별자입니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allocation)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allocation)를 참조하세요.
 
 {% dialect-switcher title="할당 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}

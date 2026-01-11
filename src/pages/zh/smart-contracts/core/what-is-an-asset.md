@@ -59,13 +59,13 @@ Core 资产账户代表数字资产的最基本数据。这个结构为链上所
 {% totem %}
 {% totem-accordion title="链上资产账户结构" %}
 
-TPL Core 资产的链上账户结构。[链接](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
+TPL Core 资产的链上账户结构。[链接](https://github.com/trezoaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 名称             | 类型            | 大小 | 描述                                                      |                                                                                                                            |
 | ---------------- | --------------- | ---- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | 账户类型的鉴别器                                          |                                                                                                                            |
 | owner            | pubKey          | 32   | 资产的所有者。                                            |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | 新资产的权限或集合 ID。                                   | [链接](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | 新资产的权限或集合 ID。                                   | [链接](https://github.com/trezoaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | 资产的名称。                                              |                                                                                                                            |
 | uri              | string          | 204  | 指向链外数据的资产 URI。                                  |                                                                                                                            |
 | seq              | string          |      | 用于使用压缩进行索引的序列号。                            |                                                                                                                            |

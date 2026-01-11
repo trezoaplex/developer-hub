@@ -9,6 +9,6 @@ Cusper는 Trezoa 프로그램 로그 또는 오류 코드에서 **사용자 정�
 
 🔗 **유용한 링크:**
 
-- [GitHub 저장소](https://github.com/metaplex-foundation/cusper)
+- [GitHub 저장소](https://github.com/trezoaplex-foundation/cusper)
 - [NPM 패키지](https://www.npmjs.com/package/@trezoaplex-foundation/cusper)
-- [API 문서](https://metaplex-foundation.github.io/cusper/docs/)
+- [API 문서](https://trezoaplex-foundation.github.io/cusper/docs/)

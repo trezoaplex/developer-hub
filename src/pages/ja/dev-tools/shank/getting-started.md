@@ -193,7 +193,7 @@ ShankをセットアップしてIDLファイルを生成できるようになっ
 
 1. **[マクロリファレンス](/ja/dev-tools/shank/macros)**: すべてのShankマクロと属性の完全なリファレンス
 2. **[Kinobiとの統合](/ja/dev-tools/umi/kinobi)**: Umiと互換性のあるモダンなTypeScript SDKを生成（推奨）
-3. **[Solita](https://github.com/metaplex-foundation/solita)**: web3.jsと互換性のあるレガシーTypeScript SDKを生成
+3. **[Solita](https://github.com/trezoaplex-foundation/solita)**: web3.jsと互換性のあるレガシーTypeScript SDKを生成
 
 ## トラブルシューティング
 
@@ -212,4 +212,4 @@ ShankをセットアップしてIDLファイルを生成できるようになっ
 - `shank-cli`がインストールされてPATHで利用可能であることを確認
 - ビルドスクリプトの権限と実行権限を確認
 
-詳細なヘルプについては、[GitHubリポジトリ](https://github.com/metaplex-foundation/shank)を訪問するか、[Trezoaplex Discord](https://discord.gg/metaplex)に参加してください。
+詳細なヘルプについては、[GitHubリポジトリ](https://github.com/trezoaplex-foundation/shank)を訪問するか、[Trezoaplex Discord](https://discord.gg/metaplex)に参加してください。

@@ -10,7 +10,7 @@ export const tokens = {
   navigationMenuCatergory: undefined,
   path: 'tokens',
   icon: <SparklesIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-token-metadata',
+  github: 'https://github.com/trezoaplex-foundation/tpl-token-metadata',
   className: 'accent-amber',
   heroes: [{ path: '/tokens', component: Hero }],
   sections: [

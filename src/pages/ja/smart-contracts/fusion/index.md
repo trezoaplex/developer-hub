@@ -16,8 +16,8 @@ TrifleプログラムはToken Metadataのエスクロー拡張機能上に構築
 
 🔗 **役立つリンク:**
 
-- [Token Metadataエスクロー](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusionプログラム](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
+- [Token Metadataエスクロー](https://github.com/trezoaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusionプログラム](https://github.com/trezoaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Trifleプログラムが提供するアカウントと命令を見て、より詳しく掘り下げてみましょう。
 

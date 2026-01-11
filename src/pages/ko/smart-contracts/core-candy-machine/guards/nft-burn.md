@@ -113,7 +113,7 @@ NFT Burn 가드에는 다음 민트 설정이 포함됩니다:
 - **Token Standard**: 소각할 NFT의 토큰 표준입니다.
 - **Token Account** (선택 사항): 선택적으로 NFT와 소유자를 명시적으로 연결하는 토큰 계정을 제공할 수 있습니다. 기본적으로 결제자의 연결된 토큰 계정이 사용됩니다.
 
-참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftburn)를 참조하세요.
+참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftburn)를 참조하세요.
 
 {% dialect-switcher title="NFT Burn Guard로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}

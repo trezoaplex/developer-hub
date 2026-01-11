@@ -68,5 +68,5 @@ invoke_signed(&validate_ix, account_infos.as_slice(), &[])
 
 ## 资源
 
-- [Token Auth Rule GitHub仓库](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [Token Auth Rule GitHub仓库](https://github.com/trezoaplex-foundation/tpl-token-auth-rules)
 - [JS客户端的TypeScript参考](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

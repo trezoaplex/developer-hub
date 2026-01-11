@@ -24,17 +24,17 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 如果您使用的是 Windows，请按照以下步骤操作：
 
-1. 从[此处](https://github.com/metaplex-foundation/winstaller/releases/latest/download/winstaller.exe)下载 Winstaller 可执行文件。
+1. 从[此处](https://github.com/trezoaplex-foundation/winstaller/releases/latest/download/winstaller.exe)下载 Winstaller 可执行文件。
 
 2. 尝试双击运行二进制文件。如果您收到关于不受信任的二进制文件的弹出消息警告，请尝试点击 `更多信息`，然后选择 `仍然运行`。如果您没有此选项，请按照步骤 3 - 6 操作。
 
 3. 右键单击可执行文件并转到 `属性`。
 
-   ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
+   ![Properties.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
 4. 如果您信任 Trezoaplex 开发团队，请勾选如下图所示的 `解除锁定` 按钮。这将允许您在计算机上运行此二进制文件，因为 Microsoft 不会自动信任它。
 
-   ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
+   ![Unblock.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
 5. 点击 `应用` 和 `确定`。
 
@@ -42,7 +42,7 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 7. 如果一切成功完成，您将收到一条相应的消息。
 
-   ![windows installed](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/installed.png)
+   ![windows installed](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/installed.png)
 
 8. 尝试在终端中运行 `sugar`，看看它是否打印出可以使用的命令列表。如果是，您就可以开始了！
 
@@ -61,7 +61,7 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 支持的操作系统的二进制文件可以在以下位置找到：
 
-- [Sugar 发布页面](https://github.com/metaplex-foundation/sugar/releases)
+- [Sugar 发布页面](https://github.com/trezoaplex-foundation/sugar/releases)
 
 ## 其他安装方法
 
@@ -117,7 +117,7 @@ rustc --version
 下一步是克隆 Sugar 仓库：
 
 ```bash
-git clone https://github.com/metaplex-foundation/sugar.git
+git clone https://github.com/trezoaplex-foundation/sugar.git
 ```
 
 这将创建一个包含仓库最新代码的 `sugar` 目录。切换到新创建的目录：

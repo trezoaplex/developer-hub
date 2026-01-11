@@ -8,7 +8,7 @@ export const global = {
   path: '',
   isFallbackProduct: true,
   icon: <Logo />,
-  github: 'https://github.com/metaplex-foundation',
+  github: 'https://github.com/trezoaplex-foundation',
   className: 'accent-sky',
   heroes: [{ path: '/', component: Hero }],
   sections: [],

@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Inscription
 description: 使用JavaScript开始使用Inscription
 ---
 
-Trezoaplex提供了一个可用于与Trezoaplex Inscriptions交互的JavaScript库。得益于[Umi框架](https://github.com/metaplex-foundation/umi)，它不包含许多固执己见的依赖项，因此提供了一个可在任何JavaScript项目中使用的轻量级库。
+Trezoaplex提供了一个可用于与Trezoaplex Inscriptions交互的JavaScript库。得益于[Umi框架](https://github.com/trezoaplex-foundation/umi)，它不包含许多固执己见的依赖项，因此提供了一个可在任何JavaScript项目中使用的轻量级库。
 
-要开始，您需要[安装Umi框架](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)和Inscriptions JavaScript库。
+要开始，您需要[安装Umi框架](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)和Inscriptions JavaScript库。
 
 ```sh
 npm install \
@@ -71,7 +71,7 @@ console.log(
 
 🔗 **有用链接：**
 
-- [Umi框架](https://github.com/metaplex-foundation/umi)
-- [GitHub仓库](https://github.com/metaplex-foundation/tpl-inscription)
+- [Umi框架](https://github.com/trezoaplex-foundation/umi)
+- [GitHub仓库](https://github.com/trezoaplex-foundation/tpl-inscription)
 - [NPM包](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-inscription)
 - [API参考](https://tpl-inscription.typedoc.trezoaplex.com/)

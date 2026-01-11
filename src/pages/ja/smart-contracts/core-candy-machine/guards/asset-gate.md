@@ -114,7 +114,7 @@ Asset Gateガードには以下のミント設定が含まれます:
 - **Asset Address**: 所有権を証明するアセットのアドレス。これは、必要なコレクションの一部であり、ミンターに属している必要があります。
 - **Collection Address**: 所有権を証明するために使用されるコレクションのアドレス。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)を参照してください。
 
 {% dialect-switcher title="Asset Gateガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}

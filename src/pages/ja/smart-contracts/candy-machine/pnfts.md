@@ -134,5 +134,5 @@ Candy Guardプログラムが提供するガードのいくつかは、プログ
 プログラマブルNFTとCandy Machineに関する以下のリソースが役立つ場合があります：
 
 - [プログラマブルNFTガイド](/ja/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Coreプログラム](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guardプログラム](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Coreプログラム](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guardプログラム](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

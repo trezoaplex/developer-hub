@@ -4,9 +4,9 @@ metaTitle: JavaScript SDK | Inscription
 description: JavaScript를 사용해서 Inscription으로 시작하기
 ---
 
-Trezoaplex는 Trezoaplex Inscriptions와 상호작용하는 데 사용할 수 있는 JavaScript 라이브러리를 제공합니다. [Umi 프레임워크](https://github.com/metaplex-foundation/umi) 덕분에 많은 독단적인 종속성 없이 제공되므로 모든 JavaScript 프로젝트에서 사용할 수 있는 가벼운 라이브러리를 제공합니다.
+Trezoaplex는 Trezoaplex Inscriptions와 상호작용하는 데 사용할 수 있는 JavaScript 라이브러리를 제공합니다. [Umi 프레임워크](https://github.com/trezoaplex-foundation/umi) 덕분에 많은 독단적인 종속성 없이 제공되므로 모든 JavaScript 프로젝트에서 사용할 수 있는 가벼운 라이브러리를 제공합니다.
 
-시작하려면 [Umi 프레임워크를 설치](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md)하고 Inscriptions JavaScript 라이브러리를 설치해야 합니다.
+시작하려면 [Umi 프레임워크를 설치](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md)하고 Inscriptions JavaScript 라이브러리를 설치해야 합니다.
 
 ```sh
 npm install \
@@ -71,7 +71,7 @@ console.log(
 
 🔗 **유용한 링크:**
 
-- [Umi Framework](https://github.com/metaplex-foundation/umi)
-- [GitHub Repository](https://github.com/metaplex-foundation/tpl-inscription)
+- [Umi Framework](https://github.com/trezoaplex-foundation/umi)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/tpl-inscription)
 - [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-inscription)
 - [API References](https://tpl-inscription.typedoc.trezoaplex.com/)

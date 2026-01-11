@@ -8,5 +8,5 @@ _近日公開予定..._
 
 それまでは、以下のリソースに興味をお持ちいただけるかもしれません：
 
-- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [Token Auth Rule GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-token-auth-rules)
 - [JSクライアントのTypeScriptリファレンス](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

@@ -32,7 +32,7 @@ description: Candy Machineから別のウォレットアドレスにNFTをミン
 
 このガイドでは2つのアプローチを説明します：
 1. [Sugar CLI](#using-sugar-cli)を使用したミント。コーディング不要！
-2. [Javascript](#using-typescript-and-metaplex-foundation-tpl-candy-machine)を使用したミント
+2. [Javascript](#using-typescript-and-trezoaplex-foundation-tpl-candy-machine)を使用したミント
 
 ## Sugar CLIの使用
 

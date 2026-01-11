@@ -11,7 +11,7 @@ Sugarは拡張可能なアーキテクチャを持ち、最小限の労力で新
 
 異なるトレイトの使用は、以下のアップロードアーキテクチャの概要で説明されています：
 
-![Uploader architecture](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
+![Uploader architecture](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/UploaderOverview.png)
 
 アップローダーを実装するために、最初のステップはアップロードプロセスの完全な制御が必要か、あなたの方法が並列アップロードをサポートするかを決定することです。これにより、実装するトレイトが決まります。実装するトレイトに関係なく、アップロードが必要なアセット（ファイル）は`AssetInfo`構造体で表現されます：
 
@@ -37,7 +37,7 @@ pub struct AssetInfo {
 
 ## トレイト
 
-> トレイト実装の詳細は、Sugarの[ソースコード](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs)で見つけることができます。
+> トレイト実装の詳細は、Sugarの[ソースコード](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs)で見つけることができます。
 
 ### Uploader
 
@@ -109,9 +109,9 @@ async fn prepare(
 
 ## 設定
 
-アップロード方法のロジックを実装した後、あなたの方法をSugarの設定ファイルに統合する必要があります。まず、アップロード方法を識別するために`UploadMethod` [enum](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)に新しい値を追加する必要があります。次に、設定ファイルで指定されたときに`Uploader`オブジェクトを作成するために`initialize` [ファクトリーメソッド](https://github.com/metaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)を変更する必要があります。
+アップロード方法のロジックを実装した後、あなたの方法をSugarの設定ファイルに統合する必要があります。まず、アップロード方法を識別するために`UploadMethod` [enum](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L220-L231)に新しい値を追加する必要があります。次に、設定ファイルで指定されたときに`Uploader`オブジェクトを作成するために`initialize` [ファクトリーメソッド](https://github.com/trezoaplex-foundation/sugar/blob/main/src/upload/uploader.rs#L274-L296)を変更する必要があります。
 
-アップロード方法が追加のパラメータを必要とする場合、`ConfigData` [struct](https://github.com/metaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)を変更する必要があります。例えば、`aws`アップロード方法では、ユーザーがアップロード用のバケット名を指定する必要があります。`ConfigData`構造体には`aws_s3_bucket`フィールドがあり、これは設定ファイルの`awsS3Bucket`プロパティに対応します。
+アップロード方法が追加のパラメータを必要とする場合、`ConfigData` [struct](https://github.com/trezoaplex-foundation/sugar/blob/main/src/config/data.rs#L30-L86)を変更する必要があります。例えば、`aws`アップロード方法では、ユーザーがアップロード用のバケット名を指定する必要があります。`ConfigData`構造体には`aws_s3_bucket`フィールドがあり、これは設定ファイルの`awsS3Bucket`プロパティに対応します。
 
 アップロード方法トレイト実装を完了し、その詳細をSugarの設定ファイルに追加すると、アセットのアップロードに使用する準備が整います。
 
@@ -123,4 +123,4 @@ async fn prepare(
 
 ## 次のステップ
 
-Sugarには現在6つの[アップロード方法](https://github.com/metaplex-foundation/sugar/tree/main/src/upload/methods)があります&mdash;アセットのアップロードの動作方法と独自のアップロード方法を実装するためのデザインアイデアの詳細については、そのソースコードを確認してください。
+Sugarには現在6つの[アップロード方法](https://github.com/trezoaplex-foundation/sugar/tree/main/src/upload/methods)があります&mdash;アセットのアップロードの動作方法と独自のアップロード方法を実装するためのデザインアイデアの詳細については、そのソースコードを確認してください。

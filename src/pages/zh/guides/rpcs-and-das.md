@@ -87,8 +87,8 @@ DAS 能够在将某些生命周期指令发送到区块链期间同步数据的�
 要了解有关 Trezoaplex DAS 的更多信息，您可以访问以下页面：
 
 - [Trezoaplex DAS API](/zh/dev-tools/das-api)
-- [Trezoaplex DAS API Github](https://github.com/metaplex-foundation/digital-asset-standard-api)
-- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure)
+- [Trezoaplex DAS API Github](https://github.com/trezoaplex-foundation/digital-asset-standard-api)
+- [Trezoaplex Digital Asset RPC Infrastructure Github](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure)
 
 ## RPC 和 DAS 集成
 

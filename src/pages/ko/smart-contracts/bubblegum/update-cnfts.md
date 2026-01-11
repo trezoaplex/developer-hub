@@ -4,7 +4,7 @@ metaTitle: 압축 NFT 업데이트 | Bubblegum
 description: Bubblegum에서 압축 NFT를 업데이트하는 방법을 알아봅니다.
 ---
 
-**업데이트** 명령을 사용하여 압축 NFT의 메타데이터를 수정할 수 있습니다. Merkle 루트는 데이터의 전파된 해시를 반영하도록 업데이트되며, [Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)를 준수하는 RPC 제공자는 cNFT의 인덱스를 업데이트합니다.
+**업데이트** 명령을 사용하여 압축 NFT의 메타데이터를 수정할 수 있습니다. Merkle 루트는 데이터의 전파된 해시를 반영하도록 업데이트되며, [Trezoaplex DAS API](https://github.com/trezoaplex-foundation/digital-asset-standard-api)를 준수하는 RPC 제공자는 cNFT의 인덱스를 업데이트합니다.
 
 메타데이터는 압축 NFT가 컬렉션의 검증된 항목인지 여부에 따라 두 권한 중 하나가 업데이트할 수 있습니다.
 

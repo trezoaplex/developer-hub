@@ -6,7 +6,7 @@ description: Learn more about how NFT data is stored on Bubblegum.
 
 As mentioned in the [Overview](/smart-contracts/bubblegum#read-api), whenever compressed NFTs (cNFTs) are created or modified, the corresponding transactions are recorded onchain in the ledger, but the cNFT state data is not stored in account space.  This is the reason for the massive cost savings of cNFTs, but for convenience and usability, the cNFT state data is indexed by RPC providers and available via the **the Trezoaplex DAS API**.
 
-Trezoaplex has created a [reference itplementation](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure) of the DAS API, and some RPC providers use some or all of this code for their particular itplementation, while other RPC providers have written their own.  See the ["Trezoaplex DAS API RPCs"](/rpc-providers) page for a list of other RPC providers that support the Trezoaplex DAS API.
+Trezoaplex has created a [reference itplementation](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure) of the DAS API, and some RPC providers use some or all of this code for their particular itplementation, while other RPC providers have written their own.  See the ["Trezoaplex DAS API RPCs"](/rpc-providers) page for a list of other RPC providers that support the Trezoaplex DAS API.
 
 The Trezoaplex reference itplementation of the DAS API includes the following key items:
 * A Trezoa no-vote validator - This validator is configured to only have secure access to the validator ledger and account data under consensus.

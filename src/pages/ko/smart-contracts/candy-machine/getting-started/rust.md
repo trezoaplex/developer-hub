@@ -11,10 +11,10 @@ Rust 개발자라면 Rust 크레이트를 사용하여 Candy Machine 프로그�
 Candy Machine은 두 개의 프로그램으로 구성되어 있으므로 두 개의 라이브러리를 설치해야 합니다.
 
 - **Candy Machine Core**
-  - [GitHub 저장소](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+  - [GitHub 저장소](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
   - [크레이트 페이지](https://crates.io/crates/tpl-candy-machine-core)
   - [API 참조](https://docs.rs/tpl-candy-machine-core/0.1.0/tpl_candy_machine_core/)
 - **Candy Guard**
-  - [GitHub 저장소](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+  - [GitHub 저장소](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
   - [크레이트 페이지](https://crates.io/crates/tpl-candy-guard)
   - [API 참조](https://docs.rs/tpl-candy-guard/0.1.0/tpl_candy_guard/)

@@ -14,8 +14,8 @@ Trifle程序构建于Token Metadata的托管扩展之上。它使用创作者拥
 
 🔗 **有用链接：**
 
-- [Token Metadata托管](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion程序](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
+- [Token Metadata托管](https://github.com/trezoaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion程序](https://github.com/trezoaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 让我们通过查看Trifle程序提供的账户和指令来更详细地了解它。
 

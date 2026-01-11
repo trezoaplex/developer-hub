@@ -124,7 +124,7 @@ Allocation 守卫包含以下铸造设置：
 
 - **ID**：此守卫的唯一标识符。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)。
 
 {% dialect-switcher title="使用 Allocation 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}

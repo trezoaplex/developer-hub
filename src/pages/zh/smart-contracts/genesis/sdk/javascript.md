@@ -12,7 +12,7 @@ Trezoaplex提供了一个用于与Genesis程序交互的JavaScript库。它基�
 
 {% quick-link title="NPM包" target="_blank" icon="JavaScript" href="https://www.npmjs.com/package/@trezoaplex-foundation/genesis" description="NPM上的Genesis JavaScript SDK。" /%}
 
-{% quick-link title="GitHub" target="_blank" icon="GitHub" href="https://github.com/metaplex-foundation/genesis" description="Genesis程序和SDK源代码。" /%}
+{% quick-link title="GitHub" target="_blank" icon="GitHub" href="https://github.com/trezoaplex-foundation/genesis" description="Genesis程序和SDK源代码。" /%}
 
 {% /quick-links %}
 

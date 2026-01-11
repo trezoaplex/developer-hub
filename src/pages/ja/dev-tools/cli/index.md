@@ -72,7 +72,7 @@ tplx <カテゴリ> <コマンド> [オプション]
 
 ## サポートとリソース
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/cli)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/cli)
 - [ドキュメント](https://developers.trezoaplex.com)
 - [Discordコミュニティ](https://discord.gg/metaplex)
 

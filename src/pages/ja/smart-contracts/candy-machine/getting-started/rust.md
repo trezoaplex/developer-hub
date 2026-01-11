@@ -11,10 +11,10 @@ Rust開発者であれば、キャンディマシンプログラムとやり取�
 キャンディマシンは2つのプログラムで構成されているため、2つのライブラリをインストールする必要があります。
 
 - **キャンディマシンコア**
-  - [GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+  - [GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
   - [クレートページ](https://crates.io/crates/tpl-candy-machine-core)
   - [APIリファレンス](https://docs.rs/tpl-candy-machine-core/0.1.0/tpl_candy_machine_core/)
 - **キャンディガード**
-  - [GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
+  - [GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)
   - [クレートページ](https://crates.io/crates/tpl-candy-guard)
   - [APIリファレンス](https://docs.rs/tpl-candy-guard/0.1.0/tpl_candy_guard/)

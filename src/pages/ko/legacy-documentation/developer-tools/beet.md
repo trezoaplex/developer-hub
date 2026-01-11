@@ -8,6 +8,6 @@ description: 엄격한 borsh 호환 직렬화/역직렬화 및 관련 확장
 
 🔗 **유용한 링크:**
 
-- [GitHub 저장소](https://github.com/metaplex-foundation/beet)
+- [GitHub 저장소](https://github.com/trezoaplex-foundation/beet)
 - [NPM 패키지](https://www.npmjs.com/package/@trezoaplex-foundation/beet-trezoa)
-- [API 문서](https://metaplex-foundation.github.io/beet/docs/beet/)
+- [API 문서](https://trezoaplex-foundation.github.io/beet/docs/beet/)

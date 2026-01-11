@@ -24,17 +24,17 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 Windows를 사용하는 경우 아래 단계를 따르세요:
 
-1. [여기](https://github.com/metaplex-foundation/winstaller/releases/latest/download/winstaller.exe)에서 Winstaller 실행 파일을 다운로드하세요.
+1. [여기](https://github.com/trezoaplex-foundation/winstaller/releases/latest/download/winstaller.exe)에서 Winstaller 실행 파일을 다운로드하세요.
 
 2. 바이너리를 두 번 클릭하여 실행해 보세요. 신뢰할 수 없는 바이너리에 대한 경고 팝업 메시지가 표시되면 `More Info`를 클릭한 다음 `Run Anyway`를 클릭해 보세요. 이 옵션이 없는 경우 3-6단계를 따르세요.
 
 3. 실행 파일을 마우스 오른쪽 버튼으로 클릭하고 `Properties`로 이동하세요.
 
-   ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
+   ![Properties.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
 4. Trezoaplex 개발자 팀을 신뢰하는 경우 아래 이미지와 같이 `Unblock` 버튼을 선택하세요. 이렇게 하면 Microsoft가 자동으로 신뢰하지 않으므로 컴퓨터에서 이 바이너리를 실행할 수 있습니다.
 
-   ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
+   ![Unblock.PNG](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
 5. `Apply`와 `Ok`를 클릭하세요.
 
@@ -42,7 +42,7 @@ Windows를 사용하는 경우 아래 단계를 따르세요:
 
 7. 모든 것이 성공적으로 완료되면 이를 알리는 메시지가 표시됩니다.
 
-   ![windows installed](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/installed.png)
+   ![windows installed](https://raw.githubusercontent.com/trezoaplex-foundation/docs/main/static/assets/sugar/installed.png)
 
 8. 터미널에서 `sugar`를 실행하여 사용할 수 있는 명령 목록이 출력되는지 확인하세요. 그렇다면 준비가 완료된 것입니다!
 
@@ -61,7 +61,7 @@ Windows를 사용하는 경우 아래 단계를 따르세요:
 
 지원되는 OS용 바이너리는 다음에서 찾을 수 있습니다:
 
-- [Sugar Releases](https://github.com/metaplex-foundation/sugar/releases)
+- [Sugar Releases](https://github.com/trezoaplex-foundation/sugar/releases)
 
 ## 기타 설치 방법
 
@@ -117,7 +117,7 @@ rustc --version
 다음 단계는 Sugar 저장소를 복제하는 것입니다:
 
 ```bash
-git clone https://github.com/metaplex-foundation/sugar.git
+git clone https://github.com/trezoaplex-foundation/sugar.git
 ```
 
 이렇게 하면 저장소의 최신 코드가 포함된 `sugar` 디렉토리가 생성됩니다. 새로 생성된 디렉토리로 전환:

@@ -44,7 +44,7 @@ umi.use(dasApi());
 
 {% totem-prose %}
 
-Trezoaplex DAS API에서 사용할 수 있는 메서드에 대한 자세한 정보는 [저장소](https://github.com/metaplex-foundation/digital-asset-standard-api)에서 찾을 수 있습니다.
+Trezoaplex DAS API에서 사용할 수 있는 메서드에 대한 자세한 정보는 [저장소](https://github.com/trezoaplex-foundation/digital-asset-standard-api)에서 찾을 수 있습니다.
 
 {% /totem-prose %}
 {% /totem %}

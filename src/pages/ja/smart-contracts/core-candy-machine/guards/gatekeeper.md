@@ -145,7 +145,7 @@ Gatekeeperガードは以下のミント設定を受け入れます:
 - **Expire On Use**: NFTがミントされた後、ミントを行うウォレットのGateway Tokenを期限切れとしてマークするかどうか。
 - **Token Account** (オプション): 免責事項として、この設定を提供する必要があることは非常にまれですが、必要な場合に備えてここにあります。これは、支払者とGatekeeper Networkから派生したGateway Token PDAを参照し、支払者がミントする資格があるかどうかを確認するために使用されます。このPDAアドレスはSDKによって推論できるため、提供する必要はありません。ただし、一部のGatekeeper Networkは同じウォレットに複数のGateway Tokenを発行する場合があります。PDAアドレスを区別するために、デフォルトで`[0, 0, 0, 0, 0, 0, 0, 0]`である**Seeds**配列を使用します。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)を参照してください。
 
 {% dialect-switcher title="Gatekeeperガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}

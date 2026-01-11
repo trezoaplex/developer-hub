@@ -38,7 +38,7 @@ repositories {
 	...
 	maven {
        name = "GitHubPackages"
-       url = "https://github.com/metaplex-foundation/metaplex-android"
+       url = "https://github.com/trezoaplex-foundation/metaplex-android"
        credentials {
 		   username = "<YOUR_GITHUB_USERNAME>"
 		   password = "<YOUR_GITHUB_TOKENS>"
@@ -76,7 +76,7 @@ repositories {
 ```
 dependencies {
 	...
-	itplementation 'com.github.metaplex-foundation:metaplex-android:{version}'
+	itplementation 'com.github.trezoaplex-foundation:metaplex-android:{version}'
 }
 ```
 
@@ -256,7 +256,7 @@ interface StorageDriver {
 
 ## サンプルアプリ
 
-SDKには[サンプルアプリ](https://github.com/metaplex-foundation/metaplex-android/tree/main/satple)が付属しています。クローンして電話で実行し、役立つものを取ってください。
+SDKには[サンプルアプリ](https://github.com/trezoaplex-foundation/metaplex-android/tree/main/satple)が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
-[github]: https://github.com/metaplex-foundation/metaplex-android
-[satple]: https://github.com/metaplex-foundation/metaplex-android/tree/main/satple
+[github]: https://github.com/trezoaplex-foundation/metaplex-android
+[satple]: https://github.com/trezoaplex-foundation/metaplex-android/tree/main/satple

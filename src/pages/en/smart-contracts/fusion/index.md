@@ -14,8 +14,8 @@ The Trifle Program is built upon the Escrow extension of Token Metadata. It uses
 
 🔗 **Helpful links:**
 
-- [Token Metadata Escrow](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion Program](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
+- [Token Metadata Escrow](https://github.com/trezoaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion Program](https://github.com/trezoaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Let's dig into the Trifle program in more details by looking at the accounts and instructions it offers.
 

@@ -98,7 +98,7 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-대부분의 경우 프로그램은 특정 PDA를 찾기 위한 헬퍼 메서드를 제공한다는 점에 주목하세요. 예를 들어, 위의 코드 스니펫은 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 생성 라이브러리의 `findMetadataPda` 메서드를 사용하여 다음과 같이 단순화할 수 있습니다.
+대부분의 경우 프로그램은 특정 PDA를 찾기 위한 헬퍼 메서드를 제공한다는 점에 주목하세요. 예를 들어, 위의 코드 스니펫은 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/trezoaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 생성 라이브러리의 `findMetadataPda` 메서드를 사용하여 다음과 같이 단순화할 수 있습니다.
 
 ```ts
 import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';

@@ -90,7 +90,7 @@ CLI에 기여하거나 소스에서 실행하려면:
 
 1. 저장소 복제:
 ```bash
-git clone https://github.com/metaplex-foundation/cli.git
+git clone https://github.com/trezoaplex-foundation/cli.git
 cd cli
 ```
 
@@ -130,7 +130,7 @@ npm link
 문제가 발생한 경우:
 
 1. [문서](https://developers.trezoaplex.com) 확인
-2. [GitHub 이슈](https://github.com/metaplex-foundation/cli/issues) 검색
+2. [GitHub 이슈](https://github.com/trezoaplex-foundation/cli/issues) 검색
 3. [Discord 커뮤니티](https://discord.gg/metaplex) 참여
 
 ## 다음 단계

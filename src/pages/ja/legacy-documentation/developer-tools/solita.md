@@ -8,5 +8,5 @@ SolitaはAnchorまたは[Shank](shank)によって抽出されたIDLから、Tre
 
 🔗 **役立つリンク:**
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/solita)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/solita)
 - [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/solita)

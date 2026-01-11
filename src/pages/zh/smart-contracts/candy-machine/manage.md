@@ -114,7 +114,7 @@ API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions
 
 请注意，最后这一部分故意没有在程序上反序列化，但我们的 SDK 会以人性化的格式为您解析所有这些数据。
 
-有关 Candy Machine 账户的更多详细信息，请查看[程序的 API 参考](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)。
+有关 Candy Machine 账户的更多详细信息，请查看[程序的 API 参考](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)。
 
 {% dialect-switcher title="Candy Machine 账户内部" %}
 {% dialect title="JavaScript" id="js" %}

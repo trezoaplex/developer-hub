@@ -10,7 +10,7 @@ export const nfts = {
   navigationMenuCatergory: undefined,
   path: 'nfts',
   icon: <PhotoIcon />,
-  github: 'https://github.com/metaplex-foundation/tpl-core',
+  github: 'https://github.com/trezoaplex-foundation/tpl-core',
   className: 'accent-green',
   heroes: [{ path: '/nfts', component: Hero }],
   sections: [

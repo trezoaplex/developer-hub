@@ -6,10 +6,10 @@ description: Inscriptions CLIを使った開始方法
 
 ## ワークスペースのセットアップ
 
-[tpl-inscriptionリポジトリ](https://github.com/metaplex-foundation/tpl-inscription/)をクローンします。
+[tpl-inscriptionリポジトリ](https://github.com/trezoaplex-foundation/tpl-inscription/)をクローンします。
 
 ```bash
-git clone https://github.com/metaplex-foundation/tpl-inscription.git
+git clone https://github.com/trezoaplex-foundation/tpl-inscription.git
 ```
 
 CLIはリポジトリの`clients/cli`サブディレクトリにあります。実行する前に、まず依存関係をインストールする必要があります。

@@ -134,7 +134,7 @@ NFT Paymentガードには以下のミント設定が含まれます:
 - **Token Account** (オプション): NFTとその所有者を明示的にリンクするトークンアカウントをオプションで提供できます。デフォルトでは、支払者の関連トークンアカウントが使用されます。
 - **Rule Set** (オプション): Rule Setを持つProgrammable NFTで支払う場合の、支払いに使用するNFTのRule Set。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)を参照してください。
 
 {% dialect-switcher title="NFT Paymentガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}

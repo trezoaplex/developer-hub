@@ -11,7 +11,7 @@ Auction House는 Mainnet Beta 및 Devnet에서 실행되는 Trezoa 프로그램�
 ### JavaScript SDK
 **JS SDK**는 웹 개발자에게 자신만의 Auction House를 생성하고 구성할 수 있는 사용하기 쉬운 API를 제공합니다. SDK는 또한 개발자가 입찰, 목록 게시, Auction House 재무 및 수수료 계정에서 자금 인출 등과 같은 복잡한 절차를 수행할 수 있도록 합니다.
 
-Auction House 프로그램과 상호 작용하는 주요 모듈은 [Auction House 모듈](https://github.com/metaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)입니다. 이 모듈에는 마켓플레이스를 만드는 프로세스를 간편하게 만드는 여러 메서드가 포함되어 있습니다. `Trezoaplex` 인스턴스의 `auctionHouse()` 메서드를 통해 이 클라이언트에 액세스할 수 있습니다.
+Auction House 프로그램과 상호 작용하는 주요 모듈은 [Auction House 모듈](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)입니다. 이 모듈에는 마켓플레이스를 만드는 프로세스를 간편하게 만드는 여러 메서드가 포함되어 있습니다. `Trezoaplex` 인스턴스의 `auctionHouse()` 메서드를 통해 이 클라이언트에 액세스할 수 있습니다.
 ```ts
 const auctionHouseClient = metaplex.auctionHouse();
 ```
@@ -50,7 +50,7 @@ metaplex.auctionHouse().findPurchasesBy();
 Auction House 모듈에 이미 존재하는 다른 메서드도 있으며 향후 더 많은 메서드가 추가될 것입니다. Auction House 모듈의 *README*는 곧 이러한 모든 메서드에 대한 자세한 문서로 업데이트될 것입니다.
 
 **유용한 링크:**
-* [Github 저장소](https://github.com/metaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)
+* [Github 저장소](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)
 * [NPM 패키지](https://www.npmjs.com/package/@trezoaplex-foundation/js)
 
 ## 프로그램 라이브러리
@@ -62,7 +62,7 @@ Auction House 모듈에 이미 존재하는 다른 메서드도 있으며 향후
 따라서 이 라이브러리는 명령어를 준비하고 트랜잭션을 직접 전송하여 프로그램과 상호 작용하려는 고급 개발자를 위한 것입니다.
 
 **유용한 링크:**
-* [Github 저장소](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
+* [Github 저장소](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
 * [NPM 패키지](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-auction-house)
 
 ## Rust 크레이트
@@ -71,6 +71,6 @@ Rust에서 개발하는 경우 Rust 크레이트를 사용하여 Trezoaplex의 �
 이것은 Rust 클라이언트를 개발할 때 유용할 수 있지만 자체 프로그램 내에서 Trezoaplex 프로그램에 CPI 호출을 할 때도 유용합니다.
 
 **유용한 링크:**
-* [Github 저장소](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
+* [Github 저장소](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
 * [크레이트 페이지](https://crates.io/crates/tpl-auction-house)
 * [API 참조](https://docs.rs/tpl-auction-house/latest/tpl_auction_house/)
