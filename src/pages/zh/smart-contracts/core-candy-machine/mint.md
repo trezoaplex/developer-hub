@@ -88,7 +88,7 @@ Mint Authority = Alice {% .font-semibold %}
 
 如果一切顺利，将根据 Core Candy Machine 中配置的参数创建一个 NFT。例如，如果给定的 Core Candy Machine 使用 **Config Line Settings** 并将 **Is Sequential** 设置为 `false`，那么我们将随机获取下一个项目。
 
-从 Candy Guard 程序的 `1.0` 版本开始，铸造指令接受一个额外的 `minter` 签名者，它可以与现有的 `payer` 签名者不同。这允许我们创建铸造 NFT 的钱包不再需要支付 SOL 费用的铸造工作流程——例如存储费用和 SOL 铸造付款——因为 `payer` 签名者将抽象这些费用。注意，`minter` 签名者仍然需要支付基于代币的费用，并将用于验证配置的守卫。
+从 Candy Guard 程序的 `1.0` 版本开始，铸造指令接受一个额外的 `minter` 签名者，它可以与现有的 `payer` 签名者不同。这允许我们创建铸造 NFT 的钱包不再需要支付 TRZ 费用的铸造工作流程——例如存储费用和 TRZ 铸造付款——因为 `payer` 签名者将抽象这些费用。注意，`minter` 签名者仍然需要支付基于代币的费用，并将用于验证配置的守卫。
 
 {% dialect-switcher title="从 Core Candy Machine 铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -96,9 +96,9 @@ Mint Authority = Alice {% .font-semibold %}
 要通过配置的 Candy Guard 账户从 Core Candy Machine 铸造，您可以使用 `mintV1` 函数并提供铸造的 NFT 将属于的 collection NFT 的铸造地址和更新权限。也可以提供 `minter` 签名者和 `payer` 签名者，但它们将分别默认为 Umi 的身份和付款者。
 
 ```ts
-import { mintV1 } from "@metaplex-foundation/mpl-core-candy-machine";
-import { setComputeUnitLimit } from "@metaplex-foundation/mpl-toolbox";
-import { generateSigner } from "@metaplex-foundation/umi";
+import { mintV1 } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { setComputeUnitLimit } from "@trezoaplex-foundation/tpl-toolbox";
+import { generateSigner } from "@trezoaplex-foundation/umi";
 
 const candyMachineId = publicKey("11111111111111111111111111111111");
 const coreCollection = publicKey("22222222222222222222222222222222");
@@ -115,9 +115,9 @@ await mintV1(umi, {
 在极少数情况下，您希望直接从 Core Candy Machine 程序而不是 Candy Guard 程序铸造，您可以改用 `mintAssetFromCandyMachine` 函数。此函数要求提供 Core Candy Machine 的铸造权限作为签名者，并接受一个明确的 `assetOwner` 属性。
 
 ```ts
-import { mintFromCandyMachineV2 } from '@metaplex-foundation/mpl-core-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintFromCandyMachineV2 } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachineId = publicKey('11111111111111111111111111111111')
 const coreCollection = publicKey('22222222222222222222222222222222')
@@ -132,7 +132,7 @@ await mintAssetFromCandyMachine(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API 参考: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [mintAssetFromCandyMachine](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintAssetFromCandyMachine.html)
+API 参考: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [mintAssetFromCandyMachine](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintAssetFromCandyMachine.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -211,16 +211,16 @@ API 参考: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 
 以下是使用 **Third Party Signer** 守卫（需要额外的签名者）和 **Mint Limit** 守卫（跟踪钱包从 Core Candy Machine 铸造的次数）的示例。
 
-如上所述，您可能需要增加交易的计算单元限制以确保 `mintV1` 指令成功。当前单元设置为 `300_000`，但您可以根据需要调整此数字。您可以使用 `mpl-toolbox` Umi 库上的 `setComputeUnitLimit` 辅助函数来执行此操作，如下面的代码片段所示。
+如上所述，您可能需要增加交易的计算单元限制以确保 `mintV1` 指令成功。当前单元设置为 `300_000`，但您可以根据需要调整此数字。您可以使用 `tpl-toolbox` Umi 库上的 `setComputeUnitLimit` 辅助函数来执行此操作，如下面的代码片段所示。
 
 ```ts
 import {
   some,
   generateSigner,
   transactionBuilder,
-} from '@metaplex-foundation/umi'
-import { create, mintV1 } from '@metaplex-foundation/mpl-core-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/umi'
+import { create, mintV1 } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 创建带有守卫的 Core Candy Machine。
 const thirdPartySigner = generateSigner()
@@ -250,7 +250,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 参考: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API 参考: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -301,7 +301,7 @@ const thirdPartySigner = generateSigner()
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     thirdPartySigner: some({ signer: thirdPartySigner.publicKey }),
     startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
   },
@@ -316,7 +316,7 @@ await create(umi, {
     {
       label: 'public',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: solTreasury }),
+        solPayment: some({ lamports: trz(1), destination: solTreasury }),
       },
     },
   ],
@@ -349,7 +349,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 参考: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API 参考: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -372,7 +372,7 @@ API 参考: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 
 ## 使用 Bot Tax 铸造
 
-您可能希望在 Core Candy Machine 中包含的一个守卫是 Bot Tax 守卫，它通过向失败的铸造收取可配置数量的 SOL 来保护您的 Core Candy Machine 免受机器人攻击。这个数量通常很小，以伤害机器人而不影响真实用户的真正错误。所有 bot taxes 将被转移到 Core Candy Machine 账户，以便在铸造结束后，您可以通过删除 Core Candy Machine 账户来访问这些资金。
+您可能希望在 Core Candy Machine 中包含的一个守卫是 Bot Tax 守卫，它通过向失败的铸造收取可配置数量的 TRZ 来保护您的 Core Candy Machine 免受机器人攻击。这个数量通常很小，以伤害机器人而不影响真实用户的真正错误。所有 bot taxes 将被转移到 Core Candy Machine 账户，以便在铸造结束后，您可以通过删除 Core Candy Machine 账户来访问这些资金。
 
 此守卫有点特殊，会影响所有其他守卫的铸造行为。当 Bot Tax 被激活且任何其他守卫验证铸造失败时，**交易将假装成功**。这意味着程序不会返回任何错误，但也不会铸造任何 NFT。这是因为交易必须成功才能将资金从机器人转移到 Core Candy Machine 账户。[您可以在其专用页面上了解更多关于 Bot Tax 守卫的内容](/zh/smart-contracts/core-candy-machine/guards/bot-tax)。
 

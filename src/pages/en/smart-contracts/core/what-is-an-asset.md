@@ -1,12 +1,12 @@
 ---
-title: MPL Core Asset
+title: TPL Core Asset
 metaTitle: What is a Core Asset | Core
-description: Learn what an MPL Core Asset is and why its the future of Solana NFTs.
+description: Learn what an TPL Core Asset is and why its the future of Trezoa NFTs.
 ---
 
 ## Overview
 
-Setting itself apart from existing Asset programs, like [Solana’s Token program](https://spl.solana.com/token), Metaplex Core and Core Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core Assets store the relationship between a wallet and the "mint" account within the asset itself.
+Setting itself apart from existing Asset programs, like [Trezoa’s Token program](https://spl.trezoa.com/token), Trezoaplex Core and Core Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core Assets store the relationship between a wallet and the "mint" account within the asset itself.
 
 {% diagram %}
 {% node %}
@@ -59,13 +59,13 @@ The Core Asset account represents the bare minimum data for a digital asset. Thi
 {% totem %}
 {% totem-accordion title="On Chain Asset Account Structure" %}
 
-The onchain account structure of an MPL Core Asset. [Link](https://github.com/metaplex-foundation/mpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/mpl-core/src/state/asset.rs#L19)
+The onchain account structure of an TPL Core Asset. [Link](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | Name             | Type            | Size | Description                                                      |                                                                                                                            |
 | ---------------- | --------------- | ---- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | Discrimator of Account Type                                      |                                                                                                                            |
 | owner            | pubKey          | 32   | The owner of the asset.                                          |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | The authority or CollectionID of the new asset.                  | [Link](https://github.com/metaplex-foundation/mpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | The authority or CollectionID of the new asset.                  | [Link](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | The name of the asset.                                           |                                                                                                                            |
 | uri              | string          | 204  | The URI of the asset that points to the off-chain data.          |                                                                                                                            |
 | seq              | string          |      | The sequence number used for indexing with compression.          |                                                                                                                            |
@@ -75,9 +75,9 @@ The onchain account structure of an MPL Core Asset. [Link](https://github.com/me
 
 ## Is my Asset in a Collection?
 
-MPL Core Assets can belong to collections. The `updateAuthority` field in the MPL Core Asset data provides two duties, either to report the update authority of the Asset, or to provide the publicKey of the MPL Core Collection to which it belongs.
+TPL Core Assets can belong to collections. The `updateAuthority` field in the TPL Core Asset data provides two duties, either to report the update authority of the Asset, or to provide the publicKey of the TPL Core Collection to which it belongs.
 
-When accessing the `updateAuthority` field either directly via the asset, or via the `collectionAddress` helper of the MPL Core Asset, the returning result will be one of the following outcomes:
+When accessing the `updateAuthority` field either directly via the asset, or via the `collectionAddress` helper of the TPL Core Asset, the returning result will be one of the following outcomes:
 
 **Collection**
 
@@ -90,7 +90,7 @@ The asset belongs to the collection at the given address.
   __kind: 'Collection'
   fields: [PublicKey]
 }
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -108,7 +108,7 @@ asset: {
       address: '2222222222222222222222222222222'
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -131,7 +131,7 @@ The asset has an update authority set and does not belong to a collection.
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -149,7 +149,7 @@ asset: {
       address: '2222222222222222222222222222222'
     }
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -173,7 +173,7 @@ The asset has no update authority set.
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -190,7 +190,7 @@ asset: {
       type: 'None',
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
 }
 ```
 
@@ -254,15 +254,15 @@ JSON Metadata
 {% partial file="token-standard-full.md" /%}
 
 {% totem %}
-{% totem-accordion title="Example" %}
+{% totem-accordion title="Exatple" %}
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

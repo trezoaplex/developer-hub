@@ -1,10 +1,10 @@
 ---
 title: アセットの転送
 metaTitle: アセットの転送 | Core
-description: Metaplexパッケージを使用してCore NFTアセットをウォレット間で転送する方法を学びます。
+description: Trezoaplexパッケージを使用してCore NFTアセットをウォレット間で転送する方法を学びます。
 ---
 
-Core Assetの所有者は、MPL Coreプログラムへの`transfer`インストラクションを使用して、別のアカウントに所有権を転送できます。
+Core Assetの所有者は、TPL Coreプログラムへの`transfer`インストラクションを使用して、別のアカウントに所有権を転送できます。
 
 {% totem %}
 {% totem-accordion title="技術的インストラクション詳細" %}
@@ -12,16 +12,16 @@ Core Assetの所有者は、MPL Coreプログラムへの`transfer`インスト�
 
 | アカウント      | 説明                                          |
 | ------------- | -------------------------------------------- |
-| asset         | MPL Core Assetのアドレス                      |
+| asset         | TPL Core Assetのアドレス                      |
 | collection    | Core Assetが属するコレクション                  |
 | authority     | アセットの所有者または委任者                     |
 | payer         | ストレージ手数料を支払うアカウント                |
 | newOwner      | アセットを転送する新しい所有者                   |
 | systemProgram | システムプログラムアカウント                     |
-| logWrapper    | SPL Noopプログラム                           |
+| logWrapper    | TPL Noopプログラム                           |
 
 一部のアカウントは、使いやすさのためにSDKで抽象化されるか、オプションである場合があります。
-オンチェーンインストラクションの詳細な説明は[Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L139)で見ることができます。
+オンチェーンインストラクションの詳細な説明は[Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L139)で見ることができます。
 {% /totem-accordion %}
 {% /totem %}
 
@@ -31,8 +31,8 @@ Core Assetの所有者は、MPL Coreプログラムへの`transfer`インスト�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -47,13 +47,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -98,8 +98,8 @@ pub async fn transfer_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -114,13 +114,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

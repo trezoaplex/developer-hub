@@ -9,7 +9,7 @@ description: Token Metadata에서 자산을 전송하는 방법을 알아보세�
 - **Authority**: 전송을 인증한 서명자. 일반적으로 이는 자산의 소유자이지만, "[위임된 권한](/ko/smart-contracts/token-metadata/delegates)" 페이지에서 논의된 바와 같이 특정 위임된 권한도 소유자를 대신하여 자산을 전송할 수 있다는 점에 주목하세요.
 - **Token Owner**: 자산의 현재 소유자의 공개 키.
 - **Destination Owner**: 자산의 새로운 소유자의 공개 키.
-- **Token Standard**: 전송되는 자산의 표준. 이 명령어는 자산 전송을 위한 통합 인터페이스를 제공하기 위해 모든 토큰 표준에서 작동합니다. 그렇긴 하지만, 프로그래머블하지 않은 자산은 SPL Token 프로그램의 **Transfer** 명령어를 직접 사용하여 전송할 수 있다는 점을 주목할 가치가 있습니다.
+- **Token Standard**: 전송되는 자산의 표준. 이 명령어는 자산 전송을 위한 통합 인터페이스를 제공하기 위해 모든 토큰 표준에서 작동합니다. 그렇긴 하지만, 프로그래머블하지 않은 자산은 TPL Token 프로그램의 **Transfer** 명령어를 직접 사용하여 전송할 수 있다는 점을 주목할 가치가 있습니다.
 
 다음은 SDK를 사용하여 Token Metadata에서 자산을 전송하는 방법입니다.
 
@@ -19,7 +19,7 @@ description: Token Metadata에서 자산을 전송하는 방법을 알아보세�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -41,16 +41,16 @@ await transferV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { getMplTokenAuthRulesProgramId } from "@metaplex-foundation/mpl-candy-machine";
+import { getMplTokenAuthRulesProgramId } from "@trezoaplex-foundation/tpl-candy-machine";
 import {
   fetchDigitalAssetWithAssociatedToken,
   findTokenRecordPda,
   TokenStandard,
   transferV1,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
-import { publicKey, unwrapOptionRecursively } from "@metaplex-foundation/umi";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
+import { publicKey, unwrapOptionRecursively } from "@trezoaplex-foundation/umi";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // NFT 자산 Mint ID
 const mintId = publicKey("11111111111111111111111111111111");

@@ -3,11 +3,11 @@ import { HeroCode } from '@/components/HeroCode';
 
 const codeProps = {
   tabs: [
-    { name: 'MPLX CLI', isActive: true },
+    { name: 'TRZ CLI', isActive: true },
   ],
   language: 'shell',
   code: `
-  mplx toolbox token create --wizard
+  trz toolbox token create --wizard
 `,
 }
 

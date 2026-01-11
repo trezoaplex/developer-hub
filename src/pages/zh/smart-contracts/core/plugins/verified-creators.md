@@ -4,7 +4,7 @@ metaTitle: 已验证创作者插件 | Core
 description: 一个存储参与资产/集合创作的创作者列表数据的插件。
 ---
 
-`Verified Creator` 插件是一个`权限管理`插件，允许人们向您的资产或集合添加已验证的创作者。它的工作方式类似于 Metaplex Token Metadata 使用的已验证创作者数组，不同的是在 MPL Core 中，已验证创作者不用于分配版税。
+`Verified Creator` 插件是一个`权限管理`插件，允许人们向您的资产或集合添加已验证的创作者。它的工作方式类似于 Trezoaplex Token Metadata 使用的已验证创作者数组，不同的是在 TPL Core 中，已验证创作者不用于分配版税。
 
 此插件的可能用例是公开验证创作者参与了资产创建过程。例如，设计师、开发者和创始人可以签名作为创作者身份的证明。
 
@@ -20,8 +20,8 @@ description: 一个存储参与资产/集合创作的创作者列表数据的插
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -36,7 +36,7 @@ description: 一个存储参与资产/集合创作的创作者列表数据的插
 
 ## 向资产添加已验证创作者插件代码示例
 
-{% dialect-switcher title="向 MPL Core 资产添加已验证创作者插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加已验证创作者插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 此代码片段假设 umi identity 是资产的更新权限。
@@ -44,7 +44,7 @@ description: 一个存储参与资产/集合创作的创作者列表数据的插
 ```ts
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -64,14 +64,14 @@ await addPlugin(umi, {
 
 ## 向资产添加不同创作者代码示例
 
-{% dialect-switcher title="向 MPL Core 资产添加不同创作者" %}
+{% dialect-switcher title="向 TPL Core 资产添加不同创作者" %}
 {% dialect title="JavaScript" id="js" %}
 
 此代码片段假设 umi identity 是资产的更新权限以添加未验证的创作者。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
@@ -103,8 +103,8 @@ await updatePlugin(umi, {
 此代码片段假设 umi identity 是创作者。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
@@ -137,7 +137,7 @@ await updatePlugin(umi, {
 
 ## 从资产移除创作者代码示例
 
-{% dialect-switcher title="从 MPL Core 资产移除创作者" %}
+{% dialect-switcher title="从 TPL Core 资产移除创作者" %}
 {% dialect title="JavaScript" id="js" %}
 
 只有更新权限可以移除创作者。要移除创作者，它必须是 `verified:false` 或更新权限本身。因此更新将分两步完成。如果您能够同时使用更新权限和创作者签名，这可以在一个交易中完成，结合两个指令。
@@ -146,8 +146,8 @@ await updatePlugin(umi, {
 此代码片段假设 `umi.identity` 是您要移除的创作者
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -176,8 +176,8 @@ await updatePlugin(umi, {
 此代码片段假设 `umi.identity` 是更新权限
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -211,7 +211,7 @@ await updatePlugin(umi, {
 此代码片段假设 `umi.identity` 是更新权限
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

@@ -1,10 +1,10 @@
 ---
 title: 更新插件
 metaTitle: 更新插件 | Core
-description: 了解如何使用 updatePlugin 函数更新 MPL Core 资产和集合上的现有插件。
+description: 了解如何使用 updatePlugin 函数更新 TPL Core 资产和集合上的现有插件。
 ---
 
-MPL Core 资产和集合上的许多插件可以在添加后进行更新。`updatePlugin` 函数允许您修改插件数据，例如更改属性、更新版税或修改冻结状态。
+TPL Core 资产和集合上的许多插件可以在添加后进行更新。`updatePlugin` 函数允许您修改插件数据，例如更改属性、更新版税或修改冻结状态。
 
 {% totem %}
 {% totem-accordion title="技术指令详情" %}
@@ -13,12 +13,12 @@ MPL Core 资产和集合上的许多插件可以在添加后进行更新。`upda
 
 | 账户           | 描述                                     |
 | ------------- | ----------------------------------------------- |
-| asset         | MPL Core 资产的地址。              |
+| asset         | TPL Core 资产的地址。              |
 | collection    | Core 资产所属的集合。 |
 | payer         | 支付存储费用的账户。        |
 | authority     | 具有更新权限的所有者或委托。  |
 | systemProgram | System Program 账户。                     |
-| logWrapper    | SPL Noop Program。                           |
+| logWrapper    | TPL Noop Program。                           |
 
 **指令参数**
 
@@ -28,8 +28,8 @@ MPL Core 资产和集合上的许多插件可以在添加后进行更新。`upda
 
 在我们的 SDK 中，某些账户/参数可能会被抽象化和/或设为可选，以便于使用。
 有关详细的 TypeDoc 文档，请参阅：
-- [updatePlugin](https://mpl-core.typedoc.metaplex.com/functions/updatePlugin.html)
-- [updateCollectionPlugin](https://mpl-core.typedoc.metaplex.com/functions/updateCollectionPlugin.html)
+- [updatePlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updatePlugin.html)
+- [updateCollectionPlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updateCollectionPlugin.html)
 
 注意：在 JavaScript SDK 中，updatePlugin 期望插件数据没有 data 包装器（例如，`{ type: 'FreezeDelegate', frozen: true }`）。相比之下，addPlugin 将数据包装在 `data` 下（例如，`{ type: 'FreezeDelegate', data: { frozen: true } }`）。这与 createAsset/createCollection 插件列表中使用的形状相对应。
 
@@ -40,14 +40,14 @@ MPL Core 资产和集合上的许多插件可以在添加后进行更新。`upda
 
 ### 基本插件更新示例
 
-以下是如何使用 Attributes 插件作为示例更新 MPL Core 资产上的插件：
+以下是如何使用 Attributes 插件作为示例更新 TPL Core 资产上的插件：
 
 {% dialect-switcher title="更新资产上的插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -81,8 +81,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -120,8 +120,8 @@ import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -157,8 +157,8 @@ import { updatePlugin } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const collectionAddress = publicKey('11111111111111111111111111111111')
@@ -194,8 +194,8 @@ import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -234,8 +234,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -295,4 +295,4 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 - 在单个插件文档中了解特定的插件更新
 - 探索[插件概述](/zh/smart-contracts/core/plugins)了解所有可用的插件
 - 查看[添加插件](/zh/smart-contracts/core/plugins/adding-plugins)和[移除插件](/zh/smart-contracts/core/plugins/removing-plugins)
-- 访问 [MPL Core TypeDoc](https://mpl-core.typedoc.metaplex.com) 获取详细的 API 文档。
+- 访问 [TPL Core TypeDoc](https://tpl-core.typedoc.trezoaplex.com) 获取详细的 API 文档。

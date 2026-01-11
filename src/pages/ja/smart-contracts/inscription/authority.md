@@ -4,7 +4,7 @@ metaTitle: Inscription権限 | Inscription
 description: Inscription権限とは何か、どこに保存されているかを学びます
 ---
 
-Metaplex Inscriptionは**複数の**更新権限を持つことができます。これは1つの更新権限とデリゲートのみを持つことができるMetaplex NFTとは異なります。
+Trezoaplex Inscriptionは**複数の**更新権限を持つことができます。これは1つの更新権限とデリゲートのみを持つことができるTrezoaplex NFTとは異なります。
 
 権限は各権限によって_追加_および_削除_することができます。更新権限が存在しなくなった時点で、Inscriptionは**不変**とみなされます。
 
@@ -20,7 +20,7 @@ Metaplex Inscriptionは**複数の**更新権限を持つことができます�
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -48,7 +48,7 @@ await addAuthority(umi, {
 import {
   removeAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

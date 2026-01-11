@@ -102,7 +102,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetGate.html)
+API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetGate.html)
 
 {% /totem %}
 {% /dialect %}
@@ -114,7 +114,7 @@ API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 - **Asset Address**: 소유권을 증명하는 데 사용할 자산의 주소입니다. 이는 필수 컬렉션에 포함되어야 하며 민터의 소유여야 합니다.
 - **Collection Address**: 소유권을 증명하는 데 사용되는 컬렉션의 주소입니다.
 
-SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [코어 캔디 가드의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)를 참조하세요.
+SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [코어 캔디 가드의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)를 참조하세요.
 
 {% dialect-switcher title="자산 게이트 가드를 사용하여 캔디 머신 설정" %}
 {% dialect title="JavaScript" id="js" %}
@@ -135,7 +135,7 @@ mintV1(umi, {
 });
 ```
 
-API 참조: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetGateMintArgs.html)
+API 참조: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

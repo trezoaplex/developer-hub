@@ -1,7 +1,7 @@
 ---
 title: '冻结代币支付守卫'
 metaTitle: '冻结代币支付守卫 | Core Candy Machine'
-description: "Core Candy Machine '冻结代币支付' 守卫允许您将 SPL 代币设置为铸造货币及其价值，同时在购买后将铸造的 Core NFT 资产冻结一段设定的时间。"
+description: "Core Candy Machine '冻结代币支付' 守卫允许您将 TPL 代币设置为铸造货币及其价值，同时在购买后将铸造的 Core NFT 资产冻结一段设定的时间。"
 ---
 
 ## 概述
@@ -23,7 +23,7 @@ description: "Core Candy Machine '冻结代币支付' 守卫允许您将 SPL 代
 冻结代币支付守卫包含以下设置：
 
 - **数量**：要向付款人收取的代币数量。
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：最终将代币发送到的关联代币账户地址。我们可以使用 **铸币** 属性和任何应该接收这些代币的钱包地址来查找关联代币地址 PDA 获取此地址。
 
 {% dialect-switcher title="使用冻结代币支付守卫设置 Candy Machine" %}
@@ -33,7 +33,7 @@ description: "Core Candy Machine '冻结代币支付' 守卫允许您将 SPL 代
 以下是如何使用冻结代币支付守卫创建 Candy Machine。请注意，在此示例中，我们使用 Umi 的身份作为目标钱包。
 
 ```tsx
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -58,7 +58,7 @@ create(umi, {
 
 冻结代币支付守卫包含以下铸造设置：
 
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：最终将代币发送到的关联代币账户地址。
 
 {% dialect-switcher title="使用冻结代币支付守卫设置 Candy Machine" %}
@@ -101,7 +101,7 @@ _路径: `initialize`_
 初始化此冻结托管账户时，我们必须向守卫的路由指令提供以下参数：
 
 - **路径** = `initialize`：选择在路由指令中执行的路径。
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：最终将代币发送到的关联代币账户地址。
 - **期限**：冻结期限应持续的时间（以秒为单位）。最长为 30 天（2,592,000 秒），将从通过此守卫铸造的第一个冻结资产开始计算。
 - **Candy Guard 权限**：Candy Guard 账户的权限作为签名者。
@@ -145,7 +145,7 @@ _路径: `thaw`_
 要解冻冻结资产，我们必须向守卫的路由指令提供以下参数：
 
 - **路径** = `thaw`：选择在路由指令中执行的路径。
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：最终将代币发送到的关联代币账户地址。
 - **资产地址**：要解冻的冻结资产的铸币地址。
 - **资产所有者**：要解冻的冻结资产的所有者地址。
@@ -184,7 +184,7 @@ _路径: `unlockFunds`_
 要解锁资金，我们必须向守卫的路由指令提供以下参数：
 
 - **路径** = `unlockFunds`：选择在路由指令中执行的路径。
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：最终将代币发送到的关联代币账户地址。
 - **Candy Guard 权限**：Core Candy Guard 账户的权限作为签名者。
 
@@ -206,7 +206,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API 参考：[route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}

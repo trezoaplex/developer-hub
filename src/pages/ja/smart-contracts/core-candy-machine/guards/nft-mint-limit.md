@@ -100,7 +100,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftMintLimit.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftMintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ NFT Mint Limitガードには以下のミント設定が含まれます:
 - **ID**: このガードの一意の識別子。
 - **Mint**: 支払者が必要なコレクションからNFTを所有していることを証明するために提供するNFTのミントアドレス。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit)を参照してください。
 
 {% dialect-switcher title="NFT Mint Limitガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ _NFT Mint Limitガードはルート命令をサポートしていません。_
 import {
   findNftMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findNftMintCounterPda(umi, {
   id: 1, // ガード設定で設定したnftMintLimitのid

@@ -8,7 +8,7 @@ description: 了解如何在 Token Metadata 上销毁资产
 
 - **Authority**:授权销毁的签名者。通常,这是资产的所有者,但请注意,某些委托权限也可以代表所有者销毁资产,如"[委托权限](/zh/smart-contracts/token-metadata/delegates)"页面所述。
 - **Token Owner**:资产当前所有者的公钥。
-- **Token Standard**:被销毁资产的标准。此指令适用于所有代币标准,以提供统一的资产销毁接口。话虽如此,值得注意的是,非可编程资产可以直接使用 SPL Token 程序的 **Burn** 指令来销毁。
+- **Token Standard**:被销毁资产的标准。此指令适用于所有代币标准,以提供统一的资产销毁接口。话虽如此,值得注意的是,非可编程资产可以直接使用 TPL Token 程序的 **Burn** 指令来销毁。
 
 **Burn** 指令关闭的确切账户取决于被销毁资产的代币标准。以下是总结每种代币标准账户的表格:
 
@@ -19,7 +19,7 @@ description: 了解如何在 Token Metadata 上销毁资产
 | `Fungible` 和 `FungibleAsset` | ❌   | ✅ 如果所有代币都被销毁 | ❌       | ❌      | ❌           | ❌                      |
 | `ProgrammableNonFungible`      | ❌   | ✅                       | ✅       | ✅      | ✅           | ❌                      |
 
-请注意,Mint 账户永远不会被关闭,因为 SPL Token 程序不允许这样做。
+请注意,Mint 账户永远不会被关闭,因为 TPL Token 程序不允许这样做。
 
 以下是如何使用我们的 SDK 在 Token Metadata 上销毁资产。
 
@@ -29,7 +29,7 @@ description: 了解如何在 Token Metadata 上销毁资产
 {% dialect title="JavaScript - Umi" id="js" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -43,10 +43,10 @@ await burnV1(umi, {
 
 {% /dialect %}
 
-{% dialect title="Rust MPL SDK - CPI" id="rust-metaplex-cpi" %}
+{% dialect title="Rust TPL SDK - CPI" id="rust-trezoaplex-cpi" %}
 
 ```rust
-use mpl_token_metadata::instructions::BurnNftCpiBuilder;
+use tpl_token_metadata::instructions::BurnNftCpiBuilder;
 
  BurnNftCpiBuilder::new(&metadata_program_id)
     .metadata(&metadata)
@@ -56,18 +56,18 @@ use mpl_token_metadata::instructions::BurnNftCpiBuilder;
     .mint(&mint)
     .token_account(&token)
     .master_edition_account(&edition)
-    .spl_token_program(&spl_token)
+    .tpl_token_program(&tpl_token)
     .invoke()?;
 ```
 
 {% /dialect %}
 
-{% dialect title="Anchor - mpl-token-metadata" id="rs-anchor-mpl-token-metadata" %}
+{% dialect title="Trezoa - tpl-token-metadata" id="rs-trezoa-tpl-token-metadata" %}
 
 ```rust
 use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
-use mpl_token_metadata::instructions::BurnNftCpiBuilder;
+use tpl_token_metadata::instructions::BurnNftCpiBuilder;
 
 #[derive(Accounts)]
 pub struct NftBurnMpl<'info> {
@@ -82,11 +82,11 @@ pub struct NftBurnMpl<'info> {
     #[account(mut)]
     edition: AccountInfo<'info>,
     collection_metadata: Option<AccountInfo<'info>>,
-    spl_token: AccountInfo<'info>,
+    tpl_token: AccountInfo<'info>,
     metadata_program_id: AccountInfo<'info>,
 }
 
-pub fn burn_nft_mpl_instruction<'info>(
+pub fn burn_nft_tpl_instruction<'info>(
     ctx: Context<'_, '_, '_, 'info, NftBurnMpl<'info>>,
 ) -> Result<()> {
     let owner = ctx.accounts.owner.to_account_info();
@@ -95,7 +95,7 @@ pub fn burn_nft_mpl_instruction<'info>(
     let mint = ctx.accounts.mint.to_account_info();
     let token = ctx.accounts.token.to_account_info();
     let edition = ctx.accounts.edition.to_account_info();
-    let spl_token = ctx.accounts.spl_token.to_account_info();
+    let tpl_token = ctx.accounts.tpl_token.to_account_info();
     let metadata_program_id = ctx.accounts.metadata_program_id.to_account_info();
 
     BurnNftCpiBuilder::new(&metadata_program_id)
@@ -106,7 +106,7 @@ pub fn burn_nft_mpl_instruction<'info>(
         .mint(&mint)
         .token_account(&token)
         .master_edition_account(&edition)
-        .spl_token_program(&spl_token)
+        .tpl_token_program(&tpl_token)
         .invoke()?;
 
     Ok(())
@@ -114,7 +114,7 @@ pub fn burn_nft_mpl_instruction<'info>(
 ```
 {% /dialect %}
 
-{% dialect title="Anchor - anchor-spl 0.31.0" id="rs-anchor-anchor-spl" %}
+{% dialect title="Trezoa - trezoa-tpl 0.31.0" id="rs-trezoa-trezoa-tpl" %}
 
 ```rust
 use anchor_lang::prelude::*;
@@ -133,7 +133,7 @@ pub struct NftBurn<'info> {
     token: AccountInfo<'info>,
     #[account(mut)]
     edition: AccountInfo<'info>,
-    spl_token: AccountInfo<'info>,
+    tpl_token: AccountInfo<'info>,
     metadata_program_id: AccountInfo<'info>,
 }
 
@@ -144,7 +144,7 @@ pub fn burn_nft_instruction(ctx: Context<NftBurn>) {
         let mint = ctx.accounts.mint.to_account_info();
         let token = ctx.accounts.token.to_account_info();
         let edition = ctx.accounts.edition.to_account_info();
-        let spl_token = ctx.accounts.spl_token.to_account_info();
+        let tpl_token = ctx.accounts.tpl_token.to_account_info();
         let metadata_program_id = ctx.accounts.metadata_program_id.to_account_info();
 
         CpiContext::new(
@@ -155,7 +155,7 @@ pub fn burn_nft_instruction(ctx: Context<NftBurn>) {
                 mint,
                 token,
                 edition,
-                spl_token,
+                tpl_token,
             },
         );
 
@@ -185,9 +185,9 @@ import {
   fetchDigitalAssetWithAssociatedToken,
   findMetadataPda,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { publicKey, unwrapOption } from '@metaplex-foundation/umi'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { publicKey, unwrapOption } from '@trezoaplex-foundation/umi'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 
 // The pNFT mint ID
 const mintId = publicKey('11111111111111111111111111111111')
@@ -222,10 +222,10 @@ console.log('Transaction Signature: ' + signature)
 
 {% /dialect %}
 
-{% dialect title="Rust MPL SDK - CPI" id="rust-metaplex-cpi" %}
+{% dialect title="Rust TPL SDK - CPI" id="rust-trezoaplex-cpi" %}
 
 ```rust
-use mpl_token_metadata::instructions::BurnNftCpiBuilder;
+use tpl_token_metadata::instructions::BurnNftCpiBuilder;
 
 BurnNftCpiBuilder::new(metadata_program_id.account_info())
         .metadata(metadata.account_info())
@@ -234,18 +234,18 @@ BurnNftCpiBuilder::new(metadata_program_id.account_info())
         .mint(mint.account_info())
         .token_account(token.account_info())
         .master_edition_account(edition.account_info())
-        .spl_token_program(spl_token.account_info())
+        .tpl_token_program(tpl_token.account_info())
         .invoke()?;
 ```
 
 {% /dialect %}
 
-{% dialect title="Anchor - mpl-token-metadata" id="rs-anchor-mpl-token-metadata" %}
+{% dialect title="Trezoa - tpl-token-metadata" id="rs-trezoa-tpl-token-metadata" %}
 
 ```rust
 use anchor_lang::prelude::*;
 use anchor_spl::token::Mint;
-use mpl_token_metadata::instructions::BurnV1CpiBuilder;
+use tpl_token_metadata::instructions::BurnV1CpiBuilder;
 
 #[derive(Accounts)]
 pub struct PnftBurnMpl<'info> {
@@ -262,11 +262,11 @@ pub struct PnftBurnMpl<'info> {
     #[account(mut)]
     token_record: AccountInfo<'info>,
     collection_metadata: Option<AccountInfo<'info>>,
-    spl_token: AccountInfo<'info>,
+    tpl_token: AccountInfo<'info>,
     metadata_program_id: AccountInfo<'info>,
 }
 
-pub fn burn_pnft_mpl_instruction<'info>(
+pub fn burn_pnft_tpl_instruction<'info>(
     ctx: Context<'_, '_, '_, 'info, PnftBurnMpl<'info>>,
 ) -> Result<()> {
 let owner = ctx.accounts.owner.to_account_info();
@@ -279,7 +279,7 @@ let collection_metadata = ctx
     .collection_metadata
     .as_ref()
     .map(|a| a.to_account_info());
-let spl_token = ctx.accounts.spl_token.to_account_info();
+let tpl_token = ctx.accounts.tpl_token.to_account_info();
 let token_record = ctx.accounts.token_record.to_account_info();
 let metadata_program_id = ctx.accounts.metadata_program_id.to_account_info();
 
@@ -289,7 +289,7 @@ BurnV1CpiBuilder::new(&metadata_program_id)
     .authority(&owner)
     .mint(&mint)
     .token(&token)
-    .spl_token_program(&spl_token)
+    .tpl_token_program(&tpl_token)
     .token_record(Some(&token_record))
     .master_edition(Some(&master_edition))
     .invoke()?;
@@ -300,7 +300,7 @@ Ok(())
 
 {% /dialect %}
 
-{% dialect title="Anchor - anchor-spl 0.31.0" id="rs-anchor-anchor-spl" %}
+{% dialect title="Trezoa - trezoa-tpl 0.31.0" id="rs-trezoa-trezoa-tpl" %}
 
 ```rust
 use anchor_lang::prelude::*;
@@ -318,7 +318,7 @@ pub struct PnftBurn<'info> {
     pub token: AccountInfo<'info>,
     #[account(mut)]
     pub edition: AccountInfo<'info>,
-    pub spl_token: AccountInfo<'info>,
+    pub tpl_token: AccountInfo<'info>,
     pub metadata_program_id: AccountInfo<'info>,
     /// CHECK: Optional collection metadata
     #[account(mut)]
@@ -335,7 +335,7 @@ pub fn burn_pnft_instruction<'info>(
         mint: ctx.accounts.mint.to_account_info().clone(),
         token: ctx.accounts.token.clone(),
         edition: ctx.accounts.edition.clone(),
-        spl_token: ctx.accounts.spl_token.clone(),
+        tpl_token: ctx.accounts.tpl_token.clone(),
     };
 
     // Create CPI context

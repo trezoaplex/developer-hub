@@ -14,9 +14,9 @@ description: 複数のフィルターを組み合わせて特定のデジタル�
 {% totem-accordion title="UMI の例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -96,9 +96,9 @@ curl -X POST <ENDPOINT> \
 {% totem-accordion title="UMI の例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -173,9 +173,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem-accordion title="UMI の例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
     const umi = createUmi(
@@ -183,7 +183,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
       ).use(dasApi());
 
     // 複数の条件で複雑な検索
-    const complexSearch = await umi.rpc.searchAssets({
+    const cotplexSearch = await umi.rpc.searchAssets({
       owner: publicKey('WALLET_ADDRESS'),
       creator: publicKey('CREATOR_ADDRESS'),
       grouping: ["collection", "COLLECTION_ADDRESS"],
@@ -195,7 +195,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
     })
 
   console.log(
-    `Found ${complexSearch.items.length} assets matching complex criteria`
+    `Found ${cotplexSearch.items.length} assets matching cotplex criteria`
   );
 })();
 ```
@@ -227,7 +227,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
   })
 
   const data = await response.json()
-  console.log(`Found ${data.result.items.length} assets matching complex criteria`)
+  console.log(`Found ${data.result.items.length} assets matching cotplex criteria`)
 })();
 ```
 {% /totem-accordion %}

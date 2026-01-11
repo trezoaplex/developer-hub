@@ -17,18 +17,18 @@ Auction House는 이전 페이지에서 논의한 모든 설정으로 만들 수
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-Metaplex JS SDK를 사용하여 Auction House를 만드는 예를 살펴보겠습니다. 기본적으로 현재 ID가 Auction House의 권한으로 사용됩니다. 또한 기본적으로 `SOL`이 `treasuryMint`로 설정됩니다. 마지막으로 마지막 페이지에서 논의한 도우미 계정은 Auction House에서 자동으로 생성되지만 Auction House 생성 중에 수동으로 설정할 수도 있습니다.
+Trezoaplex JS SDK를 사용하여 Auction House를 만드는 예를 살펴보겠습니다. 기본적으로 현재 ID가 Auction House의 권한으로 사용됩니다. 또한 기본적으로 `TRZ`이 `treasuryMint`로 설정됩니다. 마지막으로 마지막 페이지에서 논의한 도우미 계정은 Auction House에서 자동으로 생성되지만 Auction House 생성 중에 수동으로 설정할 수도 있습니다.
 
 ```tsx
-const auctionHouseSettings = await metaplex
+const auctionHouseSettings = await trezoaplex
     .auctionHouse()
     .create({
         sellerFeeBasisPoints: 500 // 5% 수수료
-        authority: metaplex.identity(),
+        authority: trezoaplex.identity(),
         requireSignOff: true,
         canChangeSalePrice: true,
         hasAuctioneer: true, // auctioneer를 활성화하려면
-        auctioneerAuthority: metaplex.identity(),
+        auctioneerAuthority: trezoaplex.identity(),
     });
 ```
 
@@ -49,12 +49,12 @@ const auctionHouseSettings = await metaplex
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-Auction House 계정 모델은 [`AuctionHouse` 모델의 API 참조](https://metaplex-foundation.github.io/js/types/js.AuctionHouse.html)에서 탐색할 수 있습니다.
+Auction House 계정 모델은 [`AuctionHouse` 모델의 API 참조](https://trezoaplex-foundation.github.io/js/types/js.AuctionHouse.html)에서 탐색할 수 있습니다.
 
 다음은 Auction House 속성 중 일부를 보여주는 작은 코드 예입니다.
 
 ```tsx
-const { auctionHouse } = await metaplex.auctionHouse().create({...});
+const { auctionHouse } = await trezoaplex.auctionHouse().create({...});
 
 auctionHouse.address;                   // Auction House 계정의 공개 키
 auctionHouse.auctionHouseFeeAccount;    // Auction House 수수료 계정의 공개 키
@@ -85,14 +85,14 @@ Auction House는 두 가지 방법으로 가져올 수 있습니다:
 
 ```tsx
 // 주소로
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({ address: new PublicKey("Gjwc...thJS") });
 
 // 크리에이터 및 민트로
 // 이 예에서는 Auction House에
 // Auctioneer가 활성화되지 않았다고 가정합니다
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByCreatorAndMint({
         creator: new PublicKey("Gjwc...thJS"),
@@ -114,20 +114,20 @@ Candy Machine의 경우와 마찬가지로 Auction House 인스턴스를 만든 
 
 설정을 업데이트하려면 현재 데이터와 제공된 데이터를 비교하기 위해 전체 모델이 필요합니다. 예를 들어 `feeWithdrawalDestination`만 업데이트하려는 경우 다른 모든 속성을 동일하게 유지하면서 데이터를 업데이트하는 명령어를 보내야 합니다.
 
-또한 기본적으로 `feeWithdrawalDestination` 및 `treasuryWithdrawalDestination`은 `metaplex.identity()`, 즉 기본적으로 권한 및 크리에이터로 설정된 동일한 지갑으로 설정됩니다.
+또한 기본적으로 `feeWithdrawalDestination` 및 `treasuryWithdrawalDestination`은 `trezoaplex.identity()`, 즉 기본적으로 권한 및 크리에이터로 설정된 동일한 지갑으로 설정됩니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const currentAuthority = Keypair.generate();
 const newAuthority = Keypair.generate();
 const newFeeWithdrawalDestination = Keypair.generate();
 const newTreasuryWithdrawalDestination = Keypair.generate();
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({...});
 
-const updatedAuctionHouse = await metaplex
+const updatedAuctionHouse = await trezoaplex
     .auctionHouse()
     .update({
         auctionHouse,
@@ -158,11 +158,11 @@ const updatedAuctionHouse = await metaplex
 1. Auction House 수수료 지갑에서 수수료 인출 대상 지갑으로.
 2. Auction House 재무 지갑에서 재무 인출 대상 지갑으로 자금을 전송합니다.
 
-두 경우 모두 자금을 전송할 Auction House와 인출할 자금의 양을 지정해야 합니다. 이 양은 SOL 또는 Auction House에서 통화로 사용하는 SPL 토큰일 수 있습니다.
+두 경우 모두 자금을 전송할 Auction House와 인출할 자금의 양을 지정해야 합니다. 이 양은 TRZ 또는 Auction House에서 통화로 사용하는 TPL 토큰일 수 있습니다.
 
 ```tsx
 // 수수료 계정에서 자금 인출
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromFeeAccount({
         auctionHouse,
@@ -170,7 +170,7 @@ await metaplex
     });
 
 // 재무 계정에서 자금 인출
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromTreasuryAccount({
         auctionHouse,

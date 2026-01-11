@@ -1,9 +1,9 @@
 ---
 title: 에셋 업로드 및 다운로드
 metaTitle: 에셋 업로드 및 다운로드 | Umi
-description: Metaplex Umi를 사용하여 에셋 업로드 및 다운로드하기
+description: Trezoaplex Umi를 사용하여 에셋 업로드 및 다운로드하기
 ---
-Umi는 [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html)와 [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html) 인터페이스를 각각 통해 모든 파일을 업로드하고 다운로드할 수 있게 해줍니다.
+Umi는 [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html)와 [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html) 인터페이스를 각각 통해 모든 파일을 업로드하고 다운로드할 수 있게 해줍니다.
 
 ## 일반 파일
 
@@ -94,13 +94,13 @@ Umi는 업로더와 다운로더 역할을 모두 하는 모의 스토리지 헬
 모의 스토리지 헬퍼는 [독립 실행형 패키지](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)로 사용할 수 있으며 별도로 설치해야 합니다.
 
 ```sh
-npm install @metaplex-foundation/umi-storage-mock
+npm install @trezoaplex-foundation/umi-storage-mock
 ```
 
 그런 다음 제공되는 플러그인을 Umi 인스턴스에 등록하고 사용을 시작할 수 있습니다.
 
 ```ts
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
 
 umi.use(mockStorage());
 const [myUri] = await umi.uploader.upload([myFile]);

@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [ThirdPartySigner](https://mpl-candy-machine.typedoc.metaplex.com/types/ThirdPartySigner.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [ThirdPartySigner](https://tpl-candy-machine.typedoc.trezoaplex.com/types/ThirdPartySigner.html)
 
 {% /totem %}
 {% /dialect %}

@@ -1,7 +1,7 @@
 ---
 title: NFTを更新する
 metaTitle: NFTを更新する | NFT
-description: Metaplex Coreを使用してSolana上でNFTメタデータを更新する方法を学びます
+description: Trezoaplex Coreを使用してTrezoa上でNFTメタデータを更新する方法を学びます
 created: '03-12-2025'
 updated: '03-12-2025'
 ---

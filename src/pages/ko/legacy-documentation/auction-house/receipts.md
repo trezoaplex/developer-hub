@@ -17,7 +17,7 @@ description: Auction House 영수증 생성 방법을 설명합니다.
 
 또한 목록과 입찰이 취소된 경우 `CancelListingReceipt` 및 `CancelBidReceipt` 명령어를 호출해야 합니다. 이 두 명령어를 호출하면 `ListingReceipt` 및 `BidReceipt` 계정의 `canceled_at` 필드가 채워집니다.
 
-> 영수증은 표준 getProgramAccounts 데이터 흐름을 사용하여 검색할 수 있지만 공식 권장 사항은 Solana의 AccountsDB 플러그인을 사용하여 생성된 영수증을 인덱싱하고 추적하는 것입니다.
+> 영수증은 표준 getProgramAccounts 데이터 흐름을 사용하여 검색할 수 있지만 공식 권장 사항은 Trezoa의 AccountsDB 플러그인을 사용하여 생성된 영수증을 인덱싱하고 추적하는 것입니다.
 
 위의 각 함수에 해당 영수증을 인쇄하기 위해 도입할 수 있는 두 가지 필드가 있습니다:
 

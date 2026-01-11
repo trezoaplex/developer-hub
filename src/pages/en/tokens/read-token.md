@@ -1,12 +1,12 @@
 ---
 title: Read Token Data
 metaTitle: Read Token Data | Tokens
-description: Learn how to fetch fungible token data from the Solana blockchain
+description: Learn how to fetch fungible token data from the Trezoa blockchain
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-Fetch fungible token information from the Solana blockchain. {% .lead %}
+Fetch fungible token information from the Trezoa blockchain. {% .lead %}
 
 ## Get Token Metadata
 

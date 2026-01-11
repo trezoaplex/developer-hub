@@ -1,6 +1,6 @@
 ---
 title: トークン転送
-metaTitle: トークン転送 | Metaplex CLI
+metaTitle: トークン転送 | Trezoaplex CLI
 description: 宛先アドレスにトークンを転送
 ---
 
@@ -9,7 +9,7 @@ description: 宛先アドレスにトークンを転送
 ## 基本的な使用法
 
 ```bash
-mplx toolbox token transfer <mintAddress> <amount> <destination>
+tplx toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 引数
@@ -25,7 +25,7 @@ mplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 宛先アドレスに100トークンを転送
 
 ```bash
-mplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 出力

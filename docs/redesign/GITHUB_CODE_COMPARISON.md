@@ -1,26 +1,26 @@
-# GitHub Code Import vs Centralized Examples
+# GitHub Code Import vs Centralized Exatples
 
 ## Overview
 
-There are two approaches for managing code examples in the documentation:
+There are two approaches for managing code exatples in the documentation:
 
-1. **Centralized Examples** (what we just built) - Local native files
+1. **Centralized Exatples** (what we just built) - Local native files
 2. **GitHub Code Import** (PR #333) - Fetch from GitHub repos
 
 Both have valid use cases and can coexist!
 
 ## When to Use Each
 
-### Centralized Examples (`code-tabs-imported`)
+### Centralized Exatples (`code-tabs-imported`)
 
 **Use when**:
 - Writing tutorial/guide code specifically for docs
-- Need multi-framework examples (Kit, Umi, Shank, Anchor)
+- Need multi-framework exatples (Kit, Umi, Shank, Trezoa)
 - Want fast page loads (no network dependency)
 - Need offline support
 - Code changes rarely or you control the updates
 
-**Example**:
+**Exatple**:
 ```markdown
 {% code-tabs-imported from="core/create-asset" frameworks="kit,umi" /%}
 ```
@@ -28,22 +28,22 @@ Both have valid use cases and can coexist!
 ### GitHub Code Import (`github-code`)
 
 **Use when**:
-- Showing actual implementation from production repos
+- Showing actual itplementation from production repos
 - Want code to auto-update when repo changes
-- Referencing test files or real examples
+- Referencing test files or real exatples
 - Need to show specific line ranges from large files
 
-**Example**:
+**Exatple**:
 ```markdown
 {% github-code
-   repo="metaplex-foundation/mpl-core"
+   repo="trezoaplex-foundation/tpl-core"
    filePath="clients/js/test/transfer.test.ts"
    startLine="14"
    endLine="28"
    language="typescript" /%}
 ```
 
-## Issues with Current PR Implementation
+## Issues with Current PR Itplementation
 
 ### 1. SSR Hydration Mismatch
 
@@ -81,11 +81,11 @@ if (loading) return <div>Loading...</div>
 
 **Solution**: Make branch/tag configurable
 
-## Recommended Implementation
+## Recommended Itplementation
 
 ### Option A: Build-Time Fetch (Recommended)
 
-Create a similar build script to our `build-examples.js`:
+Create a similar build script to our `build-exatples.js`:
 
 ```javascript
 // scripts/fetch-github-code.js
@@ -131,21 +131,21 @@ export function GitHubCode({ repo, filePath, startLine, endLine, language }) {
 
 ### Option C: Hybrid Approach
 
-Use centralized examples for most docs, GitHub imports for:
+Use centralized exatples for most docs, GitHub imports for:
 - Showing test files from actual repos
-- Referencing production implementations
-- One-off examples where you want to ensure freshness
+- Referencing production itplementations
+- One-off exatples where you want to ensure freshness
 
 ## Recommended Architecture
 
 ```
-Documentation Code Examples
-├── Centralized Examples (Tutorial Code)
-│   ├── src/examples/core/create-asset/
+Documentation Code Exatples
+├── Centralized Exatples (Tutorial Code)
+│   ├── src/exatples/core/create-asset/
 │   │   ├── kit.js ✏️ (write in IDE)
 │   │   ├── umi.js ✏️
 │   │   └── index.js (auto-generated)
-│   └── pnpm run build-examples
+│   └── pnpm run build-exatples
 │
 └── GitHub Imports (Production Code)
     ├── scripts/fetch-github-code.js
@@ -156,18 +156,18 @@ Documentation Code Examples
 ## Usage Together
 
 ```markdown
-## Tutorial Example (Centralized)
+## Tutorial Exatple (Centralized)
 
 Learn how to create an asset:
 
 {% code-tabs-imported from="core/create-asset" frameworks="kit,umi" /%}
 
-## Real Implementation (GitHub)
+## Real Itplementation (GitHub)
 
 See how we test this in our actual codebase:
 
 {% github-code
-   repo="metaplex-foundation/mpl-core"
+   repo="trezoaplex-foundation/tpl-core"
    filePath="clients/js/test/create.test.ts"
    startLine="10"
    endLine="25"
@@ -177,13 +177,13 @@ See how we test this in our actual codebase:
 ## Recommendation
 
 1. **Keep both systems** - they serve different purposes
-2. **Fix GitHub Code implementation** to use build-time fetch or proper SSR
-3. **Use Centralized Examples** for 90% of docs (tutorials, guides)
-4. **Use GitHub Code** for 10% (showing real implementations, tests)
+2. **Fix GitHub Code itplementation** to use build-time fetch or proper SSR
+3. **Use Centralized Exatples** for 90% of docs (tutorials, guides)
+4. **Use GitHub Code** for 10% (showing real itplementations, tests)
 
-## Implementation Priority
+## Itplementation Priority
 
-1. ✅ **Centralized Examples** - Already complete and working
+1. ✅ **Centralized Exatples** - Already cotplete and working
 2. 🔄 **GitHub Code** - Needs fixes before merging:
    - [ ] Build-time fetch instead of useEffect
    - [ ] Proper caching strategy
@@ -191,4 +191,4 @@ See how we test this in our actual codebase:
    - [ ] Handle rate limits gracefully
    - [ ] Add to build process
 
-Would you like me to help implement a build-time version of the GitHub Code component?
+Would you like me to help itplement a build-time version of the GitHub Code component?

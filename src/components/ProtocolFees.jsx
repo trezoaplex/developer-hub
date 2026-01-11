@@ -27,15 +27,15 @@ function FeesTable({ fees, t }) {
               scope="col"
               className="px-4 py-3 text-left text-sm font-semibold text-neutral-900 dark:text-neutral-100"
             >
-              {t('solana', 'Solana')}
+              {t('trezoa', 'Trezoa')}
             </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-neutral-200 bg-white dark:divide-neutral-700 dark:bg-neutral-900">
           {fees.map(([type, fee]) => {
-            // Handle both old format (string) and new format (object with solana)
-            const solanaFee =
-              typeof fee === 'string' ? fee : fee?.solana || '-'
+            // Handle both old format (string) and new format (object with trezoa)
+            const trezoaFee =
+              typeof fee === 'string' ? fee : fee?.trezoa || '-'
 
             return (
               <tr key={type}>
@@ -43,7 +43,7 @@ function FeesTable({ fees, t }) {
                   {formatFeeType(type)}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-sm font-mono text-neutral-900 dark:text-neutral-100">
-                  {solanaFee}
+                  {trezoaFee}
                 </td>
               </tr>
             )
@@ -102,10 +102,10 @@ export function ProtocolFees({ program, showTitle = true, config = null }) {
     )
   } else {
     // No config specified - check if protocolFees has nested configs or flat fees
-    // If the first value is an object with 'solana' key, it's a flat structure
+    // If the first value is an object with 'trezoa' key, it's a flat structure
     // Otherwise, it's a nested structure and we need a config
     const firstValue = Object.values(product.protocolFees)[0]
-    const isNestedStructure = firstValue && typeof firstValue === 'object' && !firstValue.solana
+    const isNestedStructure = firstValue && typeof firstValue === 'object' && !firstValue.trezoa
 
     if (isNestedStructure) {
       // Nested structure but no config specified - show all configs

@@ -5,18 +5,18 @@ description: 了解如何向 Core NFT 资产或集合委托额外的更新权限
 updated: "06-19-2024"
 ---
 
-更新委托是一个`权限管理`插件，允许 MPL Core 资产的权限为资产分配更新委托。
+更新委托是一个`权限管理`插件，允许 TPL Core 资产的权限为资产分配更新委托。
 
 更新委托插件可以在以下情况下使用：
 
-- 您需要第三方更新/编辑整个 MPL Core 资产。
+- 您需要第三方更新/编辑整个 TPL Core 资产。
 
 ## 适用于
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -35,12 +35,12 @@ updated: "06-19-2024"
 
 ## 向资产添加更新委托插件
 
-{% dialect-switcher title="向 MPL Core 资产添加更新委托插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加更新委托插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('22222222222222222222222222222222')
@@ -60,16 +60,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{Plugin, UpdateDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_update_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -112,8 +112,8 @@ pub async fn add_update_delegate_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const newDelegate = publicKey('33333333333333333333333333333333')
@@ -133,16 +133,16 @@ await updatePlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{Plugin, UpdateDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_update_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -187,8 +187,8 @@ pub async fn update_update_delegate_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('11111111111111111111111111111111')
 const delegate1 = publicKey('22222222222222222222222222222222')
@@ -208,16 +208,16 @@ await updateCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdateCollectionPluginV1Builder,
     types::{Plugin, UpdateDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_collection_update_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

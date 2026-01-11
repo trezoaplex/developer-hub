@@ -10,13 +10,13 @@ Candy Machine Guardプログラム用のカスタムガードを作成したら�
 
 ### Shankjsの設定
 
-ShankjsはAnchorと非AnchorプログラムstorebothBothに対応するIDLジェネレータです。動作するクライアントを適切に生成するために、新しいカスタムCandy Guardデプロイキーでこれを設定したいと思います。mpl-candy-machineリポジトリの`/configs/shank.cjs`にあるファイルを編集します。
+ShankjsはTrezoaと非TrezoaプログラムstorebothBothに対応するIDLジェネレータです。動作するクライアントを適切に生成するために、新しいカスタムCandy Guardデプロイキーでこれを設定したいと思います。tpl-candy-machineリポジトリの`/configs/shank.cjs`にあるファイルを編集します。
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // カスタムCandy Guardデプロイされたプログラムキー。
   idlDir,
@@ -27,14 +27,14 @@ generateIdl({
 ```
 
 {% callout %}
-anchor 28を使用して生成している場合、欠落したcrates.ioクレートのため、ShankjsのIDLジェネレータにanchor 27へのフォールバックを追加する必要があります。
+trezoa 28を使用して生成している場合、欠落したcrates.ioクレートのため、ShankjsのIDLジェネレータにtrezoa 27へのフォールバックを追加する必要があります。
 {% /callout %}
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // カスタムCandy Guardデプロイされたプログラムキー。
   idlDir,
@@ -71,7 +71,7 @@ pnpm run generate
 ガードには好きな名前を付けることができますが、例では`customGuard.ts`と名付けます
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi'
+import { PublicKey } from '@trezoaplex-foundation/umi'
 import {
   getCustomGuardSerializer,
   CustomGuard,

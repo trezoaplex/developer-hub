@@ -8,7 +8,7 @@ description: Sugar 安装指南。
 
 在终端中运行以下命令：
 ```bash
-bash <(curl -sSf https://sugar.metaplex.com/install.sh)
+bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 ```
 
 {% callout %}
@@ -32,7 +32,7 @@ bash <(curl -sSf https://sugar.metaplex.com/install.sh)
 
    ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
-4. 如果您信任 Metaplex 开发团队，请勾选如下图所示的 `解除锁定` 按钮。这将允许您在计算机上运行此二进制文件，因为 Microsoft 不会自动信任它。
+4. 如果您信任 Trezoaplex 开发团队，请勾选如下图所示的 `解除锁定` 按钮。这将允许您在计算机上运行此二进制文件，因为 Microsoft 不会自动信任它。
 
    ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
@@ -46,7 +46,7 @@ bash <(curl -sSf https://sugar.metaplex.com/install.sh)
 
 8. 尝试在终端中运行 `sugar`，看看它是否打印出可以使用的命令列表。如果是，您就可以开始了！
 
-9. 向 [Metaplex Discord](https://discord.gg/metaplex) 的 `#candy-machine` 论坛报告任何错误。
+9. 向 [Trezoaplex Discord](https://discord.gg/metaplex) 的 `#candy-machine` 论坛报告任何错误。
 
 {% callout %}
 

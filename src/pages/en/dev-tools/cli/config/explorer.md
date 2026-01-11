@@ -1,16 +1,16 @@
 ---
 title: Explorer Configuration
-metaTitle: Explorer Configuration | Metaplex CLI
+metaTitle: Explorer Configuration | Trezoaplex CLI
 description: Set your preferred blockchain explorer
 ---
 
-The `mplx config explorer` command allows you to set your preferred blockchain explorer for viewing transactions and accounts.
+The `tplx config explorer` command allows you to set your preferred blockchain explorer for viewing transactions and accounts.
 
 ## Basic Usage
 
 ### Set Explorer
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## Commands
@@ -18,9 +18,9 @@ mplx config explorer set
 ### Set Explorer
 Sets your preferred blockchain explorer from a list of available options.
 
-#### Examples
+#### Exatples
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 #### Notes
@@ -28,17 +28,17 @@ mplx config explorer set
 - Updates the active explorer in your configuration
 - The selected explorer will be used for viewing transactions and accounts
 - Available explorers include:
-  - Solana Explorer (https://explorer.solana.com)
+  - Trezoa Explorer (https://explorer.trezoa.com)
   - Solscan (https://solscan.io)
-  - Solana FM (https://solana.fm)
+  - Trezoa FM (https://trezoa.fm)
 
 ## Configuration File
 
-The explorer configuration is stored in your config file (default: `~/.mplx/config.json`). The structure looks like this:
+The explorer configuration is stored in your config file (default: `~/.tplx/config.json`). The structure looks like this:
 
 ```json
 {
-  "explorer": "https://explorer.solana.com"
+  "explorer": "https://explorer.trezoa.com"
 }
 ```
 

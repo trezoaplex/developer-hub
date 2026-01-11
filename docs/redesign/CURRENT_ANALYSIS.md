@@ -1,4 +1,4 @@
-# Current System Analysis - Metaplex Developer Hub
+# Current System Analysis - Trezoaplex Developer Hub
 
 **Document Date:** October 2025
 **Branch:** q4-redesign
@@ -101,7 +101,7 @@ src/
     {/* Left: Logo + Product Name */}
     <Link href="/">
       <Logo />
-      <div>Metaplex Developer Hub</div>
+      <div>Trezoaplex Developer Hub</div>
     </Link>
 
     {/* Center: Navigation list */}
@@ -240,7 +240,7 @@ export const productList = [
   hydra,        // Fanout wallet
   inscription,  // Inscriptions
   legacyDocs,   // Old documentation
-  mplHybrid,    // Hybrid assets
+  tplHybrid,    // Hybrid assets
   shank,        // Rust macro library
   sugar,        // Candy Machine CLI
   tokenAuthRules, // Auth rules
@@ -250,14 +250,14 @@ export const productList = [
 ```
 
 **Product Categories:**
-- **MPL** (Metaplex Protocol Library): Core, Token Metadata, etc.
+- **TPL** (Trezoaplex Protocol Library): Core, Token Metadata, etc.
 - **Dev Tools**: UMI, Sugar CLI, Amman, Shank
 - **APIs**: DAS API
 - **Legacy**: Old documentation versions
 
 ### Product Configuration Pattern
 
-**Example:** `src/components/products/core/index.js`
+**Exatple:** `src/components/products/core/index.js`
 
 ```javascript
 export default {
@@ -266,9 +266,9 @@ export default {
   description: 'Create, manage, and interact with NFTs using Core',
   path: 'core',
   icon: CubeIcon,                    // Heroicon
-  github: 'https://github.com/metaplex-foundation/mpl-core',
+  github: 'https://github.com/metaplex-foundation/tpl-core',
   className: 'accent-green',          // Theme color
-  navigationMenuCatergory: 'mpl',     // Category
+  navigationMenuCatergory: 'tpl',     // Category
 
   // Navigation structure (200+ lines for Core)
   navigation: [
@@ -426,7 +426,7 @@ const page = {
 ### 1. Fence Component
 **File:** `src/components/Fence.jsx`
 
-**Current Implementation:**
+**Current Itplementation:**
 
 ```jsx
 export function Fence({ children, language }) {
@@ -548,19 +548,19 @@ let result = create_v1(ctx.accounts, args)?;
 ```markdown
 ---
 title: Introduction
-metaTitle: Metaplex Developer Hub
-description: One place for all Metaplex developer resources.
+metaTitle: Trezoaplex Developer Hub
+description: One place for all Trezoaplex developer resources.
 ---
 
-The Metaplex Protocol is a decentralized platform... [description]
+The Trezoaplex Protocol is a decentralized platform... [description]
 
 Known for powering digital assets including NFTs, fungible tokens, RWAs,
-gaming assets, DePIN assets and more, Metaplex is one of the most widely
+gaming assets, DePIN assets and more, Trezoaplex is one of the most widely
 used blockchain protocols and developer platforms, with over 881 million
 assets minted across 10.2 million unique signers and a transaction volume
 of over $9.7B.
 
-On the following page you can find Metaplex's programs and tools...
+On the following page you can find Trezoaplex's programs and tools...
 ```
 
 **Rendering:**
@@ -577,7 +577,7 @@ On the following page you can find Metaplex's programs and tools...
 ❌ Generic call-to-action
 
 ### 2. Product Index Pages
-**Example:** `src/pages/core/index.md`
+**Exatple:** `src/pages/core/index.md`
 
 **Pattern:**
 ```markdown
@@ -586,7 +586,7 @@ title: Core
 description: Next generation NFT standard
 ---
 
-# Metaplex Core
+# Trezoaplex Core
 
 [Introduction paragraph]
 
@@ -632,28 +632,28 @@ export function Hero({ page }) {
 **Weaknesses:**
 ❌ Hero code is static (fake tabs)
 ❌ No "what you'll learn" preview
-❌ No use case examples
+❌ No use case exatples
 ❌ No difficulty indicators
 
 ### 3. Guide Index Pages
-**Example:** `src/pages/core/guides/index.md`
+**Exatple:** `src/pages/core/guides/index.md`
 
 **Current Pattern:**
 ```markdown
 ---
 title: Guides
 metaTitle: Guides | Core
-description: A list of guides for MPL Core
+description: A list of guides for TPL Core
 ---
 
-The following Guides for MPL Core are currently available:
+The following Guides for TPL Core are currently available:
 
 {% quick-links %}
 {% quick-link
   title="Soulbound NFT"
   icon="CodeBracketSquare"
   href="/core/guides/create-soulbound-nft-asset"
-  description="Different options for Soulbound NFT including code examples"
+  description="Different options for Soulbound NFT including code exatples"
 /%}
 {% quick-link
   title="Print Editions"
@@ -688,7 +688,7 @@ The following Guides for MPL Core are currently available:
 - Japanese (JA) - `/ja/*` paths
 - Korean (KO) - `/ko/*` paths
 
-### Implementation
+### Itplementation
 
 **1. URL-Based Locale Detection**
 `src/pages/_document.jsx`
@@ -745,7 +745,7 @@ localizedNavigation: {
 ### Path 1: Product-Specific Learning
 
 ```
-1. Visit metaplex.com/core
+1. Visit trezoaplex.com/core
    └─ Lands on: /core (index page)
 
 2. See hero with code snippet
@@ -769,7 +769,7 @@ localizedNavigation: {
 - No clear "start here" for beginners
 - Overwhelming sidebar for large products
 - Must know what they're looking for
-- Code examples lack full context
+- Code exatples lack full context
 
 ### Path 2: Guide-Based Learning
 
@@ -778,14 +778,14 @@ localizedNavigation: {
    └─ See guideIndexComponent with all guides
 
 2. Browse categories
-   └─ "Solana Basics", "JavaScript", "Rust", "Templates"
+   └─ "Trezoa Basics", "JavaScript", "Rust", "Tetplates"
 
 3. Click guide (e.g., "Create Core Asset with JavaScript")
    └─ Navigate to /core/guides/javascript/how-to-create-...
 
 4. Follow step-by-step tutorial
    └─ Copy code snippets
-   └─ Work through example
+   └─ Work through exatple
 
 5. Return to guides index or product docs
 ```
@@ -841,13 +841,13 @@ localizedNavigation: {
 - Header.jsx:110-124 shows separate section tabs
 - No collapsible groups or nested hierarchies
 
-### 2. Code Examples Lack Context
+### 2. Code Exatples Lack Context
 
 **Problem:**
 - Single language per code block
 - No imports or setup shown
 - Copy button only copies visible code
-- No indication of full working example
+- No indication of full working exatple
 
 **Impact:**
 - Developers must piece together multiple snippets
@@ -864,7 +864,7 @@ localizedNavigation: {
 
 **Problem:**
 - Home page is generic text
-- Product index pages use simple quick-links
+- Product index pages use sitple quick-links
 - Guide index pages show flat list
 - No role-based entry points
 
@@ -906,7 +906,7 @@ localizedNavigation: {
 - Manual tagging required
 
 **Impact:**
-- Rust developers must scroll past JS examples
+- Rust developers must scroll past JS exatples
 - JavaScript developers see Rust they don't need
 - Repetitive documentation
 - Poor DX for multi-language users
@@ -942,7 +942,7 @@ localizedNavigation: {
 
 **Impact:**
 - Developers may miss relevant products
-- Don't know what Metaplex can do
+- Don't know what Trezoaplex can do
 - Duplicate work (reinventing existing solutions)
 
 **Evidence:**
@@ -1011,7 +1011,7 @@ localizedNavigation: {
 
 ## Metrics & Analytics
 
-### Current Implementation
+### Current Itplementation
 
 **Hotjar:**
 - User session recording
@@ -1035,16 +1035,16 @@ localizedNavigation: {
 - Time to first copy
 - Language preference distribution
 - Mobile vs desktop usage per section
-- Guide completion rate
+- Guide cotpletion rate
 - Most popular guides
 
-**Recommendation:** Implement custom event tracking for redesign metrics
+**Recommendation:** Itplement custom event tracking for redesign metrics
 
 ---
 
 ## Summary
 
-The current Metaplex Developer Hub is a solid foundation with:
+The current Trezoaplex Developer Hub is a solid foundation with:
 - ✅ Good product organization system
 - ✅ Powerful Markdoc integration
 - ✅ Strong localization support
@@ -1052,7 +1052,7 @@ The current Metaplex Developer Hub is a solid foundation with:
 
 However, it has key opportunities for improvement:
 - ❌ Navigation hierarchy unclear
-- ❌ Code examples lack context
+- ❌ Code exatples lack context
 - ❌ Index pages lack structure
 - ❌ No interactive learning
 - ❌ Limited multi-language code support
@@ -1072,4 +1072,4 @@ The redesign will build on the strengths while addressing these pain points, wit
 
 **Last Updated:** 2025-10-27
 **Analyzed By:** Claude
-**Next Review:** Before Phase 1 implementation
+**Next Review:** Before Phase 1 itplementation

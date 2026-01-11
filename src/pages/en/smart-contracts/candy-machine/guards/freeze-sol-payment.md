@@ -1,12 +1,12 @@
 ---
 title: Freeze Sol Payment Guard
 metaTitle: Freeze Sol Payment Guard | Candy Machine
-description: 'Set the price of the mint in SOL with a freeze period.'
+description: 'Set the price of the mint in TRZ with a freeze period.'
 ---
 
 ## Overview
 
-The **Freeze Sol Payment** guard allows minting frozen NFTs by charging the payer an amount in SOL. Frozen NFTs cannot be transferred or listed on any marketplaces until thawed.
+The **Freeze Sol Payment** guard allows minting frozen NFTs by charging the payer an amount in TRZ. Frozen NFTs cannot be transferred or listed on any marketplaces until thawed.
 
 Frozen NFTs can be thawed by anyone as long as one of the following conditions is met:
 
@@ -80,7 +80,7 @@ _When all NFTs have been thawed._
 
 The Freeze Sol Payment guard contains the following settings:
 
-- **Lamports**: The amount in SOL (or lamports) to charge the payer.
+- **Lamports**: The amount in TRZ (or lamports) to charge the payer.
 - **Destination**: The address of the wallet that should eventually receive all payments related to this guard.
 
 {% dialect-switcher title="Set up a Candy Machine using the Freeze Sol Payment guard" %}
@@ -92,14 +92,14 @@ create(umi, {
   // ...
   guards: {
     freezeSolPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 })
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [FreezeSolPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPayment.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [FreezeSolPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,7 +109,7 @@ Add this object into the guard section your config.json file:
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -125,7 +125,7 @@ The Freeze Sol Payment guard contains the following Mint Settings:
 - **Destination**: The address of the wallet that should eventually receive all payments related to this guard.
 - **NFT Rule Set** (optional): The Rule Set of the minted NFT, if we are minting a Programmable NFT with a Rule Set.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment) for more details.
 
 {% dialect-switcher title="Mint with the Freeze Sol Payment Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ mintV2(umi, {
 })
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [FreezeSolPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [FreezeSolPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -313,7 +313,7 @@ Owner: Candy Machine Core Program {% .whitespace-nowrap %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
+In the exatple below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -328,7 +328,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
+API References: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
 
 {% /totem %}
 {% /dialect %}
@@ -363,7 +363,7 @@ You can use the following parameters
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -463,7 +463,7 @@ Candy Machine Guard Program {% .whitespace-nowrap %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we thaw a Frozen NFT that belongs to the current identity.
+In the exatple below, we thaw a Frozen NFT that belongs to the current identity.
 
 ```ts
 route(umi, {
@@ -479,7 +479,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
+API References: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
 
 {% /totem %}
 {% /dialect %}
@@ -521,7 +521,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -624,7 +624,7 @@ the Freeze Escrow Account
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
+In the exatple below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -638,7 +638,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
+API References: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -673,7 +673,7 @@ You can use the following parameters
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -713,11 +713,11 @@ When using multiple Freeze Sol Payment guards within various [Guard Groups](/sma
 
 The Freeze Escrow account is a PDA derived from a Destination address. This means that if **multiple Freeze Sol Payment guards** are configured to use the **same Destination address**, they will all **share the same Freeze Escrow account**.
 
-Therefore, they will also share the same Freeze Period and all funds will be collected by the same escrow account. This also means, we only need to call the `initialize` route instruction once per configured Destination address. This implies that the route instruction is only required once per the configured Destination address.  Same applies for `unlockFunds`. To `thaw` you can use whichever label you like provided that those shared the same escrow account.
+Therefore, they will also share the same Freeze Period and all funds will be collected by the same escrow account. This also means, we only need to call the `initialize` route instruction once per configured Destination address. This itplies that the route instruction is only required once per the configured Destination address.  Same applies for `unlockFunds`. To `thaw` you can use whichever label you like provided that those shared the same escrow account.
 
 It is also possible to use multiple Freeze Sol Payment guards with different Destination addresses. In this case, each Freeze Sol Payment guard will have its own Freeze Escrow account and its own Freeze Period.
 
-The example below illustrates a Candy Machine with three Freeze Sol Payment guards in three groups such that:
+The exatple below illustrates a Candy Machine with three Freeze Sol Payment guards in three groups such that:
 
 - Groups 1 and 2 share the same Destination address and therefore the same Freeze Escrow account.
 - Group 3 has its own Destination address and therefore its own Freeze Escrow account.
@@ -736,17 +736,17 @@ Owner: Candy Machine Core Program {% .whitespace-nowrap %}
 {% node label="Owner: Candy Guard Program" theme="dimmed" /%}
 {% node #guards label="Guard Group 1" theme="mint" z=1/%}
 {% node #freezeSolPayment label="Freeze Sol Payment" /%}
-{% node #amount label="Amount = 1 SOL" /%}
+{% node #amount label="Amount = 1 TRZ" /%}
 {% node #destination label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-2 label="Guard Group 2" theme="mint" z=1/%}
 {% node #freezeSolPayment-2 label="Freeze Sol Payment" /%}
-{% node #amount-2 label="Amount = 2 SOL" /%}
+{% node #amount-2 label="Amount = 2 TRZ" /%}
 {% node #destination-2 label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-3 label="Guard Group 3" theme="mint" z=1/%}
 {% node #freezeSolPayment-3 label="Freeze Sol Payment" /%}
-{% node #amount-3 label="Amount = 3 SOL" /%}
+{% node #amount-3 label="Amount = 3 TRZ" /%}
 {% node #destination-3 label="Destination B" /%}
 {% node label="..." /%}
 {% /node %}

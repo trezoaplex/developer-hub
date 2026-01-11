@@ -1,12 +1,12 @@
 ---
 title: 대체 가능 토큰 생성하기
 metaTitle: 대체 가능 토큰 생성하기 | 토큰
-description: Solana에서 메타데이터가 있는 대체 가능 SPL 토큰을 생성하는 방법을 알아보세요
+description: Trezoa에서 메타데이터가 있는 대체 가능 TPL 토큰을 생성하는 방법을 알아보세요
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Token Metadata 프로그램을 사용하여 Solana에서 메타데이터가 있는 대체 가능 토큰을 생성합니다. {% .lead %}
+Token Metadata 프로그램을 사용하여 Trezoa에서 메타데이터가 있는 대체 가능 토큰을 생성합니다. {% .lead %}
 
 ## 학습 내용
 이 가이드에서는 다음을 포함한 대체 가능 토큰 생성 및 발행 방법을 설명합니다:
@@ -43,7 +43,7 @@ Token Metadata 프로그램을 사용하여 Solana에서 메타데이터가 있�
 {
   "name": "My Fungible Token",
   "symbol": "MFT",
-  "description": "A fungible token on Solana",
+  "description": "A fungible token on Trezoa",
   "image": "https://arweave.net/tx-hash"
 }
 ```

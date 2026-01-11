@@ -217,7 +217,7 @@ Merkle Tree를 관리하는 데 도움이 되도록 Umi 라이브러리는 다�
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -236,7 +236,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 허용 목록의 Merkle Root를 계산한 후에는 이를 사용하여 Candy Machine에 Allow List 가드를 설정할 수 있습니다.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -252,7 +252,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [AllowList](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowList.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AllowList](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowList.html)
 
 {% /totem %}
 {% /dialect %}
@@ -279,7 +279,7 @@ Allow List 가드는 다음 민팅 설정을 포함합니다:
 
 민팅할 수 있기 전에 **Merkle Proof를 제공하여 민팅 지갑을 검증해야 합니다**. 자세한 내용은 아래의 [Merkle Proof 검증](#validate-a-merkle-proof)을 참조하세요.
 
-또한 SDK의 도움 없이 명령어를 구성할 계획이라면 민팅 명령어의 나머지 계정에 Allow List Proof PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
+또한 SDK의 도움 없이 명령어를 구성할 계획이라면 민팅 명령어의 나머지 계정에 Allow List Proof PDA를 추가해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)를 참조하세요.
 
 {% dialect-switcher title="Allow List 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -288,7 +288,7 @@ Allow List 가드는 다음 민팅 설정을 포함합니다:
 다음과 같이 `mintArgs` 인수를 사용하여 Allow List 가드의 민팅 설정을 전달할 수 있습니다.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -304,7 +304,7 @@ mintV2(umi, {
 });
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [AllowListMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [AllowListMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -348,8 +348,8 @@ route 명령어의 이 경로는 다음 인수를 받습니다:
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -370,7 +370,7 @@ await route(umi, {
 
 이제 `umi.identity` 지갑이 Candy Machine에서 민팅할 수 있습니다.
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [AllowListRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListRouteArgs.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllowListRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}

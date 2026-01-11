@@ -1,7 +1,7 @@
 ---
 title: 메서드
 metaTitle: 메서드 | DAS API
-description: Metaplex DAS API 클라이언트를 위한 호출 가능한 API 메서드입니다.
+description: Trezoaplex DAS API 클라이언트를 위한 호출 가능한 API 메서드입니다.
 ---
 
 DAS API는 다음 메서드를 지원합니다:

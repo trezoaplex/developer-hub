@@ -1,19 +1,19 @@
 ---
 title: "アセットをアップロード"
-metaTitle: "MPLX CLI - アセットアップロードコマンド"
-description: "MPLX CLIを使用してキャンディマシンアセットを分散型ストレージにアップロードします。インテリジェントキャッシング、進行状況追跡、包括的な検証。"
+metaTitle: "TPLX CLI - アセットアップロードコマンド"
+description: "TPLX CLIを使用してキャンディマシンアセットを分散型ストレージにアップロードします。インテリジェントキャッシング、進行状況追跡、包括的な検証。"
 ---
 
-`mplx cm upload`コマンドは、アセットを分散型ストレージにアップロードし、アップロードURIとメタデータを含む`asset-cache.json`ファイルを生成します。このコマンドは、インテリジェントキャッシング、進行状況追跡、包括的な検証を提供します。
+`tplx cm upload`コマンドは、アセットを分散型ストレージにアップロードし、アップロードURIとメタデータを含む`asset-cache.json`ファイルを生成します。このコマンドは、インテリジェントキャッシング、進行状況追跡、包括的な検証を提供します。
 
 ## 使用方法
 
 ```bash
 # 現在のキャンディマシンディレクトリからアセットをアップロード
-mplx cm upload
+tplx cm upload
 
 # 特定のキャンディマシンディレクトリからアセットをアップロード
-mplx cm upload <directory>
+tplx cm upload <directory>
 ```
 
 ### ディレクトリ構造
@@ -74,10 +74,10 @@ my-candy-machine/
 
 ## 関連コマンド
 
-- [`mplx cm create`](/ja/dev-tools/cli/cm/create) - キャンディマシンを作成 (自動的にアップロード可能)
-- [`mplx cm validate`](/ja/dev-tools/cli/cm/validate) - アップロードされたアセットを検証
-- [`mplx cm insert`](/ja/dev-tools/cli/cm/insert) - アップロードされたアセットをキャンディマシンに挿入
-- [`mplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシンとアセット情報を表示
+- [`tplx cm create`](/ja/dev-tools/cli/cm/create) - キャンディマシンを作成 (自動的にアップロード可能)
+- [`tplx cm validate`](/ja/dev-tools/cli/cm/validate) - アップロードされたアセットを検証
+- [`tplx cm insert`](/ja/dev-tools/cli/cm/insert) - アップロードされたアセットをキャンディマシンに挿入
+- [`tplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシンとアセット情報を表示
 
 ## 次のステップ
 

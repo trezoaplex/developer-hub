@@ -4,15 +4,15 @@ metaTitle: 토큰 관리 | Toolbox
 description: Umi로 토큰을 관리하는 방법.
 ---
 
-다음 인스트럭션들은 Token Program, Associated Token Program, MPL Token Extras Program의 일부입니다. Token Program과 Associated Token 프로그램은 Mint 계정, Token 계정, Associated Token PDA 생성, 토큰 민팅, 토큰 전송, 토큰 위임 등을 가능하게 하므로 Solana에서 토큰을 관리하는 데 필수적입니다. 이러한 프로그램에 대한 자세한 내용은 [Solana의 공식 문서](https://spl.solana.com/token)에서 확인할 수 있습니다.
+다음 인스트럭션들은 Token Program, Associated Token Program, TPL Token Extras Program의 일부입니다. Token Program과 Associated Token 프로그램은 Mint 계정, Token 계정, Associated Token PDA 생성, 토큰 민팅, 토큰 전송, 토큰 위임 등을 가능하게 하므로 Trezoa에서 토큰을 관리하는 데 필수적입니다. 이러한 프로그램에 대한 자세한 내용은 [Trezoa의 공식 문서](https://spl.trezoa.com/token)에서 확인할 수 있습니다.
 
 ## 민트 생성
 
 이 인스트럭션을 사용하면 새로운 Mint 계정을 생성할 수 있습니다.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMint } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMint } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -29,8 +29,8 @@ await createMint(umi, {
 이 인스트럭션은 특정 소유자를 위해 특정 민트의 토큰을 보유하는 데 사용되는 새로운 토큰 계정을 생성합니다.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const token = generateSigner(umi)
 
@@ -42,7 +42,7 @@ await createToken(umi, { token, mint, owner }).sendAndConfirm(umi)
 이 인스트럭션은 소유자와 민트의 공개 키에서 파생된 결정론적 토큰 계정인 Associated Token 계정을 생성합니다.
 
 ```ts
-import { createAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { createAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 ```
@@ -52,7 +52,7 @@ await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 이 인스트럭션을 사용하면 지정된 토큰 계정에 새로운 토큰을 민팅할 수 있습니다.
 
 ```ts
-import { mintTokensTo } from '@metaplex-foundation/mpl-toolbox'
+import { mintTokensTo } from '@trezoaplex-foundation/tpl-toolbox'
 
 await mintTokensTo(umi, {
   mintAuthority,
@@ -67,8 +67,8 @@ await mintTokensTo(umi, {
 이 헬퍼는 주어진 민트와 소유자를 위해 민트 계정과 Associated Token 계정을 생성합니다. 0보다 큰 양이 제공되면 해당 계정에 토큰도 민팅합니다.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMintWithAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMintWithAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -84,7 +84,7 @@ await createMintWithAssociatedToken(umi, {
 이 인스트럭션을 사용하면 한 토큰 계정에서 다른 토큰 계정으로 토큰을 전송할 수 있습니다.
 
 ```ts
-import { transferTokens } from '@metaplex-foundation/mpl-toolbox'
+import { transferTokens } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transferTokens(umi, {
   source: sourceTokenAccount,
@@ -99,7 +99,7 @@ await transferTokens(umi, {
 이 인스트럭션을 사용하면 토큰 또는 민트 계정의 권한을 변경할 수 있습니다.
 
 ```ts
-import { setAuthority, AuthorityType } from '@metaplex-foundation/mpl-toolbox'
+import { setAuthority, AuthorityType } from '@trezoaplex-foundation/tpl-toolbox'
 
 await setAuthority(umi, {
   owned: tokenAccount,
@@ -121,7 +121,7 @@ import {
   fetchAllTokenByOwner,
   fetchAllMintByOwner,
   fetchAllMintPublicKeyByOwner,
-} from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-toolbox'
 
 // 민트 계정 가져오기
 const mintAccount = await fetchMint(umi, mint)
@@ -148,8 +148,8 @@ const mintKeysFromOwner = await fetchAllMintPublicKeyByOwner(umi, owner)
 - 계정이 존재하지 않으면 인스트럭션이 성공하고 associated token 계정을 생성합니다.
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { createTokenIfMissing } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createTokenIfMissing } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 토큰 계정이 associated token 계정인 경우
 await transactionBuilder()

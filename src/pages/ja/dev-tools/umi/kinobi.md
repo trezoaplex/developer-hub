@@ -3,13 +3,13 @@ title: Kinobiを介したUmiクライアントの生成
 metaTitle: Kinobiを介したUmiクライアントの生成 | Umi
 description: Kinobiを介したUmiクライアントの生成
 ---
-Umiフレームワークは、JavaScriptでSolanaクライアントを構築するための基盤を提供します。プログラムがUmi互換ライブラリを提供すると、エンドユーザーが提供するヘルパー関数にUmiインスタンスを単純に接続できるようになり、はるかに強力になります。Umi互換ライブラリの作成プロセスを簡素化し自動化するため、UmiはKinobiと呼ばれる強力なコードジェネレーターを提供します。
+Umiフレームワークは、JavaScriptでTrezoaクライアントを構築するための基盤を提供します。プログラムがUmi互換ライブラリを提供すると、エンドユーザーが提供するヘルパー関数にUmiインスタンスを単純に接続できるようになり、はるかに強力になります。Umi互換ライブラリの作成プロセスを簡素化し自動化するため、UmiはKinobiと呼ばれる強力なコードジェネレーターを提供します。
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi)は、1つまたは複数のプログラムで構成されるSolanaクライアントの言語非依存表現を導入します。これは、`Visitor`クラスによって訪問できるノードのツリーを使用することで実現されます。Visitorは、開発者がニーズに合わせてクライアントを調整できるように、ツリーの任意の側面を更新するために使用できます。ツリーが開発者の好みに合ったら、言語固有のVisitorを使用してターゲット言語またはフレームワーク用のコードを生成できます。
+[Kinobi](https://github.com/metaplex-foundation/kinobi)は、1つまたは複数のプログラムで構成されるTrezoaクライアントの言語非依存表現を導入します。これは、`Visitor`クラスによって訪問できるノードのツリーを使用することで実現されます。Visitorは、開発者がニーズに合わせてクライアントを調整できるように、ツリーの任意の側面を更新するために使用できます。ツリーが開発者の好みに合ったら、言語固有のVisitorを使用してターゲット言語またはフレームワーク用のコードを生成できます。
 
 良いニュースは、KinobiがUmi互換ライブラリを生成する`RenderJavaScriptVisitor`を提供することです。
 
-以下は、KinobiとUmiを使用してSolanaプログラム用のJavaScriptクライアントを作成する方法の簡単な概要です。この図を段階的に解説する[このスレッドに興味があるかもしれません](https://twitter.com/lorismatic/status/1637890024992833536)。
+以下は、KinobiとUmiを使用してTrezoaプログラム用のJavaScriptクライアントを作成する方法の簡単な概要です。この図を段階的に解説する[このスレッドに興味があるかもしれません](https://twitter.com/lorismatic/status/1637890024992833536)。
 
 ![](https://pbs.twimg.com/media/Frr0StQaIAAc16a?format=jpg&name=4096x4096)
 
@@ -20,13 +20,13 @@ Umiフレームワークは、JavaScriptでSolanaクライアントを構築す�
 まず、Kinobiをインストールする必要があります：
 
 ```sh
-npm install @metaplex-foundation/kinobi
+npm install @trezoaplex-foundation/kinobi
 ```
 
 次に、Kinobiツリーを作成してレンダリングするJavaScriptファイル（例：`kinobi.js`）を作成する必要があります。これは`Kinobi`インスタンスを作成し、IDLファイルへのパスの配列を渡すことで行われます。IDLファイルを生成するために[Shank JSライブラリ](https://github.com/metaplex-foundation/shank-js)をチェックすることをお勧めします。その後、Visitorを使用してツリーを更新し、`RenderJavaScriptVisitor`を介してUmi互換ライブラリとしてレンダリングできます。以下に例を示します。
 
 ```ts
-import { createFromIdls, RenderJavaScriptVisitor } from "@metaplex-foundation/kinobi";
+import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";
 
 // Kinobiをインスタンス化。
 const kinobi = createFromIdls([
@@ -153,7 +153,7 @@ Kinobiは、クライアントで定義された各プログラムの`Program`�
 
 ```ts
 // 定数変数としてのプログラムの公開キー。
-MPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
+TPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
 
 // プログラムリポジトリに登録できるプログラムオブジェクトを作成。
 createMplTokenMetadataProgram(); // -> Program
@@ -168,7 +168,7 @@ getMplTokenMetadataProgramId(umi); // -> PublicKey
 Kinobiはクライアント用のUmiプラグインを自動生成しないため、好きなようにカスタマイズできることに注意してください。つまり、プラグインを自分で作成し、少なくともクライアントで定義されたプログラムを登録する必要があります。以下は`MplTokenMetadata`プログラムを使用した例です。
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },

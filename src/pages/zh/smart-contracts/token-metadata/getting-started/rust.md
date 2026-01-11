@@ -4,17 +4,17 @@ metaTitle: Rust SDK | Token Metadata
 description: 使用 Token Metadata Rust SDK 开始使用 NFT
 ---
 
-如果您是 Rust 开发人员,您也可以使用 Rust 客户端 SDK 与 Token Metadata 程序交互。Metaplex 提供了一个专用的 Rust 客户端 crate,这是一个依赖项最少的轻量级 crate。
+如果您是 Rust 开发人员,您也可以使用 Rust 客户端 SDK 与 Token Metadata 程序交互。Trezoaplex 提供了一个专用的 Rust 客户端 crate,这是一个依赖项最少的轻量级 crate。
 
-首先,您需要将 `mpl-token-metadata` 依赖项添加到您的项目中。在项目根文件夹的终端中:
+首先,您需要将 `tpl-token-metadata` 依赖项添加到您的项目中。在项目根文件夹的终端中:
 ```
-cargo add mpl-token-metadata
+cargo add tpl-token-metadata
 ```
 这将在您项目的依赖项列表中添加该 crate 的最新版本。
 
 {% callout %}
 
-如果您使用的 solana-program 版本早于 1.16,请首先将 `solana-program` 依赖项添加到您的项目中,然后再添加 `mpl-token-metadata`。这将确保您只有一个 `borsh` crate 的副本。
+如果您使用的 trezoa-program 版本早于 1.16,请首先将 `trezoa-program` 依赖项添加到您的项目中,然后再添加 `tpl-token-metadata`。这将确保您只有一个 `borsh` crate 的副本。
 
 {% /callout %}
 
@@ -72,15 +72,15 @@ pub struct CreateV1 {
     /// Instructions sysvar account
     pub sysvar_instructions: Pubkey,
 
-    /// SPL Token program
-    pub spl_token_program: Pubkey,
+    /// TPL Token program
+    pub tpl_token_program: Pubkey,
 }
 ```
 
 {% /totem %}
 
 
-填写指令账户字段后,您可以使用 `instruction(...)` 方法生成相应的 Solana `Instruction`:
+填写指令账户字段后,您可以使用 `instruction(...)` 方法生成相应的 Trezoa `Instruction`:
 
 {% totem %}
 {% totem-prose %}
@@ -117,8 +117,8 @@ let create_ix = CreateV1 {
     payer: payer_pubkey,
     update_authority: (payer_pubkey, true),
     system_program: system_program::ID,
-    sysvar_instructions: solana_program::sysvar::instructions::ID,
-    spl_token_program: spl_token::ID,
+    sysvar_instructions: trezoa_program::sysvar::instructions::ID,
+    tpl_token_program: tpl_token::ID,
 };
 
 // creates the instruction
@@ -215,10 +215,10 @@ pub struct TransferV1Cpi<'a> {
     /// Instructions sysvar account
     pub sysvar_instructions: &'a AccountInfo<'a>,
 
-    /// SPL Token Program
-    pub spl_token_program: &'a AccountInfo<'a>,
+    /// TPL Token Program
+    pub tpl_token_program: &'a AccountInfo<'a>,
 
-    /// SPL Associated Token Account program
+    /// TPL Associated Token Account program
     pub spl_ata_program: &'a AccountInfo<'a>,
 
     /// Token Authorization Rules Program
@@ -258,7 +258,7 @@ let cpi_transfer = TransferV1Cpi::new(
         payer: payer_info,
         system_program: system_program_info,
         sysvar_instructions: sysvar_instructions_info,
-        spl_token_program: spl_token_program_info,
+        tpl_token_program: tpl_token_program_info,
         spl_ata_program: spl_ata_program_info,
         edition: edition_info,
         token_record: None,
@@ -301,7 +301,7 @@ let cpi_transfer = TransferV1CpiBuilder::new(metadata_program_info)
     .payer(payer_info)
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .spl_ata_program(spl_ata_program_info)
     .amount(amount);
 
@@ -323,15 +323,15 @@ SDK 的另一组有用的辅助函数是 PDA 查找。表示 PDA 的账户类型
 {% /totem-prose %}
 
 ```rust
-impl Metadata {
+itpl Metadata {
     pub fn find_pda(mint: Pubkey) -> (Pubkey, u8) {
         Pubkey::find_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 
@@ -342,11 +342,11 @@ impl Metadata {
         Pubkey::create_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
                 &[bump],
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 }
@@ -374,6 +374,6 @@ let metadata_pubkey = Metadata::create_pda(mint, bump)?;
 
 ## 🔗 有用的链接
 
-- [GitHub 仓库](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/clients/rust)
-- [Crate 页面](https://crates.io/crates/mpl-token-metadata)
-- [API 参考](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/index.html)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/clients/rust)
+- [Crate 页面](https://crates.io/crates/tpl-token-metadata)
+- [API 参考](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/index.html)

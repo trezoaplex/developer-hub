@@ -88,7 +88,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [ProgramGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/ProgramGate.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [ProgramGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/ProgramGate.html)
 
 {% /totem %}
 {% /dialect %}

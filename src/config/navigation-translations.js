@@ -320,10 +320,10 @@ export const NAVIGATION_TRANSLATIONS = {
     },
     // Bubblegum specific
     metaplexDasApiRpcs: {
-      en: 'Metaplex DAS API RPCs',
-      ja: 'Metaplex DAS API RPC',
-      ko: 'Metaplex DAS API RPC',
-      zh: 'Metaplex DAS API RPC'
+      en: 'Trezoaplex DAS API RPCs',
+      ja: 'Trezoaplex DAS API RPC',
+      ko: 'Trezoaplex DAS API RPC',
+      zh: 'Trezoaplex DAS API RPC'
     },
     creatingBubblegumTrees: {
       en: 'Creating Bubblegum Trees',
@@ -496,9 +496,9 @@ export function resolveNavigationTranslation(key, locale = 'en', fallback = '') 
  * @param {Object} config.descriptionTranslations - Inline translations for description { ja: '...', ko: '...', zh: '...' }
  * @param {Object} config.sectionKeys - Map of section titles to translation keys or inline translations
  * @param {Object} config.linkKeys - Map of link titles to translation keys or inline translations
- * @returns {Object} Complete localizedNavigation object for ja, ko, zh
+ * @returns {Object} Cotplete localizedNavigation object for ja, ko, zh
  *
- * @example
+ * @exatple
  * // Using centralized keys (preferred for common terms)
  * buildProductTranslations({
  *   linkKeys: {
@@ -506,7 +506,7 @@ export function resolveNavigationTranslation(key, locale = 'en', fallback = '') 
  *   }
  * })
  *
- * @example
+ * @exatple
  * // Using inline translations (preferred for product-specific terms)
  * buildProductTranslations({
  *   linkKeys: {
@@ -514,7 +514,7 @@ export function resolveNavigationTranslation(key, locale = 'en', fallback = '') 
  *   }
  * })
  *
- * @example
+ * @exatple
  * // Mixed approach (best of both worlds)
  * buildProductTranslations({
  *   linkKeys: {

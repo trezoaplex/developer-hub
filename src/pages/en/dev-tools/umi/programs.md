@@ -1,9 +1,9 @@
 ---
 title: Registering Programs
 metaTitle: Registering Programs | Umi
-description: Registering Programs to Metaplex Umi
+description: Registering Programs to Trezoaplex Umi
 ---
-In order to create clients that interact with Solana programs, it is important to know which programs are available within your cluster and at which address. Umi offers a `ProgramRepositoryInterface` that acts as one big registry of programs for you client.
+In order to create clients that interact with Trezoa programs, it is important to know which programs are available within your cluster and at which address. Umi offers a `ProgramRepositoryInterface` that acts as one big registry of programs for you client.
 
 This also allows us to:
 - Register programs from other libraries.
@@ -13,7 +13,7 @@ This also allows us to:
 
 ## Defining Programs
 
-Umi provides a `Program` type that represents a Solana program. It contains the program's name, public key, and some functions that can be used to resolve its errors and which cluster it has been deployed to.
+Umi provides a `Program` type that represents a Trezoa program. It contains the program's name, public key, and some functions that can be used to resolve its errors and which cluster it has been deployed to.
 
 ```ts
 export type Program = {
@@ -25,7 +25,7 @@ export type Program = {
 };
 ```
 
-You can [learn more about the attributes of the `Program` type via its API reference](https://umi.typedoc.metaplex.com/types/umi.Program.html) but note that the `name` attribute should be unique and, by convention, should be use the camelCase format. To avoid conflict with other organizations, it is recommended to prefix the program name with a namespace that is unique to your organization. For instance, Metaplex programs are prefixed with `mpl` like so: `mplTokenMetadata` or `mplCandyMachine`.
+You can [learn more about the attributes of the `Program` type via its API reference](https://umi.typedoc.trezoaplex.com/types/umi.Program.html) but note that the `name` attribute should be unique and, by convention, should be use the camelCase format. To avoid conflict with other organizations, it is recommended to prefix the program name with a namespace that is unique to your organization. For instance, Trezoaplex programs are prefixed with `tpl` like so: `tplTokenMetadata` or `tplCandyMachine`.
 
 ## Adding Programs
 
@@ -35,7 +35,7 @@ To register a new program to the program repository, you may use the `add` metho
 umi.programs.add(myProgram);
 ```
 
-If this program already exists in the repository — i.e. it has the same name or public key for at least one conflicting cluster — it will be overridden by the newly added program. To change this behavior, you may set the second argument `override` to `false`. In the example below, this program will only the retrieved if no other registered program matches the user's query.
+If this program already exists in the repository — i.e. it has the same name or public key for at least one conflicting cluster — it will be overridden by the newly added program. To change this behavior, you may set the second argument `override` to `false`. In the exatple below, this program will only the retrieved if no other registered program matches the user's query.
 
 ```ts
 umi.programs.add(myProgram, false);
@@ -53,9 +53,9 @@ const myProgram = umi.programs.get('myProgram');
 const myProgram = umi.programs.get(publicKey('...'));
 ```
 
-By default, the `get` method will only return programs that are deployed to the current cluster — such that the `isOnCluster` method returns `true` for the current cluster. It is only possible to specify a different cluster via the second argument that accepts a [`ClusterFilter`](https://umi.typedoc.metaplex.com/types/umi.ClusterFilter.html).
+By default, the `get` method will only return programs that are deployed to the current cluster — such that the `isOnCluster` method returns `true` for the current cluster. It is only possible to specify a different cluster via the second argument that accepts a [`ClusterFilter`](https://umi.typedoc.trezoaplex.com/types/umi.ClusterFilter.html).
 
-A `ClusterFilter` can either be an explicit [`Cluster`](https://umi.typedoc.metaplex.com/types/umi.Cluster.html), `"current"` to select the current cluster, or `"all"` to select programs that are deployed to any cluster.
+A `ClusterFilter` can either be an explicit [`Cluster`](https://umi.typedoc.trezoaplex.com/types/umi.Cluster.html), `"current"` to select the current cluster, or `"all"` to select programs that are deployed to any cluster.
 
 ```ts
 // Fetch a program on the current cluster.
@@ -73,7 +73,7 @@ umi.programs.get('myProgram', 'all');
 It is also worth noting that the `get` method is generic and can return a superset of the `Program` type. For instance, say you have a `CandyGuardProgram` type that extends the `Program` type in order to store the `availableGuards` on that program. Then, if you know that the program you are fetching should be of that type, you may tell the `get` method by setting its type parameter to `CandyGuardProgram`.
 
 ```ts
-umi.programs.get<CandyGuardProgram>('mplCandyGuard');
+umi.programs.get<CandyGuardProgram>('tplCandyGuard');
 ```
 
 Additionally, the `ProgramRepositoryInterface` provides a `has` method that can be used to check if a program exists in the repository and a `all` method to retrieve all programs in the repository. Both of these methods accept the same `ClusterFilter` argument as the `get` method.

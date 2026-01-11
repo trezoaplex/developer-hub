@@ -8,14 +8,14 @@ Inscriptionアカウントが[初期化](initialize)されると、そのメタ�
 
 ## inscriptionメタデータの取得
 
-両方のinscriptionタイプはメタデータアカウントを使用します。このアカウントには、例えば`inscriptionRank`、`associatedInscriptions`、`updateAuthorities`と[その他](https://mpl-inscription.typedoc.metaplex.com/types/InscriptionMetadata.html)が含まれています。メタデータは以下のように取得できます：
+両方のinscriptionタイプはメタデータアカウントを使用します。このアカウントには、例えば`inscriptionRank`、`associatedInscriptions`、`updateAuthorities`と[その他](https://tpl-inscription.typedoc.trezoaplex.com/types/InscriptionMetadata.html)が含まれています。メタデータは以下のように取得できます：
 
 {% dialect-switcher title="Inscriptionメタデータの取得" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await safeFetchInscriptionMetadataFromSeeds(
   umi,
@@ -40,7 +40,7 @@ console.log(inscriptionMetadataAccount)
 {% totem %}
 
 ```ts
-import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const mintInscription = await safeFetchMintInscriptionFromSeeds(umi, {
   mint,
@@ -72,7 +72,7 @@ NFTに添付されていないInscriptionデータを読み取るには、異な
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 ```js
-import { fetchInscription } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscription = fetchInscription(umi, inscriptionAddress)
 ```
@@ -92,7 +92,7 @@ const inscription = fetchInscription(umi, inscriptionAddress)
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys: Pda[]
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {
@@ -106,7 +106,7 @@ shards.forEach((shard) => {
   numInscriptions = Math.max(numInscriptions, rank)
 })
 
-console.log(`現在${numInscriptions}のMetaplex Inscriptionが存在します`)
+console.log(`現在${numInscriptions}のTrezoaplex Inscriptionが存在します`)
 ```
 
 {% /totem %}

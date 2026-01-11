@@ -1,17 +1,17 @@
 ---
 title: JSON Schema
 metaTitle: JSON Schema | Core
-description: Understand the structure and requirements of the off-chain JSON schema for Metaplex Core assets.
+description: Understand the structure and requirements of the off-chain JSON schema for Trezoaplex Core assets.
 ---
 
-The off-chain JSON metadata for Metaplex Core assets is similar to the Metaplex Token Metadata standard. However, since more data can be stored on-chain in the asset itself using plugins, some of the data like attributes can in addition be stored on chain.
+The off-chain JSON metadata for Trezoaplex Core assets is similar to the Trezoaplex Token Metadata standard. However, since more data can be stored on-chain in the asset itself using plugins, some of the data like attributes can in addition be stored on chain.
 
-## Schema Examples
+## Schema Exatples
 
-Below are examples for the different known types of NFTs. It's important to note that all of these different types can also be part of a single Asset using the `image`, `animation_url`, and `properties` fields. All the different fields are further described in the [JSON Schema Fields](#json-schema-fields) section.
+Below are exatples for the different known types of NFTs. It's important to note that all of these different types can also be part of a single Asset using the `image`, `animation_url`, and `properties` fields. All the different fields are further described in the [JSON Schema Fields](#json-schema-fields) section.
 
 
-{% totem title="Examples" id="schema-examples" %}
+{% totem title="Exatples" id="schema-exatples" %}
 
 {% totem-accordion title="Image" %}
 
@@ -21,7 +21,7 @@ The Attributes  can alternatively be stored onchain using the [Attributes Plugin
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
   "image": "https://arweave.net/swS5eZNrKGtuu5ebdqotzPny4OBoM4wHneZ_Ld17ZU8?ext=png",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -52,12 +52,12 @@ The Attributes  can alternatively be stored onchain using the [Attributes Plugin
 {
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
-  "image": "https://arweave.net/example",
-  "external_url": "https://example.com",
+  "image": "https://arweave.net/exatple",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
-        "uri": "https://arweave.net/example",
+        "uri": "https://arweave.net/exatple",
         "type": "image/gif"
       },
     ],
@@ -76,7 +76,7 @@ The Attributes  can alternatively be stored onchain using the [Attributes Plugin
     "image": "https://arweave.net/uMH-lDz73Q5LQQAdb2HlGu_6KzAgL7pkIKGq1tjqmJc",
     "animation_url": "https://arweave.net/b2oifxVmEaHQVTko9l1tEx-eaTLwKErBn-GRRDy2qvM",
     "description": "This is a video Asset. It has an image and animation URL with it's category set to 'video'.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -103,7 +103,7 @@ The Attributes  can alternatively be stored onchain using the [Attributes Plugin
     "image": "https://arweave.net/bc5-O7d81hO6F54wFkQHFlCxMQJy9azsWcAL63uYZpg?ext=png",
     "animation_url": "https://arweave.net/Ymlb5ONszJKIH405I2ZqgLJec-J5Wf1UjJs4K8LPz5M?ext=wav",
     "description": "This is a audio NFT to test how explorers and wallets handle this NFT type. It has an image and the animation url is linked to an MP3. The metadata category is set to audio.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -131,7 +131,7 @@ While most Explorers and wallets support `.glb` files it is recommended to also 
     "image": "https://arweave.net/2MZgcwIbuSRndVW2jz6M85RgAbNBP2r52PM4vkaE4vA",
     "animation_url": "https://arweave.net/x-aTcZDaSIUGHkyee3j7Z158754oQijs2bStmbjOi1g",
     "description": "This is a VR Asset. It has an image and the animation url is linked to a glb file. The metadata category is set to vr.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -152,7 +152,7 @@ While most Explorers and wallets support `.glb` files it is recommended to also 
 
 {% totem-accordion title="HTML" %}
 
-The following example for HTML Assets is not supported by wallets currently, as they might see them as security risk. Some explorers render them correctly though, therefore it is recommended to have a fallback image for all the tools not supporting HTML Assets.
+The following exatple for HTML Assets is not supported by wallets currently, as they might see them as security risk. Some explorers render them correctly though, therefore it is recommended to have a fallback image for all the tools not supporting HTML Assets.
 
 ```json
 {
@@ -160,7 +160,7 @@ The following example for HTML Assets is not supported by wallets currently, as 
     "image": "https://arweave.net/UV74zleArOaBkmIamruFZDrRWru3wEfwmdOJFgOSKIE",
     "animation_url": "https://arweave.net/b0Ww2l2Qq62WwH6nRwwn2784a9RJWLBi21HVLELvpVQ",
     "description": "This is a html NFT showing a clock. It has an image and the animation url is linked to a html file.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -185,34 +185,34 @@ The following example for HTML Assets is not supported by wallets currently, as 
 
 Below explanations for the different fields can be found.
 
-If you miss some fields that you knew from Metaplex Token Metadata those are probably deprecated. The `creators` for example are part of the [Royalties Plugin](/smart-contracts/core/plugins/royalties) now.
+If you miss some fields that you knew from Trezoaplex Token Metadata those are probably deprecated. The `creators` for exatple are part of the [Royalties Plugin](/smart-contracts/core/plugins/royalties) now.
 
 ### Required Fields
 
 - **name**: The name of your NFT asset
-  - Example: "Solana Monkey #123", "Degen Ape #45"
+  - Exatple: "Trezoa Monkey #123", "Degen Ape #45"
   
 - **description**: A detailed description of your NFT
-  - Example: "A rare cosmic monkey floating through the Solana blockchain"
+  - Exatple: "A rare cosmic monkey floating through the Trezoa blockchain"
 
 - **image**: URI pointing to the primary image of your NFT
-  - Example: `https://arweave.net/123abc...?ext=png`
+  - Exatple: `https://arweave.net/123abc...?ext=png`
   - Supports: PNG, GIF, JPG/JPEG
 
 - **category**: Type of NFT content
-    - Examples: `image`, `video`, `audio`, `vr`, `html`
+    - Exatples: `image`, `video`, `audio`, `vr`, `html`
 
 ### Optional Fields
   
 - **animation_url**: URI for multimedia attachments
-  - Example: `https://arweave.net/xyz789...?ext=mp4`
+  - Exatple: `https://arweave.net/xyz789...?ext=mp4`
   - Supports: MP4, GIF, GLB, HTML
 
 - **external_url**: Link to an external website for the NFT
-  - Example: `https://www.myproject.io/nft/123`
+  - Exatple: `https://www.myproject.io/nft/123`
 
 - **attributes**: Array of traits and their values. These can alternatively be stored onchain using the [Attributes Plugin](/smart-contracts/core/plugins/attribute)
-  - Example:
+  - Exatple:
     ```json
     {
       "trait_type": "Background",

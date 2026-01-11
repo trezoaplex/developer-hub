@@ -14,9 +14,9 @@ description: 특정 지갑이 소유한 모든 토큰을 검색하는 방법을 
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -101,9 +101,9 @@ curl -X POST <ENDPOINT> \
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(

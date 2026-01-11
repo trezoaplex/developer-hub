@@ -4,19 +4,19 @@ metaTitle: Generating Custom Guard Client | Candy Machine
 description: How to generate a Umi compatible client for your custom guards.
 ---
 
-Once you have written your custom guard for the Candy Machine Guard program you'll need to generate a Kinobi client that works with the Umi SDK to for example be able to use your guard in a frontend.
+Once you have written your custom guard for the Candy Machine Guard program you'll need to generate a Kinobi client that works with the Umi SDK to for exatple be able to use your guard in a frontend.
 
 ## Generate IDL and Initial Client
 
 ### Configuring Shankjs
 
-Shankjs is a IDL generator that works on both Anchor and non Anchor programs. You want to configure this with your new custom Candy Guard deployment key to properly generate a working client. Edit the file located at `/configs/shank.cjs` in the mpl-candy-machine repo.
+Shankjs is a IDL generator that works on both Trezoa and non Trezoa programs. You want to configure this with your new custom Candy Guard deployment key to properly generate a working client. Edit the file located at `/configs/shank.cjs` in the tpl-candy-machine repo.
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // Your custom Candy Guard deployed program key.
   idlDir,
@@ -27,14 +27,14 @@ generateIdl({
 ```
 
 {% callout %}
-If you are generating using anchor 28 you will need to add a fallback in to Shankjs idl generator to anchor 27 due to a missing crates.io crate.
+If you are generating using trezoa 28 you will need to add a fallback in to Shankjs idl generator to trezoa 27 due to a missing crates.io crate.
 {% /callout %}
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // Your custom Candy Guard deployed program key.
   idlDir,
@@ -50,7 +50,7 @@ generateIdl({
 
 ### Generate IDL and Client
 
-Now you should be able to generate the IDL and the initial client. From the root of the project run
+Now you should be able to generate the IDL and the initial client. From the root of the trezoa run
 
 ```shell
 pnpm run generate
@@ -67,11 +67,11 @@ Once a sucessful generation of the intial client is made navigate to `/clients/j
 
 The first step would be to add you new guard into the `/clients/js/src/defaultGuards` folder.
 
-Below is a template you could use and adjust to your needs based on the type of guard you have created.
-You can name your guard what ever you want but I'm going to name my example `customGuard.ts`
+Below is a tetplate you could use and adjust to your needs based on the type of guard you have created.
+You can name your guard what ever you want but I'm going to name my exatple `customGuard.ts`
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi'
+import { PublicKey } from '@trezoaplex-foundation/umi'
 import {
   getCustomGuardSerializer,
   CustomGuard,
@@ -186,6 +186,6 @@ umi.guards.add(
 )
 ```
 
-From this point you can build and upload your client package to npm or link/move it to your project folder where you would like to access the new guard client.
+From this point you can build and upload your client package to npm or link/move it to your trezoa folder where you would like to access the new guard client.
 
-It is worth using the built in testing suite of AVA to write some tests that fully test your guard in multiple scenarios. Examples of tests can be found in `/clients/js/tests`.
+It is worth using the built in testing suite of AVA to write some tests that fully test your guard in multiple scenarios. Exatples of tests can be found in `/clients/js/tests`.

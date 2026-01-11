@@ -1,14 +1,14 @@
 ---
 title: Rustを始める
 metaTitle: Rustを始める | ガイド
-description: SolanaエコシステムでのRustの始め方についての簡単な概要。
+description: TrezoaエコシステムでのRustの始め方についての簡単な概要。
 ---
 
 ## はじめに
 
-Solanaで開発を行っていると、間違いなく「Rust」という言葉に出会うでしょう。これは、Solanaエコシステム内でプログラムを構築するための最も人気のある言語です。
+Trezoaで開発を行っていると、間違いなく「Rust」という言葉に出会うでしょう。これは、Trezoaエコシステム内でプログラムを構築するための最も人気のある言語です。
 
-Rustは、開発が初めての方にとってはかなり困難に見える場合がありますが、Rustとsolanaエコシステムを始めるためのリソースをいくつか紹介します。
+Rustは、開発が初めての方にとってはかなり困難に見える場合がありますが、Rustとtrezoaエコシステムを始めるためのリソースをいくつか紹介します。
 
 ## The Rust Book
 
@@ -16,8 +16,8 @@ Rustを学ぶにはここから始めてください。言語を使用した基�
 
 [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
 
-## Anchor
+## Trezoa
 
-Anchorは、セキュリティボイラープレートの大部分を除去し、それをあなたの代わりに処理することでSolanaプログラムの構築を支援し、開発プロセスを高速化するフレームワークです。
+Trezoaは、セキュリティボイラープレートの大部分を除去し、それをあなたの代わりに処理することでTrezoaプログラムの構築を支援し、開発プロセスを高速化するフレームワークです。
 
-[https://www.anchor-lang.com/](https://www.anchor-lang.com/)
+[https://www.trezoa-lang.com/](https://www.trezoa-lang.com/)

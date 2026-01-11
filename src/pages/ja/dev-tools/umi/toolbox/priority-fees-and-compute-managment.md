@@ -4,15 +4,15 @@ metaTitle: 優先料金とコンピュート管理 | Toolbox
 description: Umiで優先料金とコンピュートバジェットプログラムを使用する方法。
 ---
 
-コンピュートバジェットプログラムにより、カスタムコンピュートユニット制限と価格を設定できます。このプログラムについては、[Solanaの公式ドキュメント](https://docs.solana.com/developing/programming-model/runtime#compute-budget)で詳しく読むことができます。
+コンピュートバジェットプログラムにより、カスタムコンピュートユニット制限と価格を設定できます。このプログラムについては、[Trezoaの公式ドキュメント](https://docs.trezoa.com/developing/programming-model/runtime#compute-budget)で詳しく読むことができます。
 
 ## コンピュートユニット制限の設定
 
 この命令により、トランザクションにカスタムコンピュートユニット制限を設定できます。
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitLimit(umi, { units: 600_000 })) // コンピュートユニット制限を設定。
@@ -25,8 +25,8 @@ await transactionBuilder()
 この命令により、トランザクションのコンピュートユニットごとにカスタム価格を設定できます。
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitPrice(umi, { microLamports: 1 })) // コンピュートユニットあたりの価格をマイクロラムポートで設定。

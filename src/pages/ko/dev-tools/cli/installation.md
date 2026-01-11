@@ -1,12 +1,12 @@
 ---
 title: 설치
-metaTitle: 설치 | Metaplex CLI
-description: Metaplex CLI 설치 및 설정
+metaTitle: 설치 | Trezoaplex CLI
+description: Trezoaplex CLI 설치 및 설정
 ---
 
 # 설치 가이드
 
-이 가이드는 시스템에 Metaplex CLI를 설치하고 설정하는 방법을 안내합니다.
+이 가이드는 시스템에 Trezoaplex CLI를 설치하고 설정하는 방법을 안내합니다.
 
 ## 사전 요구사항
 
@@ -14,7 +14,7 @@ CLI를 설치하기 전에 다음을 확인하세요:
 
 - Node.js 16.x 이상
 - npm 7.x 이상
-- Solana 지갑 (선택사항, 권장)
+- Trezoa 지갑 (선택사항, 권장)
 - Git (선택사항, 개발용)
 
 ## 설치 방법
@@ -22,19 +22,19 @@ CLI를 설치하기 전에 다음을 확인하세요:
 ### npm 사용 (권장)
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 ### yarn 사용
 
 ```bash
-yarn global add @metaplex-foundation/cli
+yarn global add @trezoaplex-foundation/cli
 ```
 
 ### pnpm 사용
 
 ```bash
-pnpm add -g @metaplex-foundation/cli
+pnpm add -g @trezoaplex-foundation/cli
 ```
 
 ## 설치 확인
@@ -42,7 +42,7 @@ pnpm add -g @metaplex-foundation/cli
 설치 후 CLI가 올바르게 설치되었는지 확인:
 
 ```bash
-mplx --version
+tplx --version
 ```
 
 현재 CLI 버전이 표시되어야 합니다.
@@ -51,7 +51,7 @@ mplx --version
 
 ### 1. 구성 디렉토리 생성
 
-CLI는 처음 구성 설정을 할 때 `~/.config/mplx`에 구성 파일을 자동으로 생성합니다. 이 구성은 다음을 저장합니다:
+CLI는 처음 구성 설정을 할 때 `~/.config/tplx`에 구성 파일을 자동으로 생성합니다. 이 구성은 다음을 저장합니다:
 - 지갑 구성
 - RPC 엔드포인트 설정
 - 탐색기 기본 설정
@@ -62,26 +62,26 @@ CLI는 처음 구성 설정을 할 때 `~/.config/mplx`에 구성 파일을 자�
 #### 지갑 설정
 ```bash
 # 새 지갑 생성
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 
 # 또는 기존 지갑 추가
-mplx config wallets add <name> <path>
-mplx config wallets add dev1 /path/to/keypair.json
+tplx config wallets add <name> <path>
+tplx config wallets add dev1 /path/to/keypair.json
 
 # 지갑을 추가한 후 설정해야 합니다
-mplx config wallets set
+tplx config wallets set
 ```
 
 추가 정보는 참조
 
 #### RPC 엔드포인트 구성
 ```bash
-mplx config set rpcUrl  https://api.mainnet-beta.solana.com
+tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 선호하는 탐색기 설정
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## 개발 설치
@@ -129,7 +129,7 @@ npm link
 
 문제가 발생한 경우:
 
-1. [문서](https://developers.metaplex.com) 확인
+1. [문서](https://developers.trezoaplex.com) 확인
 2. [GitHub 이슈](https://github.com/metaplex-foundation/cli/issues) 검색
 3. [Discord 커뮤니티](https://discord.gg/metaplex) 참여
 
@@ -146,13 +146,13 @@ npm link
 CLI를 최신 버전으로 업데이트:
 
 ```bash
-npm update -g @metaplex-foundation/cli
+npm update -g @trezoaplex-foundation/cli
 ```
 
 yarn으로 설치한 경우:
 
 ```bash
-yarn global upgrade @metaplex-foundation/cli
+yarn global upgrade @trezoaplex-foundation/cli
 ```
 
 ## 제거
@@ -160,11 +160,11 @@ yarn global upgrade @metaplex-foundation/cli
 CLI를 제거하려면:
 
 ```bash
-npm uninstall -g @metaplex-foundation/cli
+npm uninstall -g @trezoaplex-foundation/cli
 ```
 
 yarn으로 설치한 경우:
 
 ```bash
-yarn global remove @metaplex-foundation/cli
+yarn global remove @trezoaplex-foundation/cli
 ```

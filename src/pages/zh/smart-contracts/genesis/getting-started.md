@@ -1,7 +1,7 @@
 ---
 title: 快速开始
 metaTitle: Genesis - 快速开始
-description: 学习使用Genesis在Solana上发行代币的基础知识。
+description: 学习使用Genesis在Trezoa上发行代币的基础知识。
 ---
 
 本指南介绍使用Genesis发行代币的核心概念和工作流程。您将学习如何初始化Genesis账户、了解桶系统以及最终确定您的发行配置。
@@ -10,7 +10,7 @@ description: 学习使用Genesis在Solana上发行代币的基础知识。
 
 在开始之前，请确保您具备：
 - 安装了Node.js 16+
-- 拥有用于支付交易费用的SOL的Solana钱包
+- 拥有用于支付交易费用的TRZ的Trezoa钱包
 - 已安装和配置Genesis SDK（参见[JavaScript SDK](/zh/smart-contracts/genesis/sdk/javascript)）
 
 ## Genesis发行流程
@@ -37,7 +37,7 @@ description: 学习使用Genesis在Solana上发行代币的基础知识。
 ## 步骤1：初始化Genesis账户
 
 Genesis账户是您代币发行的基础。初始化会创建：
-- 带有元数据的新SPL代币
+- 带有元数据的新TPL代币
 - 协调所有分配桶的主账户
 - 托管中持有的总代币供应量
 
@@ -45,14 +45,14 @@ Genesis账户是您代币发行的基础。初始化会创建：
 import {
   findGenesisAccountV2Pda,
   initializeV2,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi';
 
 // 为您的代币生成新的铸币密钥对
 const baseMint = generateSigner(umi);
 
-// wSOL是标准报价代币
-const WSOL_MINT = publicKey('So11111111111111111111111111111111111111112');
+// wTRZ是标准报价代币
+const WTRZ_MINT = publicKey('So11111111111111111111111111111111111111112');
 
 // 派生Genesis账户PDA
 const [genesisAccount] = findGenesisAccountV2Pda(umi, {
@@ -63,12 +63,12 @@ const [genesisAccount] = findGenesisAccountV2Pda(umi, {
 // 初始化Genesis账户
 await initializeV2(umi, {
   baseMint,
-  quoteMint: WSOL_MINT,
+  quoteMint: WTRZ_MINT,
   fundingMode: 0,
   totalSupplyBaseToken: 1_000_000_000_000_000n,  // 100万代币（9位小数）
   name: 'My Token',
   symbol: 'MTK',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi);
 
 console.log('Genesis账户已创建:', genesisAccount);
@@ -77,7 +77,7 @@ console.log('代币铸币:', baseMint.publicKey);
 
 ### 理解代币供应量
 
-指定`totalSupplyBaseToken`时，请考虑小数位。SPL代币通常使用9位小数：
+指定`totalSupplyBaseToken`时，请考虑小数位。TPL代币通常使用9位小数：
 
 ```typescript
 const ONE_TOKEN = 1_000_000_000n;           // 1个代币
@@ -94,7 +94,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 10亿代币
 桶是定义发行期间代币如何流动的模块化组件。有两个类别：
 
 ### 流入桶
-从用户收集报价代币（SOL）：
+从用户收集报价代币（TRZ）：
 
 | 桶类型 | 用例 |
 |-------------|----------|
@@ -115,7 +115,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 10亿代币
 {% /callout %}
 
 {% callout type="note" %}
-**[预售](/zh/smart-contracts/genesis/presale)** - 固定价格代币销售，用户存入SOL并以预定汇率获得代币。
+**[预售](/zh/smart-contracts/genesis/presale)** - 固定价格代币销售，用户存入TRZ并以预定汇率获得代币。
 {% /callout %}
 
 ## 步骤3：最终确定
@@ -123,7 +123,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 10亿代币
 配置所有桶后，最终确定Genesis账户以锁定配置：
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,

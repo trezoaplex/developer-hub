@@ -1,10 +1,10 @@
 ---
 title: iOS SDK
 metaTitle: iOS SDK | Developer Hub
-description: Metaplex iOS SDK
+description: Trezoaplex iOS SDK
 ---
 
-[Metaplex iOS SDK][docs]は、次のことを可能にするライブラリです：
+[Trezoaplex iOS SDK][docs]は、次のことを可能にするライブラリです：
 
 - アカウントの読み込みと逆シリアル化
 - トランザクションの作成
@@ -31,34 +31,34 @@ iOSおよびSwiftをサポートする他のAppleプラットフォームで動�
 - iOS 11.0+ / macOS 10.13+ / tvOS 11.0+ / watchOS 3.0+
 - Swift 5.3+
 
-Xcode 11から、[Swift Package Manager](https://swift.org/package-manager/)を使用してSolana.swiftをプロジェクトに追加できます。
+Xcode 11から、[Swift Package Manager](https://swift.org/package-manager/)を使用してTrezoa.swiftをプロジェクトに追加できます。
 
 - File > Swift Packages > Add Package Dependency
 - `https://github.com/metaplex-foundation/metaplex-ios`を追加
 - 「branch」を選択し、「master」を選択
-- Metaplexを選択
+- Trezoaplexを選択
 
 問題が発生した場合、またはXcodeプロジェクトへのパッケージの追加に関する質問がある場合は、Appleの[Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app)ガイド記事を読むことをお勧めします。
 
 ### セットアップ
-Swift SDKへのエントリーポイントは、APIにアクセスできる`Metaplex`インスタンスです。
+Swift SDKへのエントリーポイントは、APIにアクセスできる`Trezoaplex`インスタンスです。
 
-`SolanaConnectionDriver`を設定し、環境を設定します。`StorageDriver`と`IdentityDriver`を提供します。URLShared用のURLSharedStorageDriverとゲストIdentity Driver用のGuestIdentityDriverの具体的な実装も使用できます。
+`TrezoaConnectionDriver`を設定し、環境を設定します。`StorageDriver`と`IdentityDriver`を提供します。URLShared用のURLSharedStorageDriverとゲストIdentity Driver用のGuestIdentityDriverの具体的な実装も使用できます。
 
 SDKが誰の代わりに対話するべきか、およびアセットをアップロードするときにどのストレージプロバイダーを使用するかをカスタマイズできます。将来的にはデフォルトで簡単な実装を提供する可能性があります。
 
 ```swift
-let solanaDriver = SolanaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaSolana)
-let identityDriver = GuestIdentityDriver(solanaRPC: solana.solanaRPC)
+let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
+let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Metaplex(connection: solana, identityDriver: identityDriver, storageDriver: storageDriver)
+let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # 使用方法
-適切に設定されると、その`Metaplex`インスタンスを使用して、さまざまな機能セットを提供するモジュールにアクセスできます。現在、`nfts()`メソッドを介してアクセスできるNFTモジュールが1つだけあります。そのモジュールから、NFTの検索、作成、更新ができ、さらに多くの機能が追加される予定です。
+適切に設定されると、その`Trezoaplex`インスタンスを使用して、さまざまな機能セットを提供するモジュールにアクセスできます。現在、`nfts()`メソッドを介してアクセスできるNFTモジュールが1つだけあります。そのモジュールから、NFTの検索、作成、更新ができ、さらに多くの機能が追加される予定です。
 
 ## NFT
-NFTモジュールは`Metaplex.nfts()`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。NFTの作成と更新は将来サポートされる予定です。
+NFTモジュールは`Trezoaplex.nfts()`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。NFTの作成と更新は将来サポートされる予定です。
 
 - findNftByMint(mint, callback)
 - findNftByMintList(mints, callback)
@@ -102,7 +102,7 @@ public let name: String
 public let symbol: String
 public let uri: String
 public let sellerFeeBasisPoints: UInt16
-public let creators: [MetaplexCreator]
+public let creators: [TrezoaplexCreator]
 public let primarySaleHappened: Bool
 public let isMutable: Bool
 public let editionNonce: UInt8?
@@ -127,16 +127,16 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## アイデンティティ
-`Metaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
+`Trezoaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
 
-このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはsolana apiインスタンスが必要です
+このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはtrezoa apiインスタンスが必要です
 
 ```swift
 public protocol IdentityDriver {
     var publicKey: PublicKey { get }
-    func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
-    func signTransaction(transaction: Transaction, onComplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
-    func signAllTransactions(transactions: [Transaction], onComplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
+    func sendTransaction(serializedTransaction: String, onCotplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
+    func signTransaction(transaction: Transaction, onCotplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
+    func signAllTransactions(transactions: [Transaction], onCotplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
 }
 ```
 
@@ -164,7 +164,7 @@ public protocol IdentityDriver {
 
 ```swift
 public protocol StorageDriver {
-    func download(url: URL, onComplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
+    func download(url: URL, onCotplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
 }
 ```
 
@@ -180,8 +180,8 @@ public protocol StorageDriver {
 
 ## サンプルアプリ
 
-SDKには[サンプルアプリ][sample]が付属しています。クローンして電話で実行し、役立つものを取ってください。
+SDKには[サンプルアプリ][satple]が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
 [github]: https://github.com/metaplex-foundation/metaplex-ios
 [docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[sample]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Sample
+[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple

@@ -11,22 +11,22 @@ export const fusion = {
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/fusion',
   icon: <CircleStackIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-trifle',
+  github: 'https://github.com/trezoaplex-foundation/tpl-trifle',
   className: 'accent-amber',
   heroes: [{ path: '/smart-contracts/fusion', component: Hero }],
   protocolFees: {
     combine: {
-      solana: '0.002 SOL',
+      trezoa: '0.002 TRZ',
       payer: 'Collector',
       notes: null,
     },
     split: {
-      solana: '0.002 SOL',
+      trezoa: '0.002 TRZ',
       payer: 'Collector',
       notes: null,
     },
     editConstraint: {
-      solana: '0.01 SOL',
+      trezoa: '0.01 TRZ',
       payer: 'Creator',
       notes: null,
     },

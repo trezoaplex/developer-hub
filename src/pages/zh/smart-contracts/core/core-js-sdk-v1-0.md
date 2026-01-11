@@ -1,7 +1,7 @@
 ---
 title: Core JS SDK v1.0
 metaTitle: Core JS SDK v1.0 | Core
-description: Metaplex Core JS SDK v1.0 有什么新功能？
+description: Trezoaplex Core JS SDK v1.0 有什么新功能？
 ---
 
 ## V1 里程碑！
@@ -20,7 +20,7 @@ description: Metaplex Core JS SDK v1.0 有什么新功能？
 await createV1(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       plugin: createPluginV2({
@@ -39,7 +39,7 @@ await createV1(umi, {
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     { type: 'Attributes', attributeList: [{ key: 'key', value: 'value' }] },
   ],
@@ -84,7 +84,7 @@ const asset = publicKey('11111111111111111111111111111111')
 await updateV1(umi, {
   asset, // 接受一个 publicKey
   newName: 'New Asset Name',
-  newUri: 'https://example.com/new-uri',
+  newUri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -96,7 +96,7 @@ const asset = await fetchAssetV1(umi, asset)
 await update(umi, {
   asset, // 接受整个 Asset 对象
   name: 'New Asset Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 

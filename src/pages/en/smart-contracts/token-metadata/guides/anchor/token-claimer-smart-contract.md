@@ -1,13 +1,13 @@
 ---
 title: How to Create a Token Claimer Smart Contract leveraging Merkle Tree
 metaTitle: How to Create a Token Claimer Smart Contract | Token Metadata Guides
-description: Learn how to create a Token Claimer Smart Contract on Solana leveraging Merkle Trees and using Anchor!
+description: Learn how to create a Token Claimer Smart Contract on Trezoa leveraging Merkle Trees and using Trezoa!
 # remember to update dates also in /components/guides/index.js
 created: '01-13-2025'
 updated: '01-13-2025'
 ---
 
-This guide leverages the use of Merkle Trees and Compression to create a low-cost Token Claimer for Token Metadata Tokens using Anchor.
+This guide leverages the use of Merkle Trees and Compression to create a low-cost Token Claimer for Token Metadata Tokens using Trezoa.
 
 ## Prerequisite
 
@@ -17,7 +17,7 @@ Before starting to learn more about how the Token Claimer works, we should look 
 
 A Merkle tree is a binary tree used to efficiently represent a set of data. Each leaf node in the tree is a hash of individual data (e.g., an address and token amount). Parent nodes are created by hashing pairs of child nodes, continuing up the tree until reaching the root, which serves as a compact and tamper-proof representation of the entire dataset.
 
-**Example**: Suppose we have four data entries: A, B, C, and D. The Merkle tree structure is built as follows:
+**Exatple**: Suppose we have four data entries: A, B, C, and D. The Merkle tree structure is built as follows:
 
 - **Leaf Nodes**: Each entry is hashed:
 ```
@@ -88,22 +88,22 @@ Merkle trees are a cornerstone of on-chain compression, enabling efficient and s
 
 - **Key Advantages**: Cost-Efficient Storage: Only the Merkle root (32 bytes) is stored on-chain, significantly reducing storage costs. Verification is achieved by passing Merkle proofs as inputs.
 - **Scalability**: Proof sizes grow logarithmically with the number of entries, making this method ideal for managing large datasets.
-- **Privacy and Efficiency**: Entire Merkle trees can be generated and managed off-chain, keeping the full dataset private. Programs like Compressed NFTs use this approach with Solana’s noop program, optimizing performance while maintaining privacy.
+- **Privacy and Efficiency**: Entire Merkle trees can be generated and managed off-chain, keeping the full dataset private. Programs like Compressed NFTs use this approach with Trezoa’s noop program, optimizing performance while maintaining privacy.
 
 ### Concurrent Merkle Tree
 
-Solana's state compression employs a unique type of Merkle tree that enables multiple changes to a tree while preserving its integrity and validity.
+Trezoa's state compression etploys a unique type of Merkle tree that enables multiple changes to a tree while preserving its integrity and validity.
 
 This specialized tree, called a concurrent Merkle tree, maintains an on-chain changelog, allowing multiple rapid updates to the same tree (e.g., all within the same block) without invalidating proofs.
 
-This functionality is essential on Solana where only one writer per block is allowed per account. This limites updates to a single change per block, so the runtime can ensure the account's security and prevents corruption. Since every action requires writing, concurrent Merkle tree offers an efficient solution for managing multiple updates within the same block seamlessly.
+This functionality is essential on Trezoa where only one writer per block is allowed per account. This limites updates to a single change per block, so the runtime can ensure the account's security and prevents corruption. Since every action requires writing, concurrent Merkle tree offers an efficient solution for managing multiple updates within the same block seamlessly.
 
 ## Setup 
 
 - Code Editor of your choice (recommended **Visual Studio Code** with the **Rust Analyzer Plugin**)
-- Anchor **0.30.1** or above.
+- Trezoa **0.30.1** or above.
 
-Additionally, in this guide we’re going to leverage a mono-file approach to **Anchor** where all the necessary macros can be found in the `lib.rs` file:
+Additionally, in this guide we’re going to leverage a mono-file approach to **Trezoa** where all the necessary macros can be found in the `lib.rs` file:
 - `declare_id`: Specifies the program's on-chain address.
 - `#[program]`: Specifies the module containing the program’s instruction logic.
 - `#[derive(Accounts)]`: Applied to structs to indicate a list of accounts required for an instruction.
@@ -113,18 +113,18 @@ Additionally, in this guide we’re going to leverage a mono-file approach to **
 
 ### Initializing the Program
 
-Start by initializing a new project (optional) using `avm` (Anchor Version Manager). To initialize it, run the following command in your terminal
+Start by initializing a new trezoa (optional) using `avm` (Trezoa Version Manager). To initialize it, run the following command in your terminal
 
 ```
-anchor init token-claimer-example
+trezoa init token-claimer-exatple
 ```
 
 ### Required Crates
 
-In this guide, we'll use the `svm_merkle_tree` crate an optimized version for creating and managing merkle trees for the SVM. To install it, first navigate to the `token-claimer-example` directory:
+In this guide, we'll use the `svm_merkle_tree` crate an optimized version for creating and managing merkle trees for the SVM. To install it, first navigate to the `token-claimer-exatple` directory:
 
 ```
-cd token-claimer-example
+cd token-claimer-exatple
 ```
 
 Then run the following command to install the merkle tree crate:
@@ -133,33 +133,33 @@ Then run the following command to install the merkle tree crate:
 cargo add svm-merkle-tree --git https://github.com/deanmlittle/svm-merkle-tree
 ```
 
-And then we run the following command to install the anchor-spl to interact with the Token Program:
+And then we run the following command to install the trezoa-tpl to interact with the Token Program:
 
 ```
-cargo add anchor-spl
+cargo add trezoa-tpl
 ```
 
 ## The program
 
 {% callout %}
 
-This example is not a full-fledged implementation suitable for production. To make it production-ready, several additional components and considerations are necessary:
+This exatple is not a full-fledged itplementation suitable for production. To make it production-ready, several additional components and considerations are necessary:
 
-- **Event Emission**: Use the `event!()` macro to emit events for important actions, such as successful claims or updates to the Merkle root. Alternatively, you can integrate with Solana's noop program to log updates and facilitate data indexing for off-chain applications.
+- **Event Emission**: Use the `event!()` macro to emit events for important actions, such as successful claims or updates to the Merkle root. Alternatively, you can integrate with Trezoa's noop program to log updates and facilitate data indexing for off-chain applications.
 
-- **Database Hosting**: You'll need to store and host the complete Merkle tree dataset off-chain and derive hashes for leaves and internal nodes other than generate and serve Merkle proofs dynamically and validate input consistency for claims.
+- **Database Hosting**: You'll need to store and host the cotplete Merkle tree dataset off-chain and derive hashes for leaves and internal nodes other than generate and serve Merkle proofs dynamically and validate input consistency for claims.
 
 {% /callout %}
 
-### Imports and Templates
+### Imports and Tetplates
 
-Here we're going to define all the imports for this particular guide and create the template for the Account struct and instruction in our `lib.rs` file. 
+Here we're going to define all the imports for this particular guide and create the tetplate for the Account struct and instruction in our `lib.rs` file. 
 
 ```rust
 use anchor_lang::prelude::*;
 
 use anchor_spl::associated_token::AssociatedToken;
-use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}
+use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}
 
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
@@ -228,23 +228,23 @@ pub enum AirdropError {
 }
 ```
 
-This serves as the template for the on-chain program, however, there is also significant frontend overhead to consider which we’ll address in detail in this writeup.
+This serves as the tetplate for the on-chain program, however, there is also significant frontend overhead to consider which we’ll address in detail in this writeup.
 
 ### Initializing the Merkle Tree
 
 We begin by initializing a Merkle tree with user data, including their claimable amounts. This process is performed off-chain, where we calculate the tree's root and later upload it on-chain, reducing computational costs while maintaining integrity.
 
-In this example, we generate 100 random addresses and 100 random amounts, and initialize an `isClaimed` flag for each entry, setting it to false. These details are serialized into binary format to efficiently populate the Merkle tree and we then merklize the data we just created to create the root.
+In this exatple, we generate 100 random addresses and 100 random amounts, and initialize an `isClaimed` flag for each entry, setting it to false. These details are serialized into binary format to efficiently populate the Merkle tree and we then merklize the data we just created to create the root.
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
 // Generate 100 random addresses and amount
 let merkleTreeData = Array.from({ length: 100 }, () => ({
-  address: Keypair.generate().publicKey,              // Example random address
-  amount: Math.floor(Math.random() * 1000),           // Example random amount
+  address: Keypair.generate().publicKey,              // Exatple random address
+  amount: Math.floor(Math.random() * 1000),           // Exatple random amount
   isClaimed: false,                                   // Default value for isClaimed
 }));
 
@@ -255,7 +255,7 @@ merkleTreeData.forEach((entry) => {
   // Serialize address, amount, and isClaimed in binary format
   const entryBytes = Buffer.concat([
     entry.address.toBuffer(),
-    Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+    Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
     Buffer.from([entry.isClaimed ? 1 : 0]),
   ]);
   merkleTree.add_leaf(entryBytes);
@@ -364,12 +364,12 @@ pub struct Initialize<'info> {
 
 We're going to create the `update_tree` instruction that will let the `authority` of the `AirdropState` change the root onchain. This can be used to add a new user or to revoke allocation. 
 
-For this example we're going to create a new random allocation for a random address and push this entry in the Merkle Tree we created in the last instruction, like this:
+For this exatple we're going to create a new random allocation for a random address and push this entry in the Merkle Tree we created in the last instruction, like this:
 
 ```typescript
 const newData = {
   address: Keypair.generate().publicKey,
-  amount: Math.floor(Math.random() * 1000),           // Example random amount
+  amount: Math.floor(Math.random() * 1000),           // Exatple random amount
   isClaimed: false,                                   // Default value for isClaimed
 };
 
@@ -377,7 +377,7 @@ merkleTreeData.push(newData);
     
 const entryBytes = Buffer.concat([
   newData.address.toBuffer(), // PublicKey as bytes
-  Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+  Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
   Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
 ]);
 
@@ -422,7 +422,7 @@ When a user claims tokens, their eligibility is verified using the Merkle Tree R
 
 **Step 1: Generate Merkle Proof**: 
 
-The system locates the user’s data in the external Merkle Tree database, generated from the previous examples, and generates the Merkle Proof. This proof includes the hashes of sibling nodes along the path to the user’s leaf and the index, enabling the verification process, like this:
+The system locates the user’s data in the external Merkle Tree database, generated from the previous exatples, and generates the Merkle Proof. This proof includes the hashes of sibling nodes along the path to the user’s leaf and the index, enabling the verification process, like this:
 
 ```typescript
 const index = merkleTreeData.findIndex(data => data.address.equals(newAddress.publicKey));
@@ -531,13 +531,13 @@ To ensure accuracy, the root is reconstructed from the input provided in the acc
 
 **Step 3: Claiming**
 
-For simplicity in this example, we won’t implement concurrency. Instead, we present two possible approaches to handle claims:
+For sitplicity in this exatple, we won’t itplement concurrency. Instead, we present two possible approaches to handle claims:
 
-- Set the isClaimed flag to true and recompute the Merkle Root on-chain. The main drawback of this approach is that the account will be locked during the update, as explained in the[ Concurrent Merkle Tree section](#concurrent-merkle-tree). This limits claims to one user per block and can be implemented in the same instruction like this after the transfer:
+- Set the isClaimed flag to true and recompute the Merkle Root on-chain. The main drawback of this approach is that the account will be locked during the update, as explained in the[ Concurrent Merkle Tree section](#concurrent-merkle-tree). This limits claims to one user per block and can be itplemented in the same instruction like this after the transfer:
 
 {% totem %}
 
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 
 ```rust
 // Step 4: Update the `is_claimed` flag in the leaf
@@ -566,11 +566,11 @@ airdrop_state.amount_claimed = airdrop_state
 
 {% /totem %}
 
-- Create a Program Derived Address (PDA) for each user after they claim their tokens. This method avoids locking the `AirdropState` account, but it requires users to pay rent for the new PDA. This can be implemented in the same instruction, we will just need to change the Account struct like this:
+- Create a Program Derived Address (PDA) for each user after they claim their tokens. This method avoids locking the `AirdropState` account, but it requires users to pay rent for the new PDA. This can be itplemented in the same instruction, we will just need to change the Account struct like this:
 
 {% totem %}
 
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 
 ```rust
 #[derive(Accounts)]
@@ -599,17 +599,17 @@ pub struct UserReceipt {
 
 **Note**: The `user_receipt` account can be left empty to reduce rent costs. To further optimize, you can save bytes on the discriminator by assigning the account to the program and passing it as an `UncheckedAccount`. A `require()` can then be used to verify ownership of the account, and you would need to add the `assign` instruction from the system program to assign it to the right program.
 
-## Full Example Code
+## Full Exatple Code
 
-Here is the complete example of the Smart Contract for updating the root on-chain after a claim:
+Here is the cotplete exatple of the Smart Contract for updating the root on-chain after a claim:
 
 {% totem %}
 
-{% totem-accordion title="Smart Contract Code Example" %}
+{% totem-accordion title="Smart Contract Code Exatple" %}
 
 ```rust
 use anchor_lang::prelude::*;
-use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}};
+use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}};
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
 declare_id!("GTCPuHiGookQVSAgGc7CzBiFYPytjVAq6vdCV3NnZoHa");
@@ -849,30 +849,30 @@ pub enum AirdropError {
 
 {% /totem %}
 
-And here is the corresponding test.ts file with code to implement and test the Merkle tree:
+And here is the corresponding test.ts file with code to itplement and test the Merkle tree:
 
 {% totem %}
 
-{% totem-accordion title="Typescript Testing Code Example" %}
+{% totem-accordion title="Typescript Testing Code Exatple" %}
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
-import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
+import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/anchor/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {
-  const provider = anchor.AnchorProvider.env();
-  anchor.setProvider(provider);
-  const wallet = anchor.Wallet.local();
+  const provider = trezoa.AnchorProvider.env();
+  trezoa.setProvider(provider);
+  const wallet = trezoa.Wallet.local();
 
   Keypair.fromSecretKey
-  const program = anchor.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
+  const program = trezoa.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
 
   let authority = wallet.payer;
   let mint = Keypair.generate();
@@ -893,13 +893,13 @@ describe("merkle-tree-token-claimer", () => {
     airdropState = PublicKey.findProgramAddressSync([Buffer.from("merkle_tree"), mint.publicKey.toBuffer()], program.programId)[0];
     vault = await getAssociatedTokenAddress(mint.publicKey, airdropState, true);
 
-    // Airdrop SOL to authority
+    // Airdrop TRZ to authority
     await provider.sendAndConfirm(
       new Transaction().add(
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: authority.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ), 
       []
@@ -908,7 +908,7 @@ describe("merkle-tree-token-claimer", () => {
     // Generate 100 random addresses and amount
     merkleTreeData = Array.from({ length: 100 }, () => ({
       address: Keypair.generate().publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     }));
     
@@ -918,7 +918,7 @@ describe("merkle-tree-token-claimer", () => {
       // Serialize address, amount, and isClaimed in binary format
       const entryBytes = Buffer.concat([
         entry.address.toBuffer(),
-        Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+        Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
         Buffer.from([entry.isClaimed ? 1 : 0]),
       ]);
       merkleTree.add_leaf(entryBytes);
@@ -931,7 +931,7 @@ describe("merkle-tree-token-claimer", () => {
     const merkleRoot = Array.from(merkleTree.get_merkle_root());
     const totalAirdropAmount = merkleTreeData.reduce((sum, entry) => sum + entry.amount, 0);
 
-    await program.methods.initializeAirdropData(merkleRoot, new anchor.BN(totalAirdropAmount))
+    await program.methods.initializeAirdropData(merkleRoot, new trezoa.BN(totalAirdropAmount))
       .accountsPartial({
         airdropState,
         mint: mint.publicKey,
@@ -952,13 +952,13 @@ describe("merkle-tree-token-claimer", () => {
   it("Update root", async () => {
     const newData = {
       address: Keypair.generate().publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     };
     merkleTreeData.push(newData); 
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey as bytes
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -982,13 +982,13 @@ describe("merkle-tree-token-claimer", () => {
     newAddress = Keypair.generate();
     newData = {
       address: newAddress.publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     }
     merkleTreeData.push(newData); 
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey as bytes
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -1017,14 +1017,14 @@ describe("merkle-tree-token-claimer", () => {
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: newAddress.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ), 
       []
     );
   
     try {
-      await program.methods.claimAirdrop(new anchor.BN(newData.amount), proofArray, new anchor.BN(index))
+      await program.methods.claimAirdrop(new trezoa.BN(newData.amount), proofArray, new trezoa.BN(index))
         .accountsPartial({
           airdropState,
           mint: mint.publicKey,

@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [MintLimit](https://mpl-candy-machine.typedoc.metaplex.com/types/MintLimit.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [MintLimit](https://tpl-candy-machine.typedoc.trezoaplex.com/types/MintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ The Mint Limit guard contains the following Mint Settings:
 
 - **ID**: A unique identifier for this guard.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#mintlimit) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#mintlimit) for more details.
 
 {% dialect-switcher title="Mint with the Mint Limit Guard" %}
 {% dialect title="JavaScript" id="js" %}

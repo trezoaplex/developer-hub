@@ -1,6 +1,6 @@
 ---
 title: Token Transfer
-metaTitle: Token Transfer | Metaplex CLI
+metaTitle: Token Transfer | Trezoaplex CLI
 description: Transfer tokens to a destination address
 ---
 
@@ -9,7 +9,7 @@ Transfer tokens from your wallet to a destination address. If the destination wa
 ## Basic Usage
 
 ```bash
-mplx toolbox token transfer <mintAddress> <amount> <destination>
+tplx toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## Arguments
@@ -20,12 +20,12 @@ mplx toolbox token transfer <mintAddress> <amount> <destination>
 | `amount` | Amount of tokens to transfer in basis points |
 | `destination` | Destination wallet address |
 
-## Examples
+## Exatples
 
 ### Transfer 100 tokens to a destination address
 
 ```bash
-mplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## Output
@@ -48,7 +48,7 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 
 - The command automatically creates a token account for the destination address if it doesn't exist
 - The amount is specified in basis points (1 token = 1,000,000,000 basis points)
-- The transaction requires SOL for rent exemption if creating a new token account
+- The transaction requires TRZ for rent exemption if creating a new token account
 - Make sure you have sufficient tokens in your wallet before transferring
 
 ## Error Handling
@@ -63,5 +63,5 @@ If the transfer fails, the command will display an error message and throw an ex
 ## Related Commands
 
 - [Token Creation](/dev-tools/cli/toolbox/token-create) - Create new tokens
-- [Balance Check](/dev-tools/cli/toolbox/sol-balance) - Check token balances
-- [SOL Transfer](/dev-tools/cli/toolbox/sol-transfer) - Transfer SOL between addresses 
+- [Balance Check](/dev-tools/cli/toolbox/trz-balance) - Check token balances
+- [TRZ Transfer](/dev-tools/cli/toolbox/trz-transfer) - Transfer TRZ between addresses 

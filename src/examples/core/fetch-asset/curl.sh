@@ -9,4 +9,4 @@ curl -X POST \
       "id": "<NFT Mint Address>"
     }
   }' \
-  https://api.devnet.solana.com
+  https://api.devnet.trezoa.com

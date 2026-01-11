@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [Allocation](https://mpl-core-candy-machine.typedoc.metaplex.com/types/Allocation.html)
+API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Allocation](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/Allocation.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ config.json 파일의 guard 섹션에 이 객체를 추가하세요:
 
 - **ID**: 이 가드의 고유 식별자입니다.
 
-SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#allocation)를 참조하세요.
+SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)를 참조하세요.
 
 {% dialect-switcher title="할당 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -244,7 +244,7 @@ route(umi, {
 })
 ```
 
-API 참조: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [AllocationRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllocationRouteArgs.html)
+API 참조: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllocationRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllocationRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -263,7 +263,7 @@ _Sugar는 현재 라우트 지시사항을 지원하지 않습니다._
 ```js
 import {
   safeFetchAllocationTrackerFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allocationTracker = await safeFetchAllocationTrackerFromSeeds(umi, {
   id: 1, // 가드 설정에서 설정한 할당 id

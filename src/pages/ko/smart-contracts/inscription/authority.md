@@ -5,7 +5,7 @@ description: Inscription 권한이 무엇인지와 어디에 저장되는지 알
 ---
 
 
-Metaplex Inscription은 **여러** 업데이트 권한을 가질 수 있습니다. 이는 하나의 업데이트 권한과 대리자만 가질 수 있는 Metaplex NFT와 다릅니다.
+Trezoaplex Inscription은 **여러** 업데이트 권한을 가질 수 있습니다. 이는 하나의 업데이트 권한과 대리자만 가질 수 있는 Trezoaplex NFT와 다릅니다.
 
 권한은 각 권한에 의해 _추가_되고 _제거_될 수 있습니다. 더 이상 업데이트 권한이 존재하지 않으면 Inscription은 **불변**으로 간주됩니다.
 
@@ -21,7 +21,7 @@ Metaplex Inscription은 **여러** 업데이트 권한을 가질 수 있습니�
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -49,7 +49,7 @@ await addAuthority(umi, {
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

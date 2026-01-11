@@ -1,10 +1,10 @@
 ---
 title: 플러그인
-metaTitle: 플러그인 | Metaplex CLI
-description: MPL Core 자산 및 컬렉션 플러그인 관리
+metaTitle: 플러그인 | Trezoaplex CLI
+description: TPL Core 자산 및 컬렉션 플러그인 관리
 ---
 
-`mplx core plugins` 명령어를 사용하면 MPL Core 자산과 컬렉션의 플러그인을 관리할 수 있습니다. 플러그인은 추가 기능과 역량으로 자산과 컬렉션의 기능을 확장합니다.
+`tplx core plugins` 명령어를 사용하면 TPL Core 자산과 컬렉션의 플러그인을 관리할 수 있습니다. 플러그인은 추가 기능과 역량으로 자산과 컬렉션의 기능을 확장합니다.
 
 ## 플러그인 추가
 
@@ -13,7 +13,7 @@ description: MPL Core 자산 및 컬렉션 플러그인 관리
 ### 기본 사용법
 
 ```bash
-mplx core plugins add <assetId> [options]
+tplx core plugins add <assetId> [options]
 ```
 
 ### 옵션
@@ -24,7 +24,7 @@ mplx core plugins add <assetId> [options]
 
 #### 1. 마법사 모드 사용
 ```bash
-mplx core plugins add <assetId> --wizard
+tplx core plugins add <assetId> --wizard
 ```
 다음과 같은 작업을 수행합니다:
 1. 플러그인 유형을 선택하는 대화형 마법사 실행
@@ -33,7 +33,7 @@ mplx core plugins add <assetId> --wizard
 
 #### 2. JSON 파일 사용
 ```bash
-mplx core plugins add <assetId> ./plugin.json
+tplx core plugins add <assetId> ./plugin.json
 ```
 JSON 파일은 다음 형식의 플러그인 구성을 포함해야 합니다:
 ```json
@@ -49,17 +49,17 @@ JSON 파일은 다음 형식의 플러그인 구성을 포함해야 합니다:
 
 #### 자산에 플러그인 추가
 ```bash
-mplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### 컬렉션에 플러그인 추가
 ```bash
-mplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### JSON을 사용하여 플러그인 추가
 ```bash
-mplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
+tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
 ```
 
 ## 출력
@@ -70,7 +70,7 @@ mplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.j
   Asset: <assetId>
   Signature: <transactionSignature>
   Explorer: <explorerUrl>
-  Core Explorer: https://core.metaplex.com/explorer/<assetId>
+  Core Explorer: https://core.trezoaplex.com/explorer/<assetId>
 --------------------------------
 ```
 

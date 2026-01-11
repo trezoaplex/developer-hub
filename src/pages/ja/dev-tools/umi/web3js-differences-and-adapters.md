@@ -1,23 +1,23 @@
 ---
-title: '@solana/web3.js の違いとアダプター'
-metaTitle: 'Umi - @solana/web3.js の違いとアダプター'
-description: 'Metaplex UmiをSolana web3jsと連携させるための違いとアダプター。'
+title: '@trezoa/web3.js の違いとアダプター'
+metaTitle: 'Umi - @trezoa/web3.js の違いとアダプター'
+description: 'Trezoaplex UmiをTrezoa web3jsと連携させるための違いとアダプター。'
 ---
 
-`@solana/web3.js`ライブラリは現在Solanaエコシステムで広く使用されており、`Publickey`、`Transaction`、`Instruction`などの独自の型を定義しています。
+`@trezoa/web3.js`ライブラリは現在Trezoaエコシステムで広く使用されており、`Publickey`、`Transaction`、`Instruction`などの独自の型を定義しています。
 
-`Umi`を作成する際、`@solana/web3.js`で定義されているクラスベースの型から離れたいと考えました。残念ながら、これは同じまたは類似のインポート名を持っているにもかかわらず、`@solana/web3.js`のすべての型が`Umi`で提供される型と互換性があるわけではなく、その逆も同様であることを意味します。
+`Umi`を作成する際、`@trezoa/web3.js`で定義されているクラスベースの型から離れたいと考えました。残念ながら、これは同じまたは類似のインポート名を持っているにもかかわらず、`@trezoa/web3.js`のすべての型が`Umi`で提供される型と互換性があるわけではなく、その逆も同様であることを意味します。
 
-この問題を解決するため、`Umi`は型を`Web3.js`の対応型との間で解析できるアダプターのセットを提供しており、これらは[`@metaplex-foundation/umi-web3js-adapters`](https://www.npmjs.com/package/@metaplex-foundation/umi-web3js-adapters)パッケージで見つけることができます。
+この問題を解決するため、`Umi`は型を`Web3.js`の対応型との間で解析できるアダプターのセットを提供しており、これらは[`@trezoaplex-foundation/umi-web3js-adapters`](https://www.npmjs.com/package/@trezoaplex-foundation/umi-web3js-adapters)パッケージで見つけることができます。
 
 ## 必要なパッケージとインポート
 
 `umi-web3js-adapters`パッケージには、Umiと Web3.js型の間で変換するために必要なすべてのヘルパーメソッドが含まれています。
 
-`@metaplex-foundation/umi`パッケージをインストールするときに既に含まれていますが、以下のコマンドを使用して個別にインストールすることもできます：
+`@trezoaplex-foundation/umi`パッケージをインストールするときに既に含まれていますが、以下のコマンドを使用して個別にインストールすることもできます：
 
 ```
-npm i @metaplex-foundation/umi-web3js-adapters
+npm i @trezoaplex-foundation/umi-web3js-adapters
 ```
 
 **アクセスできるインポートは以下の通りです：**
@@ -36,7 +36,7 @@ import {
   fromWeb3JsTransaction, toWeb3JsTransaction, 
   // メッセージ
   fromWeb3JsMessage, toWeb3JsMessage, toWeb3JsMessageFromInput
-} from '@metaplex-foundation/umi-web3js-adapters';
+} from '@trezoaplex-foundation/umi-web3js-adapters';
 ```
 
 ## 公開キー
@@ -45,7 +45,7 @@ import {
 
 ### Umi
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // 新しいUmi公開キーを生成
 const umiPublicKey = publicKey("11111111111111111111111111111111");
@@ -53,7 +53,7 @@ const umiPublicKey = publicKey("11111111111111111111111111111111");
 
 ### Web3Js
 ```ts
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 // 新しいWeb3Js公開キーを生成
 const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111");
@@ -63,8 +63,8 @@ const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111"
 
 ### Web3JsからUmiへ
 ```ts
-import { PublicKey } from '@solana/web3.js';
-import { fromWeb3JsPublicKey } from '@metaplex-foundation/umi-web3js-adapters';
+import { PublicKey } from '@trezoa/web3.js';
+import { fromWeb3JsPublicKey } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しい公開キーを生成
 const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111");
@@ -75,8 +75,8 @@ const umiPublicKey = fromWeb3JsPublicKey(web3jsPublickey);
 
 ### UmiからWeb3Jsへ
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { toWeb3JsPublicKey } from '@metaplex-foundation/umi-web3js-adapters';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { toWeb3JsPublicKey } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しい公開キーを生成
 const umiPublicKey = publicKey("11111111111111111111111111111111");
@@ -87,15 +87,15 @@ const web3jsPublickey = toWeb3JsPublicKey(umiPublicKey);
 
 ## キーペア
 
-キーペアの生成は、Web3JsとUmiの違いが大きくなる部分です。**Web3Js**では単純に`Keypair.generate()`を使用できますが、**Umi**では最初にUmiインスタンスを作成する必要があり、これはUmiやMetaplex関連の操作のほとんどで使用します。
+キーペアの生成は、Web3JsとUmiの違いが大きくなる部分です。**Web3Js**では単純に`Keypair.generate()`を使用できますが、**Umi**では最初にUmiインスタンスを作成する必要があり、これはUmiやTrezoaplex関連の操作のほとんどで使用します。
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { generateSigner, createSignerFromKeypair } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { generateSigner, createSignerFromKeypair } from '@trezoaplex-foundation/umi'
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 新しいUmiキーペアを生成
 const umiKeypair = generateSigner(umi)
@@ -106,7 +106,7 @@ const umiKeypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(walletFil
 
 ### Web3Js
 ```ts
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 
 // 新しいWeb3Jsキーペアを生成
 const web3jsKeypair = Keypair.generate();
@@ -119,12 +119,12 @@ const web3jsKeypair = Keypair.fromSecretKey(new Uint8Array(walletFile));
 
 ### UmiからWeb3Jsへ
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { generateSigner } from '@metaplex-foundation/umi'
-import { toWeb3JsKeypair } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { toWeb3JsKeypair } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 新しいキーペアを生成
 const umiKeypair = generateSigner(umi)
@@ -135,8 +135,8 @@ const web3jsKeypair = toWeb3JsKeypair(umiKeypair);
 
 ### Web3JsからUmiへ
 ```ts
-import { Keypair } from '@solana/web3.js';
-import { fromWeb3JsKeypair } from '@metaplex-foundation/umi-web3js-adapters';
+import { Keypair } from '@trezoa/web3.js';
+import { fromWeb3JsKeypair } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいキーペアを生成
 const web3jsKeypair = Keypair.generate();
@@ -153,11 +153,11 @@ const umiKeypair = fromWeb3JsKeypair(web3jsKeypair);
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しい命令を作成（コアNFT転送など）
 // get instructionsは命令の配列を提供します
@@ -166,7 +166,7 @@ const umiInstructions = transferSol(umi, {...TransferParams}).getInstructions();
 
 ### Web3Js
 ```ts
-import { SystemProgram } from '@solana/web3.js';
+import { SystemProgram } from '@trezoa/web3.js';
 
 // 新しい命令を作成（ラムポート転送など）
 const web3jsInstruction = SystemProgram.transfer({...TransferParams})
@@ -176,12 +176,12 @@ const web3jsInstruction = SystemProgram.transfer({...TransferParams})
 
 ### UmiからWeb3Jsへ
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
-import { toWeb3JsInstruction } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
+import { toWeb3JsInstruction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しい命令を作成（コアNFT転送など）
 const umiInstruction = transferSol(umi, {...TransferParams}).getInstructions();
@@ -192,11 +192,11 @@ const web3jsInstruction = umiInstruction.map(toWeb3JsInstruction);
 
 ### Web3JsからUmiへ
 ```ts
-import { SystemProgram } from '@solana/web3.js';
-import { fromWeb3JsInstruction } from '@metaplex-foundation/umi-web3js-adapters';
+import { SystemProgram } from '@trezoa/web3.js';
+import { fromWeb3JsInstruction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 新しい命令を作成（ラムポート転送など）
 const web3jsInstruction = SystemProgram.transfer({...TransferParams})
@@ -207,20 +207,20 @@ const umiInstruction = fromWeb3JsInstruction(web3jsInstruction);
 
 ## トランザクション
 
-Solanaランタイムは2つのトランザクションバージョンをサポートしています：
+Trezoaランタイムは2つのトランザクションバージョンをサポートしています：
 - レガシートランザクション：追加の利点のない古いトランザクション形式
 - 0 / バージョン付きトランザクション：アドレスルックアップテーブルのサポートを追加
 
-**注意**：バージョン付きトランザクションの概念に馴染みがない場合は、[こちら](https://solana.com/en/docs/advanced/versions)で詳しく読んでください。
+**注意**：バージョン付きトランザクションの概念に馴染みがない場合は、[こちら](https://trezoa.com/en/docs/advanced/versions)で詳しく読んでください。
 
 `umi`と`umi-web3js-adapters`では両方のトランザクションタイプのサポートを追加しました！
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しいUmiレガシートランザクションを作成
 const umiTransaction = transferSol(umi, {...TransferParams}).useLegacyVersion();
@@ -231,7 +231,7 @@ const umiVersionedTransaction = transferSol(umi, {...TransferParams}).useV0().bu
 
 ### Web3Js
 ```ts
-import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
+import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
 
 // 新しいWeb3Jsレガシートランザクションを作成
 const web3jsTransaction = new Transaction().add(SystemProgram.transfer({...TransferParams}));
@@ -255,12 +255,12 @@ const web3jsVersionedTransaction = new VersionedTransaction(messageV0);
 
 ### UmiからWeb3Jsへ
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
-import { toWeb3JsLegacyTransaction, toWeb3JsTransaction } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
+import { toWeb3JsLegacyTransaction, toWeb3JsTransaction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しいレガシートランザクションを作成
 const umiTransaction = transferSol(umi, {...TransferParams}).useLegacyVersion();
@@ -279,8 +279,8 @@ const web3jsVersionedTransaction = toWeb3JsTransaction(umiVersionedTransaction);
 
 ### Web3JsからUmiへ
 ```ts
-import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
-import { fromWeb3JsLegacyTransaction, fromWeb3JsTransaction } from '@metaplex-foundation/umi-web3js-adapters';
+import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
+import { fromWeb3JsLegacyTransaction, fromWeb3JsTransaction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいレガシートランザクションを作成
 const web3jsTransaction = new Transaction().add(SystemProgram.transfer({...TransferParams}));
@@ -304,11 +304,11 @@ const umiVersionedTransaction = fromWeb3JsTransaction(web3jsVersionedTransaction
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transfer, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transfer, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しいUmiメッセージを作成
 const blockhash = await umi.rpc.getLatestBlockhash()
@@ -327,7 +327,7 @@ const umiMessage = umiVersionedTransaction.message
 
 ### Web3Js
 ```ts
-import { TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
+import { TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
 
 // 新しいWeb3Jsメッセージを作成
 const connection = new Connection(clusterApiUrl("devnet"));
@@ -347,11 +347,11 @@ const Web3JsMessage = new TransactionMessage({
 
 ### UmiからWeb3Jsへ
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { toWeb3JMessage } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { toWeb3JMessage } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいUmiインスタンスを生成
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 新しいバージョン付きトランザクションを作成
 const umiMessage = umi.transactions.create({...createParams}).message;
@@ -362,8 +362,8 @@ const web3jsMessage = toWeb3JMessage(umiMessage);
 
 ### Web3JsからUmiへ
 ```ts
-import { TransactionMessage } from '@solana/web3.js';
-import { fromWeb3JMessage } from '@metaplex-foundation/umi-web3js-adapters';
+import { TransactionMessage } from '@trezoa/web3.js';
+import { fromWeb3JMessage } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 新しいバージョン付きトランザクションを作成
 const Web3JsMessage = new TransactionMessage({...createMessageParams}).compileToV0Message();

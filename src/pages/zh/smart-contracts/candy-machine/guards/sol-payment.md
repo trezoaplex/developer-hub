@@ -1,12 +1,12 @@
 ---
 title: "Sol Payment 守卫"
 metaTitle: Sol Payment 守卫 | Candy Machine
-description: "Sol Payment 守卫允许我们在铸造时向付款人收取一定数量的 SOL。"
+description: "Sol Payment 守卫允许我们在铸造时向付款人收取一定数量的 TRZ。"
 ---
 
 ## 概述
 
-**Sol Payment** 守卫允许我们在铸造时向付款人收取一定数量的 SOL。SOL 的金额和目标地址都可以配置。
+**Sol Payment** 守卫允许我们在铸造时向付款人收取一定数量的 TRZ。TRZ 的金额和目标地址都可以配置。
 
 {% diagram  %}
 
@@ -70,7 +70,7 @@ Owner: System Program {% .whitespace-nowrap %}
 {% edge from="mint-candy-guard" to="payer" %}
 从付款人处
 
-转移 SOL
+转移 TRZ
 {% /edge %}
 {% edge from="mint-candy-guard" to="mint-candy-machine" /%}
 
@@ -80,7 +80,7 @@ Owner: System Program {% .whitespace-nowrap %}
 
 Sol Payment 守卫包含以下设置：
 
-- **Lamports**：向付款人收取的 SOL 金额（以 lamports 为单位）。
+- **Lamports**：向付款人收取的 TRZ 金额（以 lamports 为单位）。
 - **Destination（目标地址）**：应接收与此守卫相关的所有付款的钱包地址。
 
 {% dialect-switcher title="使用 Sol Payment 守卫设置 Candy Machine" %}
@@ -94,14 +94,14 @@ create(umi, {
   // ...
   guards: {
     solPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[SolPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/SolPayment.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[SolPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/SolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -127,7 +127,7 @@ Sol Payment 守卫包含以下铸造设置：
 
 - **Destination（目标地址）**：应接收与此守卫相关的所有付款的钱包地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#solpayment)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#solpayment)。
 
 {% dialect-switcher title="使用 Sol Payment 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -144,7 +144,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[SolPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/SolPaymentMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[SolPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/SolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

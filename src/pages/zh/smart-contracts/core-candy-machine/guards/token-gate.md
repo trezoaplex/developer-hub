@@ -1,7 +1,7 @@
 ---
 title: 代币门控守卫
 metaTitle: 代币门控守卫 | Core Candy Machine
-description: "Core Candy Machine '代币门控' 守卫将铸造限制为配置的 SPL 代币的持有者。"
+description: "Core Candy Machine '代币门控' 守卫将铸造限制为配置的 TPL 代币的持有者。"
 ---
 
 ## 概述
@@ -81,7 +81,7 @@ description: "Core Candy Machine '代币门控' 守卫将铸造限制为配置�
 代币门控守卫包含以下设置：
 
 - **数量**：所需的代币数量。
-- **铸币**：定义我们用于门控的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们用于门控的 TPL 代币的铸币账户地址。
 
 {% dialect-switcher title="使用代币门控守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenGateArgs.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenGateArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,9 +109,9 @@ API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functi
 
 代币门控守卫包含以下铸造设置：
 
-- **铸币**：定义我们用于门控的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们用于门控的 TPL 代币的铸币账户地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Core Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokengate)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Core Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokengate)。
 
 {% dialect-switcher title="使用代币门控守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -128,7 +128,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenGateMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

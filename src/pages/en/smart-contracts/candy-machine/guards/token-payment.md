@@ -106,17 +106,17 @@ from the payer{% .whitespace-nowrap %}
 The Token Payment guard contains the following settings:
 
 - **Amount**: The number of tokens to charge the payer.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to. We can get this address by finding the Associated Token Address PDA using the **Token Mint** attribute and the address of any wallet that should receive these tokens.
 
 {% dialect-switcher title="Set up a Candy Machine using the Token Payment guard" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-Note that, in this example, we’re using the current identity as the destination wallet.
+Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -132,7 +132,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -157,10 +157,10 @@ Add this object into the guard section your config.json file:
 
 The Token Payment guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
 
 {% dialect-switcher title="Mint with the NFT Burn Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -180,7 +180,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

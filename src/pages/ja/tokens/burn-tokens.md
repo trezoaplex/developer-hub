@@ -1,12 +1,12 @@
 ---
 title: ファンジブルトークンをバーンする
-metaTitle: Solanaでファンジブルトークンをバーンする方法 | トークン
-description: JavaScriptとUmiを使用してSolana上でファンジブルSPLトークンをバーンする方法を学びます
+metaTitle: Trezoaでファンジブルトークンをバーンする方法 | トークン
+description: JavaScriptとUmiを使用してTrezoa上でファンジブルSPLトークンをバーンする方法を学びます
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-ファンジブルトークンをバーンして、Solanaブロックチェーン上の流通から永久に削除します。 {% .lead %}
+ファンジブルトークンをバーンして、Trezoaブロックチェーン上の流通から永久に削除します。 {% .lead %}
 
 ## トークンをバーンする
 

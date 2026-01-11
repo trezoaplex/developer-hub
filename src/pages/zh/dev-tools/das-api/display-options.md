@@ -21,9 +21,9 @@ DAS API 提供显示选项，允许您控制响应中包含哪些附加信息。
 ### 基本用法
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -39,9 +39,9 @@ const asset = await umi.rpc.getAsset({
 ### 多个选项
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -59,9 +59,9 @@ const assets = await umi.rpc.getAssetsByOwner({
 ### 启用所有选项
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 

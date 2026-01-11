@@ -27,7 +27,7 @@ description: 了解如何在 Token Metadata 上安全地将资产包装到集合
 
 因此，`Collection` 字段包含两个嵌套字段：
 
-- `Key`：此字段指向 NFT 所属的集合 NFT。更准确地说，它指向**集合 NFT 的铸造账户的公钥**。此铸造账户必须由 SPL Token 程序拥有。
+- `Key`：此字段指向 NFT 所属的集合 NFT。更准确地说，它指向**集合 NFT 的铸造账户的公钥**。此铸造账户必须由 TPL Token 程序拥有。
 - `Verified`：此布尔值非常重要，因为它用于验证 NFT 确实属于它所指向的集合。更多内容见下文。
 
 {% diagram %}
@@ -109,7 +109,7 @@ With no collection
 
 `CollectionDetails` 是一个可选的枚举，目前只包含一个选项 `V1`。此选项是一个包含以下字段的结构体：
 
-- `Size`：集合的大小，即直接链接到此集合 NFT 的 NFT 数量。此数字由 Token Metadata 程序自动计算，但也可以手动设置以方便迁移过程。请注意，目前[有一个 MIP 正在废弃此 `Size` 属性](https://github.com/metaplex-foundation/mip/blob/main/mip-3.md)。
+- `Size`：集合的大小，即直接链接到此集合 NFT 的 NFT 数量。此数字由 Token Metadata 程序自动计算，但也可以手动设置以方便迁移过程。请注意，目前[有一个 MIP 正在废弃此 `Size` 属性](https://github.com/trezoaplex-foundation/mip/blob/main/mip-3.md)。
 
 {% diagram %}
 
@@ -197,14 +197,14 @@ With no collection
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -423,8 +423,8 @@ to be part of this collection.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { verifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { verifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // first find the metadata PDA to use later
 const metadata = findMetadataPda(umi, {
@@ -449,8 +449,8 @@ await verifyCollectionV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { unverifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { unverifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // first find the metadata PDA to use later
 const metadata = findMetadataPda(umi, {

@@ -36,11 +36,11 @@ const getAssetSignatures = {
       placeholder: 'Signature ID',
     },
   ],
-  examples: [
+  exatples: [
     {
       name: 'Fetch signatures of Saga Monkes #6233 (cNFT)',
       description: 'Get the transaction signatures for an asset by its ID',
-      chain: "solanaMainnet",
+      chain: "trezoaMainnet",
       body: {
         params: {
           id: 'H6GDZujkpEcxbpDgEbSbNFxNtSi3RBJPJC5GZCvzagaP',
@@ -48,8 +48,8 @@ const getAssetSignatures = {
       },
     },
     {
-      name: 'Metaplex Test (cNFT V1)',
-      chain: 'solanaDevnet',
+      name: 'Trezoaplex Test (cNFT V1)',
+      chain: 'trezoaDevnet',
       description: 'Get the transaction signatures for an asset by its ID',
       body: {
         params: {
@@ -58,7 +58,7 @@ const getAssetSignatures = {
       },
     },
   ],
-  exampleResponse: {
+  exatpleResponse: {
     "jsonrpc": "2.0",
     "result": {
       "total": 26,

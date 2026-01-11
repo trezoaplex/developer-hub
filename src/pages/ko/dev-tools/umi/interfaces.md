@@ -5,15 +5,15 @@ description: Umi의 인터페이스 개요
 ---
 ## 핵심 인터페이스
 
-Umi는 Solana 블록체인과 쉽게 상호작용할 수 있게 해주는 핵심 인터페이스 세트를 정의합니다. 구체적으로는 다음과 같습니다:
-- [`Signer`](https://umi.typedoc.metaplex.com/interfaces/umi.Signer.html): 트랜잭션과 메시지에 서명할 수 있는 지갑을 나타내는 인터페이스입니다.
-- [`EddsaInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html): EdDSA 알고리즘을 사용하여 키페어를 생성하고, PDA를 찾고, 메시지에 서명/검증하는 인터페이스입니다.
-- [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html): Solana RPC 클라이언트를 나타내는 인터페이스입니다.
-- [`TransactionFactoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html): 트랜잭션을 생성하고 직렬화할 수 있게 해주는 인터페이스입니다.
-- [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html): 파일을 업로드하고 접근할 수 있는 URI를 얻을 수 있게 해주는 인터페이스입니다.
-- [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html): 주어진 URI에서 파일을 다운로드할 수 있게 해주는 인터페이스입니다.
-- [`HttpInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.HttpInterface.html): HTTP 요청을 보낼 수 있게 해주는 인터페이스입니다.
-- [`ProgramRepositoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.ProgramRepositoryInterface.html): 프로그램을 등록하고 검색하는 인터페이스입니다.
+Umi는 Trezoa 블록체인과 쉽게 상호작용할 수 있게 해주는 핵심 인터페이스 세트를 정의합니다. 구체적으로는 다음과 같습니다:
+- [`Signer`](https://umi.typedoc.trezoaplex.com/interfaces/umi.Signer.html): 트랜잭션과 메시지에 서명할 수 있는 지갑을 나타내는 인터페이스입니다.
+- [`EddsaInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html): EdDSA 알고리즘을 사용하여 키페어를 생성하고, PDA를 찾고, 메시지에 서명/검증하는 인터페이스입니다.
+- [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html): Trezoa RPC 클라이언트를 나타내는 인터페이스입니다.
+- [`TransactionFactoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html): 트랜잭션을 생성하고 직렬화할 수 있게 해주는 인터페이스입니다.
+- [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html): 파일을 업로드하고 접근할 수 있는 URI를 얻을 수 있게 해주는 인터페이스입니다.
+- [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html): 주어진 URI에서 파일을 다운로드할 수 있게 해주는 인터페이스입니다.
+- [`HttpInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.HttpInterface.html): HTTP 요청을 보낼 수 있게 해주는 인터페이스입니다.
+- [`ProgramRepositoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.ProgramRepositoryInterface.html): 프로그램을 등록하고 검색하는 인터페이스입니다.
 
 ## Context 인터페이스
 
@@ -50,12 +50,12 @@ interface Umi extends Context {
 따라서 최종 사용자는 다음과 같이 `Umi` 인스턴스에 플러그인을 추가할 수 있습니다:
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters';
-import { awsUploader } from '@metaplex-foundation/umi-uploader-aws';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters';
+import { awsUploader } from '@trezoaplex-foundation/umi-uploader-aws';
 import { myProgramRepository } from '../plugins';
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(walletAdapterIdentity(...))
   .use(awsUploader(...))
   .use(myProgramRepository());

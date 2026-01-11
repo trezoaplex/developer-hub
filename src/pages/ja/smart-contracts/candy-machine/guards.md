@@ -213,7 +213,7 @@ SDKは、独自のキャンディガードプログラムとそのカスタム�
 Umiライブラリを使用してガードを有効にするには、`create`関数に`guards`属性を提供し、有効にしたい各ガードの設定を渡すだけです。`none()`に設定されたり提供されなかったりしたガードは無効になります。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -226,7 +226,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -247,7 +247,7 @@ APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/f
 したがって、設定が変更されていない場合でも、有効にしたいすべてのガードの設定を提供してください。まずキャンディガードアカウントを取得して、現在のガードにフォールバックしたい場合があります。
 
 ```tsx
-import { some, none, sol } from '@metaplex-foundation/umi'
+import { some, none, sol } from '@trezoaplex-foundation/umi'
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -260,7 +260,7 @@ await updateCandyGuard(umi, {
 })
 ```
 
-APIリファレンス: [updateCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [updateCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -278,7 +278,7 @@ APIリファレンス: [updateCandyGuard](https://mpl-candy-machine.typedoc.meta
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -292,12 +292,12 @@ candyGuard.guards.solPayment // SOL支払い設定。
 `create`関数を使用する際、関連するキャンディガードアカウントが各キャンディマシンに対して自動的に作成され、そのアドレスが決定的であることに注意してください。したがって、この場合、以下のように1つのRPC呼び出しのみを使用して両方のアカウントを取得できます。
 
 ```ts
-import { assertAccountExists } from '@metaplex-foundation/umi'
+import { assertAccountExists } from '@trezoaplex-foundation/umi'
 import {
   findCandyGuardPda,
   deserializeCandyMachine,
   deserializeCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyGuardAddress = findCandyGuardPda(umi, { base: candyMachineAddress })
 const [rawCandyMachine, rawCandyGuard] = await umi.rpc.getAccounts([
@@ -311,7 +311,7 @@ const candyMachine = deserializeCandyMachine(umi, rawCandyMachine)
 const candyGuard = deserializeCandyGuard(umi, rawCandyGuard)
 ```
 
-APIリファレンス: [fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://mpl-candy-machine.typedoc.metaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -332,7 +332,7 @@ Umiライブラリの`create`関数は、作成された各キャンディマシ
 しかし、それらを別々に作成し、手動で関連付け/関連付け解除したい場合、以下のようにします。
 
 ```ts
-import { some, percentAmount, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, percentAmount, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 // キャンディガードなしでキャンディマシンを作成します。
 const candyMachine = generateSigner(umi)
@@ -349,7 +349,7 @@ await (await createCandyMachineV2(umi, {
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 3,
-    prefixUri: 'https://example.com/',
+    prefixUri: 'https://exatple.com/',
     uriLength: 20,
     isSequential: false,
   }),
@@ -380,7 +380,7 @@ await unwrap(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyGuard.html), [wrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/wrap.html), [unwrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/unwrap.html)
+APIリファレンス: [createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyGuard.html), [wrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/wrap.html), [unwrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/unwrap.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

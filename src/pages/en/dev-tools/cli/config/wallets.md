@@ -1,6 +1,6 @@
 ---
 title: Wallets
-metaTitle: Wallets | Metaplex CLI
+metaTitle: Wallets | Trezoaplex CLI
 description: Manage wallet configurations
 ---
 
@@ -10,19 +10,19 @@ Manage wallet configurations in your CLI. You can add, list, remove, and set act
 
 ```bash
 # Create a new wallet
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 
 # Add an existing wallet
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 
 # List all wallets
-mplx config wallets list
+tplx config wallets list
 
 # Remove a wallet
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 
 # Set active wallet
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 ## Commands
@@ -32,7 +32,7 @@ mplx config wallets set <name>
 Create a new wallet and add it to your configuration.
 
 ```bash
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 ```
 
 #### Arguments
@@ -41,10 +41,10 @@ mplx config wallets new --name <name>
 |----------|-------------|
 | `--name` | A unique name for the wallet |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 ```
 
 ### Add Wallet
@@ -52,7 +52,7 @@ mplx config wallets new --name dev1
 Add an existing wallet to your configuration.
 
 ```bash
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 ```
 
 #### Arguments
@@ -62,10 +62,10 @@ mplx config wallets add <name> <keypairPath>
 | `name` | A unique name for the wallet |
 | `keypairPath` | Path to the keypair file |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
+tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### List Wallets
@@ -73,7 +73,7 @@ mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
 Display all configured wallets.
 
 ```bash
-mplx config wallets list
+tplx config wallets list
 ```
 
 #### Output
@@ -97,7 +97,7 @@ Active: false
 Remove a wallet from your configuration.
 
 ```bash
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 ```
 
 #### Arguments
@@ -106,10 +106,10 @@ mplx config wallets remove <name>
 |----------|-------------|
 | `name` | The name of the wallet to remove |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config wallets remove dev2
+tplx config wallets remove dev2
 ```
 
 ### Set Active Wallet
@@ -117,7 +117,7 @@ mplx config wallets remove dev2
 Set the active wallet for your configuration.
 
 ```bash
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 #### Arguments
@@ -126,27 +126,27 @@ mplx config wallets set <name>
 |----------|-------------|
 | `name` | The name of the wallet to set as active |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config wallets set dev1
+tplx config wallets set dev1
 ```
 
 ## Configuration File
 
-Wallets are stored in your configuration file at `~/.mplx/config.json`:
+Wallets are stored in your configuration file at `~/.tplx/config.json`:
 
 ```json
 {
   "wallets": {
     "dev1": {
       "publicKey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
-      "keypairPath": "~/.config/solana/devnet/dev1.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev1.json",
       "active": true
     },
     "dev2": {
       "publicKey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
-      "keypairPath": "~/.config/solana/devnet/dev2.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev2.json",
       "active": false
     }
   }

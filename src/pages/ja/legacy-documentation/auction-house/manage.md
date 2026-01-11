@@ -17,18 +17,18 @@ Auction Houseは、前のページで説明したすべての設定で作成で�
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-Metaplex JS SDKを使用してAuction Houseを作成する例を見ていきましょう。デフォルトでは、現在のアイデンティティがAuction Houseの権限として使用されることに注意してください。さらに、デフォルトでは`SOL`が`treasuryMint`として設定されます。最後に、前のページで説明したヘルパーアカウントはAuction Houseによって自動的に生成されますが、Auction House作成時に手動で設定することもできます。
+Trezoaplex JS SDKを使用してAuction Houseを作成する例を見ていきましょう。デフォルトでは、現在のアイデンティティがAuction Houseの権限として使用されることに注意してください。さらに、デフォルトでは`TRZ`が`treasuryMint`として設定されます。最後に、前のページで説明したヘルパーアカウントはAuction Houseによって自動的に生成されますが、Auction House作成時に手動で設定することもできます。
 
 ```tsx
-const auctionHouseSettings = await metaplex
+const auctionHouseSettings = await trezoaplex
     .auctionHouse()
     .create({
         sellerFeeBasisPoints: 500 // 5%手数料
-        authority: metaplex.identity(),
+        authority: trezoaplex.identity(),
         requireSignOff: true,
         canChangeSalePrice: true,
         hasAuctioneer: true, // オークショニアを有効にする
-        auctioneerAuthority: metaplex.identity(),
+        auctioneerAuthority: trezoaplex.identity(),
     });
 ```
 
@@ -49,12 +49,12 @@ Auction Houseインスタンスを作成したので、その中にどのよう�
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-Auction Houseアカウントモデルは、[`AuctionHouse`モデルのAPIリファレンス](https://metaplex-foundation.github.io/js/types/js.AuctionHouse.html)で調べることができます。
+Auction Houseアカウントモデルは、[`AuctionHouse`モデルのAPIリファレンス](https://trezoaplex-foundation.github.io/js/types/js.AuctionHouse.html)で調べることができます。
 
 以下は、Auction Houseの属性のいくつかを示す小さなコード例です。
 
 ```tsx
-const { auctionHouse } = await metaplex.auctionHouse().create({...});
+const { auctionHouse } = await trezoaplex.auctionHouse().create({...});
 
 auctionHouse.address;                   // Auction Houseアカウントの公開鍵
 auctionHouse.auctionHouseFeeAccount;    // Auction House手数料アカウントの公開鍵
@@ -85,14 +85,14 @@ Auction Houseは2つの方法で取得できます：
 
 ```tsx
 // アドレスで
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({ address: new PublicKey("Gjwc...thJS") });
 
 // クリエーターとミントで
 // この例では、Auction Houseで
 // オークショニアが有効になっていないと仮定します
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByCreatorAndMint({
         creator: new PublicKey("Gjwc...thJS"),
@@ -114,20 +114,20 @@ Candy Machineの場合と同様に、Auction Houseインスタンスを作成し
 
 設定を更新するには、現在のデータと提供されたデータを比較するために完全なモデルが必要です。たとえば、`feeWithdrawalDestination`のみを更新したい場合は、他のすべてのプロパティを同じに保ちながらデータを更新する命令を送信する必要があります。
 
-また、デフォルトでは、`feeWithdrawalDestination`と`treasuryWithdrawalDestination`は`metaplex.identity()`、つまり、デフォルトで権限とクリエーターとして設定されているのと同じウォレットに設定されます。
+また、デフォルトでは、`feeWithdrawalDestination`と`treasuryWithdrawalDestination`は`trezoaplex.identity()`、つまり、デフォルトで権限とクリエーターとして設定されているのと同じウォレットに設定されます。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const currentAuthority = Keypair.generate();
 const newAuthority = Keypair.generate();
 const newFeeWithdrawalDestination = Keypair.generate();
 const newTreasuryWithdrawalDestination = Keypair.generate();
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({...});
 
-const updatedAuctionHouse = await metaplex
+const updatedAuctionHouse = await trezoaplex
     .auctionHouse()
     .update({
         auctionHouse,
@@ -158,11 +158,11 @@ const updatedAuctionHouse = await metaplex
 1. Auction House手数料ウォレットから手数料引き出し先ウォレットへ。
 2. Auction House財務ウォレットから財務引き出し先ウォレットへ資金を転送します。
 
-どちらの場合も、資金が転送されるAuction Houseと引き出される資金の額を指定する必要があります。この額は、SOLまたはAuction Houseが通貨として使用するSPLトークンのいずれかになります。
+どちらの場合も、資金が転送されるAuction Houseと引き出される資金の額を指定する必要があります。この額は、TRZまたはAuction Houseが通貨として使用するTPLトークンのいずれかになります。
 
 ```tsx
 // 手数料アカウントから資金を引き出す
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromFeeAccount({
         auctionHouse,
@@ -170,7 +170,7 @@ await metaplex
     });
 
 // 財務アカウントから資金を引き出す
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromTreasuryAccount({
         auctionHouse,

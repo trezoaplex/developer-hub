@@ -1,7 +1,7 @@
 ---
 title: 외부 플러그인 추가하기
 metaTitle: 외부 플러그인 추가하기 | Core
-description: MPL Core Asset과 Collection에 외부 플러그인을 추가하는 방법을 알아보세요.
+description: TPL Core Asset과 Collection에 외부 플러그인을 추가하는 방법을 알아보세요.
 ---
 
 ## Asset
@@ -12,8 +12,8 @@ description: MPL Core Asset과 Collection에 외부 플러그인을 추가하는
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { create, CheckResult } from '@metaplex-foundation/mpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { create, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -21,12 +21,12 @@ const oracleAccount = publicKey('22222222222222222222222222222222')
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Oracle',
       resultsOffset: {
-        type: 'Anchor',
+        type: 'Trezoa',
       },
       lifecycleChecks: {
         update: [CheckResult.CAN_REJECT],
@@ -41,19 +41,19 @@ await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV2Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent, OracleInitInfo,
         ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_asset_with_oracle_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -64,7 +64,7 @@ pub async fn create_asset_with_oracle_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .external_plugins_adapters(vec![ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: onchain_oracle_account,
             init_plugin_authority: None,
@@ -73,7 +73,7 @@ pub async fn create_asset_with_oracle_plugin() {
                 ExternalCheckResult { flags: 4 },
             )],
             base_address_config: None,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
         })])
         .instruction();
 
@@ -106,19 +106,19 @@ pub async fn create_asset_with_oracle_plugin() {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddExternalPluginAdapterV1Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent,
         OracleInitInfo, ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_oracle_plugin_to_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -129,7 +129,7 @@ pub async fn add_oracle_plugin_to_asset() {
         .payer(authority.pubkey())
         .init_info(ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: oracle_plugin,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
             lifecycle_checks: vec![(
                 HookableLifecycleEvent::Transfer,
                 ExternalCheckResult { flags: 4 },
@@ -164,8 +164,8 @@ pub async fn add_oracle_plugin_to_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -175,7 +175,7 @@ addPlugin(umi, {
   plugin: {
     type: 'Oracle',
     resultsOffset: {
-      type: 'Anchor',
+      type: 'Trezoa',
     },
     lifecycleChecks: {
       create: [CheckResult.CAN_REJECT],
@@ -196,8 +196,8 @@ addPlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection, CheckResult } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -205,12 +205,12 @@ const oracleAccount = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   plugins: [
     {
       type: 'Oracle',
       resultsOffset: {
-        type: 'Anchor',
+        type: 'Trezoa',
       },
       lifecycleChecks: {
         update: [CheckResult.CAN_REJECT],
@@ -227,19 +227,19 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV2Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent, OracleInitInfo,
         ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_oracle_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -250,7 +250,7 @@ pub async fn create_collection_with_oracle_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .external_plugins_adapters(vec![ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: onchain_oracle_plugin,
             init_plugin_authority: None,
@@ -259,7 +259,7 @@ pub async fn create_collection_with_oracle_plugin() {
                 ExternalCheckResult { flags: 4 },
             )],
             base_address_config: None,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
         })])
         .instruction();
 
@@ -292,8 +292,8 @@ pub async fn create_collection_with_oracle_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addCollectionPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addCollectionPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -303,7 +303,7 @@ await addCollectionPlugin(umi, {
   plugin: {
     type: 'Oracle',
     resultsOffset: {
-      type: 'Anchor',
+      type: 'Trezoa',
     },
     lifecycleChecks: {
       update: [CheckResult.CAN_REJECT],
@@ -317,19 +317,19 @@ await addCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddCollectionExternalPluginV1Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent,
         OracleInitInfo, ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_oracle_plugin_to_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -340,7 +340,7 @@ pub async fn add_oracle_plugin_to_collection() {
         .payer(authority.pubkey())
         .init_info(ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: oracle_plugin,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
             lifecycle_checks: vec![(
                 HookableLifecycleEvent::Transfer,
                 ExternalCheckResult { flags: 4 },

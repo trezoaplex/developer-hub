@@ -1,27 +1,27 @@
 ---
 title: "캔디 머신 생성"
-metaTitle: "MPLX CLI - 캔디 머신 생성 명령어"
-description: "MPLX CLI를 사용하여 MPL Core 캔디 머신을 생성합니다. 검증, 자산 업로드 및 완전한 설정 자동화를 갖춘 대화형 마법사 모드."
+metaTitle: "TPLX CLI - 캔디 머신 생성 명령어"
+description: "TPLX CLI를 사용하여 TPL Core 캔디 머신을 생성합니다. 검증, 자산 업로드 및 완전한 설정 자동화를 갖춘 대화형 마법사 모드."
 ---
 
-`mplx cm create` 명령어는 구성 가능한 설정과 자산 업로드를 통해 새로운 MPL Core 캔디 머신을 생성합니다. 초보자를 위한 대화형 마법사와 고급 사용자를 위한 수동 구성을 모두 제공합니다.
+`tplx cm create` 명령어는 구성 가능한 설정과 자산 업로드를 통해 새로운 TPL Core 캔디 머신을 생성합니다. 초보자를 위한 대화형 마법사와 고급 사용자를 위한 수동 구성을 모두 제공합니다.
 
 ## 사용법
 
 ```bash
 # 대화형 마법사 (권장)
-mplx cm create --wizard
+tplx cm create --wizard
 
 # 디렉토리 템플릿 생성
-mplx cm create --template
+tplx cm create --tetplate
 
 # 수동 생성 (기존 cm-config.json 필요)
-mplx cm create
+tplx cm create
 ```
 
 ## 전제 조건 자산
 
-선택한 모드(마법사 또는 수동)와 관계없이 자산을 준비해야 합니다. 더미 자산으로 실험하고 싶다면 `mplx cm create --template`를 사용하여 생성할 수 있습니다. 모든 이미지 및 메타데이터 파일은 별도의 `assets` 폴더에 있어야 합니다.
+선택한 모드(마법사 또는 수동)와 관계없이 자산을 준비해야 합니다. 더미 자산으로 실험하고 싶다면 `tplx cm create --tetplate`를 사용하여 생성할 수 있습니다. 모든 이미지 및 메타데이터 파일은 별도의 `assets` 폴더에 있어야 합니다.
 
 *이미지 파일:*
 
@@ -32,7 +32,7 @@ mplx cm create
 
 - **형식**: JSON
 - **이름 지정**: 이미지 파일과 일치 (0.json, 1.json, 2.json, ...)
-- **스키마**: 표준 [Metaplex Core 메타데이터 형식](/ko/smart-contracts/core/json-schema)
+- **스키마**: 표준 [Trezoaplex Core 메타데이터 형식](/ko/smart-contracts/core/json-schema)
 
 *컬렉션 파일:*
 
@@ -44,13 +44,13 @@ mplx cm create
 시작하기 위한 기본 디렉토리 구조를 생성합니다:
 
 ```bash
-mplx cm create --template
+tplx cm create --tetplate
 ```
 
 이것은 다음 구조를 생성하지만 캔디 머신은 생성하지 않습니다.
 
 ```text
-candy-machine-template/
+candy-machine-tetplate/
 ├── assets/
 │   ├── 0.png              # 예제 이미지
 │   ├── 0.json             # 예제 메타데이터
@@ -63,7 +63,7 @@ candy-machine-template/
 
 1. 예제 자산을 실제 파일로 교체
 2. `cm-config.json`에서 구성 업데이트
-3. `mplx cm create`를 실행하여 배포
+3. `tplx cm create`를 실행하여 배포
 
 ## 대화형 마법사 모드
 
@@ -151,16 +151,16 @@ my-candy-machine/
 cd ./my-candy-machine
 
 # 2. 기존 구성을 사용하여 캔디 머신 생성
-mplx cm create
+tplx cm create
 
 # 3. 스토리지에 자산 업로드
-mplx cm upload
+tplx cm upload
 
 # 4. 캔디 머신에 아이템 삽입
-mplx cm insert
+tplx cm insert
 
 # 5. 설정 검증 (선택사항)
-mplx cm validate
+tplx cm validate
 ```
 
 ## 구성 옵션
@@ -231,15 +231,15 @@ mplx cm validate
 
 ### 도움말 받기
 
-- 명령 옵션은 `mplx cm create --help` 사용
-- 지원은 [Metaplex Discord](https://discord.gg/metaplex) 참여
+- 명령 옵션은 `tplx cm create --help` 사용
+- 지원은 [Trezoaplex Discord](https://discord.gg/metaplex) 참여
 
 ## 관련 명령어
 
-- [`mplx cm upload`](/ko/dev-tools/cli/cm/upload) - 스토리지에 자산 업로드
-- [`mplx cm insert`](/ko/dev-tools/cli/cm/insert) - 캔디 머신에 아이템 삽입
-- [`mplx cm validate`](/ko/dev-tools/cli/cm/validate) - 자산 캐시 검증
-- [`mplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 정보 보기
+- [`tplx cm upload`](/ko/dev-tools/cli/cm/upload) - 스토리지에 자산 업로드
+- [`tplx cm insert`](/ko/dev-tools/cli/cm/insert) - 캔디 머신에 아이템 삽입
+- [`tplx cm validate`](/ko/dev-tools/cli/cm/validate) - 자산 캐시 검증
+- [`tplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 정보 보기
 
 ## 다음 단계
 

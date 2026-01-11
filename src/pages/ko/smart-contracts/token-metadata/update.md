@@ -31,7 +31,7 @@ const data = {
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 pub struct DataV2 {
@@ -62,7 +62,7 @@ primarySaleHappened: true
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 primary_sale_happened: Option<bool>,
@@ -84,7 +84,7 @@ isMutable: true
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 is_mutable: Option<bool>,
@@ -113,7 +113,7 @@ collection: collectionToggle('Set', [
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 collection: Some( Collection {
@@ -136,7 +136,7 @@ collection: collectionToggle("Clear"),
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 collection: None,
@@ -158,7 +158,7 @@ newUpdateAuthority: publicKey('1111111111111111111111111111111')
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 new_update_authority: Option<PubKey>,
@@ -180,10 +180,10 @@ ruleSet: publicKey('1111111111111111111111111111111')
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
-// Rust anchor-spl SDK에서 사용할 수 없음
+// Rust trezoa-tpl SDK에서 사용할 수 없음
 ```
 
 {% /dialect %}
@@ -205,7 +205,7 @@ ruleSet: publicKey('1111111111111111111111111111111')
 import {
   updateV1,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateV1(umi, {
@@ -221,7 +221,7 @@ await updateV1(umi, {
 import {
   updateV1,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateV1(umi, {
@@ -238,11 +238,11 @@ await updateV1(umi, {
 
 {% /dialect %}
 
-{% dialect title="Anchor - mpl-token-metadata" id="rust-anchor-mpl-token-metadata" %}
+{% dialect title="Trezoa - tpl-token-metadata" id="rust-trezoa-tpl-token-metadata" %}
 
 ```rust
 use anchor_lang::prelude::*;
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::Metadata,
     instructions::UpdateAsUpdateAuthorityV2CpiBuilder, types::Data,
 };
@@ -259,7 +259,7 @@ pub struct NftUpdateMpl<'info> {
     pub token_metadata_program: AccountInfo<'info>,
 }
 
-pub fn update_nft_mpl_instruction<'info>(
+pub fn update_nft_tpl_instruction<'info>(
     ctx: Context<'_, '_, '_, 'info, NftUpdateMpl<'info>>,
     new_name: Option<String>,
     new_uri: Option<String>,
@@ -291,7 +291,7 @@ pub fn update_nft_mpl_instruction<'info>(
         .authority(&ctx.accounts.update_authority)
         .data(new_metadata)
         // 필요한 경우 CPI에 조정할 나머지 데이터 필드/계정 추가
-        // https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/instructions/struct.UpdateAsUpdateAuthorityV2CpiBuilder.html
+        // https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/instructions/struct.UpdateAsUpdateAuthorityV2CpiBuilder.html
         .invoke()?;
 
     Ok(())
@@ -300,12 +300,12 @@ pub fn update_nft_mpl_instruction<'info>(
 
 {% /dialect %}
 
-{% dialect title="Anchor - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Trezoa - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 use anchor_lang::prelude::*;
 use anchor_spl::{
-    metadata::{mpl_token_metadata::types::DataV2, update_metadata_accounts_v2, MetadataAccount, UpdateMetadataAccountsV2},
+    metadata::{tpl_token_metadata::types::DataV2, update_metadata_accounts_v2, MetadataAccount, UpdateMetadataAccountsV2},
     token::Mint,
 };
 
@@ -384,14 +384,14 @@ pub fn update_nft_instruction<'info>(
 {% totem %}
 
 ```ts
-import { getMplTokenAuthRulesProgramId } from '@metaplex-foundation/mpl-candy-machine'
+import { getMplTokenAuthRulesProgramId } from '@trezoaplex-foundation/tpl-candy-machine'
 import {
   collectionToggle,
   fetchMetadataFromSeeds,
   TokenStandard,
   updateAsUpdateAuthorityV2,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { publicKey, unwrapOptionRecursively } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { publicKey, unwrapOptionRecursively } from '@trezoaplex-foundation/umi'
 
 // pNFT 자산의 Mint ID
 const mintId = publicKey('1111111111111111111111111111111')
@@ -427,11 +427,11 @@ const txRes = await updateAsUpdateAuthorityV2(umi, {
 {% /totem %}
 {% /dialect %}
 
-{% dialect title="Anchor - mpl-token-metadata" id="rust-anchor-mpl-token-metadata" %}
+{% dialect title="Trezoa - tpl-token-metadata" id="rust-trezoa-tpl-token-metadata" %}
 
 ```rust
 use anchor_lang::prelude::*;
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::Metadata,
     instructions::UpdateAsUpdateAuthorityV2CpiBuilder, types::Data,
 };
@@ -449,7 +449,7 @@ pub struct NftUpdateMpl<'info> {
     // 필요한 경우 아래에 추가 계정 추가
 }
 
-pub fn update_nft_mpl_instruction<'info>(
+pub fn update_nft_tpl_instruction<'info>(
     ctx: Context<'_, '_, '_, 'info, NftUpdateMpl<'info>>,
     new_name: Option<String>,
     new_uri: Option<String>,
@@ -482,7 +482,7 @@ pub fn update_nft_mpl_instruction<'info>(
         .data(new_metadata)
 
         // 필요한 경우 CPI에 조정할 나머지 데이터 필드 추가
-        // https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/instructions/struct.UpdateAsUpdateAuthorityV2CpiBuilder.html
+        // https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/instructions/struct.UpdateAsUpdateAuthorityV2CpiBuilder.html
         //
         // .authorization_rules(authorization_rules)
         // .authorization_rules_program(authorization_rules_program)
@@ -496,13 +496,13 @@ pub fn update_nft_mpl_instruction<'info>(
 
 {% /dialect %}
 
-{% dialect title="Anchor - anchor-spl 0.31.0" id="rust-anchor-anchor-spl" %}
+{% dialect title="Trezoa - trezoa-tpl 0.31.0" id="rust-trezoa-trezoa-tpl" %}
 
 ```rust
 use anchor_lang::prelude::*;
 use anchor_spl::{
     metadata::{
-        mpl_token_metadata::types::DataV2, update_metadata_accounts_v2, MetadataAccount,
+        tpl_token_metadata::types::DataV2, update_metadata_accounts_v2, MetadataAccount,
         UpdateMetadataAccountsV2,
     },
     token::Mint,

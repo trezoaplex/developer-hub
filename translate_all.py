@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Comprehensive translation script for Metaplex Developer Hub documentation.
+Comprehensive translation script for Trezoaplex Developer Hub documentation.
 Translates markdown files from English to Chinese while preserving code blocks
 and updating internal links.
 
@@ -32,8 +32,8 @@ for i, arg in enumerate(sys.argv):
 # Translation mappings for common terms (English -> Chinese)
 TRANSLATIONS = {
     # Keep technical terms in English
-    "Metaplex": "Metaplex",
-    "Solana": "Solana",
+    "Trezoaplex": "Trezoaplex",
+    "Trezoa": "Trezoa",
     "NFT": "NFT",
     "NFTs": "NFT",
     "cNFT": "cNFT",
@@ -49,14 +49,14 @@ TRANSLATIONS = {
     "UMI": "UMI",
     "Umi": "Umi",
     "Shank": "Shank",
-    "SOL": "SOL",
+    "TRZ": "TRZ",
     "Sugar": "Sugar",
     "Bubblegum": "Bubblegum",
     "Token Metadata": "Token Metadata",
     "JavaScript": "JavaScript",
     "TypeScript": "TypeScript",
     "Rust": "Rust",
-    "Anchor": "Anchor",
+    "Trezoa": "Trezoa",
 
     # Common translations
     "Overview": "概述",
@@ -246,7 +246,7 @@ def process_file(en_file_path, zh_file_path, dry_run=False):
 def main():
     """Main translation function."""
     print("=" * 60)
-    print("Metaplex Developer Hub - Translation Script")
+    print("Trezoaplex Developer Hub - Translation Script")
     print("=" * 60)
     print()
 

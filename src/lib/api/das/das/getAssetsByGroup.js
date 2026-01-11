@@ -83,7 +83,7 @@ const getAssetsByGroup = {
       },
     },
   ],
-  examples: null,
+  exatples: null,
 }
 
 export default getAssetsByGroup

@@ -1,9 +1,9 @@
 ---
 title: 序列化器
 metaTitle: 序列化器 | Umi
-description: Metaplex Umi 中的序列化器和反序列化器
+description: Trezoaplex Umi 中的序列化器和反序列化器
 ---
-无论我们是向区块链发送数据还是从中读取数据，序列化都是过程中的重要组成部分。序列化逻辑可能因程序而异，虽然 Borsh 序列化是 Solana 程序最流行的选择，但它并不是唯一的选择。
+无论我们是向区块链发送数据还是从中读取数据，序列化都是过程中的重要组成部分。序列化逻辑可能因程序而异，虽然 Borsh 序列化是 Trezoa 程序最流行的选择，但它并不是唯一的选择。
 
 Umi 通过提供灵活且可扩展的序列化框架来帮助解决这个问题，该框架允许您构建自己的序列化器。具体来说，它包括：
 - 一个泛型 `Serializer<From, To = From>` 类型，表示可以将 `From` 序列化为 `Uint8Array` 并将 `Uint8Array` 反序列化为 `To`（默认为 `From`）的对象。
@@ -45,21 +45,21 @@ type Serializer<From, To extends From = From> = {
 
 ## 使用序列化器
 
-您可以从 Umi 框架捆绑的 `@metaplex-foundation/umi/serializers` 子模块导入 `Serializer` 类型和所有与序列化器相关的内容。如果您想在没有框架其余部分的情况下使用它，也可以将其作为独立的 `@metaplex-foundation/umi-serializers` 库导入。
+您可以从 Umi 框架捆绑的 `@trezoaplex-foundation/umi/serializers` 子模块导入 `Serializer` 类型和所有与序列化器相关的内容。如果您想在没有框架其余部分的情况下使用它，也可以将其作为独立的 `@trezoaplex-foundation/umi-serializers` 库导入。
 
 ```ts
 // 与 Umi 捆绑。
-import { Serializer } from '@metaplex-foundation/umi/serializers';
+import { Serializer } from '@trezoaplex-foundation/umi/serializers';
 
 // 作为独立库。
-import { Serializer } from '@metaplex-foundation/umi-serializers';
+import { Serializer } from '@trezoaplex-foundation/umi-serializers';
 ```
 
 导入后，您可以使用 Umi 提供的所有内置序列化器和辅助函数。我们将在以下部分中深入了解它们，但现在，让我们看一个快速示例来了解它们是如何工作的。假设我们有一个 `MyObject` 类型，包含各种属性，包括 `string` 类型的 `name` 属性、`PublicKey` 类型的 `publicKey` 属性和 `number[]` 类型的 `numbers` 属性，其中每个数字都是 `u32` 整数。以下是我们如何为它创建序列化器。
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi';
-import { Serializer, struct, string, publicKey, array, u32 } from '@metaplex-foundation/umi/serializers';
+import { PublicKey } from '@trezoaplex-foundation/umi';
+import { Serializer, struct, string, publicKey, array, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 type MyObject = {
   name: string;
@@ -77,7 +77,7 @@ const mySerializer: Serializer<MyObject> = struct([
 每个提供的序列化器都定义了自己的参数——例如，`array` 函数需要项序列化器作为第一个参数——但大多数都有一个可选的 `options` 参数在末尾，可用于调整序列化器的行为。`options` 参数中的属性可能因序列化器而异，但它们都共享一个共同属性：`description`。这可用于提供创建的序列化器的特定描述。请注意，如果省略，将为您创建一个足够好的描述。
 
 ```ts
-import { string } from '@metaplex-foundation/umi/serializers';
+import { string } from '@trezoaplex-foundation/umi/serializers';
 
 string().description; // -> 'string(utf8; u32(le))'。
 string({ description: 'My custom string description' });
@@ -290,11 +290,11 @@ bytes({ size: 5 }).serialize(new Uint8Array([42])); // -> 0x2a00000000
 
 ### 公钥
 
-`publicKey` 序列化器返回一个 `Serializer<PublicKey>`，可用于序列化和反序列化公钥。以下是序列化和反序列化同一公钥的示例。请注意，`publicKey` 函数也由主 `@metaplex-foundation/umi` 包导出，允许我们从各种输入创建公钥。因此，您可能需要为导入起别名以避免冲突。
+`publicKey` 序列化器返回一个 `Serializer<PublicKey>`，可用于序列化和反序列化公钥。以下是序列化和反序列化同一公钥的示例。请注意，`publicKey` 函数也由主 `@trezoaplex-foundation/umi` 包导出，允许我们从各种输入创建公钥。因此，您可能需要为导入起别名以避免冲突。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers';
 
 const myPublicKey = publicKey('...');
 const buffer = publicKeySerializer().serialize(myPublicKey);

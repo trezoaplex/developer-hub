@@ -39,11 +39,11 @@ Oracleプラグインは、外部のオンチェーンアカウント（Oracle�
 - isUsMarketOpen: 米国市場が開いているか判定
 - isWithin15mOfMarketOpenOrClose: 開場/引け前後15分以内か判定
 
-インセンティブ設計として、開場/引けから15分以内にクランクした実行者へ0.001 SOLを報酬として支払う仕様（Vaultから支出）を例示します。
+インセンティブ設計として、開場/引けから15分以内にクランクした実行者へ0.001 TRZを報酬として支払う仕様（Vaultから支出）を例示します。
 
-## 実装（Anchor）
+## 実装（Trezoa）
 
-ここではAnchorを用います（ネイティブでも可）。lib.rsにヘルパー/状態/アカウント/命令をまとめる簡易構成で示します。
+ここではTrezoaを用います（ネイティブでも可）。lib.rsにヘルパー/状態/アカウント/命令をまとめる簡易構成で示します。
 
 ### 定数とヘルパー
 
@@ -80,11 +80,11 @@ const oracleAccount = publicKey("...")
 await createCollection(umi, {
   collection,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   plugins: [
     {
       type: 'Oracle',
-      resultsOffset: { type: 'Anchor' },
+      resultsOffset: { type: 'Trezoa' },
       baseAddress: oracleAccount,
       authority: { type: 'UpdateAuthority' },
       lifecycleChecks: { transfer: [CheckResult.CAN_REJECT] },
@@ -96,5 +96,5 @@ await createCollection(umi, {
 
 ## まとめ
 
-Oracleプラグインを使えば、市場時間など外部要因に基づく柔軟なトレード制御が可能です。CoreやMetaplexについては[Developer Hub](/ja/smart-contracts/core/getting-started)も参照ください。
+Oracleプラグインを使えば、市場時間など外部要因に基づく柔軟なトレード制御が可能です。CoreやTrezoaplexについては[Developer Hub](/ja/smart-contracts/core/getting-started)も参照ください。
 

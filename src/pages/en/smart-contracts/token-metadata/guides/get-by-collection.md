@@ -4,9 +4,9 @@ metaTitle: Get Mints in a Collection | Token Metadata Guides
 description: How-to guide to get all mints in a collection.
 ---
 
-Metaplex Token Metadata has [onchain collections](/smart-contracts/token-metadata/collections) to allow objective identifying of NFT collections instead of various subjective and potentially conflicting heuristics employed by the community in absence of an onchain standard. 
+Trezoaplex Token Metadata has [onchain collections](/smart-contracts/token-metadata/collections) to allow objective identifying of NFT collections instead of various subjective and potentially conflicting heuristics etployed by the community in absence of an onchain standard. 
 
-The specification design makes it very easy to look up any given NFT and determine if it is in a collection and if so, which collection, by simply reading the Collection fields from the metadata account. The onchain `Metadata` struct contains an option `Collection` struct which has a `key` field which is the Pubkey of the SPL token mint of the collection it belongs to.
+The specification design makes it very easy to look up any given NFT and determine if it is in a collection and if so, which collection, by sitply reading the Collection fields from the metadata account. The onchain `Metadata` struct contains an option `Collection` struct which has a `key` field which is the Pubkey of the TPL token mint of the collection it belongs to.
 
 ```rust
 pub struct Metadata {
@@ -32,25 +32,25 @@ pub struct Metadata {
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Debug, Clone)]
 pub struct Collection {
 	pub verified: bool, // Whether or not the collection is verified
-	pub key: Pubkey,    // The SPL token mint account of the collection NFT
+	pub key: Pubkey,    // The TPL token mint account of the collection NFT
 }
 ```
 
 However, given a collection mint address, finding all NFTs that belong to that particular collection is significantly more difficult when reading directly from chain. There is one superior method using [DAS](/dev-tools/das-api) and two basic approaches to get the data from chain directly.
 
 ## DAS API
-Fetching the mints using DAS is the superior method when using a [RPC Provider that supports it](/rpc-providers#metaplex-das-api).
+Fetching the mints using DAS is the superior method when using a [RPC Provider that supports it](/rpc-providers#trezoaplex-das-api).
 
-{% dialect-switcher title="getAssetByGroup Example" %}
+{% dialect-switcher title="getAssetByGroup Exatple" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 Replace the `endpoint` with your RPC URL and `collection` with the collection address you are looking for. 
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const endpoint = '<ENDPOINT>';
 const collection = 'J2ZfLdQsaZ3GCmbucJef3cPnPwGcgjDW1SSYtMdq3L9p'
@@ -92,9 +92,9 @@ You can find more methods on DAS and additional Methods that allows fetching and
 
 ## GetProgramAccounts with PreCalculated Offsets
 
-It’s tempting to think we can simply use a [getProgramAccounts](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts) call with an offset into the `Collection` struct to match the collection id against the `key` field. This is the same way that most client programs find, e.g. a snapshot of NFT mint accounts belonging to a specific candy machine or creator ID. However, due to the fact that `edition_nonce`, `token_standard`, and `collection` are all Rust `Option`s, this gets significantly more complicated. 
+It’s tempting to think we can sitply use a [getProgramAccounts](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts) call with an offset into the `Collection` struct to match the collection id against the `key` field. This is the same way that most client programs find, e.g. a snapshot of NFT mint accounts belonging to a specific candy machine or creator ID. However, due to the fact that `edition_nonce`, `token_standard`, and `collection` are all Rust `Option`s, this gets significantly more cotplicated. 
 
-Rust `Option`s are represented in [Borsh](https://borsh.io/) encoding with a 0 for the `None` variant and a 1 for the `Some` variant along with the normal encoding for whatever the contained value of the `Some` variant is. (One byte for a `u8`, for example.) This means that we can’t calculate an offset into the `Collection` struct without knowing what variant type is in each two of the two `Option`s prior to the `Collection` field. 
+Rust `Option`s are represented in [Borsh](https://borsh.io/) encoding with a 0 for the `None` variant and a 1 for the `Some` variant along with the normal encoding for whatever the contained value of the `Some` variant is. (One byte for a `u8`, for exatple.) This means that we can’t calculate an offset into the `Collection` struct without knowing what variant type is in each two of the two `Option`s prior to the `Collection` field. 
 
 There are two ways to do this: brute force and gathering a priori knowledge of the variants. 
 
@@ -111,8 +111,8 @@ Transaction crawling involves getting all the transactions associated with the c
 
 The algorithm for doing this is shown below:
 
-- Call `[getSignaturesForAddress](https://docs.solana.com/developing/clients/jsonrpc-api#getsignaturesforaddress)` for the collection mint address to get all transaction signatures that in anyway involved the collection mint address.
-- For each signature, call `[getTransaction](https://docs.solana.com/developing/clients/jsonrpc-api#gettransaction)` to get the actual transaction data for each signature.
+- Call `[getSignaturesForAddress](https://docs.trezoa.com/developing/clients/jsonrpc-api#getsignaturesforaddress)` for the collection mint address to get all transaction signatures that in anyway involved the collection mint address.
+- For each signature, call `[getTransaction](https://docs.trezoa.com/developing/clients/jsonrpc-api#gettransaction)` to get the actual transaction data for each signature.
 - Parse the transactions to find the program ids and filter out any that do not involve the `token-metadata` program which has an address of `metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s`.
 - We only want to retrieve collection members that are verified, and the only two handlers in the `token-metadata` that verify collection members are `verify_collection` and `set_and_verify` which have the respective positions in the `MetadataInstruction` enum of `18` and `25`, which are base58 values of `K` and `S`.
 - Filter the instructions to only have ones with a `data` value of `K` or `S` to insure we only get those specific `token-metadata` handlers.
@@ -123,4 +123,4 @@ The algorithm for doing this is shown below:
     - Deserialize the account data into a Metadata struct/object, and find the mint address from the `mint` field. Add the `mint` address to a Set.
     - This final Set is your list of mint addresses for all items in the collection.
 
-Example Rust and TypeScript code for transaction crawling to get collection members can be found [here](https://github.com/metaplex-foundation/get-collection).
+Exatple Rust and TypeScript code for transaction crawling to get collection members can be found [here](https://github.com/trezoaplex-foundation/get-collection).

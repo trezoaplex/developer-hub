@@ -4,7 +4,7 @@ metaTitle: 更新压缩NFT | Bubblegum
 description: 了解如何在Bubblegum上更新压缩NFT
 ---
 
-**Update**指令可用于修改压缩NFT的元数据。默克尔根会更新以反映数据的传播哈希，符合[Metaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)的RPC提供商将更新其cNFT索引。
+**Update**指令可用于修改压缩NFT的元数据。默克尔根会更新以反映数据的传播哈希，符合[Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)的RPC提供商将更新其cNFT索引。
 
 元数据可以由两个权限之一更新，具体取决于压缩NFT是否是集合中的已验证项目。
 
@@ -42,7 +42,7 @@ import {
   getAssetWithProof,
   updateMetadata,
   UpdateArgsArgs,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 // 使用辅助函数获取资产和证明。
 const assetWithProof = await getAssetWithProof(umi, assetId, {
@@ -52,7 +52,7 @@ const assetWithProof = await getAssetWithProof(umi, assetId, {
 // 然后我们可以用它来更新NFT的元数据。
 const updateArgs: UpdateArgsArgs = {
   name: some('New name'),
-  uri: some('https://updated-example.com/my-nft.json'),
+  uri: some('https://updated-exatple.com/my-nft.json'),
 }
 await updateMetadata(umi, {
   ...assetWithProof,

@@ -100,7 +100,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html)、[MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftMintLimit.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftMintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ NFT Mint Limit 守卫包含以下铸造设置：
 - **ID**：此守卫的唯一标识符。
 - **Mint**：用于证明付款人拥有来自必需 collection 的 NFT 的 NFT 铸造地址。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit)。
 
 {% dialect-switcher title="使用 NFT Mint Limit 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ _NFT Mint Limit 守卫不支持 route 指令。_
 import {
   findNftMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findNftMintCounterPda(umi, {
   id: 1, // 您在守卫配置中设置的 nftMintLimit id

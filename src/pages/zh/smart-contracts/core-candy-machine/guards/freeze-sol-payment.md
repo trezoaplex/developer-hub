@@ -1,12 +1,12 @@
 ---
-title: '冻结 SOL 支付守卫'
-metaTitle: 冻结 SOL 支付守卫 | Core Candy Machine
-description: "Core Candy Machine '冻结 SOL 支付' 允许您以 SOL 设置铸造价格，同时在购买后将铸造的 Core NFT 资产冻结一段设定的时间。"
+title: '冻结 TRZ 支付守卫'
+metaTitle: 冻结 TRZ 支付守卫 | Core Candy Machine
+description: "Core Candy Machine '冻结 TRZ 支付' 允许您以 TRZ 设置铸造价格，同时在购买后将铸造的 Core NFT 资产冻结一段设定的时间。"
 ---
 
 ## 概述
 
-**冻结 SOL 支付** 守卫通过向付款人收取一定数量的 SOL 来允许铸造冻结资产。冻结资产在解冻之前不能转移或在任何市场上架。
+**冻结 TRZ 支付** 守卫通过向付款人收取一定数量的 TRZ 来允许铸造冻结资产。冻结资产在解冻之前不能转移或在任何市场上架。
 
 冻结资产可以由任何人解冻，只要满足以下条件之一：
 
@@ -20,12 +20,12 @@ description: "Core Candy Machine '冻结 SOL 支付' 允许您以 SOL 设置铸�
 
 ## 守卫设置
 
-冻结 SOL 支付守卫包含以下设置：
+冻结 TRZ 支付守卫包含以下设置：
 
-- **Lamports**：要向付款人收取的 SOL 金额（以 lamports 为单位）。
+- **Lamports**：要向付款人收取的 TRZ 金额（以 lamports 为单位）。
 - **目标**：最终应接收与此守卫相关的所有付款的钱包地址。
 
-{% dialect-switcher title="使用冻结 SOL 支付守卫设置 Candy Machine" %}
+{% dialect-switcher title="使用冻结 TRZ 支付守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -34,14 +34,14 @@ create(umi, {
   // ...
   guards: {
     freezeSolPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 })
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [FreezeSolPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPayment.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [FreezeSolPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -51,7 +51,7 @@ API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functi
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -62,15 +62,15 @@ API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functi
 
 ## 铸造设置
 
-冻结 SOL 支付守卫包含以下铸造设置：
+冻结 TRZ 支付守卫包含以下铸造设置：
 
 - **目标**：最终应接收与此守卫相关的所有付款的钱包地址。
 
-{% dialect-switcher title="使用冻结 SOL 支付守卫铸造" %}
+{% dialect-switcher title="使用冻结 TRZ 支付守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-您可以使用 `mintArgs` 参数传递冻结 SOL 支付守卫的铸造设置：
+您可以使用 `mintArgs` 参数传递冻结 TRZ 支付守卫的铸造设置：
 
 ```ts
 mintV1(umi, {
@@ -81,7 +81,7 @@ mintV1(umi, {
 })
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [FreezeSolPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [FreezeSolPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -96,13 +96,13 @@ _一旦分配了守卫，您就不能使用 sugar 进行铸造 - 因此没有特
 
 ## 路由指令
 
-冻结 SOL 支付路由指令支持以下功能。
+冻结 TRZ 支付路由指令支持以下功能。
 
 ### 初始化冻结托管
 
 _路径: `initialize`_
 
-使用冻结 SOL 支付守卫时，我们必须在铸造开始之前初始化冻结托管账户。这将创建一个从守卫设置的目标属性派生的 PDA 账户。
+使用冻结 TRZ 支付守卫时，我们必须在铸造开始之前初始化冻结托管账户。这将创建一个从守卫设置的目标属性派生的 PDA 账户。
 
 冻结托管 PDA 账户将跟踪多个参数，例如：
 
@@ -135,7 +135,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
+API 参考：[route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
 
 {% /totem %}
 {% /dialect %}
@@ -180,7 +180,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
+API 参考：[route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
 
 {% /totem %}
 {% /dialect %}
@@ -216,7 +216,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
+API 参考：[route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -224,7 +224,7 @@ API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 
 ## 停止冻结资产
 
-可以在冻结 SOL 支付守卫内停止冻结资产。换句话说，新铸造的资产将不再被冻结，但**现有的冻结资产将保持冻结**。
+可以在冻结 TRZ 支付守卫内停止冻结资产。换句话说，新铸造的资产将不再被冻结，但**现有的冻结资产将保持冻结**。
 
 实现这一点有几种方法，可以分为两类：
 
@@ -237,14 +237,14 @@ API 参考：[route](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 - 配置的冻结期限（最长 30 天）已过 → ☀️ **可以解冻**。
 - Candy Machine 账户已被删除 → ☀️ **可以解冻**。
 - Candy Guard 账户已被删除 → ❄️ **不能解冻**。
-- 冻结 SOL 支付守卫已从设置中移除 → ❄️ **不能解冻**。
+- 冻结 TRZ 支付守卫已从设置中移除 → ❄️ **不能解冻**。
 
 ## 冻结托管和守卫组
 
-在各种[守卫组](/zh/smart-contracts/core-candy-machine/guard-groups)中使用多个冻结 SOL 支付守卫时，了解冻结 SOL 支付守卫和冻结托管账户之间的关系很重要。
+在各种[守卫组](/zh/smart-contracts/core-candy-machine/guard-groups)中使用多个冻结 TRZ 支付守卫时，了解冻结 TRZ 支付守卫和冻结托管账户之间的关系很重要。
 
-冻结托管账户是从目标地址派生的 PDA。这意味着如果**多个冻结 SOL 支付守卫**配置为使用**相同的目标地址**，它们将都**共享同一个冻结托管账户**。
+冻结托管账户是从目标地址派生的 PDA。这意味着如果**多个冻结 TRZ 支付守卫**配置为使用**相同的目标地址**，它们将都**共享同一个冻结托管账户**。
 
 因此，它们也将共享相同的冻结期限，所有资金将由同一个托管账户收集。这也意味着，我们只需要在每个配置的目标地址调用一次 `initialize` 路由指令。这意味着路由指令只需要在每个配置的目标地址执行一次。`unlockFunds` 同样适用。要 `thaw`，您可以使用任何共享同一托管账户的标签。
 
-也可以使用具有不同目标地址的多个冻结 SOL 支付守卫。在这种情况下，每个冻结 SOL 支付守卫将拥有自己的冻结托管账户和自己的冻结期限。
+也可以使用具有不同目标地址的多个冻结 TRZ 支付守卫。在这种情况下，每个冻结 TRZ 支付守卫将拥有自己的冻结托管账户和自己的冻结期限。

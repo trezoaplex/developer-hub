@@ -1,20 +1,20 @@
 ---
 title: Get Core Asset
 metaTitle: Get Asset | DAS API Core Extension
-description: Returns the information of a MPL Core asset
+description: Returns the information of a TPL Core asset
 ---
 
-Returns the information of a MPL Core assets for example including metadata, owner and parsed Plugin data, plus data inherited from collection.
+Returns the information of a TPL Core assets for exatple including metadata, owner and parsed Plugin data, plus data inherited from collection.
 
-## Code example
+## Code exatple
 
 Replace the `<ENDPOINT>` with your personal RPC and the `<PublicKey>` value with the public key of the NFT you want to fetch.
 
 ```js
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const assetId = publicKey('<PublicKey>');
@@ -24,7 +24,7 @@ console.log(asset);
 ```
 
 
-## Example Response
+## Exatple Response
 
 ```json
 [
@@ -53,7 +53,7 @@ console.log(asset);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],

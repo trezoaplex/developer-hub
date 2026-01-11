@@ -4,11 +4,11 @@ metaTitle: 获取账户 | Umi
 description: 如何使用 Umi 获取账户
 ---
 
-让我们看看如何使用 Umi 从 Solana 区块链获取账户数据。为此，我们需要 [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html) 来获取具有序列化数据的账户，以及[序列化器](serializers)来帮助反序列化它们。
+让我们看看如何使用 Umi 从 Trezoa 区块链获取账户数据。为此，我们需要 [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html) 来获取具有序列化数据的账户，以及[序列化器](serializers)来帮助反序列化它们。
 
 ## 账户定义
 
-Umi 将具有序列化数据的账户定义为 `RpcAccount`。它包含来自账户头的信息——即账户上的 SOL、程序所有者等——以及账户的公钥和序列化数据。
+Umi 将具有序列化数据的账户定义为 `RpcAccount`。它包含来自账户头的信息——即账户上的 TRZ、程序所有者等——以及账户的公钥和序列化数据。
 
 ```ts
 type RpcAccount = AccountHeader & {
@@ -64,7 +64,7 @@ const accountExists = await umi.rpc.accountExists(myPublicKey);
 const myAccounts = await umi.rpc.getAccounts(myPublicKeys);
 ```
 
-最后，`getProgramAccounts` 方法可用于从给定程序获取与给定过滤器集匹配的所有账户。此方法直接返回 `RpcAccount` 列表，因为它只返回存在的账户。请参阅以下[获取程序账户文档](https://solanacookbook.com/guides/get-program-accounts.html)以了解更多关于过滤器和数据切片的信息。
+最后，`getProgramAccounts` 方法可用于从给定程序获取与给定过滤器集匹配的所有账户。此方法直接返回 `RpcAccount` 列表，因为它只返回存在的账户。请参阅以下[获取程序账户文档](https://trezoacookbook.com/guides/get-program-accounts.html)以了解更多关于过滤器和数据切片的信息。
 
 ```ts
 // 从程序获取所有账户。
@@ -91,8 +91,8 @@ const filteredProgramAccounts = await umi.rpc.getProgramAccounts(myProgramId, {
 为了将 `RpcAccount` 转换为反序列化的 `Account<T>`，我们只需要 `deserializeAccount` 函数和一个知道如何反序列化账户数据的 `Serializer`。您可以在[序列化器页面](serializers)上阅读更多关于 `Serializer` 的信息，但这里有一个快速示例，假设数据由两个公钥和一个 `u64` 数字组成。
 
 ```ts
-import { assertAccountExists, deserializeAccount } from '@metaplex-foundation/umi';
-import { struct, publicKey, u64 } from '@metaplex-foundation/umi/serializers';
+import { assertAccountExists, deserializeAccount } from '@trezoaplex-foundation/umi';
+import { struct, publicKey, u64 } from '@trezoaplex-foundation/umi/serializers';
 
 // 给定一个现有的 RPC 账户。
 const myRpcAccount = await umi.rpc.getAccount(myPublicKey);
@@ -117,7 +117,7 @@ const myAccount = deserializeAccount(rawAccount, myDataSerializer);
 请注意，在实践中，程序库应该为您提供账户数据序列化器和辅助函数。这是一个使用 [Kinobi 生成库](kinobi)的示例。
 
 ```ts
-import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // 反序列化元数据账户。
 const metadata: Metadata = deserializeMetadata(umi, unparsedMetadataAccount);

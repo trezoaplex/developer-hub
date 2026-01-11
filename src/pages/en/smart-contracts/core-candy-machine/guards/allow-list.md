@@ -45,7 +45,7 @@ This works by creating a binary tree of hashes where all leaves hash themselves 
 
 {% /diagram %}
 
-To verify that a leaf is part of the tree, we simply need a list of all the intermediary hashes that allow us to go up the tree and re-compute the Merkle Root. We call this list of intermediary hashes a **Merkle Proof**. If the computed Merkle Root matches the stored Merkle Root, we can be sure that the leaf is part of the tree and therefore part of the original list.
+To verify that a leaf is part of the tree, we sitply need a list of all the intermediary hashes that allow us to go up the tree and re-compute the Merkle Root. We call this list of intermediary hashes a **Merkle Proof**. If the computed Merkle Root matches the stored Merkle Root, we can be sure that the leaf is part of the tree and therefore part of the original list.
 
 {% diagram %}
 {% node #hash-7 label="Hash 7" theme="brown" /%}
@@ -217,7 +217,7 @@ To help us manage Merkle Trees, the Umi library provides two helper methods call
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -236,7 +236,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 Once we have computed the Merkle Root of our allow list, we can use it to set up the Allow List guard on our Candy Machine.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-core-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -252,7 +252,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AllowList](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllowList.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AllowList](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllowList.html)
 
 {% /totem %}
 {% /dialect %}
@@ -279,7 +279,7 @@ The Allow List guard contains the following Mint Settings:
 
 Note that, before being able to mint, **we must validate the minting wallet by providing a Merkle Proof**. See [Validate a Merkle Proof](#validate-a-merkle-proof) below for more details.
 
-Also note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to add the Allow List Proof PDA to the remaining accounts of the mint instruction. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#allowlist) for more details.
+Also note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to add the Allow List Proof PDA to the remaining accounts of the mint instruction. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allowlist) for more details.
 
 {% dialect-switcher title="Mint with the Allow List guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -288,7 +288,7 @@ Also note that, if you’re planning on constructing instructions without the he
 You may pass the Mint Settings of the Allow List guard using the `mintArgs` argument like so.
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-core-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -304,7 +304,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AllowListMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllowListMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AllowListMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllowListMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -329,7 +329,7 @@ Instead of passing the Merkle Proof directly to the mint instruction, the mintin
 
 This route instruction will compute the Merkle Root from the provided Merkle Proof and, if valid, will create a new PDA account acting as proof that the minting wallet is part of the allowed list. Therefore, when minting, the Allow List guard only needs to check for the existence of this PDA account to authorize or deny minting to the wallet.
 
-So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s simply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
+So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s sitply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
 
 This path of the route instruction accepts the following arguments:
 
@@ -348,8 +348,8 @@ You may pass the "Proof" Route Settings of the Allow List guard using the `route
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -370,7 +370,7 @@ await route(umi, {
 
 The `umi.identity` wallet is now allowed to mint from the Candy Machine.
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [AllowListRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllowListRouteArgs.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllowListRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllowListRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -390,7 +390,7 @@ When the `Allowlist` Guard is used a `AllowListProof` Account is created after t
 import {
   safeFetchAllowListProofFromSeeds,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowlist = [
   "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV",

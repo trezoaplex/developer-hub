@@ -8,5 +8,5 @@ _곧 제공됩니다..._
 
 그 동안 다음 리소스에 관심이 있으실 수 있습니다:
 
-- [Token Auth Rule GitHub repository](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [TypeScript references for the JS client](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHub repository](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [TypeScript references for the JS client](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

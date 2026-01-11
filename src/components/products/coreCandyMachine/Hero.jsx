@@ -5,7 +5,7 @@ export function Hero({ page }) {
   return (
     <BaseHero
       page={page}
-      subDescription="Read our documentation to create your own applications and drops with the Metaplex Core Candy Machine."
+      subDescription="Read our documentation to create your own applications and drops with the Trezoaplex Core Candy Machine."
       // primaryCta={{ title: 'Sign Up for Creator Studio', href: 'https://studio.metaplex.com/' }}
     >
       <HeroScreenshot

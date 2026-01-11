@@ -24,10 +24,10 @@ Asset이 올바르게 업데이트되었는지 확인하기 위해 검증 단계
 
 Core Candy Machine과 상호작용하기 위해 다음 패키지를 설치해야 합니다:
 
-{% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore", "mpl-toolbox"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore", "tpl-toolbox"] type="npm" /%}
 
 ```ts
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core-candy-machine
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core-candy-machine
 ```
 
 ## umi 설정
@@ -37,17 +37,17 @@ npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaple
 Umi를 설정하는 동안 테스트용 새 지갑을 생성하거나, 파일시스템에서 지갑을 가져오거나, UI/프론트엔드에서 `walletAdapter`를 사용할 수도 있습니다.
 이 예제에서는 비밀 키가 포함된 json 파일(wallet.json)에서 Keypair를 생성하겠습니다.
 
-Solana Devnet 엔드포인트를 사용할 것입니다.
+Trezoa Devnet 엔드포인트를 사용할 것입니다.
 
 ```ts
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { generateSigner, some, none, createSignerFromKeypair, signerIdentity, transactionBuilder, dateTime } from "@metaplex-foundation/umi";
-import { mplCandyMachine as mplCoreCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine';
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { generateSigner, some, none, createSignerFromKeypair, signerIdentity, transactionBuilder, dateTime } from "@trezoaplex-foundation/umi";
+import { tplCandyMachine as tplCoreCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine';
 import * as fs from 'fs';
 
-// `mplCoreCandyMachine()` 플러그인을 로드하면서 Solana Devnet을 엔드포인트로 사용합니다.
-const umi = createUmi("https://api.devnet.solana.com")
-            .use(mplCoreCandyMachine());
+// `tplCoreCandyMachine()` 플러그인을 로드하면서 Trezoa Devnet을 엔드포인트로 사용합니다.
+const umi = createUmi("https://api.devnet.trezoa.com")
+            .use(tplCoreCandyMachine());
 
 // 비밀 키가 포함된 wallet json 파일에서 Keypair를 생성하고, 생성된 키페어를 기반으로 서명자를 생성합니다.
 const walletFile = fs.readFileSync('./wallet.json');
@@ -60,14 +60,14 @@ console.log("Signer: ", signer.publicKey);
 umi.use(signerIdentity(signer));
 ```
 
-UMI 설정에 대한 자세한 정보는 [여기](https://developers.metaplex.com/ko/smart-contracts/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#setting-up-umi)에서 찾을 수 있습니다.
+UMI 설정에 대한 자세한 정보는 [여기](https://developers.trezoaplex.com/ko/smart-contracts/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#setting-up-umi)에서 찾을 수 있습니다.
 
 ## 공개 데이터 준비
 이제 최종 공개된 NFT의 메타데이터가 포함될 공개 데이터를 준비해보겠습니다. 이 데이터는 컬렉션의 각 NFT에 대한 이름과 URI를 포함하며 민팅 후 플레이스홀더 메타데이터를 업데이트하는 데 사용됩니다.
 이 메타데이터는 각 asset에 대해 업로드되며, 결과 URI를 사용할 것입니다.
 
 공개 데이터를 직접 업로드해야 한다는 점을 참고하세요.
-이 과정은 기본적으로 결정론적이지 않을 것입니다. 결정론적인 방식으로 수행하려면 [turbo](https://developers.metaplex.com/ko/guides/general/create-deterministic-metadata-with-turbo)를 사용할 수 있습니다.
+이 과정은 기본적으로 결정론적이지 않을 것입니다. 결정론적인 방식으로 수행하려면 [turbo](https://developers.trezoaplex.com/ko/guides/general/create-deterministic-metadata-with-turbo)를 사용할 수 있습니다.
 
 이 예제에서는 5개 asset의 컬렉션으로 작업할 것이므로, 공개 데이터에는 각각 개별 NFT의 이름과 URI를 나타내는 5개 객체의 배열이 포함됩니다.
 
@@ -78,11 +78,11 @@ import crypto from 'crypto';
 
 // 공개 과정에서 사용될 asset의 공개 데이터
 const revealData = [
-      { name: 'Nft #1', uri: 'http://example.com/1.json' },
-      { name: 'Nft #2', uri: 'http://example.com/2.json' },
-      { name: 'Nft #3', uri: 'http://example.com/3.json' },
-      { name: 'Nft #4', uri: 'http://example.com/4.json' },
-      { name: 'Nft #5', uri: 'http://example.com/5.json' },
+      { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+      { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+      { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
+      { name: 'Nft #4', uri: 'http://exatple.com/4.json' },
+      { name: 'Nft #5', uri: 'http://exatple.com/5.json' },
     ]
 
 let string = JSON.stringify(revealData)
@@ -92,12 +92,12 @@ let hash = crypto.createHash('sha256').update(string).digest()
 ## 컬렉션 생성
 
 이제 Collection asset을 생성해보겠습니다.
-이를 위해 mpl-core 라이브러리는 해당 작업을 수행하는 데 도움이 되는 `createCollection` 메서드를 제공합니다.
+이를 위해 tpl-core 라이브러리는 해당 작업을 수행하는 데 도움이 되는 `createCollection` 메서드를 제공합니다.
 
-컬렉션에 대해 자세히 알아보려면 [여기](https://developers.metaplex.com/ko/smart-contracts/core/collections)를 참고하세요.
+컬렉션에 대해 자세히 알아보려면 [여기](https://developers.trezoaplex.com/ko/smart-contracts/core/collections)를 참고하세요.
 
 ```ts
-import { createCollection, ruleSet } from '@metaplex-foundation/mpl-core';
+import { createCollection, ruleSet } from '@trezoaplex-foundation/tpl-core';
 
 const collectionMint = generateSigner(umi);
 
@@ -108,7 +108,7 @@ console.log("collection update authority: ", collectionUpdateAuthority.publicKey
 await createCollection(umi, {
     collection: collectionMint,
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     plugins: [
         {
             type: 'Royalties',
@@ -134,7 +134,7 @@ await createCollection(umi, {
 이제 생성한 컬렉션을 가져와서 세부 정보를 출력해보겠습니다.
 
 ```ts
-import { fetchCollection } from '@metaplex-foundation/mpl-core';
+import { fetchCollection } from '@trezoaplex-foundation/tpl-core';
 
 const collection = await fetchCollection(umi, collectionMint.publicKey);
 
@@ -145,14 +145,14 @@ console.log("Collection Details: \n", collection);
 
 다음 단계는 Hidden Settings로 Core Candy Machine을 생성하는 것입니다.
 
-이를 달성하기 위해 mpl-core-candy-machine 라이브러리의 `create` 메서드를 사용하고, `revealData`에서 플레이스홀더 이름, URI, 미리 계산된 해시로 `hiddenSettings`를 설정합니다.
+이를 달성하기 위해 tpl-core-candy-machine 라이브러리의 `create` 메서드를 사용하고, `revealData`에서 플레이스홀더 이름, URI, 미리 계산된 해시로 `hiddenSettings`를 설정합니다.
 
-Core Candy Machine 생성과 guard에 대한 자세한 정보는 [여기](https://developers.metaplex.com/ko/smart-contracts/core-candy-machine/create)에서 찾을 수 있습니다.
+Core Candy Machine 생성과 guard에 대한 자세한 정보는 [여기](https://developers.trezoaplex.com/ko/smart-contracts/core-candy-machine/create)에서 찾을 수 있습니다.
 
-또한 민팅이 시작되는 시점을 결정하는 startDate guard를 구성합니다. 이는 사용 가능한 많은 guard 중 하나일 뿐이며 사용 가능한 모든 guard의 목록은 [여기](https://developers.metaplex.com/ko/smart-contracts/candy-machine/guards)에서 찾을 수 있습니다.
+또한 민팅이 시작되는 시점을 결정하는 startDate guard를 구성합니다. 이는 사용 가능한 많은 guard 중 하나일 뿐이며 사용 가능한 모든 guard의 목록은 [여기](https://developers.trezoaplex.com/ko/smart-contracts/candy-machine/guards)에서 찾을 수 있습니다.
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine';
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 const candyMachine = generateSigner(umi);
 
@@ -163,8 +163,8 @@ const res = await create(umi, {
     itemsAvailable: 5,
     configLineSettings: none(),
     hiddenSettings: some({
-        name: 'My Hidden NFT Project',
-        uri: 'https://example.com/path/to/teaser.json',
+        name: 'My Hidden NFT Trezoa',
+        uri: 'https://exatple.com/path/to/teaser.json',
         hash: hash,
     }),
     guards: {
@@ -175,10 +175,10 @@ let tx = await res.sendAndConfirm(umi);
 ```
 
 이제 생성한 candy machine을 가져와서 세부 정보를 출력해보겠습니다.
-이를 달성하기 위해 mpl-core-candy-machine 라이브러리의 `fetchCandyMachine` 메서드를 사용합니다.
+이를 달성하기 위해 tpl-core-candy-machine 라이브러리의 `fetchCandyMachine` 메서드를 사용합니다.
 
 ```ts
-import { fetchCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine';
+import { fetchCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 let candyMachineDetails = await fetchCandyMachine(umi, candyMachine.publicKey);
 
@@ -193,7 +193,7 @@ console.log("Candy Machine Details: \n", candyMachineDetails);
   "header": {
     "executable": false,
     "owner": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
-    "lamports": { "basisPoints": 5428800, "identifier": "SOL", "decimals": 9 },
+    "lamports": { "basisPoints": 5428800, "identifier": "TRZ", "decimals": 9 },
     "rentEpoch": 18446744073709551616,
     "exists": true
   },
@@ -221,7 +221,7 @@ console.log("Candy Machine Details: \n", candyMachineDetails);
   "header": {
     "executable": false,
     "owner": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
-    "lamports": { "basisPoints": 1538160, "identifier": "SOL", "decimals": 9 },
+    "lamports": { "basisPoints": 1538160, "identifier": "TRZ", "decimals": 9 },
     "rentEpoch": 18446744073709551616,
     "exists": true
   },
@@ -280,7 +280,7 @@ console.log("Candy Machine Details: \n", candyMachineDetails);
 이러한 플레이스홀더 요소는 공개 과정에서 업데이트됩니다.
 
 ```ts
-import { mintV1 } from '@metaplex-foundation/mpl-core-candy-machine';
+import { mintV1 } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 const nftMint = [
     generateSigner(umi),

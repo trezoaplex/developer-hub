@@ -93,10 +93,10 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 // 許可リストを準備します。
-// リストの最初のウォレットがMetaplexアイデンティティであると仮定しましょう。
+// リストの最初のウォレットがTrezoaplexアイデンティティであると仮定しましょう。
 const allowList = [
   'GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS',
   '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -132,7 +132,7 @@ await route(umi, {
 // 今ミントしようとすると、成功します。
 ```
 
-APIリファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+APIリファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -154,8 +154,8 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { base58PublicKey, some } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { base58PublicKey, some } from "@trezoaplex-foundation/umi";
 
 // 許可リストを準備します。
 const allowListA = [...];
@@ -196,7 +196,7 @@ await route(umi, {
 }).sendAndConfirm(umi);
 ```
 
-APIリファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+APIリファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

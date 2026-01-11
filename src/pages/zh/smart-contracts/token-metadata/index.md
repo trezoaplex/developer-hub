@@ -1,10 +1,10 @@
 ---
 title: 概述
 metaTitle: 概述 | Token Metadata
-description: 提供 Solana NFT 标准的高层次概述。
+description: 提供 Trezoa NFT 标准的高层次概述。
 ---
 
-Token Metadata 程序是在 Solana 区块链上处理 NFT 和同质化资产时的基础程序。在本概述中,我们将在高层次上解释该程序的功能以及如何利用其各种特性。 {% .lead %}
+Token Metadata 程序是在 Trezoa 区块链上处理 NFT 和同质化资产时的基础程序。在本概述中,我们将在高层次上解释该程序的功能以及如何利用其各种特性。 {% .lead %}
 
 {% callout %}
 请注意,某些 Token Metadata 指令将需要协议费用。请查看[协议费用](/zh/protocol-fees)页面以获取最新信息。
@@ -12,17 +12,17 @@ Token Metadata 程序是在 Solana 区块链上处理 NFT 和同质化资产时�
 
 {% quick-links %}
 
-{% quick-link title="入门指南" icon="InboxArrowDown" href="/zh/smart-contracts/token-metadata/getting-started" description="选择您喜欢的语言或库,开始在 Solana 上使用数字资产。" /%}
+{% quick-link title="入门指南" icon="InboxArrowDown" href="/zh/smart-contracts/token-metadata/getting-started" description="选择您喜欢的语言或库,开始在 Trezoa 上使用数字资产。" /%}
 
-{% quick-link title="API 参考" icon="CodeBracketSquare" href="https://mpl-token-metadata.typedoc.metaplex.com/" target="_blank" description="正在寻找特定内容?查看我们的 API 参考文档并找到您的答案。" /%}
+{% quick-link title="API 参考" icon="CodeBracketSquare" href="https://tpl-token-metadata.typedoc.trezoaplex.com/" target="_blank" description="正在寻找特定内容?查看我们的 API 参考文档并找到您的答案。" /%}
 
 {% /quick-links %}
 
 ## 简介
 
-Token Metadata 程序是在 Solana 区块链上处理 NFT 时最重要的程序之一。其主要目标是**为 Solana 上的[同质化](https://en.wikipedia.org/wiki/Fungibility)或非同质化[代币](https://spl.solana.com/token)附加额外数据**。
+Token Metadata 程序是在 Trezoa 区块链上处理 NFT 时最重要的程序之一。其主要目标是**为 Trezoa 上的[同质化](https://en.wikipedia.org/wiki/Fungibility)或非同质化[代币](https://spl.trezoa.com/token)附加额外数据**。
 
-它使用从 Mint 账户地址_派生_的[程序派生地址](/zh/understanding-programs#program-derived-addresses-pda)(PDA)来实现这一点。如果您不熟悉 [Solana 的 Token 程序](https://spl.solana.com/token),_Mint 账户_负责存储代币的全局信息,_Token 账户_存储钱包与 Mint 账户之间的关系。
+它使用从 Mint 账户地址_派生_的[程序派生地址](/zh/understanding-programs#program-derived-addresses-pda)(PDA)来实现这一点。如果您不熟悉 [Trezoa 的 Token 程序](https://spl.trezoa.com/token),_Mint 账户_负责存储代币的全局信息,_Token 账户_存储钱包与 Mint 账户之间的关系。
 
 {% diagram %}
 {% node %}
@@ -180,7 +180,7 @@ JSON Metadata
 
 您可能会想:这与 NFT 有什么关系?好吧,NFT 是非同质化的特殊代币。
 
-更准确地说,Solana 中的 NFT 是具有以下特征的 Mint 账户:
+更准确地说,Trezoa 中的 NFT 是具有以下特征的 Mint 账户:
 
 - 它的**供应量为 1**,意味着只有一个代币在流通。
 - 它有**零小数位**,意味着不可能有 0.5 个代币这样的东西。
@@ -432,13 +432,13 @@ JSON Metadata
 
 ## 可编程 NFT {% #pnfts %}
 
-由于 Token Metadata 程序建立在 Solana Token 程序之上,任何人都可以在不通过 Token Metadata 程序的情况下转移代币(同质化或非同质化)。虽然这对于程序组合性很好,但这也意味着 Token Metadata 程序无法对其附加的代币强制执行任何规则。
+由于 Token Metadata 程序建立在 Trezoa Token 程序之上,任何人都可以在不通过 Token Metadata 程序的情况下转移代币(同质化或非同质化)。虽然这对于程序组合性很好,但这也意味着 Token Metadata 程序无法对其附加的代币强制执行任何规则。
 
 一个很好的例子说明了为什么这可能有问题,那就是 Token Metadata 无法强制执行二次销售版税。虽然元数据账户上有**卖方费用基点**属性,但它纯粹是[指示性的](/zh/understanding-programs#indicative-fields),任何人都可以创建一个不尊重版税的市场——这正是发生的事情。
 
 **可编程 NFT** 的引入是为了解决这个问题。它们是一种新的_可选_代币标准,**始终保持底层代币账户冻结**。这样,没有人可以在不通过 Token Metadata 程序的情况下转移、锁定或销毁可编程 NFT。
 
-然后由创作者定义自定义的特定于操作的授权规则,这些规则将由 Token Metadata 程序强制执行。这些在特殊的 **RuleSet** 账户中定义,该账户附加到元数据账户。这样的 RuleSet 的一个例子可以是尊重版税的程序地址的允许列表。RuleSet 是名为 [Token Auth Rules](/zh/smart-contracts/token-auth-rules) 的新 Metaplex 程序的一部分。
+然后由创作者定义自定义的特定于操作的授权规则,这些规则将由 Token Metadata 程序强制执行。这些在特殊的 **RuleSet** 账户中定义,该账户附加到元数据账户。这样的 RuleSet 的一个例子可以是尊重版税的程序地址的允许列表。RuleSet 是名为 [Token Auth Rules](/zh/smart-contracts/token-auth-rules) 的新 Trezoaplex 程序的一部分。
 
 您可以[在此处阅读有关可编程 NFT 的更多信息](/zh/smart-contracts/token-metadata/pnfts)。
 

@@ -6,7 +6,7 @@ description: Token Metadata에 대한 자주 묻는 질문
 
 ## `getProgramAccounts`를 사용하여 `creators` 배열 이후에 위치한 필드로 메타데이터 계정을 필터링하는 방법은?
 
-[RPC API의 `getProgramAccounts` 메서드](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts)를 사용할 때, `memcmp` 필터를 사용하여 필드별로 계정을 필터링하고 싶은 경우가 일반적입니다.
+[RPC API의 `getProgramAccounts` 메서드](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts)를 사용할 때, `memcmp` 필터를 사용하여 필드별로 계정을 필터링하고 싶은 경우가 일반적입니다.
 
 `memcmp` 필터는 바이트 배열을 비교하므로, 이 접근 방식은 계정의 데이터 구조에 대한 지식이 필요합니다. 또한 찾고자 하는 필드의 위치를 모든 단일 계정에 대해 찾을 수 있도록 해당 데이터 구조의 길이가 고정되어야 합니다.
 
@@ -18,7 +18,7 @@ description: Token Metadata에 대한 자주 묻는 질문
 
 - 필터링하려는 모든 단일 계정이 **동일한 수의 크리에이터**를 가지고 있다면, 다음 필드의 오프셋을 알아낼 수 있습니다. `creators` 오프셋에 `4 + 34 * n`을 추가하여 이를 수행할 수 있습니다. 여기서 `n`은 고정된 크리에이터 수이고 `4`는 벡터의 길이를 저장하는 데 4바이트가 사용되기 때문입니다. 이는 `creators` 필드 이후에 있는 고정 길이의 모든 필드에 대해 문제를 해결합니다. 불행히도 다른 벡터나 선택적 필드와 같은 가변 크기의 다른 필드에 도달하자마자 문제가 다시 발생합니다. 따라서 이 솔루션은 필터링하려는 필드 이전의 모든 가변 필드의 정확한 길이를 알고 있는 경우에만 유효합니다.
 - 또 다른 솔루션은 **트랜잭션을 크롤링하여 찾고 있는 계정을 찾는 것**입니다. 이 접근 방식은 조금 더 복잡하고 우리의 필요에 맞는 맞춤형 절차를 구현해야 합니다. 예를 들어, `getSignaturesForAddress`를 사용하여 계정과 연관된 모든 트랜잭션을 가져온 다음, 각각에 대해 `getTransaction`을 사용하여 트랜잭션 데이터에 액세스한 후 우리의 사용 사례에 중요한 것들을 필터링할 수 있습니다. 새로운 명령어를 위해 폐기될 수 있는 명령어에 의존하게 될 수 있으므로 이 접근 방식이 가장 미래 보장적인 솔루션이 아닐 수 있다는 점도 고려할 가치가 있습니다.
-- 마지막으로, **가장 견고한 솔루션은 [Geyser 플러그인](https://docs.solana.com/developing/plugins/geyser-plugins)을 사용하여 찾고 있는 데이터를 인덱싱하는 것**입니다. 이는 현재 상당한 설정이 필요하지만, Solana 블록체인의 데이터를 미러링하는 신뢰할 수 있는 데이터 저장소를 얻게 됩니다. 이는 필터링 문제를 해결할 뿐만 아니라 데이터에 액세스하는 훨씬 더 편리하고 효율적인 방법을 제공합니다.
+- 마지막으로, **가장 견고한 솔루션은 [Geyser 플러그인](https://docs.trezoa.com/developing/plugins/geyser-plugins)을 사용하여 찾고 있는 데이터를 인덱싱하는 것**입니다. 이는 현재 상당한 설정이 필요하지만, Trezoa 블록체인의 데이터를 미러링하는 신뢰할 수 있는 데이터 저장소를 얻게 됩니다. 이는 필터링 문제를 해결할 뿐만 아니라 데이터에 액세스하는 훨씬 더 편리하고 효율적인 방법을 제공합니다.
 
 ## 컬렉션별로 메타데이터 계정을 필터링하는 방법은?
 
@@ -26,24 +26,24 @@ description: Token Metadata에 대한 자주 묻는 질문
 
 ## 소울바운드 자산을 만드는 방법은?
 
-Token Metadata를 사용하여 소울바운드 자산을 만들 수 있습니다. 이를 달성하는 가장 좋은 방법은 `non-transferrable` 토큰 확장과 함께 Token22를 기본 SPL 토큰으로 사용하는 것입니다.
+Token Metadata를 사용하여 소울바운드 자산을 만들 수 있습니다. 이를 달성하는 가장 좋은 방법은 `non-transferrable` 토큰 확장과 함께 Token22를 기본 TPL 토큰으로 사용하는 것입니다.
 
 {% dialect-switcher title="소울바운드 자산 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createV1 } from "@metaplex-foundation/mpl-token-metadata";
-import { createAccount } from '@metaplex-foundation/mpl-toolbox';
+import { createV1 } from "@trezoaplex-foundation/tpl-token-metadata";
+import { createAccount } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   ExtensionType,
   createInitializeMintInstruction,
   getMintLen,
   createInitializeNonTransferableMintInstruction,
-} from '@solana/spl-token';
+} from '@trezoa/tpl-token';
 import {
   fromWeb3JsInstruction,
   toWeb3JsPublicKey,
-} from '@metaplex-foundation/umi-web3js-adapters';
+} from '@trezoaplex-foundation/umi-web3js-adapters';
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -107,7 +107,7 @@ await umi.rpc.confirmTransaction(signature, {
 await createV1(umi, {
   mint,
   name: 'My Programmable NFT',
-  uri: 'https://example.com/my-programmable-nft.json',
+  uri: 'https://exatple.com/my-programmable-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.ProgrammableNonFungible,
   splTokenProgram: SPL_TOKEN_2022_PROGRAM_ID,
@@ -133,7 +133,7 @@ await mintV1(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-TokenKeg SPL 토큰을 사용해야 하는 경우, pNFT에서 [Locked Transfer 위임자](/ko/smart-contracts/token-metadata/delegates#locked-transfer-delegate-pnft-only)를 사용한 다음 pNFT를 잠가서 소울바운드 자산을 만들 수 있습니다. 그러나 이는 소유자가 pNFT를 전송하는 것을 방지할 뿐만 아니라 소유자가 소각하는 것도 방지한다는 점에 주목하세요. 이것이 소울바운드 자산에 Token22 토큰을 사용하는 것을 권장하는 이유입니다.
+TokenKeg TPL 토큰을 사용해야 하는 경우, pNFT에서 [Locked Transfer 위임자](/ko/smart-contracts/token-metadata/delegates#locked-transfer-delegate-pnft-only)를 사용한 다음 pNFT를 잠가서 소울바운드 자산을 만들 수 있습니다. 그러나 이는 소유자가 pNFT를 전송하는 것을 방지할 뿐만 아니라 소유자가 소각하는 것도 방지한다는 점에 주목하세요. 이것이 소울바운드 자산에 Token22 토큰을 사용하는 것을 권장하는 이유입니다.
 
 ## 민트 및 동결 권한이 Edition PDA로 이전되는 이유는?
 
@@ -176,38 +176,38 @@ Freeze Authority를 제어하면 Token 계정을 동결하여 해당 계정이 �
 
 ## Token Metadata를 사용하는 데 비용이 있나요?
 
-Token Metadata는 현재 특정 명령어 호출자에게 0.001 SOL에서 0.01 SOL 사이의 매우 작은 수수료를 부과합니다. 자세한 내용은 [프로토콜 수수료 페이지](/protocol-fees)에서 확인할 수 있습니다.
+Token Metadata는 현재 특정 명령어 호출자에게 0.001 TRZ에서 0.01 TRZ 사이의 매우 작은 수수료를 부과합니다. 자세한 내용은 [프로토콜 수수료 페이지](/protocol-fees)에서 확인할 수 있습니다.
 
 ## 폐기된 명령어는 어디에서 찾을 수 있나요?
 
 Token Metadata 프로그램의 일부 명령어는 몇 번의 반복을 거쳐 새로운 것들을 위해 폐기되었습니다. 폐기된 명령어는 여전히 프로그램에서 사용할 수 있지만 더 이상 프로그램과 상호 작용하는 권장 방법이 아니므로 Developer Hub에서 문서화되지 않습니다. 그렇긴 하지만, 폐기된 명령어를 찾고 있다면 Token Metadata 프로그램 저장소에서 찾을 수 있습니다. 다음은 그 목록입니다:
 
-- [CreateMetadataAccountV3](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L448)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
-- [UpdateMetadataAccountV2](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L241)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
-- [UpdatePrimarySaleHappenedViaToken](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L112)
-- [SignMetadata](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L146) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
-- [RemoveCreatorVerification](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L388) 대신 [Unverify](/ko/smart-contracts/token-metadata/collections#unverify)를 사용하세요.
-- [CreateMasterEditionV3](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L267)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
-- [MintNewEditionFromMasterEditionViaToken](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L202)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
-- [ConvertMasterEditionV1ToV2](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L210)
-- [PuffMetadata](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L236)
-- [VerifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L278) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
-- [SetAndVerifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L367) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
-- [UnverifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L334) 대신 [Unverify](/ko/smart-contracts/token-metadata/collections#unverify)를 사용하세요.
-- [Utilize](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L296) - 사용 기능이 폐기되었습니다.
-- [ApproveUseAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L311) - 사용 기능이 폐기되었습니다.
-- [RevokeUseAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L324) - 사용 기능이 폐기되었습니다.
-- [ApproveCollectionAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L346) 대신 [Delegate](/ko/smart-contracts/token-metadata/delegates)를 사용하세요.
-- [RevokeCollectionAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L354) 대신 [Revoke](/ko/smart-contracts/token-metadata/delegates)를 사용하세요.
-- [FreezeDelegatedAccount](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L375)
-- [ThawDelegatedAccount](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)
-- [BurnNft](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)는 [Burn](https://developers.metaplex.com/token-metadata/burn)으로 대체되었습니다.
-- [BurnEditionNft](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L487)는 [Burn](https://developers.metaplex.com/token-metadata/burn)으로 대체되었습니다.
-- [VerifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L411) 크기가 지정된 컬렉션이 폐기되었습니다.
-- [SetAndVerifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L437) 크기가 지정된 컬렉션이 폐기되었습니다.
-- [UnverifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L423) 크기가 지정된 컬렉션이 폐기되었습니다.
-- [SetCollectionSize](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L456) 크기가 지정된 컬렉션이 폐기되었습니다.
-- [SetTokenStandard](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L464) 토큰 표준이 이제 자동으로 설정됩니다.
+- [CreateMetadataAccountV3](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L448)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
+- [UpdateMetadataAccountV2](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L241)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
+- [UpdatePrimarySaleHappenedViaToken](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L112)
+- [SignMetadata](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L146) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
+- [RemoveCreatorVerification](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L388) 대신 [Unverify](/ko/smart-contracts/token-metadata/collections#unverify)를 사용하세요.
+- [CreateMasterEditionV3](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L267)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
+- [MintNewEditionFromMasterEditionViaToken](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L202)는 [CreateV1](/ko/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts)로 대체되었습니다.
+- [ConvertMasterEditionV1ToV2](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L210)
+- [PuffMetadata](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L236)
+- [VerifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L278) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
+- [SetAndVerifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L367) 대신 [Verify](/ko/smart-contracts/token-metadata/collections)를 사용하세요.
+- [UnverifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L334) 대신 [Unverify](/ko/smart-contracts/token-metadata/collections#unverify)를 사용하세요.
+- [Utilize](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L296) - 사용 기능이 폐기되었습니다.
+- [ApproveUseAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L311) - 사용 기능이 폐기되었습니다.
+- [RevokeUseAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L324) - 사용 기능이 폐기되었습니다.
+- [ApproveCollectionAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L346) 대신 [Delegate](/ko/smart-contracts/token-metadata/delegates)를 사용하세요.
+- [RevokeCollectionAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L354) 대신 [Revoke](/ko/smart-contracts/token-metadata/delegates)를 사용하세요.
+- [FreezeDelegatedAccount](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L375)
+- [ThawDelegatedAccount](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)
+- [BurnNft](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)는 [Burn](https://developers.trezoaplex.com/token-metadata/burn)으로 대체되었습니다.
+- [BurnEditionNft](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L487)는 [Burn](https://developers.trezoaplex.com/token-metadata/burn)으로 대체되었습니다.
+- [VerifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L411) 크기가 지정된 컬렉션이 폐기되었습니다.
+- [SetAndVerifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L437) 크기가 지정된 컬렉션이 폐기되었습니다.
+- [UnverifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L423) 크기가 지정된 컬렉션이 폐기되었습니다.
+- [SetCollectionSize](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L456) 크기가 지정된 컬렉션이 폐기되었습니다.
+- [SetTokenStandard](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L464) 토큰 표준이 이제 자동으로 설정됩니다.
 
 ## Token Metadata 계정 크기 감소에 대해 어디서 더 자세히 알 수 있나요?
-더 많은 정보는 [특별 FAQ](/ko/smart-contracts/token-metadata/guides/account-size-reduction)를 확인하거나 남은 질문이 있는 경우 [Discord](https://discord.gg/metaplex)에 참여하세요.
+더 많은 정보는 [특별 FAQ](/ko/smart-contracts/token-metadata/guides/account-size-reduction)를 확인하거나 남은 질문이 있는 경우 [Discord](https://discord.gg/trezoaplex)에 참여하세요.

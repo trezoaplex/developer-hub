@@ -16,7 +16,7 @@ Candy Machine Coreのバージョン`1.0`とCandy Guardのバージョン`1.0`�
 
 また、選択したトークン標準によっては、いくつかのオプションアカウントが必要になる場合があることに注意してください。例えば、すべてのミントされたプログラマブルNFTに特定のルールセットを割り当てるために`ruleSet`アカウントが提供される場合があります。`ruleSet`アカウントが提供されない場合、コレクションNFTのルールセット（存在する場合）を使用します。それ以外の場合、ミントされたプログラマブルNFTには単純にルールセットが割り当てられません。一方、通常のNFTをミントする際は`ruleSet`アカウントは無視されます。
 
-さらに、`collectionDelegateRecord`アカウントは、Token Metadataの新しい[メタデータ委譲記録](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)を参照するようになります。
+さらに、`collectionDelegateRecord`アカウントは、Token Metadataの新しい[メタデータ委譲記録](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)を参照するようになります。
 
 詳細については、このドキュメントの「[Candy Machineの作成](/ja/smart-contracts/candy-machine/manage#create-candy-machines)」セクションを読むことをお勧めしますが、プログラマブルNFTをミントする新しいCandy Machineを作成するためにSDKを使用する方法の例を以下に示します。
 
@@ -24,9 +24,9 @@ Candy Machine Coreのバージョン`1.0`とCandy Guardのバージョン`1.0`�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -34,7 +34,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -49,8 +49,8 @@ APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/f
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -60,7 +60,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)
+APIリファレンス: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -73,7 +73,7 @@ APIリファレンス: [setTokenStandard](https://mpl-candy-machine.typedoc.meta
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setCollectionV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { setCollectionV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   candyMachine: candyMachine.publicKey,
@@ -84,7 +84,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)
+APIリファレンス: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -99,9 +99,9 @@ Candy Machine CoreとCandy Guardプログラムの両方の`mint`命令は、プ
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -117,7 +117,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -134,5 +134,5 @@ Candy Guardプログラムが提供するガードのいくつかは、プログ
 プログラマブルNFTとCandy Machineに関する以下のリソースが役立つ場合があります：
 
 - [プログラマブルNFTガイド](/ja/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Coreプログラム](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guardプログラム](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Coreプログラム](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guardプログラム](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

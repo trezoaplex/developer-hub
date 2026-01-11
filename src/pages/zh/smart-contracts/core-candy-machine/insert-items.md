@@ -13,9 +13,9 @@ description: 如何将 Core NFT 资产加载到 Core Candy Machine 中。
 此外，由于交易的大小有限制，我们不能在同一交易中插入数千个项目。我们每个交易可以插入的项目数量将取决于 Config Line Settings 中定义的 **Name Length** 和 **URI Length** 属性。我们的名称和 URI 越短，我们能在一个交易中容纳的项目就越多。
 
 {% callout title="CLI 替代方案" type="note" %}
-您也可以使用 MPLX CLI 插入项目，它会自动处理批量处理：
+您也可以使用 TPLX CLI 插入项目，它会自动处理批量处理：
 ```bash
-mplx cm insert
+tplx cm insert
 ```
 CLI 提供智能加载检测、进度跟踪和最佳批量大小。有关更多详细信息，请参阅 [CLI insert 命令文档](/zh/dev-tools/cli/cm/insert)。
 {% /callout %}
@@ -30,8 +30,8 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
   ],
 }).sendAndConfirm(umi)
 ```
@@ -43,14 +43,14 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: candyMachine.itemsLoaded,
   configLines: [
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
-    { name: 'My NFT #4', uri: 'https://example.com/nft4.json' },
-    { name: 'My NFT #5', uri: 'https://example.com/nft5.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
+    { name: 'My NFT #4', uri: 'https://exatple.com/nft4.json' },
+    { name: 'My NFT #5', uri: 'https://exatple.com/nft5.json' },
   ],
 }).sendAndConfirm(umi)
 ```
 
-API 参考: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 参考: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -74,7 +74,7 @@ await create(umi, {
   configLineSettings: some({
     prefixName: 'My Asset #',
     nameLength: 4,
-    prefixUri: 'https://example.com/nft',
+    prefixUri: 'https://exatple.com/nft',
     uriLength: 9,
     isSequential: false,
   }),
@@ -95,7 +95,7 @@ await addConfigLines(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 参考: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -114,16 +114,16 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My Asset #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My Asset #2', uri: 'https://example.com/nft2.json' },
-    { name: 'My Asset #3', uri: 'https://example.com/nft3.json' },
+    { name: 'My Asset #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My Asset #2', uri: 'https://exatple.com/nft2.json' },
+    { name: 'My Asset #3', uri: 'https://exatple.com/nft3.json' },
   ],
 }).sendAndConfirm(umi)
 
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 1,
-  configLines: [{ name: 'My Asset #X', uri: 'https://example.com/nftX.json' }],
+  configLines: [{ name: 'My Asset #X', uri: 'https://exatple.com/nftX.json' }],
 }).sendAndConfirm(umi)
 
 candyMachine = await fetchCandyMachine(candyMachine.publicKey)
@@ -132,7 +132,7 @@ candyMachine.items[1].name // "My Asset #X"
 candyMachine.items[2].name // "My Asset #3"
 ```
 
-API 参考: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 参考: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

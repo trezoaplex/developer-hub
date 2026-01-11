@@ -10,12 +10,12 @@ Fusion is an NFT composability feature powered by the Trifle Program. {% .lead %
 Please note that certain Fusion (Trifle) instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
 {% /callout %}
 
-The Trifle Program is built upon the Escrow extension of Token Metadata. It uses a Creator Owned Escrow, or COE, using a Trifle PDA as the creator and manager of the COE. Its purpose is to add onchain tracking and composability around NFT ownership. Additionally, the ability to specify rules and effects around token ownership allows for complex ownership models to be implemented by creators.
+The Trifle Program is built upon the Escrow extension of Token Metadata. It uses a Creator Owned Escrow, or COE, using a Trifle PDA as the creator and manager of the COE. Its purpose is to add onchain tracking and composability around NFT ownership. Additionally, the ability to specify rules and effects around token ownership allows for cotplex ownership models to be itplemented by creators.
 
 🔗 **Helpful links:**
 
-- [Token Metadata Escrow](https://github.com/metaplex-foundation/mpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion Program](https://github.com/metaplex-foundation/mpl-trifle/tree/master/programs/trifle)
+- [Token Metadata Escrow](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion Program](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Let's dig into the Trifle program in more details by looking at the accounts and instructions it offers.
 
@@ -43,7 +43,7 @@ Creates a Trifle Account to be used on an NFT. A mandatory Constraint Model acco
 
 ### Transfer In
 
-Transfer a token into the Creator Owned Escrow managed by the Trifle account. While it is possible to do a standard spl-token transfer to the COE, using this instruction is the only way for the Trifle account to manage and track the owned tokens. This instruction also performs checks against the Constraint Model to verify that the token being transferred in is valid.
+Transfer a token into the Creator Owned Escrow managed by the Trifle account. While it is possible to do a standard tpl-token transfer to the COE, using this instruction is the only way for the Trifle account to manage and track the owned tokens. This instruction also performs checks against the Constraint Model to verify that the token being transferred in is valid.
 
 ### Transfer Out
 

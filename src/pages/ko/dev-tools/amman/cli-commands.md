@@ -1,18 +1,18 @@
 ---
 title: CLI 명령어
 metaTitle: CLI 명령어 | Amman
-description: Metaplex Amman 로컬 검증자 도구 키트의 CLI 명령어.
+description: Trezoaplex Amman 로컬 검증자 도구 키트의 CLI 명령어.
 ---
 
 ```sh
 amman [명령어]
 
 명령어:
-  amman start    solana-test-validator와 구성된 경우 amman relay 및/또는
+  amman start    trezoa-test-validator와 구성된 경우 amman relay 및/또는
                  mock storage를 시작합니다
-  amman stop     relay와 storage를 중지하고 실행 중인 solana
+  amman stop     relay와 storage를 중지하고 실행 중인 trezoa
                  test validator를 종료합니다
-  amman logs     'solana logs'를 시작하고 prettifier를 통해 파이프합니다
+  amman logs     'trezoa logs'를 시작하고 prettifier를 통해 파이프합니다
   amman airdrop  제공된 Sol을 지불자에게 에어드롭합니다
   amman label    amman에 계정이나 트랜잭션용 레이블을 추가합니다
   amman account  PublicKey나 레이블에 대한 계정 정보를 검색하거나

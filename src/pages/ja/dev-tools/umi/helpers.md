@@ -3,14 +3,14 @@ title: Umiヘルパー
 metaTitle: Umiヘルパー | Umi
 description: Umiに組み込まれたヘルパーの概要
 ---
-コアインターフェースの上に、Umiは、Solanaプログラムでの作業を簡単にするために使用できるヘルパー関数のセットを提供します。
+コアインターフェースの上に、Umiは、Trezoaプログラムでの作業を簡単にするために使用できるヘルパー関数のセットを提供します。
 
 ## 金額
 
 `Amount`は、大きな小数点数を定義できる特別なタイプです。これは、数値を可能な限り低い単位（例：lamports）で表現し、その単位の小数点数（例：9）を追跡することで実現されます。これにより、数値のより正確な表現が可能になり、IEEE 754浮動小数点数によって引き起こされるJavaScriptの丸め誤差を回避できます。また、文字列識別子を使用して、操作を実行する際に同じ単位の金額を扱っていることを確認します。以下が`Amount`ジェネリックタイプの定義方法です：
 
 ```ts
-type AmountIdentifier = 'SOL' | 'USD' | '%' | 'splToken' | string;
+type AmountIdentifier = 'TRZ' | 'USD' | '%' | 'splToken' | string;
 type AmountDecimals = number;
 type Amount<
   I extends AmountIdentifier = AmountIdentifier,
@@ -25,17 +25,17 @@ type Amount<
 };
 ```
 
-Umiは、SOLやUSDのような特定のケース用にこの`Amount`タイプの特定バージョンも提供します。
+Umiは、TRZやUSDのような特定のケース用にこの`Amount`タイプの特定バージョンも提供します。
 
 ```ts
-type SolAmount = Amount<'SOL', 9>;
+type SolAmount = Amount<'TRZ', 9>;
 type UsdAmount = Amount<'USD', 2>;
 type PercentAmount<D extends AmountDecimals> = Amount<'%', D>;
 ```
 
 開発者が金額を扱いやすくするために、Umiは金額を作成、フォーマット、および操作するために使用できるヘルパー関数のセットを提供します。
 
-これらすべてのヘルパーについて詳しく学ぶために[APIリファレンスの「Utils — Amounts」セクションをチェック](https://umi.typedoc.metaplex.com/modules/umi.html)したいかもしれませんが、新しい金額タイプを作成するのに役立つ関数の簡単なリストをここに示します。
+これらすべてのヘルパーについて詳しく学ぶために[APIリファレンスの「Utils — Amounts」セクションをチェック](https://umi.typedoc.trezoaplex.com/modules/umi.html)したいかもしれませんが、新しい金額タイプを作成するのに役立つ関数の簡単なリストをここに示します。
 
 ```ts
 // ベーシスポイントから金額を作成。
@@ -47,9 +47,9 @@ createAmountFromDecimals(1.23, 'USD', 2); // -> "USD 1.23"の金額
 // USD金額を作成するヘルパー関数。
 usd(1.23) // -> "USD 1.23"の金額
 
-// SOL金額を扱うヘルパー関数。
-sol(1.23) // -> "1.23 SOL"の金額
-lamports(1_230_000_000) // -> "1.23 SOL"の金額
+// TRZ金額を扱うヘルパー関数。
+trz(1.23) // -> "1.23 TRZ"の金額
+lamports(1_230_000_000) // -> "1.23 TRZ"の金額
 
 // パーセント金額を作成するヘルパー関数。
 percentAmount(50.42); // -> "50.42%"の金額
@@ -66,7 +66,7 @@ tokenAmount(123.45, 'splToken.BONK', 2); // -> "123.45 BONK"の金額
 
 Rustでは、オプション値を`Some(T)`または`None`のいずれかになる`Option<T>`列挙として定義します。これは通常、JavaScriptの世界では`T | null`として表現されます。このアプローチの問題は、ネストされたオプションでは機能しないことです。たとえば、Rustの`Option<Option<T>>`はJavaScriptでは`T | null | null`になり、これは`T | null`と等価です。つまり、JavaScriptでは`Some(None)`値やその他のネストされたオプションを表現する方法がありません。
 
-この問題を解決するために、UmiはRustの`Option<T>`タイプと非常によく似た[`Option<T>`ユニオンタイプ](https://umi.typedoc.metaplex.com/types/umi.Option.html)を提供します。以下のように定義されています：
+この問題を解決するために、UmiはRustの`Option<T>`タイプと非常によく似た[`Option<T>`ユニオンタイプ](https://umi.typedoc.trezoaplex.com/types/umi.Option.html)を提供します。以下のように定義されています：
 
 ```ts
 type Option<T> = Some<T> | None;
@@ -131,7 +131,7 @@ formatDateTime(now(), 'fr-FR', myFormatOptions);
 
 ## GpaBuilder
 
-`getProgramAccounts` RPCリクエストの準備を支援するため、Umiは[不変の`GpaBuilder`ヘルパークラス](https://umi.typedoc.metaplex.com/classes/umi.GpaBuilder.html)を提供します。これを使用して、フィルターの追加、データのスライス、生のアカウントの取得を行いながら、それらを必要なものにマップできます。以下にいくつかの例を示します。
+`getProgramAccounts` RPCリクエストの準備を支援するため、Umiは[不変の`GpaBuilder`ヘルパークラス](https://umi.typedoc.trezoaplex.com/classes/umi.GpaBuilder.html)を提供します。これを使用して、フィルターの追加、データのスライス、生のアカウントの取得を行いながら、それらを必要なものにマップできます。以下にいくつかの例を示します。
 
 ```ts
 // プログラムのすべてのアカウントを取得。
@@ -172,8 +172,8 @@ const accounts: Metadata[] = await metadataGpaBuilder.getDeserialized();
 さらに、フィルタリングおよびデータスライシングに関する開発者エクスペリエンスを向上させるために、オフセットとともにフィールドのセットを`GpaBuilder`に渡すことができます。これを行うには、`registerFields`メソッドを使用できます。たとえば、バイト16から始まって、次の32バイトが固定サイズ文字列を介して`name`を表し、その後の4バイトが`age`を表すことがわかっているとしましょう。以下は、それらのフィールドを登録する方法です。
 
 ```ts
-import { gpaBuilder } from '@metaplex-foundation/umi';
-import { string, u32 } from '@metaplex-foundation/umi/serializers';
+import { gpaBuilder } from '@trezoaplex-foundation/umi';
+import { string, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 const myGpaBuilderWithFields = gpaBuilder(umi, programId)
   .registerFields<{ name: string; age: number; }>({

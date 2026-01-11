@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html)、[MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/MintLimit.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/MintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -110,7 +110,7 @@ Mint Limit 守卫包含以下铸造设置：
 
 - **ID**：此守卫的唯一标识符。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)。
 
 {% dialect-switcher title="使用 Mint Limit 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -139,8 +139,8 @@ _Mint Limit 守卫不支持 route 指令。_
 当使用 `MintLimit` 守卫时，会为每个钱包、CandyMachine 和 `id` 组合创建一个 `MintCounter` 账户。出于验证目的，可以这样获取它：
 
 ```js
-import { safeFetchMintCounterFromSeeds } from "@metaplex-foundation/mpl-core-candy-machine";
-import { umi } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchMintCounterFromSeeds } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { umi } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
   id: 1, // 您在守卫配置中设置的 mintLimit id

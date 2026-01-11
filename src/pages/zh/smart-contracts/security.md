@@ -1,7 +1,7 @@
 ---
 title: 稳定性索引
 metaTitle: 稳定性索引 | Developer Hub
-description: Metaplex产品及其稳定性级别列表
+description: Trezoaplex产品及其稳定性级别列表
 ---
 
 在整个文档中，会指示各部分的稳定性。某些API和项目经过充分验证和可靠，几乎不太可能发生变化。其他一些则是全新的、实验性的，或已知存在风险。

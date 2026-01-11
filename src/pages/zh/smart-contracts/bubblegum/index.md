@@ -14,23 +14,23 @@ description: 提供压缩NFT的高级概述。
 请注意，某些Bubblegum指令需要协议费用。请查看[协议费用](/zh/protocol-fees)页面以获取最新信息。
 {% /callout %}
 
-Bubblegum是Metaplex协议程序，用于在Solana上创建和交互压缩NFT（cNFT）。压缩NFT通过重新思考链上数据存储方式，使NFT的创建规模达到新的数量级。{% .lead %}
+Bubblegum是Trezoaplex协议程序，用于在Trezoa上创建和交互压缩NFT（cNFT）。压缩NFT通过重新思考链上数据存储方式，使NFT的创建规模达到新的数量级。{% .lead %}
 
 {% quick-links %}
 
 {% quick-link title="入门指南" icon="InboxArrowDown" href="/zh/smart-contracts/bubblegum/sdk" description="选择您偏好的语言或库，开始使用压缩NFT。" /%}
 
-{% quick-link title="API参考" icon="CodeBracketSquare" href="https://mpl-bubblegum.typedoc.metaplex.com/" target="_blank" description="正在寻找特定内容？查看我们的API参考找到您的答案。" /%}
+{% quick-link title="API参考" icon="CodeBracketSquare" href="https://tpl-bubblegum.typedoc.trezoaplex.com/" target="_blank" description="正在寻找特定内容？查看我们的API参考找到您的答案。" /%}
 
 {% /quick-links %}
 
 ## 介绍
 
-随着NFT在Solana区块链上蓬勃发展，越来越需要NFT像互联网上的任何数字资产一样普及：游戏库存中的每一件物品、您最喜爱的消费者应用中的参与证明，甚至是地球上每个人的个人资料。
+随着NFT在Trezoa区块链上蓬勃发展，越来越需要NFT像互联网上的任何数字资产一样普及：游戏库存中的每一件物品、您最喜爱的消费者应用中的参与证明，甚至是地球上每个人的个人资料。
 
-然而，到目前为止，这些类型的产品一直受到Solana上NFT租金成本的限制，虽然相对便宜但呈线性增长。NFT压缩大大降低了NFT链上存储的成本，使创作者能够随心所欲地使用该技术。
+然而，到目前为止，这些类型的产品一直受到Trezoa上NFT租金成本的限制，虽然相对便宜但呈线性增长。NFT压缩大大降低了NFT链上存储的成本，使创作者能够随心所欲地使用该技术。
 
-使用默克尔树在Solana上启动cNFT项目可以非常经济实惠，成本低至：
+使用默克尔树在Trezoa上启动cNFT项目可以非常经济实惠，成本低至：
 
 | cNFT数量 | 存储成本 | 交易成本 | 总成本 | 每个cNFT成本 |
 | --------------- | ------------ | ---------------- | ---------- | ------------- |
@@ -102,7 +102,7 @@ Bubblegum是Metaplex协议程序，用于在Solana上创建和交互压缩NFT（
 
 这就引出了一个重要的问题：NFT数据存储在哪里？
 
-## Metaplex DAS API
+## Trezoaplex DAS API
 
 当我们铸造一个新的压缩NFT时，它的数据被哈希并作为新叶子添加到默克尔树中。但还有更多。此外，整个NFT数据存储在创建压缩NFT的交易中。同样，当压缩NFT被更新时，其更新的数据再次作为变更日志保存在交易中。因此，虽然没有账户跟踪这些数据，但可以查看账本中的所有先前交易并找到该信息。
 
@@ -125,9 +125,9 @@ Bubblegum是Metaplex协议程序，用于在Solana上创建和交互压缩NFT（
 
 {% /diagram %}
 
-每次仅仅为了获取一个NFT的数据就需要爬取数百万笔交易，这显然不是最佳的用户体验。因此，压缩NFT依赖一些RPC实时索引这些信息，以便将此抽象化，对最终用户透明。我们将这种能够获取压缩NFT的RPC API称为**Metaplex DAS API**。
+每次仅仅为了获取一个NFT的数据就需要爬取数百万笔交易，这显然不是最佳的用户体验。因此，压缩NFT依赖一些RPC实时索引这些信息，以便将此抽象化，对最终用户透明。我们将这种能够获取压缩NFT的RPC API称为**Trezoaplex DAS API**。
 
-请注意，并非所有RPC都支持DAS API。因此，在应用程序中使用压缩NFT时，您可能对["Metaplex DAS API RPC"](/zh/rpc-providers)页面感兴趣，以选择合适的RPC。
+请注意，并非所有RPC都支持DAS API。因此，在应用程序中使用压缩NFT时，您可能对["Trezoaplex DAS API RPC"](/zh/rpc-providers)页面感兴趣，以选择合适的RPC。
 
 我们在高级["存储和索引NFT数据"](/zh/smart-contracts/bubblegum-v2/stored-nft-data)指南中更详细地讨论了这一点。
 

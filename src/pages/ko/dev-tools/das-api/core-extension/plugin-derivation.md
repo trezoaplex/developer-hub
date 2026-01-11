@@ -17,14 +17,14 @@ const assetsByOwner = await das.getAssetsByOwner(umi, {
 ```
 
 ## 수동 플러그인 파생
-이전에 mpl-core JavaScript SDK를 사용하여 컬렉션을 이미 페칭한 경우 다음과 같이 자산의 플러그인을 수동으로 파생할 수도 있습니다:
+이전에 tpl-core JavaScript SDK를 사용하여 컬렉션을 이미 페칭한 경우 다음과 같이 자산의 플러그인을 수동으로 파생할 수도 있습니다:
 
 ```js
-import { deriveAssetPlugins } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { deriveAssetPlugins } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const collectionId = publicKey('<PublicKey>');

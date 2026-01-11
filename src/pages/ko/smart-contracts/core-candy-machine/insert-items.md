@@ -22,8 +22,8 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
   ],
 }).sendAndConfirm(umi)
 ```
@@ -35,14 +35,14 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: candyMachine.itemsLoaded,
   configLines: [
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
-    { name: 'My NFT #4', uri: 'https://example.com/nft4.json' },
-    { name: 'My NFT #5', uri: 'https://example.com/nft5.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
+    { name: 'My NFT #4', uri: 'https://exatple.com/nft4.json' },
+    { name: 'My NFT #5', uri: 'https://exatple.com/nft5.json' },
   ],
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 참조: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -66,7 +66,7 @@ await create(umi, {
   configLineSettings: some({
     prefixName: 'My Asset #',
     nameLength: 4,
-    prefixUri: 'https://example.com/nft',
+    prefixUri: 'https://exatple.com/nft',
     uriLength: 9,
     isSequential: false,
   }),
@@ -87,7 +87,7 @@ await addConfigLines(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 참조: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -106,16 +106,16 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My Asset #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My Asset #2', uri: 'https://example.com/nft2.json' },
-    { name: 'My Asset #3', uri: 'https://example.com/nft3.json' },
+    { name: 'My Asset #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My Asset #2', uri: 'https://exatple.com/nft2.json' },
+    { name: 'My Asset #3', uri: 'https://exatple.com/nft3.json' },
   ],
 }).sendAndConfirm(umi)
 
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 1,
-  configLines: [{ name: 'My Asset #X', uri: 'https://example.com/nftX.json' }],
+  configLines: [{ name: 'My Asset #X', uri: 'https://exatple.com/nftX.json' }],
 }).sendAndConfirm(umi)
 
 candyMachine = await fetchCandyMachine(candyMachine.publicKey)
@@ -124,7 +124,7 @@ candyMachine.items[1].name // "My Asset #X"
 candyMachine.items[2].name // "My Asset #3"
 ```
 
-API 참조: [addConfigLines](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API 참조: [addConfigLines](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

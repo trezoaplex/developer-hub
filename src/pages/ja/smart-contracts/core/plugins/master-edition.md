@@ -1,10 +1,10 @@
 ---
 title: Master Editionプラグイン
 metaTitle: Master Editionプラグイン | Core
-description: MPL Core Master Editionプラグインについて学びます。
+description: TPL Core Master Editionプラグインについて学びます。
 ---
 
-Master Editionプラグインは「権限管理型（Authority Managed）」プラグインで、Coreコレクションと共に使用し、[Edition](/ja/smart-contracts/core/plugins/edition)のグルーピング、来歴（Provenance）の提供、最大エディション供給量の保存を行います。Editionプラグインと組み合わせることで、[Metaplex Token MetadataにおけるEditionの概念](/token-metadata/print)に相当する表現が可能です。
+Master Editionプラグインは「権限管理型（Authority Managed）」プラグインで、Coreコレクションと共に使用し、[Edition](/ja/smart-contracts/core/plugins/edition)のグルーピング、来歴（Provenance）の提供、最大エディション供給量の保存を行います。Editionプラグインと組み合わせることで、[Trezoaplex Token MetadataにおけるEditionの概念](/token-metadata/print)に相当する表現が可能です。
 
 主な用途:
 
@@ -22,8 +22,8 @@ Master Editionプラグインは「権限管理型（Authority Managed）」プ�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -37,25 +37,25 @@ Master Editionプラグインは「権限管理型（Authority Managed）」プ�
 
 ## Master Editionプラグイン付きでコレクション作成
 
-{% dialect-switcher title="Master Editionプラグイン付きMPL Coreコレクションの作成" %}
+{% dialect-switcher title="Master Editionプラグイン付きTPL Coreコレクションの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'MasterEdition',
       maxSupply: 100,
       name: 'My Master Edition',
-      uri: 'https://example.com/my-master-edition.json',
+      uri: 'https://exatple.com/my-master-edition.json',
     },
   ],
 }).sendAndConfirm(umi)
@@ -66,16 +66,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -84,12 +84,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition",
-                uri: "https://example.com/my-master-edition.json",
+                uri: "https://exatple.com/my-master-edition.json",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -127,8 +127,8 @@ Master Editionプラグインが可変であれば、他のコレクションプ
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -138,7 +138,7 @@ await updatePlugin(umi, {
     type: 'MasterEdition',
     maxSupply: 110,
     name: 'My Master Edition',
-    uri: 'https://example.com/my-master-edition',
+    uri: 'https://exatple.com/my-master-edition',
   },
 }).sendAndConfirm(umi)
 ```

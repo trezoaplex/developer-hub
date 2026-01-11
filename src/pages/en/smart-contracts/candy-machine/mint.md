@@ -4,7 +4,7 @@ metaTitle: Minting | Candy Machine
 description: Explains how to mint from Candy Machines and how to handle pre-mint requirements.
 ---
 
-So far, we’ve learned how to create and maintain Candy Machines. We’ve seen how to configure them and how to set up complex minting workflows using guard and guard groups. It’s about time we talk about the last piece of the puzzle: Minting! {% .lead %}
+So far, we’ve learned how to create and maintain Candy Machines. We’ve seen how to configure them and how to set up cotplex minting workflows using guard and guard groups. It’s about time we talk about the last piece of the puzzle: Minting! {% .lead %}
 
 ## Basic Minting
 
@@ -12,7 +12,7 @@ As mentioned [in the Candy Guards page](/smart-contracts/candy-machine/guards#wh
 
 As such, there are two ways to mint from a Candy Machine:
 
-- **From a Candy Guard program** which will then delegate the minting to the Candy Machine Core program. Most of the time, you will want to do this as it allows for much more complex minting workflows. You may need to pass extra remaining accounts and instruction data to the mint instruction based on the guards configured in the account. Fortunately, our SDKs make this easy by requiring a few extra parameters and computing the rest for us.
+- **From a Candy Guard program** which will then delegate the minting to the Candy Machine Core program. Most of the time, you will want to do this as it allows for much more cotplex minting workflows. You may need to pass extra remaining accounts and instruction data to the mint instruction based on the guards configured in the account. Fortunately, our SDKs make this easy by requiring a few extra parameters and computing the rest for us.
 
 - **Directly from the Candy Machine Core program**. In this case, only the configured mint authority can mint from it and, therefore, it will need to sign the transaction.
 
@@ -49,7 +49,7 @@ Mint Authority = Candy Guard {% .font-semibold %}
 {% node parent="mint-1" x=45 y=-20 label="Access Control" theme="transparent" /%}
 {% node parent="mint-1" x=-120 y=-35 theme="transparent" %}
 Anyone can mint as long \
-as they comply with the \
+as they cotply with the \
 activated guards.
 {% /node %}
 
@@ -89,7 +89,7 @@ Mint Authority = Alice {% .font-semibold %}
 
 If everything went well, an NFT will be created following the parameters configured in the Candy Machine. For instance, if the given Candy Machine uses **Config Line Settings** with **Is Sequential** set to `false`, then we will get the next item at random.
 
-Starting from version `1.0` of the Candy Guard program, The mint instruction accepts an additional `minter` signer which can be different than the existing `payer` signer. This allows us to create minting workflows where the wallet that mints the NFT is no longer requires to pay SOL fees — such as storage fees and SOL mint payments — as the `payer` signer will abstract away those fees. Note that the `minter` signer will still need to pay for token-based fees and will be used to validate the configured guards.
+Starting from version `1.0` of the Candy Guard program, The mint instruction accepts an additional `minter` signer which can be different than the existing `payer` signer. This allows us to create minting workflows where the wallet that mints the NFT is no longer requires to pay TRZ fees — such as storage fees and TRZ mint payments — as the `payer` signer will abstract away those fees. Note that the `minter` signer will still need to pay for token-based fees and will be used to validate the configured guards.
 
 Please note that the latest mint instruction relies on the latest Token Metadata instructions which use a fair amount of compute units. As such, you may need to increase the compute unit limit of the transaction to ensure it is successful. Our SDKs may also help with this.
 
@@ -98,14 +98,14 @@ Please note that the latest mint instruction relies on the latest Token Metadata
 
 To mint from a Candy Machine via a configured Candy Guard account, you may use the `mintV2` function and provide the mint address and update authority of the collection NFT the minted NFT will belong to. A `minter` signer and `payer` signer may also be provided but they will default to Umi's identity and payer respectively.
 
-As mentioned above, you may need to increase the compute unit limit of the transaction to ensure the `mintV2` instruction is successful. You may do this by using the `setComputeUnitLimit` helper function on the `mpl-toolbox` Umi library as illustrated in the code snippet below.
+As mentioned above, you may need to increase the compute unit limit of the transaction to ensure the `mintV2` instruction is successful. You may do this by using the `setComputeUnitLimit` helper function on the `tpl-toolbox` Umi library as illustrated in the code snippet below.
 
-If you want to mint pNFT (e.g. for royalty enforcement) and have your Candy Machine set up accordingly you will have to add the `tokenStandard` field. By default `NonFungible` is used. If you fetched the Candy Machine before you could use `candyMachine.tokenStandard`, otherwise you have to assign it yourself by using `tokenStandard: TokenStandard.ProgrammableNonFungible` from `@metaplex-foundation/mpl-token-metadata`.
+If you want to mint pNFT (e.g. for royalty enforcement) and have your Candy Machine set up accordingly you will have to add the `tokenStandard` field. By default `NonFungible` is used. If you fetched the Candy Machine before you could use `candyMachine.tokenStandard`, otherwise you have to assign it yourself by using `tokenStandard: TokenStandard.ProgrammableNonFungible` from `@trezoaplex-foundation/tpl-token-metadata`.
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -122,15 +122,15 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-Note that the `mintV2` instruction takes care of creating the Mint and Token accounts for us by default and will set the NFT owner to the `minter`. If you wish to create these yourself beforehand, you may simply give the NFT mind address as a public key instead of a signer. Here's an example using the `createMintWithAssociatedToken` function from the `mpl-toolbox` Umi library:
+Note that the `mintV2` instruction takes care of creating the Mint and Token accounts for us by default and will set the NFT owner to the `minter`. If you wish to create these yourself beforehand, you may sitply give the NFT mind address as a public key instead of a signer. Here's an exatple using the `createMintWithAssociatedToken` function from the `tpl-toolbox` Umi library:
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -151,9 +151,9 @@ await transactionBuilder()
 In the rare event that you wish to mint directly from the Candy Machine Core program, you may use the `mintFromCandyMachineV2` function instead. This function requires the mint authority of the candy machine to be provided as a signer and accepts an explicit `nftOwner` attribute.
 
 ```ts
-import { mintFromCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintFromCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -172,7 +172,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintFromCandyMachineV2.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintFromCandyMachineV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -183,7 +183,7 @@ When minting from a Candy Machine that uses a bunch of guards, you may need to p
 
 If you were to build the mint instruction manually, that information would be provided as a mixture of instruction data and remaining accounts. However, using our SDKs, each guard that requires additional information at mint time defines a set of settings that we call **Mint Settings**. These Mint Settings will then be parsed into whatever the program needs.
 
-A good example of a guard that requires Mint Settings is the **NFT Payment** guard which requires the mint address of the NFT we should use to pay for the mint amongst other things.
+A good exatple of a guard that requires Mint Settings is the **NFT Payment** guard which requires the mint address of the NFT we should use to pay for the mint amongst other things.
 
 {% diagram %}
 
@@ -247,16 +247,16 @@ If you were to only use guards that do not require Mint Settings, you may mint i
 
 When minting via the Umi library, you may use the `mintArgs` attribute to provide the required **Mint Settings**.
 
-Here’s an example using the **Third Party Signer** guard which requires an additional signer and the **Mint Limit** guard which keeps track of how many times a wallet minted from the Candy Machine.
+Here’s an exatple using the **Third Party Signer** guard which requires an additional signer and the **Mint Limit** guard which keeps track of how many times a wallet minted from the Candy Machine.
 
 ```ts
 import {
   some,
   generateSigner,
   transactionBuilder,
-} from '@metaplex-foundation/umi'
-import { create, mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/umi'
+import { create, mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 // Create a Candy Machine with guards.
 const thirdPartySigner = generateSigner()
@@ -287,7 +287,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -321,7 +321,7 @@ The Resolved Guards of Group 1 — labelled “nft” — are:
 - NFT Payment: from **Group 1**.
 - Start Date: from **Group 1** because it overrides the default guard.
 
-Therefore, the provided Mint Settings must be related to these Resolved Guards. In the example above, Mint Settings must be provided for the Third Party Signer guard and the NFT Payment guard.
+Therefore, the provided Mint Settings must be related to these Resolved Guards. In the exatple above, Mint Settings must be provided for the Third Party Signer guard and the NFT Payment guard.
 
 {% diagram %}
 
@@ -345,7 +345,7 @@ Group 1: "nft" {% .font-semibold %}
 {% node theme="mint" z=1 %}
 Group 2: "public"
 {% /node %}
-{% node label="SOL Payment" /%}
+{% node label="TRZ Payment" /%}
 {% /node %}
 
 {% node parent="candy-machine-1" x=700 %}
@@ -393,7 +393,7 @@ When minting from a Candy Machine using guard groups, the label of the group we 
 
 Additionally, the Mint Settings for the Resolved Guards of that group may be provided via the `mintArgs` attribute.
 
-Here is how we would use the Umi library to mint from the example Candy Machine described above.
+Here is how we would use the Umi library to mint from the exatple Candy Machine described above.
 
 ```ts
 // Create a Candy Machine with guards.
@@ -401,7 +401,7 @@ const thirdPartySigner = generateSigner()
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     thirdPartySigner: some({ signer: thirdPartySigner.publicKey }),
     startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
   },
@@ -416,7 +416,7 @@ await create(umi, {
     {
       label: 'public',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: solTreasury }),
+        solPayment: some({ lamports: trz(1), destination: solTreasury }),
       },
     },
   ],
@@ -446,7 +446,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -459,7 +459,7 @@ It is important to note that some guards may require additional verification ste
 
 One way guards can require a pre-validation step is by using [their own special instruction](/smart-contracts/candy-machine/guard-route) via the “route” instruction.
 
-A good example of that is the **Allow List** guard. When using this guard, we must verify that our wallet belongs to a predefined list of wallets by calling the route instruction and providing a valid Merkle Proof. If this route instruction is successful, it will create an Allow List PDA for that wallet which the mint instruction can then read to validate the Allow List guard. [You can read more about the Allow List guard on its dedicated page](/smart-contracts/candy-machine/guards/allow-list).
+A good exatple of that is the **Allow List** guard. When using this guard, we must verify that our wallet belongs to a predefined list of wallets by calling the route instruction and providing a valid Merkle Proof. If this route instruction is successful, it will create an Allow List PDA for that wallet which the mint instruction can then read to validate the Allow List guard. [You can read more about the Allow List guard on its dedicated page](/smart-contracts/candy-machine/guards/allow-list).
 
 {% diagram %}
 
@@ -512,7 +512,7 @@ A good example of that is the **Allow List** guard. When using this guard, we mu
 
 Another way guards may perform that pre-validation step is by relying on an external solution.
 
-For instance, when using the **Gatekeeper** guard, we must request a Gateway Token by performing a challenge — such as completing a Captcha — which depends on the configured Gatekeeper Network. The Gatekeeper guard will then check for the existence of such Gateway Token to either validate or reject the mint. [You can learn more about the Gatekeeper guard on its dedicated page](/smart-contracts/candy-machine/guards/gatekeeper).
+For instance, when using the **Gatekeeper** guard, we must request a Gateway Token by performing a challenge — such as cotpleting a Captcha — which depends on the configured Gatekeeper Network. The Gatekeeper guard will then check for the existence of such Gateway Token to either validate or reject the mint. [You can learn more about the Gatekeeper guard on its dedicated page](/smart-contracts/candy-machine/guards/gatekeeper).
 
 {% diagram %}
 
@@ -566,7 +566,7 @@ Network, e.g. Captcha.
 
 ## Minting With Bot Taxes
 
-One guard you’ll likely want to include in your Candy Machine is the Box Tax guard which protects your Candy Machine against bots by charging failed mints a configurable amount of SOL. This amount is usually small to hurt bots without affecting genuine mistakes from real users. All bot taxes will be transferred to the Candy Machine account so that, once minting is over, you can access these funds by deleting the Candy Machine account.
+One guard you’ll likely want to include in your Candy Machine is the Box Tax guard which protects your Candy Machine against bots by charging failed mints a configurable amount of TRZ. This amount is usually small to hurt bots without affecting genuine mistakes from real users. All bot taxes will be transferred to the Candy Machine account so that, once minting is over, you can access these funds by deleting the Candy Machine account.
 
 This guard is a bit special and affects the minting behaviour of all other guards. When the Bot Tax is activated and any other guard fails to validate the mint, **the transaction will pretend to succeed**. This means no errors will be returned by the program but no NFT will be minted either. This is because the transaction must succeed for the funds to be transferred from the bot to the Candy Machine account. [You can learn more about the Bot Tax guard on its dedicated page](/smart-contracts/candy-machine/guards/bot-tax).
 
@@ -577,4 +577,4 @@ Congratulations, you now know how Candy Machines work from A to Z!
 Here are some additional reading resources you might be interested in:
 
 - [All Available Guards](/smart-contracts/candy-machine/guards): Have a look through all the guards available to you so you can cherry-pick the ones you need.
-- [Create Your First Candy Machine](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine): This How-To guide helps you upload your assets and create a new Candy Machine from scratch using a CLI tool called “[Sugar](/smart-contracts/candy-machine/sugar)”.
+- [Create Your First Candy Machine](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine): This How-To guide helps you upload your assets and create a new Candy Machine from scratch using a CLI tool called “[Sugar](/smart-contracts/candy-machine/sugar)”.

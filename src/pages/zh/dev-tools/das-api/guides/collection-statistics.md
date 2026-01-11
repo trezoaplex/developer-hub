@@ -16,9 +16,9 @@ description: 了解如何使用 DAS API 获取集合分布和所有权信息
 {% totem-accordion title="UMI 示例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())

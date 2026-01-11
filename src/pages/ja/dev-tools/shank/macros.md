@@ -1,10 +1,10 @@
 ---
 title: Shankマクロリファレンス
-metaTitle: Shankマクロリファレンス | Metaplex Developer Hub
-description: Solanaプログラムで使用されるShank派生マクロと属性の完全なリファレンス
+metaTitle: Shankマクロリファレンス | Trezoaplex Developer Hub
+description: Trezoaプログラムで使用されるShank派生マクロと属性の完全なリファレンス
 ---
 
-Shankは、IDL抽出のためにSolana Rustプログラムに注釈を付けるために使用される複数のマクロを提供します：
+Shankは、IDL抽出のためにTrezoa Rustプログラムに注釈を付けるために使用される複数のマクロを提供します：
 
 ## ShankAccount
 
@@ -218,4 +218,4 @@ pub enum TokenInstruction {
 }
 ```
 
-このリファレンスは、Solanaプログラムから効果的にIDLを生成するためのすべての重要なShankマクロと使用パターンをカバーしています。
+このリファレンスは、Trezoaプログラムから効果的にIDLを生成するためのすべての重要なShankマクロと使用パターンをカバーしています。

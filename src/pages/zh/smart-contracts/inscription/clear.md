@@ -16,7 +16,7 @@ description: 学习如何清除Inscription数据
 
 ```ts
 
-import { clearData, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription'
+import { clearData, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

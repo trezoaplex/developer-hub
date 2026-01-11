@@ -1,7 +1,7 @@
 ---
 title: 代币支付守卫
 metaTitle: 代币支付守卫 | Core Candy Machine
-description: "Core Candy Machine '代币支付' 守卫通过向付款人收取设定数量的 SPL 代币来允许铸造。"
+description: "Core Candy Machine '代币支付' 守卫通过向付款人收取设定数量的 TPL 代币来允许铸造。"
 ---
 
 ## 概述
@@ -106,7 +106,7 @@ x 数量代币{% .whitespace-nowrap %}
 代币支付守卫包含以下设置：
 
 - **数量**：向付款人收取的代币数量。
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：将代币发送到的关联代币账户地址。我们可以使用 **代币铸币** 属性和任何应该接收这些代币的钱包地址来查找关联代币地址 PDA 获取此地址。
 
 {% dialect-switcher title="使用代币支付守卫设置 Core Candy Machine" %}
@@ -116,7 +116,7 @@ x 数量代币{% .whitespace-nowrap %}
 请注意，在此示例中，我们使用当前身份作为目标钱包。
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -132,7 +132,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -142,10 +142,10 @@ API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functi
 
 代币支付守卫包含以下铸造设置：
 
-- **铸币**：定义我们要支付的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要支付的 TPL 代币的铸币账户地址。
 - **目标关联代币地址 (ATA)**：将代币发送到的关联代币账户地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Core Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Core Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment)。
 
 {% dialect-switcher title="使用 NFT 销毁守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -165,7 +165,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenPaymentMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

@@ -97,14 +97,14 @@ Here is how you can use our SDKs to create a printable NFT.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createNft, printSupply } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createNft, printSupply } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createNft(umi, {
   mint,
   name: 'My Master Edition NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   printSupply: printSupply('Limited', [100]), // Or printSupply('Unlimited')
 }).sendAndConfirm(umi)
@@ -130,11 +130,11 @@ Here is how you can use our SDKs to print a new edition from a printable NFT.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   printV1,
   fetchMasterEditionFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 // (Optional) Fetch the master edition account to mint the next edition number.
 const masterEdition = await fetchMasterEditionFromSeeds(umi, {

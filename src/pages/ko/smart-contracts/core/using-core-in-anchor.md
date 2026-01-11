@@ -1,31 +1,31 @@
 ---
-title: Anchor에서 Metaplex Core 사용하기
-metaTitle: Anchor에서 Metaplex Core 사용하기 | Core
-description: Anchor 프로그램 내에서 Metaplex Core crate를 활용하는 방법을 알아보세요.
+title: Trezoa에서 Trezoaplex Core 사용하기
+metaTitle: Trezoa에서 Trezoaplex Core 사용하기 | Core
+description: Trezoa 프로그램 내에서 Trezoaplex Core crate를 활용하는 방법을 알아보세요.
 ---
 
 ## 설치
 
-Anchor 프로젝트에서 Core를 사용하기 시작하려면, 먼저 다음을 실행하여 프로젝트에 최신 버전의 crate를 추가했는지 확인하세요:
+Trezoa 프로젝트에서 Core를 사용하기 시작하려면, 먼저 다음을 실행하여 프로젝트에 최신 버전의 crate를 추가했는지 확인하세요:
 
 ```rust
-cargo add mpl-core
+cargo add tpl-core
 ```
 
 또는 cargo.toml 파일에서 수동으로 버전을 지정할 수 있습니다:
 
 ```rust
 [dependencies]
-mpl-core = "x.x.x"
+tpl-core = "x.x.x"
 ```
 
 ### 기능 플래그
 
-Core crate를 사용하면 `cargo.toml`의 종속성 항목을 수정하여 mpl-core crate에서 anchor 기능 플래그를 활성화하여 Anchor 특정 기능에 액세스할 수 있습니다:
+Core crate를 사용하면 `cargo.toml`의 종속성 항목을 수정하여 tpl-core crate에서 trezoa 기능 플래그를 활성화하여 Trezoa 특정 기능에 액세스할 수 있습니다:
 
 ```rust
 [dependencies]
-mpl-core = { version = "x.x.x", features = [ "anchor" ] }
+tpl-core = { version = "x.x.x", features = [ "trezoa" ] }
 ```
 
 ### Core Rust SDK 모듈
@@ -37,13 +37,13 @@ Core Rust SDK는 여러 모듈로 구성됩니다:
 - `instructions`: 명령어, 명령어 인수 및 CPI 명령어의 생성을 용이하게 합니다.
 - `types`: 프로그램에서 사용하는 타입을 나타냅니다.
 
-다양한 명령어가 호출되고 사용되는 방법에 대한 자세한 정보는 [mpl-core docs.rs 웹사이트](https://docs.rs/mpl-core/0.7.2/mpl_core/)를 참조하거나 명령어에서 `cmd + left click` (mac) 또는 `ctrl + left click` (windows)를 사용하여 확장할 수 있습니다.
+다양한 명령어가 호출되고 사용되는 방법에 대한 자세한 정보는 [tpl-core docs.rs 웹사이트](https://docs.rs/tpl-core/0.7.2/tpl_core/)를 참조하거나 명령어에서 `cmd + left click` (mac) 또는 `ctrl + left click` (windows)를 사용하여 확장할 수 있습니다.
 
 ## 계정 역직렬화
 
 ### 역직렬화 가능한 계정
 
-`mpl-core` crate 내에서 역직렬화를 위해 사용할 수 있는 계정 구조체는 다음과 같습니다:
+`tpl-core` crate 내에서 역직렬화를 위해 사용할 수 있는 계정 구조체는 다음과 같습니다:
 
 ```rust
 - BaseAssetV1
@@ -53,14 +53,14 @@ Core Rust SDK는 여러 모듈로 구성됩니다:
 - PluginRegistryV1
 ```
 
-Anchor 내에서 Core 계정을 역직렬화하는 방법에는 두 가지가 있습니다.
+Trezoa 내에서 Core 계정을 역직렬화하는 방법에는 두 가지가 있습니다.
 
 - Anchors Account 목록 구조체 사용 (대부분의 경우 권장),
 - `<Account>::from_bytes()`를 사용하여 명령어 함수 본문에서 직접 사용.
 
-### Anchor Accounts 목록 방법
+### Trezoa Accounts 목록 방법
 
-`anchor flag`를 활성화하면 Anchor Accounts 목록 구조체에서 `BaseAssetV1`과 `BaseCollectionV1` 계정을 모두 직접 역직렬화할 수 있습니다:
+`trezoa flag`를 활성화하면 Trezoa Accounts 목록 구조체에서 `BaseAssetV1`과 `BaseCollectionV1` 계정을 모두 직접 역직렬화할 수 있습니다:
 
 {% dialect-switcher title="계정 역직렬화" %}
 
@@ -68,7 +68,7 @@ Anchor 내에서 Core 계정을 역직렬화하는 방법에는 두 가지가 �
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub asset: Account<'info, BaseAssetV1>,
 }
@@ -80,7 +80,7 @@ pub struct ExampleAccountStruct<'info> {
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub collection: Account<'info, BaseCollectionV1>,
 }
@@ -127,7 +127,7 @@ Asset 또는 Collection 계정 내의 개별 플러그인에 액세스하려면 
 {% dialect title="Asset" id="asset" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -135,7 +135,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accoun
 {% dialect title="Collection" id="collection" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -148,7 +148,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.a
 
 Core crate의 각 명령어에는 **CpiBuilder** 버전이 제공됩니다. CpiBuilder 버전은 `명령어 이름` + `CpiBuilder`를 사용하여 생성되며 많은 보일러플레이트 코드를 추상화하여 코드를 크게 단순화합니다!
 
-Core에서 사용할 수 있는 모든 명령어에 대해 더 자세히 알아보려면 [mpl-core docs.rs 웹사이트](https://docs.rs/mpl-core/0.7.2/mpl_core/instructions/index.html)에서 찾을 수 있습니다.
+Core에서 사용할 수 있는 모든 명령어에 대해 더 자세히 알아보려면 [tpl-core docs.rs 웹사이트](https://docs.rs/tpl-core/0.7.2/tpl_core/instructions/index.html)에서 찾을 수 있습니다.
 
 ### CPI 예시
 
@@ -157,7 +157,7 @@ Core에서 사용할 수 있는 모든 명령어에 대해 더 자세히 알아�
 `CpiBuilder`에서 `new`를 호출하고 core 프로그램을 `AccountInfo`로 전달하여 빌더를 초기화합니다:
 
 ```rust
-CreateCollectionV2CpiBuilder::new(ctx.accounts.mpl_core_program.to_account_info);
+CreateCollectionV2CpiBuilder::new(ctx.accounts.tpl_core_program.to_account_info);
 ```
 
 그런 다음 Cmd + left click (Windows 사용자의 경우 Ctrl + left click)을 사용하여 이 CPI 호출에 필요한 모든 CPI 인수를 확인합니다:

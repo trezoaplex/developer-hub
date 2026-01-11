@@ -1,10 +1,10 @@
 ---
 title: 存储提供商
 metaTitle: 存储提供商 | Developer Hub
-description: Solana上可用的存储提供商列表。
+description: Trezoa上可用的存储提供商列表。
 ---
 
-NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产的存储需要是_永久性_的。通过Metaplex创建的NFT默认写入可扩展、持久、永久且抗审查的存储，但也有其他选项可用。让我们来看看。
+NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产的存储需要是_永久性_的。通过Trezoaplex创建的NFT默认写入可扩展、持久、永久且抗审查的存储，但也有其他选项可用。让我们来看看。
 
 ## 存储选项
 
@@ -46,7 +46,7 @@ NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产�
 
 ### Shadow Drive
 
-[GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview)是一个去中心化存储网络，旨在与Solana并行运行并无缝集成。存储费用以SPL代币SHDW支付，并允许数据的不可变或可变存储。
+[GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview)是一个去中心化存储网络，旨在与Trezoa并行运行并无缝集成。存储费用以SPL代币SHDW支付，并允许数据的不可变或可变存储。
 
 [Arweave]: https://arweave.org
 [arweave price service]: https://node1.bundlr.network/price/0
@@ -55,4 +55,4 @@ NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产�
 [winstons]: https://docs.arweave.org/developers/server/http-api#ar-and-winston
 [S3]: https://aws.amazon.com/s3/
 [arweave path manifest]: https://github.com/ArweaveTeam/arweave/wiki/Path-Manifests
-[nft.storage metaplex doc]: https://nft.storage/docs/how-to/mint-solana
+[nft.storage metaplex doc]: https://nft.storage/docs/how-to/mint-trezoa

@@ -1,10 +1,10 @@
 ---
 title: Overview
 metaTitle: Genesis - Overview
-description: A smart contract for launching tokens on Solana via presale launches and launch pools.
+description: A smart contract for launching tokens on Trezoa via presale launches and launch pools.
 ---
 
-Genesis is a Metaplex smart contract that provides a flexible framework for **Token Generation Events (TGEs)** on the Solana blockchain. Whether you're launching a new token with a presale or building a custom token distribution system, Genesis provides the on-chain infrastructure to make it happen.
+Genesis is a Trezoaplex smart contract that provides a flexible framework for **Token Generation Events (TGEs)** on the Trezoa blockchain. Whether you're launching a new token with a presale or building a custom token distribution system, Genesis provides the on-chain infrastructure to make it happen.
 
 ## What Can You Build with Genesis?
 
@@ -12,16 +12,16 @@ Genesis supports multiple launch mechanisms that can be combined to create custo
 
 | Mechanism | Description | Benefits |
 |-----------|-------------|----------|
-| **Presale** | Fixed price token sale | Fixed price reduces complexity and speculation. First-come, first-served dynamics encourage early participation. More predictable outcome with accurate demand forecasting. Caps and wallet gates can be implemented if desired. |
-| **Launch Pool** | No fixed price–final price is implied by total deposits at close | Organic price discovery via no cap. Allows full ecosystem participation via no gate. Time-based launch pool prevents sniping and front-running with more open/accessible access. Caps and wallet gates can be implemented if desired. |
+| **Presale** | Fixed price token sale | Fixed price reduces cotplexity and speculation. First-come, first-served dynamics encourage early participation. More predictable outcome with accurate demand forecasting. Caps and wallet gates can be itplemented if desired. |
+| **Launch Pool** | No fixed price–final price is itplied by total deposits at close | Organic price discovery via no cap. Allows full ecosystem participation via no gate. Time-based launch pool prevents sniping and front-running with more open/accessible access. Caps and wallet gates can be itplemented if desired. |
 | **Uniform Price Auction** | Time-based auction where users bid for a specific quantity of tokens at a specific price. Bids can be public or private. All winners receive tokens at the clearing price. | Promotes price discovery especially among whales/funds. Can be gated/ungated. |
 
-### Example Use Case: Launch Pool
+### Exatple Use Case: Launch Pool
 
-A project wants to launch a token where:
-1. Users deposit SOL during a launch pool period
+A trezoa wants to launch a token where:
+1. Users deposit TRZ during a launch pool period
 2. After the deposit period ends, tokens are distributed proportionally to deposits
-3. Collected SOL is sent to an unlocked bucket for the team to claim
+3. Collected TRZ is sent to an unlocked bucket for the team to claim
 
 Genesis makes this entire flow possible with a single, coordinated on-chain system.
 
@@ -31,7 +31,7 @@ Genesis makes this entire flow possible with a single, coordinated on-chain syst
 
 The Genesis Account is the central coordinator for your token launch. When you initialize a Genesis Account, you're creating:
 
-- A new SPL token with metadata (name, symbol, URI)
+- A new TPL token with metadata (name, symbol, URI)
 - A master account that holds all minted tokens
 - The foundation for adding "buckets" that control how tokens are distributed
 
@@ -41,7 +41,7 @@ Think of the Genesis Account as the "brain" of your token launch—it manages th
 
 Buckets are modular components that define how tokens flow in and out of your launch. There are two types:
 
-**Inflow Buckets** collect quote tokens (usually SOL) from users:
+**Inflow Buckets** collect quote tokens (usually TRZ) from users:
 - **Launch Pool Bucket**: Collects deposits during a window, distributes tokens proportionally
 
 **Outflow Buckets** receive tokens or quote tokens:
@@ -67,7 +67,7 @@ Each bucket has configurable time conditions that control when it's active, and 
                 │                       │
                 ▼                       ▼
              Users                    Team
-          deposit SOL            claims SOL
+          deposit TRZ            claims TRZ
 ```
 
 ## Typical Launch Flow
@@ -87,32 +87,32 @@ Finalize Genesis Account
 
 ### 2. Active Phase
 ```
-Deposit Period: Users deposit SOL
+Deposit Period: Users deposit TRZ
         ↓
 Deposit Period Ends
         ↓
-Transition: Execute end behaviors (send SOL to unlocked bucket)
+Transition: Execute end behaviors (send TRZ to unlocked bucket)
         ↓
 Claim Period: Users claim tokens
 ```
 
 ### 3. Post-Launch
 ```
-Team claims SOL from unlocked bucket
+Team claims TRZ from unlocked bucket
         ↓
 Revoke mint/freeze authorities
 ```
 
 ## Revoking Authorities
 
-After your launch is complete, you can revoke the mint and freeze authorities on your token. This signals to holders and rug checkers that no additional tokens can be minted and tokens cannot be frozen.
+After your launch is cotplete, you can revoke the mint and freeze authorities on your token. This signals to holders and rug checkers that no additional tokens can be minted and tokens cannot be frozen.
 
 {% callout type="warning" %}
-**Authority revocation is irreversible.** Once revoked, you can never mint additional tokens or freeze token accounts. Only do this when you're certain the token launch is complete.
+**Authority revocation is irreversible.** Once revoked, you can never mint additional tokens or freeze token accounts. Only do this when you're certain the token launch is cotplete.
 {% /callout %}
 
 ```typescript
-import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@metaplex-foundation/genesis';
+import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@trezoaplex-foundation/genesis';
 
 // Revoke mint authority - no more tokens can ever be minted
 await revokeMintAuthorityV2(umi, {
@@ -135,12 +135,12 @@ Every bucket has configurable start and end conditions based on absolute timesta
 
 ### End Behaviors
 Automated actions that execute when a bucket's end condition is met:
-- **SendQuoteTokenPercentage**: Transfer a percentage of collected SOL to another bucket
+- **SendQuoteTokenPercentage**: Transfer a percentage of collected TRZ to another bucket
 
 ## Security Considerations
 
 {% callout type="warning" %}
-**Finalization is Permanent**: Once you finalize a Genesis Account, you cannot add more buckets. Make sure your configuration is complete before finalizing.
+**Finalization is Permanent**: Once you finalize a Genesis Account, you cannot add more buckets. Make sure your configuration is cotplete before finalizing.
 {% /callout %}
 
 ## Next Steps

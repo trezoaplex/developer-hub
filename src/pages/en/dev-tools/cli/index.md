@@ -1,32 +1,32 @@
 ---
 title: Introduction
-metaTitle: Introduction | Metaplex CLI
-description: Welcome to the Metaplex CLI
+metaTitle: Introduction | Trezoaplex CLI
+description: Welcome to the Trezoaplex CLI
 ---
 
-# Metaplex CLI
+# Trezoaplex CLI
 
-The Metaplex CLI is a powerful command-line tool that provides a comprehensive suite of utilities for interacting with the Metaplex protocol on Solana. Whether you're a developer building NFT applications or a creator managing digital assets, the CLI offers a robust set of features to streamline your workflow.
+The Trezoaplex CLI is a powerful command-line tool that provides a comprehensive suite of utilities for interacting with the Trezoaplex protocol on Trezoa. Whether you're a developer building NFT applications or a creator managing digital assets, the CLI offers a robust set of features to streamline your workflow.
 
 ## Key Features
 
 ### Core Functionality
-- Create and manage MPL Core Assets and Collections
+- Create and manage TPL Core Assets and Collections
 - Upload and update asset metadata
 - Fetch asset and collection information
 - Manage asset properties and attributes
 
 ### Candy Machine Support
-- Create MPL Core Candy Machines with step-by-step guidance
+- Create TPL Core Candy Machines with step-by-step guidance
 - Upload, validate, and insert assets with intelligent caching
-- Set up complex minting rules and guard groups
+- Set up cotplex minting rules and guard groups
 - Real-time indicators for uploads, creation, and deployment
 
 ### Toolbox Utilities
 - Create and manage fungible tokens
-- Transfer SOL between addresses
-- Check SOL balances
-- Airdrop SOL for testing purposes
+- Transfer TRZ between addresses
+- Check TRZ balances
+- Airdrop TRZ for testing purposes
 
 ### Configuration Management
 - Manage multiple wallets
@@ -36,8 +36,8 @@ The Metaplex CLI is a powerful command-line tool that provides a comprehensive s
 
 ## Why Use the CLI?
 
-1. **Developer-Friendly**: Built with developers in mind, offering both simple commands and advanced options
-2. **Interactive Mode**: User-friendly wizards for complex operations
+1. **Developer-Friendly**: Built with developers in mind, offering both sitple commands and advanced options
+2. **Interactive Mode**: User-friendly wizards for cotplex operations
 3. **Flexible Configuration**: Customize your environment with multiple wallets and RPC endpoints
 4. **Comprehensive Tools**: Everything you need for NFT and token management in one place
 5. **Cross-Platform**: Works on Windows, macOS, and Linux
@@ -58,11 +58,11 @@ The Metaplex CLI is a powerful command-line tool that provides a comprehensive s
 The CLI follows a hierarchical command structure:
 
 ```bash
-mplx <category> <command> [options]
+tplx <category> <command> [options]
 ```
 
 Categories include:
-- `core`: MPL Core asset management
+- `core`: TPL Core asset management
 - `cm`: Candy Machine operations
 - `toolbox`: Utility commands
 - `config`: Configuration management
@@ -71,28 +71,28 @@ Categories include:
 
 1. **Use Configuration**: Set up your wallets and RPC endpoints for a smoother experience
 2. **Interactive Mode**: Use the `--wizard` flag for guided operations
-3. **Check Balances**: Always verify your SOL balance before transactions
+3. **Check Balances**: Always verify your TRZ balance before transactions
 4. **Test First**: Use devnet for testing before mainnet deployment
 5. **Backup**: Keep your wallet files and configuration secure
 
 ## Support and Resources
 
-- [GitHub Repository](https://github.com/metaplex-foundation/cli)
-- [Documentation](https://developers.metaplex.com)
-- [Discord Community](https://discord.gg/metaplex)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/cli)
+- [Documentation](https://developers.trezoaplex.com)
+- [Discord Community](https://discord.gg/trezoaplex)
 
-## Quick Start Examples
+## Quick Start Exatples
 
 ### Create Your First Candy Machine
 
 Get started with the interactive wizard:
 ```bash
 # Install and configure the CLI
-mplx config set keypair /path/to/my-wallet.json
-mplx config set rpcUrl https://api.mainnet-beta.solana.com
+tplx config set keypair /path/to/my-wallet.json
+tplx config set rpcUrl https://api.mainnet-beta.trezoa.com
 
 # Create a candy machine with guided setup
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 ### Create Individual Assets
@@ -100,10 +100,10 @@ mplx cm create --wizard
 For single assets or custom collections:
 ```bash
 # Create a collection
-mplx core create-collection
+tplx core create-collection
 
 # Create an asset in the collection
-mplx core create-asset
+tplx core create-asset
 ```
 
 ## Next Steps

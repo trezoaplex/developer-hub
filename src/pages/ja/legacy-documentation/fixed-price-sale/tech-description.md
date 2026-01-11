@@ -96,7 +96,7 @@ description: Fixed Price Saleプログラムの技術的説明
 
 | フィールド      | タイプ |説明|
 | ----------- | ----------- | ------ |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  プライマリセールスロイヤリティを受け取るクリエーターのリスト  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  プライマリセールスロイヤリティを受け取るクリエーターのリスト  |
 
 # 命令
 
@@ -278,4 +278,4 @@ Market::mutable == trueの場合にのみ利用可能。変更可能：name、de
 |  primary_metadata_creators  |  Key, Writable  |  シードが["primary_creators", metadata.key()]のPDA  |
 |  system_program  |  Key  |    |
 |  primary_metadata_creators  |  `u8`  |  primary_metadata_creatorsキーのバンプ  |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  プライマリロイヤリティを受け取るクリエーターのリスト  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  プライマリロイヤリティを受け取るクリエーターのリスト  |

@@ -1,17 +1,17 @@
 ---
-title: How to Create a Core Collection with Anchor
-metaTitle: How to Create a Core Collection with Anchor | Core Guides
-description: Learn how to create a Core Collection on Solana with Metaplex Core using Anchor!
+title: How to Create a Core Collection with Trezoa
+metaTitle: How to Create a Core Collection with Trezoa | Core Guides
+description: Learn how to create a Core Collection on Trezoa with Trezoaplex Core using Trezoa!
 # remember to update dates also in /components/guides/index.js
 created: '08-21-2024'
 updated: '08-21-2024'
 ---
 
-This guide will demonstrate the use of the `mpl-core` Rust SDK crate to create a **Core NFT Collection** via CPI using the **Anchor** framework in a **Solana** program.
+This guide will demonstrate the use of the `tpl-core` Rust SDK crate to create a **Core NFT Collection** via CPI using the **Trezoa** framework in a **Trezoa** program.
 
 {% callout title="What is Core?" %}
 
-**Core** uses a single account design, reducing minting costs and improving Solana network load compared to alternatives. It also has a flexible plugin system that allows for developers to modify the behavior and functionality of assets.
+**Core** uses a single account design, reducing minting costs and improving Trezoa network load compared to alternatives. It also has a flexible plugin system that allows for developers to modify the behavior and functionality of assets.
 
 {% /callout %}
 
@@ -26,11 +26,11 @@ Collections are a group of Assets that belong together, part of the same series,
 ## Prerequisite
 
 - Code Editor of your choice (recommended **Visual Studio Code** with the **Rust Analyzer Plugin**)
-- Anchor **0.30.1** or above.
+- Trezoa **0.30.1** or above.
 
 ## Initial Setup
 
-In this guide we’re going to use **Anchor**, leveraging a mono-file approach where all the necessary macros can be found in the `lib.rs` file:
+In this guide we’re going to use **Trezoa**, leveraging a mono-file approach where all the necessary macros can be found in the `lib.rs` file:
 - `declare_id`: Specifies the program's on-chain address.
 - `#[program]`: Specifies the module containing the program’s instruction logic.
 - `#[derive(Accounts)]`: Applied to structs to indicate a list of accounts required for an instruction.
@@ -40,37 +40,37 @@ In this guide we’re going to use **Anchor**, leveraging a mono-file approach w
 
 ### Initializing the Program
 
-Start by initializing a new project (optional) using `avm` (Anchor Version Manager). To initialize it, run the following command in your terminal
+Start by initializing a new trezoa (optional) using `avm` (Trezoa Version Manager). To initialize it, run the following command in your terminal
 
 ```
-anchor init create-core-collection-example
+trezoa init create-core-collection-exatple
 ```
 
 ### Required Crates
 
-In this guide, we'll use the `mpl_core` crate with the `anchor` feature enabled. To install it, first navigate to the `create-core-collection-example` directory:
+In this guide, we'll use the `tpl_core` crate with the `trezoa` feature enabled. To install it, first navigate to the `create-core-collection-exatple` directory:
 
 ```
-cd create-core-collection-example
+cd create-core-collection-exatple
 ```
 
 Then run the following command:
 
 ```
-cargo add mpl-core --features anchor
+cargo add tpl-core --features trezoa
 ```
 
 ## The program
 
-### Imports and Templates
+### Imports and Tetplates
 
-Here we're going to define all the imports for this particular guide and create the template for the Account struct and instruction in our `lib.rs` file. 
+Here we're going to define all the imports for this particular guide and create the tetplate for the Account struct and instruction in our `lib.rs` file. 
 
 ```rust
 use anchor_lang::prelude::*;
 
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     instructions::CreateCollectionV2CpiBuilder, 
 };
 
@@ -82,7 +82,7 @@ pub struct CreateCollectionArgs {
 }
 
 #[program]
-pub mod create_core_collection_example {
+pub mod create_core_collection_exatple {
     use super::*;
 
     pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollectionArgs) -> Result<()> {
@@ -99,7 +99,7 @@ pub struct CreateCollection<'info> {
 
 ### Creating the Args Struct
 
-To keep our function organized and avoid clutter from too many parameters, it's standard practice to pass all inputs through a structured format. This is achieved by defining an argument struct (`CreateCollectionArgs`) and deriving `AnchorDeserialize` and `AnchorSerialize`, which allows the struct to be serialized into a binary format using NBOR, and making it readable by **Anchor**.
+To keep our function organized and avoid clutter from too many parameters, it's standard practice to pass all inputs through a structured format. This is achieved by defining an argument struct (`CreateCollectionArgs`) and deriving `AnchorDeserialize` and `AnchorSerialize`, which allows the struct to be serialized into a binary format using NBOR, and making it readable by **Trezoa**.
 
 ```rust
 #[derive(AnchorDeserialize, AnchorSerialize)]
@@ -111,7 +111,7 @@ pub struct CreateCollectionArgs {
 
 In this `CreateCollectionArgs` struct, the **name** and **uri** fields are provided as inputs, which will serve as arguments for the `CreateCollectionV2CpiBuilder` instruction used to create the **Core Collection**.
 
-**Note**: Since this is an Anchor focused guide, we're not going to include here how to create the Uri. If you aren't sure how to do it, refer to [this example](/smart-contracts/core/guides/javascript/how-to-create-a-core-collection-with-javascript#creating-the-metadata-for-the-collection)
+**Note**: Since this is an Trezoa focused guide, we're not going to include here how to create the Uri. If you aren't sure how to do it, refer to [this exatple](/smart-contracts/core/guides/javascript/how-to-create-a-core-collection-with-javascript#creating-the-metadata-for-the-collection)
 
 ### Creating the Account Struct
 
@@ -128,21 +128,21 @@ Each type serves a specific purpose within your program:
 
 While account types handle basic validations, they aren't sufficient for all the security checks your program might require. This is where constraints come into play.
 
-Constraints add extra validation logic. For example, the `#[account(mut)]` constraint ensures that the `collection` and `payer` accounts are set as mutable, meaning that the data within these accounts can be modified during the instruction.
+Constraints add extra validation logic. For exatple, the `#[account(mut)]` constraint ensures that the `collection` and `payer` accounts are set as mutable, meaning that the data within these accounts can be modified during the instruction.
 
 ```rust
 #[derive(Accounts)]
 pub struct CreateCollection<'info> {
     #[account(mut)]
     pub collection: Signer<'info>,
-    /// CHECK: this account will be checked by the mpl_core program
+    /// CHECK: this account will be checked by the tpl_core program
     pub update_authority: Option<UncheckedAccount<'info>>,
     #[account(mut)]
     pub payer: Signer<'info>,
     pub system_program: Program<'info, System>,
-    #[account(address = MPL_CORE_ID)]
+    #[account(address = TPL_CORE_ID)]
     /// CHECK: this account is checked by the address constraint
-    pub mpl_core_program: UncheckedAccount<'info>,
+    pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -157,7 +157,7 @@ Some accounts in the `CreateCollection` struct are marked as `optional`. This is
 ///   3. `[]` system_program
 ```
 
-To make the example as flexible as possible, every `optional` account in the program instruction is also treated as `optional` in the `create_core_collection` instruction's account struct.
+To make the exatple as flexible as possible, every `optional` account in the program instruction is also treated as `optional` in the `create_core_collection` instruction's account struct.
 
 ### Creating the Instruction
 
@@ -170,7 +170,7 @@ pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollec
       None => None,
   };
   
-  CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+  CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
       .collection(&ctx.accounts.collection.to_account_info())
       .payer(&ctx.accounts.payer.to_account_info())
       .update_authority(update_authority.as_ref())
@@ -185,7 +185,7 @@ pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollec
 
 In this function, the accounts defined in the `CreateCollection` struct are accessed using `ctx.accounts`. Before passing these accounts to the `CreateCollectionV2CpiBuilder` program instruction, they need to be converted to their raw data form using the `.to_account_info()` method. 
 
-This conversion is necessary because the builder requires the accounts in this format to interact correctly with the Solana runtime.
+This conversion is necessary because the builder requires the accounts in this format to interact correctly with the Trezoa runtime.
 
 Some of the accounts in the `CreateAsset` struct are `optional`, meaning their value could be either `Some(account)` or `None`. To handle these optional accounts before passing them to the builder, we use a match statement that allows us to check if an account is present (Some) or absent (None) and based on this check, we bind the account as `Some(account.to_account_info())` if it exists, or as `None` if it doesn't. Like this:
 
@@ -198,7 +198,7 @@ let update_authority = match &ctx.accounts.update_authority {
 
 After preparing all the necessary accounts, we pass them to the `CreateCollectionV2CpiBuilder` and use `.invoke()` to execute the instruction, or `.invoke_signed()` if we need to use signer seeds.
 
-For more details on how the Metaplex CPI Builder works, you can refer to this [documentation](/guides/rust/how-to-cpi-into-a-metaplex-program#using-metaplex-rust-transaction-cpi-builders)
+For more details on how the Trezoaplex CPI Builder works, you can refer to this [documentation](/guides/rust/how-to-cpi-into-a-trezoaplex-program#using-trezoaplex-rust-transaction-cpi-builders)
 
 ### Additional Actions
 
@@ -207,7 +207,7 @@ Before moving on, What if we want to create the asset with plugins and/or extern
 First, let's add all the additional necessary imports:
 
 ```rust
-use mpl_core::types::{
+use tpl_core::types::{
     Plugin, FreezeDelegate, PluginAuthority,
     ExternalPluginAdapterInitInfo, AppDataInitInfo, 
     ExternalPluginAdapterSchema
@@ -242,7 +242,7 @@ external_plugin_adapters.push(
 Lastly, let's integrate these plugins into the `CreateCollectionV2CpiBuilder` program instruction like this:
 
 ```rust
-CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
   .collection(&ctx.accounts.collection.to_account_info())
   .payer(&ctx.accounts.payer.to_account_info())
   .update_authority(update_authority.as_ref())
@@ -261,32 +261,32 @@ CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info
 We've now reached the "testing" part of the guide for creating a Core Collection. But before testing the program we've built, we need to compile the workspace. Use the following command to build everything so it's ready for deployment and testing:
 
 ```
-anchor build
+trezoa build
 ```
 
-After building, we should deploy the program so we can access it with our script. We can set the cluster we want to deploy the program to, in the `anchor.toml` file and then use the following command:
+After building, we should deploy the program so we can access it with our script. We can set the cluster we want to deploy the program to, in the `trezoa.toml` file and then use the following command:
 
 ```
-anchor deploy
+trezoa deploy
 ```
 
-Finally we're ready to test the program, but before, we need to work on the `create_core_collection_example.ts` in the tests folder.
+Finally we're ready to test the program, but before, we need to work on the `create_core_collection_exatple.ts` in the tests folder.
 
-### Imports and Templates
+### Imports and Tetplates
 
-Here are all the imports and the general template needed for the test. 
+Here are all the imports and the general tetplate needed for the test. 
 
 ```ts
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
-import { CreateCoreCollectionExample } from "../target/types/create_core_collection_example";
-import { Keypair, SystemProgram } from "@solana/web3.js";
-import { MPL_CORE_PROGRAM_ID } from "@metaplex-foundation/mpl-core";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
+import { CreateCoreCollectionExatple } from "../target/types/create_core_collection_exatple";
+import { Keypair, SystemProgram } from "@trezoa/web3.js";
+import { TPL_CORE_PROGRAM_ID } from "@trezoaplex-foundation/tpl-core";
 
-describe("create-core-asset-example", () => {
-  anchor.setProvider(anchor.AnchorProvider.env());
-  const wallet = anchor.Wallet.local();
-  const program = anchor.workspace.CreateCoreCollectionExample as Program<CreateCoreCollectionExample>;
+describe("create-core-asset-exatple", () => {
+  trezoa.setProvider(trezoa.AnchorProvider.env());
+  const wallet = trezoa.Wallet.local();
+  const program = trezoa.workspace.CreateCoreCollectionExatple as Program<CreateCoreCollectionExatple>;
 
   let collection = Keypair.generate();
 
@@ -305,7 +305,7 @@ it("Create Collection", async () => {
 
   let createCollectionArgs = {
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
   };
 
   const createCollectionTx = await program.methods.createCoreCollection(createCollectionArgs)
@@ -314,7 +314,7 @@ it("Create Collection", async () => {
       payer: wallet.publicKey,
       updateAuthority: null,
       systemProgram: SystemProgram.programId,
-      mplCoreProgram: MPL_CORE_PROGRAM_ID
+      tplCoreProgram: TPL_CORE_PROGRAM_ID
     })
     .signers([collection, wallet.payer])
     .rpc();
@@ -329,7 +329,7 @@ We start by calling the `createCoreCollection` method and passing as input the `
 await program.methods.createCoreCollection(createCollectionArgs)
 ```
 
-Next, we specify all the accounts required by the function. Since some of these accounts are `optional`, we can pass `null` for simplicity where the account isn't needed:
+Next, we specify all the accounts required by the function. Since some of these accounts are `optional`, we can pass `null` for sitplicity where the account isn't needed:
 
 ```ts
 .accountsPartial({
@@ -337,7 +337,7 @@ Next, we specify all the accounts required by the function. Since some of these 
   payer: wallet.publicKey,
   updateAuthority: null,
   systemProgram: SystemProgram.programId,
-  mplCoreProgram: MPL_CORE_PROGRAM_ID
+  tplCoreProgram: TPL_CORE_PROGRAM_ID
 })
 ```
 

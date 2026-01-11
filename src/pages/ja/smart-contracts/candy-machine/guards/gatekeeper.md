@@ -15,8 +15,8 @@ Candy Machine側では設定することはあまりありませんが、選択�
 Gatekeep Networkを設定する際に役立つ追加の推奨資料をいくつか示します。
 
 - [CIVIC Documentation](https://docs.civic.com/civic-pass/overview)
-- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/solana-gateway-ts)
-- [Gateway React Components](https://www.npmjs.com/package/@civic/solana-gateway-react)
+- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/trezoa-gateway-ts)
+- [Gateway React Components](https://www.npmjs.com/package/@civic/trezoa-gateway-react)
 
 {% diagram  %}
 
@@ -117,7 +117,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [Gatekeeper](https://mpl-candy-machine.typedoc.metaplex.com/types/Gatekeeper.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Gatekeeper](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Gatekeeper.html)
 
 {% /totem %}
 {% /dialect %}
@@ -145,7 +145,7 @@ Gatekeeperガードには以下のミント設定が含まれます：
 - **Expire On Use**: NFTがミントされた後にミントウォレットのGateway Tokenを期限切れとしてマークするかどうか。
 - **Token Account** (オプション): 小さな注意点として、この設定を提供する必要があることは非常に稀ですが、必要な場合はここにあります。これは支払者とGatekeeper Networkから派生したGateway Token PDAを指し、支払者のミント資格を検証するために使用されます。このPDAアドレスはSDKによって推定できるため、提供する必要はありません。ただし、一部のGatekeeper Networkは同じウォレットに複数のGateway Tokenを発行する場合があります。PDAアドレスを区別するために、デフォルトで`[0, 0, 0, 0, 0, 0, 0, 0]`となる**Seeds**配列を使用します。
 
-注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#gatekeeper)を参照してください。
+注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#gatekeeper)を参照してください。
 
 {% dialect-switcher title="Gatekeeperガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}

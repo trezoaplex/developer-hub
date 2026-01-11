@@ -5,18 +5,18 @@ description: Core NFT Asset 또는 Collection에 추가 업데이트 권한을 �
 updated: "06-19-2024"
 ---
 
-Update Delegate는 MPL Core Asset의 권한이 Asset에 Update Delegate를 할당할 수 있게 하는 `Authority Managed` 플러그인입니다.
+Update Delegate는 TPL Core Asset의 권한이 Asset에 Update Delegate를 할당할 수 있게 하는 `Authority Managed` 플러그인입니다.
 
 Update Delegate Plugin은 다음과 같은 경우에 사용할 수 있습니다:
 
-- 제3자가 전체 MPL Core Asset을 업데이트/편집해야 하는 경우
+- 제3자가 전체 TPL Core Asset을 업데이트/편집해야 하는 경우
 
 ## Works With
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -35,12 +35,12 @@ Update Delegate Plugin은 다음과 같은 경우에 사용할 수 있습니다:
 
 ## Asset에 Update Delegate Plugin 추가
 
-{% dialect-switcher title="MPL Core Asset에 Update Delegate Plugin 추가" %}
+{% dialect-switcher title="TPL Core Asset에 Update Delegate Plugin 추가" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('22222222222222222222222222222222')
@@ -60,16 +60,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{Plugin, UpdateDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_update_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

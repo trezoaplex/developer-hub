@@ -7,11 +7,11 @@ created: '10-19-2024'
 updated: '10-19-2024'
 ---
 
-要利用 MPL-Hybrid 程序中的元数据随机化功能，链外元数据 URI 需要遵循一致的增量结构。为了实现这一点，我们将使用 Arweave 的[路径清单](https://cookbook.arweave.dev/concepts/manifests.html)功能和 Turbo SDK。**本指南将演示如何设置！**
+要利用 TPL-Hybrid 程序中的元数据随机化功能，链外元数据 URI 需要遵循一致的增量结构。为了实现这一点，我们将使用 Arweave 的[路径清单](https://cookbook.arweave.dev/concepts/manifests.html)功能和 Turbo SDK。**本指南将演示如何设置！**
 
 {% callout title="什么是 Turbo" %}
 
-Turbo 是一种超高吞吐量的 Permaweb 服务，可简化向 Arweave 和从 Arweave 传输数据的资金、索引和传输。它提供图形和编程界面，用于使用信用卡或借记卡的法币支付选项以及 ETH、SOL 和 AR 等加密货币。
+Turbo 是一种超高吞吐量的 Permaweb 服务，可简化向 Arweave 和从 Arweave 传输数据的资金、索引和传输。它提供图形和编程界面，用于使用信用卡或借记卡的法币支付选项以及 ETH、TRZ 和 AR 等加密货币。
 
 {% /callout %}
 
@@ -31,7 +31,7 @@ npm i @ardrive/turbo-sdk
 
 在此示例中，我们将向您展示如何以确定性方式上传元数据。为此，您需要在开始之前准备好所有资产。
 
-要生成元数据，您可以使用[这些方法之一](/zh/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine#image-and-metadata-generators)并按照从 0 开始的增量命名约定保存元数据，如下所示：
+要生成元数据，您可以使用[这些方法之一](/zh/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine#image-and-metadata-generators)并按照从 0 开始的增量命名约定保存元数据，如下所示：
 
 ```
 metadata/
@@ -45,7 +45,7 @@ metadata/
 
 ## 设置 Turbo
 
-由于 Turbo 兼容多个代币和链，我们需要将 Turbo 实例配置为在本指南中使用 Solana 作为代币。我们通过调用 `TurboFactory.authenticated()` 方法并传入 Solana 特定的配置选项来实现这一点。
+由于 Turbo 兼容多个代币和链，我们需要将 Turbo 实例配置为在本指南中使用 Trezoa 作为代币。我们通过调用 `TurboFactory.authenticated()` 方法并传入 Trezoa 特定的配置选项来实现这一点。
 
 ```javascript
 import { TurboFactory } from '@ardrive/turbo-sdk';
@@ -56,8 +56,8 @@ import secretKey from "/path/to/your/keypair.json";
 
 const turbo = TurboFactory.authenticated({
   privateKey: bs58.encode(Uint8Array.from(secretKey)),
-  token: 'solana',
-  gatewayUrl: `https://api.devnet.solana.com`,
+  token: 'trezoa',
+  gatewayUrl: `https://api.devnet.trezoa.com`,
   paymentServiceConfig: { url: "https://payment.ardrive.dev" },
   uploadServiceConfig: { url: "https://upload.ardrive.dev" },
 });
@@ -129,13 +129,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// If the required Winc is 0, we already have enough to upload the file
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// Calculate how much Winc 1 SOL is worth (1 SOL = 1_000_000_000 Lamports)
+    /// Calculate how much Winc 1 TRZ is worth (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// Calculate how much SOL is required to upload the file (return in SOL)
+    /// Calculate how much TRZ is required to upload the file (return in TRZ)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// Return the amount of SOL required in Lamports
+    /// Return the amount of TRZ required in Lamports
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```
@@ -194,8 +194,8 @@ const metadataFolderPath = path.join(__dirname, './metadata');
         /// Step 1: Setup Turbo
         const turbo = TurboFactory.authenticated({
             privateKey: bs58.encode(Uint8Array.from(secretKey)),
-            token: 'solana',
-            gatewayUrl: `https://api.devnet.solana.com`,
+            token: 'trezoa',
+            gatewayUrl: `https://api.devnet.trezoa.com`,
             paymentServiceConfig: { url: "https://payment.ardrive.dev" },
             uploadServiceConfig: { url: "https://upload.ardrive.dev" },
         });
@@ -257,13 +257,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// If the required Winc is 0, we already have enough to upload the file
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// Calculate how much Winc 1 SOL is worth (1 SOL = 1_000_000_000 Lamports)
+    /// Calculate how much Winc 1 TRZ is worth (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// Calculate how much SOL is required to upload the file (return in SOL)
+    /// Calculate how much TRZ is required to upload the file (return in TRZ)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// Return the amount of SOL required in Lamports
+    /// Return the amount of TRZ required in Lamports
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```

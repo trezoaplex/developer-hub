@@ -81,7 +81,7 @@ _When all NFTs have been thawed._
 Freeze Token Payment 가드는 다음 설정을 포함합니다:
 
 - **Amount**: 지불자에게 청구할 토큰 수입니다.
-- **Mint**: 지불에 사용할 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불에 사용할 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연결 토큰 계정의 주소입니다. **Mint** 속성과 이러한 토큰을 받을 지갑의 주소를 사용하여 Associated Token Address PDA를 찾아 이 주소를 얻을 수 있습니다.
 
 {% dialect-switcher title="Freeze Token Payment 가드를 사용하여 Candy Machine 설정하기" %}
@@ -91,7 +91,7 @@ Freeze Token Payment 가드는 다음 설정을 포함합니다:
 다음은 Freeze Token Payment 가드를 사용하여 Candy Machine을 생성하는 방법입니다. 이 예시에서는 Umi의 identity를 대상 지갑으로 사용합니다.
 
 ```tsx
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -130,11 +130,11 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 Freeze Token Payment 가드는 다음 민트 설정을 포함합니다:
 
-- **Mint**: 지불에 사용할 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불에 사용할 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연결 토큰 계정의 주소입니다.
 - **NFT Rule Set** (선택사항): Programmable NFT를 Rule Set과 함께 민팅하는 경우, 민팅된 NFT의 Rule Set입니다.
 
-SDK의 도움 없이 명령어를 직접 구성하려는 경우, 이러한 민트 설정 등을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)를 참조하세요.
+SDK의 도움 없이 명령어를 직접 구성하려는 경우, 이러한 민트 설정 등을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)를 참조하세요.
 
 {% dialect-switcher title="Freeze Token Payment 가드를 사용하여 Candy Machine 설정하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -193,7 +193,7 @@ Freeze Escrow PDA 계정은 다음과 같은 여러 매개변수를 추적합니
 이 Freeze Escrow 계정을 초기화할 때 가드의 라우트 명령어에 다음 인수를 제공해야 합니다:
 
 - **Path** = `initialize`: 라우트 명령어에서 실행할 경로를 선택합니다.
-- **Mint**: 지불에 사용할 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불에 사용할 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연결 토큰 계정의 주소입니다.
 - **Period**: 동결 기간이 지속되어야 하는 시간(초)입니다. 최대 30일(2,592,000초)이 될 수 있으며 이 가드를 통해 민팅된 첫 번째 동결된 NFT부터 시작됩니다. 동결 기간은 Candy Machine이 모두 민팅되지 않더라도 동결된 NFT를 결국 해동할 수 있도록 하는 안전 메커니즘을 제공합니다.
 - **Candy Guard Authority**: Signer로서 Candy Guard 계정의 권한입니다.
@@ -382,7 +382,7 @@ sugar freeze initialize
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -414,7 +414,7 @@ Freeze Escrow의 토큰은 모든 NFT가 해동될 때까지 이전할 수 없�
 동결된 NFT를 해동하려면 가드의 라우트 명령어에 다음 인수를 제공해야 합니다:
 
 - **Path** = `thaw`: 라우트 명령어에서 실행할 경로를 선택합니다.
-- **Mint**: 지불에 사용할 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불에 사용할 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연결 토큰 계정의 주소입니다.
 - **NFT Mint**: 해동할 동결된 NFT의 민트 주소입니다.
 - **NFT Owner**: 해동할 동결된 NFT의 소유자 주소입니다.
@@ -541,7 +541,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -573,7 +573,7 @@ _경로: `unlockFunds`_
 자금을 잠금 해제하려면 가드의 라우트 명령어에 다음 인수를 제공해야 합니다:
 
 - **Path** = `unlockFunds`: 라우트 명령어에서 실행할 경로를 선택합니다.
-- **Mint**: 지불에 사용할 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불에 사용할 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연결 토큰 계정의 주소입니다.
 - **Candy Guard Authority**: Signer로서 Candy Guard 계정의 권한입니다.
 
@@ -680,7 +680,7 @@ route(umi, {
 })
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -715,7 +715,7 @@ sugar freeze unlock-funds
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off

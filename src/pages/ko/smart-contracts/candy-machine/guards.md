@@ -15,7 +15,7 @@ description: 가드가 어떻게 작동하고 어떻게 활성화하는지 설�
 이 문서의 뒷부분에서 사용 가능한 모든 가드를 다룰 예정이지만, 여기서는 몇 가지 예시를 통해 설명해보겠습니다.
 
 - **시작 날짜** 가드가 활성화되면 사전 구성된 날짜 이전에는 민팅이 금지됩니다. 주어진 날짜 이후의 민팅을 금지하는 **종료 날짜** 가드도 있습니다.
-- **SOL 결제** 가드가 활성화되면 민팅 지갑은 구성된 금액을 구성된 대상 지갑에 지불해야 합니다. 특정 컬렉션의 토큰이나 NFT로 결제하는 유사한 가드들이 존재합니다.
+- **TRZ 결제** 가드가 활성화되면 민팅 지갑은 구성된 금액을 구성된 대상 지갑에 지불해야 합니다. 특정 컬렉션의 토큰이나 NFT로 결제하는 유사한 가드들이 존재합니다.
 - **토큰 게이트**와 **NFT 게이트** 가드는 각각 특정 토큰 보유자와 NFT 보유자로 민팅을 제한합니다.
 - **허용 목록** 가드는 지갑이 미리 정의된 지갑 목록의 일부인 경우에만 민팅을 허용합니다. 민팅을 위한 게스트 리스트와 같습니다.
 
@@ -48,7 +48,7 @@ description: 가드가 어떻게 작동하고 어떻게 활성화하는지 설�
 {% node #candy-guard-1 label="Candy Guard" theme="blue" /%}
 {% node label="소유자: Candy Guard Program" theme="dimmed" /%}
 {% node label="가드" theme="mint" z=1 /%}
-{% node label="SOL 결제" /%}
+{% node label="TRZ 결제" /%}
 {% node label="토큰 결제" /%}
 {% node label="시작 날짜" /%}
 {% node label="종료 날짜" /%}
@@ -120,7 +120,7 @@ Candy Machine과 Candy Guard 계정이 함께 작동하므로, 저희 SDK들은 
 {% node #candy-guard-1 label="Candy Guard" theme="blue" /%}
 {% node label="소유자: Candy Guard Program" theme="dimmed" /%}
 {% node label="가드" theme="mint" z=1 /%}
-{% node label="SOL 결제" /%}
+{% node label="TRZ 결제" /%}
 {% node label="토큰 결제" /%}
 {% node label="시작 날짜" /%}
 {% node label="종료 날짜" /%}
@@ -154,7 +154,7 @@ Candy Machine과 Candy Guard 계정이 함께 작동하므로, 저희 SDK들은 
 {% node #candy-guard-2 label="Candy Guard" theme="blue" /%}
 {% node label="소유자: 커스텀 Candy Guard Program" theme="dimmed" /%}
 {% node label="가드" theme="mint" z=1 /%}
-{% node label="SOL 결제" /%}
+{% node label="TRZ 결제" /%}
 {% node label="토큰 결제" /%}
 {% node label="시작 날짜" /%}
 {% node %}
@@ -187,7 +187,7 @@ Candy Machine과 Candy Guard 계정이 함께 작동하므로, 저희 SDK들은 
 - [**Allow List**](/ko/smart-contracts/candy-machine/guards/allow-list): 지갑 주소 목록을 사용하여 누가 민팅할 수 있는지 결정합니다.
 - [**Bot Tax**](/ko/smart-contracts/candy-machine/guards/bot-tax): 유효하지 않은 트랜잭션에 대해 부과할 구성 가능한 세금입니다.
 - [**End Date**](/ko/smart-contracts/candy-machine/guards/end-date): 민팅을 종료할 날짜를 결정합니다.
-- [**Freeze Sol Payment**](/ko/smart-contracts/candy-machine/guards/freeze-sol-payment): 동결 기간과 함께 민팅 가격을 SOL로 설정합니다.
+- [**Freeze Sol Payment**](/ko/smart-contracts/candy-machine/guards/freeze-trz-payment): 동결 기간과 함께 민팅 가격을 TRZ로 설정합니다.
 - [**Freeze Token Payment**](/ko/smart-contracts/candy-machine/guards/freeze-token-payment): 동결 기간과 함께 민팅 가격을 토큰 양으로 설정합니다.
 - [**Gatekeeper**](/ko/smart-contracts/candy-machine/guards/gatekeeper): Gatekeeper Network를 통해 민팅을 제한합니다 (예: Captcha 통합).
 - [**Mint Limit**](/ko/smart-contracts/candy-machine/guards/mint-limit): 지갑당 민팅 수 제한을 지정합니다.
@@ -195,7 +195,7 @@ Candy Machine과 Candy Guard 계정이 함께 작동하므로, 저희 SDK들은 
 - [**Nft Gate**](/ko/smart-contracts/candy-machine/guards/nft-gate): 지정된 컬렉션의 보유자로 민팅을 제한합니다.
 - [**Nft Payment**](/ko/smart-contracts/candy-machine/guards/nft-payment): 민팅 가격을 지정된 컬렉션의 NFT로 설정합니다.
 - [**Redeemed Amount**](/ko/smart-contracts/candy-machine/guards/redeemed-amount): 민팅된 총량을 기준으로 민팅 종료를 결정합니다.
-- [**Sol Payment**](/ko/smart-contracts/candy-machine/guards/sol-payment): 민팅 가격을 SOL로 설정합니다.
+- [**Sol Payment**](/ko/smart-contracts/candy-machine/guards/trz-payment): 민팅 가격을 TRZ로 설정합니다.
 - [**Start Date**](/ko/smart-contracts/candy-machine/guards/start-date): 민팅 시작 날짜를 결정합니다.
 - [**Third Party Signer**](/ko/smart-contracts/candy-machine/guards/third-party-signer): 트랜잭션에 추가 서명자를 요구합니다.
 - [**Token Burn**](/ko/smart-contracts/candy-machine/guards/token-burn): 지정된 토큰의 보유자로 민팅을 제한하며, 토큰 소각을 요구합니다.
@@ -214,20 +214,20 @@ Candy Machine과 Candy Guard 계정이 함께 작동하므로, 저희 SDK들은 
 Umi 라이브러리를 사용하여 가드를 활성화하려면, `create` 함수에 `guards` 속성을 제공하고 활성화하려는 모든 가드의 설정을 전달하기만 하면 됩니다. `none()`으로 설정되거나 제공되지 않은 가드는 비활성화됩니다.
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // 다른 모든 가드는 비활성화됩니다...
   },
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -248,7 +248,7 @@ Candy Machine의 가드를 생성할 때와 같은 방식으로 업데이트할 
 따라서 설정이 변경되지 않더라도 활성화하려는 모든 가드의 설정을 제공해야 합니다. 현재 가드로 폴백하기 위해 먼저 candy guard 계정을 가져올 수 있습니다.
 
 ```tsx
-import { some, none, sol } from '@metaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -256,12 +256,12 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
 })
 ```
 
-API 참조: [updateCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 참조: [updateCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -279,7 +279,7 @@ candy machine의 `mintAuthority` 속성에서 `fetchCandyGuard` 함수를 사용
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -293,12 +293,12 @@ candyGuard.guards.solPayment // Sol Payment 설정
 `create` 함수를 사용할 때 각 candy machine에 대해 연결된 candy guard 계정이 자동으로 생성되어 주소가 결정적임을 참고하세요. 따라서 이 경우 다음과 같이 하나의 RPC 호출만 사용하여 두 계정을 모두 가져올 수 있습니다.
 
 ```ts
-import { assertAccountExists } from '@metaplex-foundation/umi'
+import { assertAccountExists } from '@trezoaplex-foundation/umi'
 import {
   findCandyGuardPda,
   deserializeCandyMachine,
   deserializeCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyGuardAddress = findCandyGuardPda(umi, { base: candyMachineAddress })
 const [rawCandyMachine, rawCandyGuard] = await umi.rpc.getAccounts([
@@ -312,7 +312,7 @@ const candyMachine = deserializeCandyMachine(umi, rawCandyMachine)
 const candyGuard = deserializeCandyGuard(umi, rawCandyGuard)
 ```
 
-API 참조: [fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://mpl-candy-machine.typedoc.metaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 참조: [fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -333,7 +333,7 @@ Umi 라이브러리의 `create` 함수는 이미 생성된 모든 Candy Machine 
 하지만 별도로 생성하고 수동으로 연결/분리하고 싶다면 다음과 같이 할 수 있습니다.
 
 ```ts
-import { some, percentAmount, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, percentAmount, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 // Candy Guard 없이 Candy Machine 생성
 const candyMachine = generateSigner(umi)
@@ -350,7 +350,7 @@ await (await createCandyMachineV2(umi, {
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 3,
-    prefixUri: 'https://example.com/',
+    prefixUri: 'https://exatple.com/',
     uriLength: 20,
     isSequential: false,
   }),
@@ -362,8 +362,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard(umi, {
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)
@@ -381,7 +381,7 @@ await unwrap(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyGuard.html), [wrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/wrap.html), [unwrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/unwrap.html)
+API 참조: [createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyGuard.html), [wrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/wrap.html), [unwrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/unwrap.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

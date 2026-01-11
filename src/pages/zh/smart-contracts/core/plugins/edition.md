@@ -1,10 +1,10 @@
 ---
 title: 版本插件
 metaTitle: 版本插件 | Core
-description: 了解 MPL Core 版本插件。
+description: 了解 TPL Core 版本插件。
 ---
 
-版本插件是一个`权限管理`插件，它在资产中存储版本号。与即将添加的主版本插件一起，这些版本可以与 [Metaplex Token Metadata 中的版本概念](/zh/smart-contracts/token-metadata/print)相比较。
+版本插件是一个`权限管理`插件，它在资产中存储版本号。与即将添加的主版本插件一起，这些版本可以与 [Trezoaplex Token Metadata 中的版本概念](/zh/smart-contracts/token-metadata/print)相比较。
 
 版本插件适用于以下领域：
 
@@ -23,8 +23,8 @@ description: 了解 MPL Core 版本插件。
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ❌  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ❌  |
 
 ## 参数
 
@@ -40,19 +40,19 @@ description: 了解 MPL Core 版本插件。
 
 ### 创建可变插件
 
-{% dialect-switcher title="使用版本插件创建 MPL Core 资产" %}
+{% dialect-switcher title="使用版本插件创建 TPL Core 资产" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 
 const result = create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Edition',
@@ -68,15 +68,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -88,7 +88,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -125,21 +125,21 @@ pub async fn create_asset_with_plugin() {
 
 要创建带有不可变版本插件的资产，可以使用以下代码：
 
-{% dialect-switcher title="向 MPL Core 资产添加版本插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加版本插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 要使版本插件不可变，权限必须设置为 `nonePluginAuthority()`，如下所示：
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   plugins: [
     {
       type: 'Edition',
@@ -156,15 +156,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -176,7 +176,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -218,8 +218,8 @@ pub async fn create_asset_with_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 

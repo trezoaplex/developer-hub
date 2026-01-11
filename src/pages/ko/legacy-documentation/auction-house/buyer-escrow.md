@@ -7,7 +7,7 @@ description: "구매자 에스크로 계정을 관리하는 방법을 설명합�
 
 이전 페이지에서 입찰 및 목록을 만들고 자산의 판매를 실행하는 방법에 대해 논의했습니다. 판매 실행에 대해 이야기할 때 **구매자 에스크로 계정**에 대해 간략하게 언급했습니다. 이 계정의 유용성은 무엇이며 왜 이에 대해 이야기해야 할까요?
 
-이 계정은 입찰자의 자금(SOL 또는 SPL-token)을 임시로 보유하여 에스크로 역할을 하는 프로그램 파생 주소(PDA)입니다. 이러한 자금은 입찰 가격과 같으며 판매가 진행될 때까지 이 PDA에 저장됩니다. 판매가 실행되면 Auction House는 구매자 에스크로 계정 PDA에서 판매자의 지갑으로 이러한 자금을 전송합니다.
+이 계정은 입찰자의 자금(TRZ 또는 TPL-token)을 임시로 보유하여 에스크로 역할을 하는 프로그램 파생 주소(PDA)입니다. 이러한 자금은 입찰 가격과 같으며 판매가 진행될 때까지 이 PDA에 저장됩니다. 판매가 실행되면 Auction House는 구매자 에스크로 계정 PDA에서 판매자의 지갑으로 이러한 자금을 전송합니다.
 
 이제 질문은: 입찰이 이루어질 때 이러한 자금이 입찰자의 지갑에서 구매자 에스크로 계정으로 자동으로 전송될까요?
 
@@ -25,9 +25,9 @@ description: "구매자 에스크로 계정을 관리하는 방법을 설명합�
 다음은 주어진 Auction House에 대한 구매자 에스크로 계정의 잔액을 가져오는 코드 스니펫입니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const buyerBalance = await metaplex
+const buyerBalance = await trezoaplex
     .auctionHouse()
     .getBuyerBalance({
         auctionHouse,
@@ -50,17 +50,17 @@ const buyerBalance = await metaplex
 Auction House에 대한 구매자의 지갑에서 구매자 에스크로 계정으로 자금을 전송하는 방법을 살펴보겠습니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const depositResponse = await metaplex
+const depositResponse = await trezoaplex
     .auctionHouse()
     .depositToBuyerAccount({
         auctionHouse,              // 에스크로 구매자가 자금을 입금하는 Auction House. Auction House 모델의
                                    // 하위 집합만 필요하지만 자금을 입금하는 방법을 알기 위해 설정에
                                    // 대한 충분한 정보가 필요합니다.
-        buyer: metaplex.identity() // 자금을 입금하는 구매자. Signer를 기대합니다
-        amount: 10                 // 입금할 자금의 양. SOL 또는 Auction House에서
-                                   // 통화로 사용하는 SPL 토큰일 수 있습니다.
+        buyer: trezoaplex.identity() // 자금을 입금하는 구매자. Signer를 기대합니다
+        amount: 10                 // 입금할 자금의 양. TRZ 또는 Auction House에서
+                                   // 통화로 사용하는 TPL 토큰일 수 있습니다.
     });
 ```
 
@@ -77,15 +77,15 @@ Auction House는 사용자가 자금을 돌려받기를 원하거나 입찰을 �
 주어진 Auction House에 대한 구매자 에스크로 지갑에서 구매자의 지갑으로 자금을 인출하는 방법을 살펴보겠습니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const withdrawResponse = await metaplex
+const withdrawResponse = await trezoaplex
     .auctionHouse()
     .withdrawFromBuyerAccount({
         auctionHouse,              // 에스크로 구매자가 자금을 인출하는 Auction House
-        buyer: metaplex.identity() // 자금을 인출하는 구매자
-        amount: 10                 // 인출할 자금의 양. SOL 또는 Auction House에서
-                                   // 통화로 사용하는 SPL 토큰일 수 있습니다.
+        buyer: trezoaplex.identity() // 자금을 인출하는 구매자
+        amount: 10                 // 인출할 자금의 양. TRZ 또는 Auction House에서
+                                   // 통화로 사용하는 TPL 토큰일 수 있습니다.
     });
 ```
 

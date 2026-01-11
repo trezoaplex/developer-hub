@@ -23,8 +23,8 @@ description: 了解如何向 Core NFT 资产或集合添加您的签名和消息
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ✅  |
 
 资产从集合继承签名。
 
@@ -39,13 +39,13 @@ description: 了解如何向 Core NFT 资产或集合添加您的签名和消息
 
 ## 向资产添加签名插件代码示例
 
-{% dialect-switcher title="作为所有者向 MPL Core 资产添加签名插件" %}
+{% dialect-switcher title="作为所有者向 TPL Core 资产添加签名插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -65,11 +65,11 @@ await addPlugin(umi, {
 
 ## 向资产添加签名代码示例
 
-{% dialect-switcher title="向 MPL Core 资产添加签名" %}
+{% dialect-switcher title="向 TPL Core 资产添加签名" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -100,12 +100,12 @@ await updatePlugin(umi, {
 
 ## 从资产移除签名代码示例
 
-{% dialect-switcher title="从 MPL Core 资产移除签名" %}
+{% dialect-switcher title="从 TPL Core 资产移除签名" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -138,7 +138,7 @@ await updatePlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

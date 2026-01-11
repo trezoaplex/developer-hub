@@ -1,20 +1,20 @@
 ---
 title: Get Core Assets by Collection
 metaTitle: Get Core Assets by Collection | DAS API Core Extension
-description: Returns the information of all MPL Core asset in a given Collection
+description: Returns the information of all TPL Core asset in a given Collection
 ---
 
-Returns the information of all MPL Core assets with the given authority including their metadata, owner and parsed Plugin data, plus data inherited from collection.
+Returns the information of all TPL Core assets with the given authority including their metadata, owner and parsed Plugin data, plus data inherited from collection.
 
-## Code example
+## Code exatple
 
 Replace the `<ENDPOINT>` with your personal RPC and the `<PublicKey>` value with the public key of the Collection whose NFTs you want to fetch.
 
 ```js
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const collection = publicKey('<PublicKey>');
@@ -24,8 +24,8 @@ console.log(assets);
 ```
 
 
-## Example Response
-This example has only one object in the array. For Collections with more than one Core asset the Array will include more entries.
+## Exatple Response
+This exatple has only one object in the array. For Collections with more than one Core asset the Array will include more entries.
 
 ```json
 [
@@ -54,7 +54,7 @@ This example has only one object in the array. For Collections with more than on
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],

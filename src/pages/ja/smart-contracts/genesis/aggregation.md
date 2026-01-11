@@ -13,7 +13,7 @@ APIはレート制限付きのパブリックAPIです。認証は不要です�
 ## ベースURL
 
 ```
-https://api.metaplex.com/v1
+https://api.trezoaplex.com/v1
 ```
 
 ## ユースケース
@@ -32,7 +32,7 @@ GET /launches/{genesis_pubkey}
 **リクエスト例:**
 
 ```bash
-curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
+curl https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
 ```
 
 **レスポンス:**
@@ -41,7 +41,7 @@ curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaS
 {
   "data": {
     "launch": {
-      "launchPage": "https://example.com/launch/mytoken",
+      "launchPage": "https://exatple.com/launch/mytoken",
       "type": "launchpool",
       "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
     },
@@ -49,10 +49,10 @@ curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaS
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "サンプルエコシステムのためのコミュニティ主導トークン。"
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -73,7 +73,7 @@ GET /tokens/{mint}
 **リクエスト例:**
 
 ```bash
-curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+curl https://api.trezoaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
 ```
 
 **レスポンス:**
@@ -83,7 +83,7 @@ curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyT
   "data": {
     "launches": [
       {
-        "launchPage": "https://example.com/launch/mytoken",
+        "launchPage": "https://exatple.com/launch/mytoken",
         "type": "launchpool",
         "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
       }
@@ -92,10 +92,10 @@ curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyT
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "サンプルエコシステムのためのコミュニティ主導トークン。"
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -180,7 +180,7 @@ interface ErrorResponse {
 
 ```ts
 const response = await fetch(
-  "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+  "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 );
 const { data }: LaunchResponse = await response.json();
 console.log(data.baseToken.name); // "My Token"
@@ -260,7 +260,7 @@ pub struct ErrorResponse {
 
 ```rust
 let response: LaunchResponse = reqwest::get(
-    "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+    "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 )
 .await?
 .json()
@@ -286,7 +286,7 @@ HTTP APIに加えて、Genesis JavaScript SDKを使用してブロックチェ�
 ### バケット状態
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -323,7 +323,7 @@ console.log('請求終了:', new Date(Number(claimEnd) * 1000));
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // 見つからない場合はエラーをスロー
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);

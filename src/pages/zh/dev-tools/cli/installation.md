@@ -1,9 +1,9 @@
 ---
 title: 安装
-description: 安装和设置 Metaplex CLI
+description: 安装和设置 Trezoaplex CLI
 ---
 
-本指南将帮助您在系统上安装和设置 Metaplex CLI。
+本指南将帮助您在系统上安装和设置 Trezoaplex CLI。
 
 ## 前置条件
 
@@ -11,7 +11,7 @@ description: 安装和设置 Metaplex CLI
 
 - Node.js 16.x 或更高版本
 - npm 7.x 或更高版本
-- Solana 钱包(可选,但推荐)
+- Trezoa 钱包(可选,但推荐)
 - Git(可选,用于开发)
 
 ## 安装方法
@@ -19,19 +19,19 @@ description: 安装和设置 Metaplex CLI
 ### 使用 npm(推荐)
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 ### 使用 yarn
 
 ```bash
-yarn global add @metaplex-foundation/cli
+yarn global add @trezoaplex-foundation/cli
 ```
 
 ### 使用 pnpm
 
 ```bash
-pnpm add -g @metaplex-foundation/cli
+pnpm add -g @trezoaplex-foundation/cli
 ```
 
 ## 验证安装
@@ -39,7 +39,7 @@ pnpm add -g @metaplex-foundation/cli
 安装后,验证 CLI 是否正确安装:
 
 ```bash
-mplx --version
+tplx --version
 ```
 
 您应该看到显示 CLI 的当前版本。
@@ -48,7 +48,7 @@ mplx --version
 
 ### 1. 创建配置目录
 
-CLI 将在首次设置配置时自动在 `~/.config/mplx` 创建配置文件。此配置存储:
+CLI 将在首次设置配置时自动在 `~/.config/tplx` 创建配置文件。此配置存储:
 - 钱包配置
 - RPC 端点设置
 - 浏览器首选项
@@ -59,26 +59,26 @@ CLI 将在首次设置配置时自动在 `~/.config/mplx` 创建配置文件。�
 #### 设置钱包
 ```bash
 # 创建一个新钱包
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 
 # 或添加现有钱包
-mplx config wallets add <name> <path>
-mplx config wallets add dev1 /path/to/keypair.json
+tplx config wallets add <name> <path>
+tplx config wallets add dev1 /path/to/keypair.json
 
 # 添加钱包后,您需要设置它
-mplx config wallets set
+tplx config wallets set
 ```
 
 进一步阅读请参见
 
 #### 配置 RPC 端点
 ```bash
-mplx config set rpcUrl  https://api.mainnet-beta.solana.com
+tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 设置首选浏览器
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## 开发安装
@@ -126,7 +126,7 @@ npm link
 
 如果您遇到任何问题:
 
-1. 查看[文档](https://developers.metaplex.com)
+1. 查看[文档](https://developers.trezoaplex.com)
 2. 搜索 [GitHub 问题](https://github.com/metaplex-foundation/cli/issues)
 3. 加入 [Discord 社区](https://discord.gg/metaplex)
 
@@ -143,13 +143,13 @@ npm link
 要将 CLI 更新到最新版本:
 
 ```bash
-npm update -g @metaplex-foundation/cli
+npm update -g @trezoaplex-foundation/cli
 ```
 
 或者如果您通过 yarn 安装:
 
 ```bash
-yarn global upgrade @metaplex-foundation/cli
+yarn global upgrade @trezoaplex-foundation/cli
 ```
 
 ## 卸载
@@ -157,11 +157,11 @@ yarn global upgrade @metaplex-foundation/cli
 要删除 CLI:
 
 ```bash
-npm uninstall -g @metaplex-foundation/cli
+npm uninstall -g @trezoaplex-foundation/cli
 ```
 
 或者如果您通过 yarn 安装:
 
 ```bash
-yarn global remove @metaplex-foundation/cli
+yarn global remove @trezoaplex-foundation/cli
 ```

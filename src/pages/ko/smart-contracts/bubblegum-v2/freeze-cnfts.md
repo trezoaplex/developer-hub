@@ -17,7 +17,7 @@ Bubblegum V2를 사용하면 압축된 NFT를 동결하고 해동할 수 있습�
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -35,7 +35,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -61,7 +61,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   delegateAndFreezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // newLeafDelegate는 나중에 cNFT를 해동할 수 있는 publicKey여야 합니다.
 
@@ -88,7 +88,7 @@ await delegateAndFreezeV2(umi, {
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 // delegateAuthority는 cNFT의 위임 권한으로 승인된 서명자여야 합니다.
@@ -110,7 +110,7 @@ cNFT가 영구 동결 위임자에게 위임된 경우 다음과 같이 해동�
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await thawV2(umi, {
@@ -133,7 +133,7 @@ await thawV2(umi, {
 import {
   getAssetWithProof,
   thawAndRevokeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // delegateAuthority는 cNFT의 위임 권한으로 승인된 서명자여야 합니다.
 const assetWithProof = await getAssetWithProof(umi, assetId);
@@ -147,7 +147,7 @@ await thawAndRevokeV2(umi, {
 {% /dialect-switcher %}
 
 ## cNFT를 소울바운드로 만들기
-cNFT를 소울바운드로 만들려면 cNFT가 [`permanentFreezeDelegate`](/ko/smart-contracts/core/plugins/permanent-freeze-delegate) 플러그인이 있는 [mpl-core 컬렉션](/ko/smart-contracts/core/collections)의 일부여야 합니다. `setNonTransferableV2` 명령어를 사용하여 cNFT를 양도 불가능하게 만들 수 있습니다.
+cNFT를 소울바운드로 만들려면 cNFT가 [`permanentFreezeDelegate`](/ko/smart-contracts/core/plugins/permanent-freeze-delegate) 플러그인이 있는 [tpl-core 컬렉션](/ko/smart-contracts/core/collections)의 일부여야 합니다. `setNonTransferableV2` 명령어를 사용하여 cNFT를 양도 불가능하게 만들 수 있습니다.
 
 {% dialect-switcher title="cNFT를 소울바운드로 만들기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -156,7 +156,7 @@ cNFT를 소울바운드로 만들려면 cNFT가 [`permanentFreezeDelegate`](/ko/
 import {
   getAssetWithProof,
   setNonTransferableV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 

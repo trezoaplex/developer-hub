@@ -1,7 +1,7 @@
 ---
 title: 冻结委托
 metaTitle: 冻结委托插件 | Core
-description: 了解 MPL Core 资产冻结委托插件。"冻结委托"可以冻结 Core NFT 资产，这将阻止转移和销毁等生命周期事件。
+description: 了解 TPL Core 资产冻结委托插件。"冻结委托"可以冻结 Core NFT 资产，这将阻止转移和销毁等生命周期事件。
 ---
 
 ## 概述
@@ -22,8 +22,8 @@ description: 了解 MPL Core 资产冻结委托插件。"冻结委托"可以冻�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ❌  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ❌  |
 
 ## 参数
 
@@ -37,12 +37,12 @@ description: 了解 MPL Core 资产冻结委托插件。"冻结委托"可以冻�
 
 `addPlugin` 命令向资产添加冻结委托插件。此插件允许资产被冻结，防止转移和销毁。
 
-{% dialect-switcher title="向 MPL Core 资产添加冻结插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加冻结插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 
@@ -56,7 +56,7 @@ await addPlugin(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -69,16 +69,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -120,8 +120,8 @@ pub async fn add_freeze_delegate_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { approvePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 const delegateAddress = publicKey('22222222222222222222222222222222')
@@ -137,7 +137,7 @@ await approvePluginAuthority(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -150,16 +150,16 @@ ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% /dialect %}
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::ApprovePluginAuthorityV1Builder,
     types::{PluginAuthority, PluginType},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn approve_plugin_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let new_authority = Keypair::new();
@@ -207,12 +207,12 @@ pub async fn approve_plugin_authority() {
 
 `freezeAsset` 命令冻结资产，防止其被转移或销毁。这对于无托管质押或市场挂单很有用。
 
-{% dialect-switcher title="冻结 MPL Core 资产" %}
+{% dialect-switcher title="冻结 TPL Core 资产" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { freezeAsset, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { freezeAsset, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const assetAccount = await fetchAsset(umi, assetAddress)
@@ -244,16 +244,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -295,12 +295,12 @@ pub async fn update_freeze_delegate_plugin() {
 
 `thawAsset` 命令解冻已冻结的资产，恢复其转移和销毁的能力。
 
-{% dialect-switcher title="解冻 MPL Core 资产" %}
+{% dialect-switcher title="解冻 TPL Core 资产" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { thawAsset, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { thawAsset, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const assetAccount = await fetchAsset(umi, assetAddress)
@@ -331,16 +331,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn thaw_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

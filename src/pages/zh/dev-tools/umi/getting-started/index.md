@@ -1,7 +1,7 @@
 ---
 title: 快速入门
 metaTitle: 快速入门 | Umi
-description: 一个用于 Solana 的 Javascript 框架。
+description: 一个用于 Trezoa 的 Javascript 框架。
 ---
 
 ## Umi 安装
@@ -12,20 +12,20 @@ description: 一个用于 Solana 的 Javascript 框架。
 
 ### 必需的包
 
-{% packagesUsed packages=["umi", "umiDefaults", "@solana/web3.js@1"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults", "@trezoa/web3.js@1"] type="npm" /%}
 
 要安装它们，请使用以下命令：
 
 ```
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```
-npm i @solana/web3.js@1
+npm i @trezoa/web3.js@1
 ```
 
 ### 库作者须知
@@ -33,7 +33,7 @@ npm i @solana/web3.js@1
 想要使用 Umi 接口来大幅减少依赖项的库作者只需要安装主 Umi 库。强烈建议将其作为对等依赖项安装，以确保最终用户不会使用多个版本的 Umi 库，使用以下命令：
 
 ```
-npm i @metaplex-foundation/umi --save-peer
+npm i @trezoaplex-foundation/umi --save-peer
 ```
 
 然后，您可以使用 Umi 的 `Context` 对象或其子集在函数中注入您需要的任何接口。
@@ -43,8 +43,8 @@ npm i @metaplex-foundation/umi --save-peer
 {% totem-accordion title="示例" %}
 
 ```ts
-import type { Context, PublicKey } from '@metaplex-foundation/umi';
-import { u32 } from '@metaplex-foundation/umi/serializers';
+import type { Context, PublicKey } from '@trezoaplex-foundation/umi';
+import { u32 } from '@trezoaplex-foundation/umi/serializers';
 
 export async function myFunction(
   context: Pick<Context, 'rpc'>, // <-- 注入您需要的接口。
@@ -65,11 +65,11 @@ export async function myFunction(
 另请注意，Umi 附带了一个测试捆绑包，可以帮助最终用户和库作者测试他们的代码。例如，它包含一个用于 `UploaderInterface` 和 `DownloaderInterface` 的 `MockStorage` 实现，因此您可以可靠地测试代码，而无需依赖真实的存储提供商。
 
 ```
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```
-npm i @metaplex-foundation/umi-bundle-tests
+npm i @trezoaplex-foundation/umi-bundle-tests
 ```
 
 ## Umi 基础
@@ -81,16 +81,16 @@ npm i @metaplex-foundation/umi-bundle-tests
 
 ### 连接到 RPC
 
-Solana 有不同的集群（例如 Mainnet-beta、Devnet、Testnet 等），服务于各种目的，每个集群都有专用的 API 节点来处理 RPC 请求。
+Trezoa 有不同的集群（例如 Mainnet-beta、Devnet、Testnet 等），服务于各种目的，每个集群都有专用的 API 节点来处理 RPC 请求。
 
 将 Umi 连接到所选集群就像创建 umi 实例一样简单，因为 RPC 端点作为第一个参数传递。
 
-**注意**：如果您连接到 **Mainnet**，建议使用来自 Solana RPC 提供商的专用 RPC 端点，而不是公共端点（`https://api.mainnet-beta.solana.com`），因为它有限制。
+**注意**：如果您连接到 **Mainnet**，建议使用来自 Trezoa RPC 提供商的专用 RPC 端点，而不是公共端点（`https://api.mainnet-beta.trezoa.com`），因为它有限制。
 
 要创建 Umi 实例，导入 `createUmi` 函数并提供您的 RPC 端点。可选地，您还可以将确认级别指定为第二个参数。
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 const umi = createUmi('<RPC-Endpoint>', '<Commitment-Level>')
 ```
@@ -106,10 +106,10 @@ const umi = createUmi('<RPC-Endpoint>', '<Commitment-Level>')
 {% totem-accordion title="从新钱包" %}
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { generateSigner, signerIdentity } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { generateSigner, signerIdentity } from '@trezoaplex-foundation/umi'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 生成新的密钥对签名者。
 const signer = generateSigner(umi)
@@ -125,10 +125,10 @@ umi.use(signerIdentity(signer))
 ```ts
 import * as fs from "fs";
 import * as path from "path";
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { createSignerFromKeypair, signerIdentity } from '@trezoaplex-foundation/umi'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 使用 fs 导航文件系统，通过相对路径
 // 到达您想使用的钱包。
@@ -153,13 +153,13 @@ umi.use(signerIdentity(signer))
 {% totem-accordion title="从使用 Wallet Adapter 保存的现有钱包" %}
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters'
-import { useWallet } from '@solana/wallet-adapter-react'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters'
+import { useWallet } from '@trezoa/wallet-adapter-react'
 
 const wallet = useWallet()
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 将 Wallet Adapter 注册到 Umi
 umi.use(walletAdapterIdentity(wallet))
@@ -177,22 +177,22 @@ umi.use(walletAdapterIdentity(wallet))
 
 在某些情况下，Umi 要求您指定要使用的程序或客户端（例如，铸造 Core 资产时，您需要告诉 Umi 使用 `Core` 程序）。您可以通过在 Umi 实例上调用 `.use()` 方法并传入客户端来完成此操作。
 
-以下是如何向 Umi 注册 `mpl-token-metadata` 客户端：
+以下是如何向 Umi 注册 `tpl-token-metadata` 客户端：
 
 ```ts
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata'
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
-  .use(mplTokenMetadata())
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
+  .use(tplTokenMetadata())
 ```
 
 **注意**：您还可以链接 `.use()` 调用来注册多个客户端，如下所示：
 
 ```ts
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata'
-import { mplCandyMachine } from '@metaplex-foundation/mpl-candy-machine'
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
+import { tplCandyMachine } from '@trezoaplex-foundation/tpl-candy-machine'
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
-  .use(mplTokenMetadata())
-  .use(mplCandyMachine())
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
+  .use(tplTokenMetadata())
+  .use(tplCandyMachine())
 ```

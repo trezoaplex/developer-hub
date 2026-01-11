@@ -4,19 +4,19 @@ metaTitle: Search Assets by Multiple Criteria | DAS API Guides
 description: Learn how to combine multiple filters to find specific digital assets
 ---
 
-This guide shows you how to use the DAS API's `searchAssets` method to find digital assets using multiple filters and criteria. This powerful method allows you to combine various parameters to create complex queries for finding specific assets.
+This guide shows you how to use the DAS API's `searchAssets` method to find digital assets using multiple filters and criteria. This powerful method allows you to combine various parameters to create cotplex queries for finding specific assets.
 
 ## Method 1: Basic Multi-Criteria Search
 
-The `searchAssets` method lets you combine multiple filters—for example, to find assets owned by a given wallet and created by a particular creator.
+The `searchAssets` method lets you combine multiple filters—for exatple, to find assets owned by a given wallet and created by a particular creator.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -37,7 +37,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -67,7 +67,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 ```bash
 curl -X POST <ENDPOINT> \
   -H "Content-Type: application/json" \
@@ -93,12 +93,12 @@ curl -X POST <ENDPOINT> \
 Find assets from a specific collection owned by a particular wallet:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -128,7 +128,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -161,7 +161,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 
 ## Method 3: Advanced Filtering with Multiple Conditions
 
-Combine filters for complex queries. For example, find NFTs that:  
+Combine filters for cotplex queries. For exatple, find NFTs that:  
 • belong to a given collection  
 • are owned by a specific wallet  
 • are **not** frozen or compressed  
@@ -170,20 +170,20 @@ Combine filters for complex queries. For example, find NFTs that:
 and include collection metadata:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
     const umi = createUmi(
         "<ENDPOINT>"
       ).use(dasApi());
   
-    // Complex search with multiple criteria
-    const complexSearch = await umi.rpc.searchAssets({
+    // Cotplex search with multiple criteria
+    const cotplexSearch = await umi.rpc.searchAssets({
       owner: publicKey('WALLET_ADDRESS'),
       creator: publicKey('CREATOR_ADDRESS'),
       grouping: ["collection", "COLLECTION_ADDRESS"],
@@ -195,12 +195,12 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
     })
   
   console.log(
-    `Found ${complexSearch.items.length} assets matching complex criteria`
+    `Found ${cotplexSearch.items.length} assets matching cotplex criteria`
   );
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -227,15 +227,15 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
   })
 
   const data = await response.json()
-  console.log(`Found ${data.result.items.length} assets matching complex criteria`)
+  console.log(`Found ${data.result.items.length} assets matching cotplex criteria`)
 })();
 ```
 {% /totem-accordion %}
 {% /totem %}
 ## Tips and Best Practices
 
-1. **Start simple**: Begin with basic criteria and add complexity gradually
-2. **Use [Pagination](/dev-tools/das-api/guides/pagination)**: For large result sets, implement proper pagination
+1. **Start sitple**: Begin with basic criteria and add cotplexity gradually
+2. **Use [Pagination](/dev-tools/das-api/guides/pagination)**: For large result sets, itplement proper pagination
 3. **Cache results**: Store frequently accessed search results
 4. **Combine filters wisely**: Too many filters may return no results
 5. **Handle empty results**: Always check for empty result sets, but keep in mind that some assets may be hidden or not indexed yet

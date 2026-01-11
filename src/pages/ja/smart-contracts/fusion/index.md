@@ -16,8 +16,8 @@ TrifleプログラムはToken Metadataのエスクロー拡張機能上に構築
 
 🔗 **役立つリンク:**
 
-- [Token Metadataエスクロー](https://github.com/metaplex-foundation/mpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusionプログラム](https://github.com/metaplex-foundation/mpl-trifle/tree/master/programs/trifle)
+- [Token Metadataエスクロー](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusionプログラム](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Trifleプログラムが提供するアカウントと命令を見て、より詳しく掘り下げてみましょう。
 
@@ -45,7 +45,7 @@ NFTで使用するTrifleアカウントを作成します。Trifleアカウン�
 
 ### 転送イン
 
-トークンをTrifleアカウントによって管理されるCreator Owned Escrowに転送します。COEへの標準的なspl-token転送を行うことは可能ですが、この命令を使用することのみが、Trifleアカウントが所有トークンを管理し追跡する唯一の方法です。この命令は、転送されるトークンが有効であることを確認するために制約モデルに対するチェックも実行します。
+トークンをTrifleアカウントによって管理されるCreator Owned Escrowに転送します。COEへの標準的なtpl-token転送を行うことは可能ですが、この命令を使用することのみが、Trifleアカウントが所有トークンを管理し追跡する唯一の方法です。この命令は、転送されるトークンが有効であることを確認するために制約モデルに対するチェックも実行します。
 
 ### 転送アウト
 

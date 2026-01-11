@@ -217,9 +217,9 @@ const UmiRequestRenderer = ({
 
   const umiParams = convertParamsToUmi(httpBody, bodyMethod);
 
-  const code = `import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+  const code = `import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('${url}').use(dasApi())
 

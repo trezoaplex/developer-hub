@@ -31,9 +31,9 @@ Umiライブラリを使用して、真新しいコレクションNFTでキャ�
 import {
   createNft,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 
 // コレクションNFTを作成します。
 const collectionMint = generateSigner(umi)
@@ -41,7 +41,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: umi.identity,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -79,7 +79,7 @@ await create(umi, {
 上記で述べたように、この操作は作成されたキャンディマシンと新しいキャンディガードアカウントの作成と関連付けも処理します。これは、キャンディガードのないキャンディマシンはあまり有用ではなく、ほとんどの場合それを行いたいからです。それでも、この動作を無効にしたい場合は、代わりに`createCandyMachineV2`メソッドを使用できます。
 
 ```tsx
-import { createCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { createCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await createCandyMachineV2(umi, {
   // ...
@@ -88,7 +88,7 @@ await createCandyMachineV2(umi, {
 
 これらの例では、必須のパラメーターのみに焦点を当てましたが、この`create`関数で何ができるかを確認するために、以下のAPIリファレンスをチェックしたいかもしれません。
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html)。
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -114,12 +114,12 @@ APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/f
 
 この最後のセクションは意図的にプログラム上で逆シリアル化されませんが、SDKがすべてのデータを人間に優しい形式で解析します。
 
-キャンディマシンアカウントの詳細な情報については、[プログラムのAPIリファレンス](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core#account)をご確認ください。
+キャンディマシンアカウントの詳細な情報については、[プログラムのAPIリファレンス](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)をご確認ください。
 
 {% dialect-switcher title="キャンディマシンアカウント内部" %}
 {% dialect title="JavaScript" id="js" %}
 
-Umiライブラリでキャンディマシンがどのようにモデル化されているかを確認する最良の方法は、[`CandyMachine`アカウントのAPIリファレンス](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyMachine.html)をチェックすることです。`create`関数を使用する際に各キャンディマシンに対して自動的に作成されるため、[`candyGuard`アカウントのAPIリファレンス](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html)もチェックしたいかもしれません。
+Umiライブラリでキャンディマシンがどのようにモデル化されているかを確認する最良の方法は、[`CandyMachine`アカウントのAPIリファレンス](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyMachine.html)をチェックすることです。`create`関数を使用する際に各キャンディマシンに対して自動的に作成されるため、[`candyGuard`アカウントのAPIリファレンス](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html)もチェックしたいかもしれません。
 
 キャンディマシンの属性の一部を紹介する小さなコード例です。
 
@@ -127,7 +127,7 @@ Umiライブラリでキャンディマシンがどのようにモデル化さ�
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -155,17 +155,17 @@ candyMachine.items[0].minted // 最初のアイテムがミントされたかど
 アドレスとその関連するキャンディガードアカウント（ある場合）を使用してキャンディマシンを取得する方法です。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, publicKey('...'))
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 ```
 
-APIリファレンス: [fetchCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html)。
+APIリファレンス: [fetchCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -183,11 +183,11 @@ APIリファレンス: [fetchCandyMachine](https://mpl-candy-machine.typedoc.met
 Umiライブラリを使用してキャンディマシンの権限を更新する方法です。ほとんどの場合、関連するキャンディガードアカウントの権限も更新したいでしょう。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   setCandyMachineAuthority,
   setCandyGuardAuthority,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newAuthority = generateSigner(umi)
 await setCandyMachineAuthority(umi, {
@@ -208,8 +208,8 @@ await setCandyMachineAuthority(umi, {
 関連するキャンディガードアカウントを上書きするため、`mintAuthority`を直接更新したいことはおそらくないでしょうが、その方法は次のとおりです。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { setMintAuthority } from '@metaplex-foundation/mpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newMintAuthority = generateSigner(umi)
 await setMintAuthority(umi, {
@@ -219,7 +219,7 @@ await setMintAuthority(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [setCandyMachineAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setMintAuthority.html)。
+APIリファレンス: [setCandyMachineAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setMintAuthority.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -236,11 +236,11 @@ APIリファレンス: [setCandyMachineAuthority](https://mpl-candy-machine.type
 キャンディマシンの共有NFTデータの一部を更新する例です。
 
 ```tsx
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -254,7 +254,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html)。
+APIリファレンス: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -271,8 +271,8 @@ APIリファレンス: [updateCandyMachine](https://mpl-candy-machine.typedoc.me
 Umiを使用してキャンディマシンのトークン標準とルールセットを更新する例です。
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -286,8 +286,8 @@ await setTokenStandard(umi, {
 キャンディマシンがアカウントバージョン`V1`を使用している場合、レガシーコレクション委譲権限記録アカウントを使用するため、明示的に`collectionAuthorityRecord`アカウントを設定する必要があることに注意してください。
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   // ...
@@ -300,7 +300,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)。
+APIリファレンス: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -329,8 +329,8 @@ await setCollectionV2(umi, {
 キャンディマシンがアカウントバージョン`V1`を使用している場合、レガシーコレクション委譲権限記録アカウントを使用するため、明示的に`collectionDelegateRecord`アカウントを設定する必要があることに注意してください。
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   // ...
@@ -343,7 +343,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)。
+APIリファレンス: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -367,7 +367,7 @@ APIリファレンス: [setCollectionV2](https://mpl-candy-machine.typedoc.metap
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -387,7 +387,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html)。
+APIリファレンス: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -405,7 +405,7 @@ Umiライブラリを使用してキャンディマシンアカウントおよ�
 import {
   deleteCandyMachine,
   deleteCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 await deleteCandyMachine(umi, {
   candyMachine: candyMachine.publicKey,
@@ -416,7 +416,7 @@ await deleteCandyGuard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [deleteCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyGuard.html)。
+APIリファレンス: [deleteCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyGuard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}

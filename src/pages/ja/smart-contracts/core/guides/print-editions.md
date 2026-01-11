@@ -1,7 +1,7 @@
 ---
-title: MPL CoreでEditionを発行
+title: TPL CoreでEditionを発行
 metaTitle: Print Editions | Core Guides
-description: Metaplex Coreのプラグインを組み合わせてEdition（プリント）を作成する方法を解説します。
+description: Trezoaplex Coreのプラグインを組み合わせてEdition（プリント）を作成する方法を解説します。
 ---
 
 ## はじめに
@@ -12,7 +12,7 @@ Editionは同一の「Master Edition」の複製（プリント）です。物�
 
 ### CoreでのEdition
 
-MPL Coreではメインネットリリース直後にEditionのサポートが追加されました。Token MetadataのEditionと異なり、Edition番号や供給量は強制されず、情報的な位置づけです。
+TPL Coreではメインネットリリース直後にEditionのサポートが追加されました。Token MetadataのEditionと異なり、Edition番号や供給量は強制されず、情報的な位置づけです。
 
 CoreでEdition概念を実現するには2つの[プラグイン](/ja/smart-contracts/core/plugins)を使います。
 - コレクション側に[Master Edition](/ja/smart-contracts/core/plugins/master-edition)
@@ -64,14 +64,14 @@ Editionを作って販売する最も簡単な方法は、Core Candy Machineを�
 まず必要な関数をインポートし、UmiをRPCとウォレットで初期化します。
 
 ```ts
-import { create, mplCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine'
-import { createCollection, ruleSet } from '@metaplex-foundation/mpl-core'
+import { create, tplCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { createCollection, ruleSet } from '@trezoaplex-foundation/tpl-core'
 import crypto from 'crypto'
-import { generateSigner, keypairIdentity } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner, keypairIdentity } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 // 任意のRPCエンドポイントを使用
-const umi = createUmi('http://127.0.0.1:8899').use(mplCandyMachine())
+const umi = createUmi('http://127.0.0.1:8899').use(tplCandyMachine())
 
 // ウォレット/キーペアを設定
 const keypair = generateSigner(umi)
@@ -85,7 +85,7 @@ const collectionSigner = generateSigner(umi)
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'Master Edition',
-  uri: 'https://example.com/master-edition.json',
+  uri: 'https://exatple.com/master-edition.json',
   plugins: [
     {
       type: 'MasterEdition',
@@ -113,7 +113,7 @@ await createCollection(umi, {
 // 各EditionのNameとオフチェーンMetadata
 const editionData = {
   name: 'Edition Name',
-  uri: 'https://example.com/edition-asset.json',
+  uri: 'https://exatple.com/edition-asset.json',
 }
 
 // Candy Machine要件のハッシュ（Edition自体は未使用）
@@ -148,19 +148,19 @@ await createIx.sendAndConfirm(umi)
 ## Core Candy MachineなしでEditionを作る
 
 {% callout type="note" %}
-MPL CoreのEditionではCore Candy Machineの利用を強く推奨します。作成と正しい採番を自動で処理してくれます。
+TPL CoreのEditionではCore Candy Machineの利用を強く推奨します。作成と正しい採番を自動で処理してくれます。
 {% /callout %}
 
 Core Candy Machineを使わずにEditionを作る場合は次の手順です。
 
 1. [Master Edition](/ja/smart-contracts/core/plugins/master-edition)プラグイン付きでコレクションを作成
 
-{% dialect-switcher title="Master Editionプラグイン付きでMPL Coreコレクションを作成" %}
+{% dialect-switcher title="Master Editionプラグイン付きでTPL Coreコレクションを作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection, ruleSet } from '@metaplex-foundation/core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection, ruleSet } from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -170,7 +170,7 @@ const creator2 = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'Master Edition',
-  uri: 'https://example.com/master-edition.json',
+  uri: 'https://exatple.com/master-edition.json',
   plugins: [
     {
       type: 'MasterEdition',
@@ -205,19 +205,19 @@ await createCollection(umi, {
 
 2. アセットに[Edition](/ja/smart-contracts/core/plugins/edition)プラグインを付与（番号は都度インクリメント）
 
-{% dialect-switcher title="Editionプラグイン付きMPL Coreアセットの作成" %}
+{% dialect-switcher title="Editionプラグイン付きTPL Coreアセットの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   collection: collectionSigner.publicKey,
   plugins: [
     {

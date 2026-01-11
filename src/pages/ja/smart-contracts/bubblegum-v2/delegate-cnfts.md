@@ -23,14 +23,14 @@ description: Bubblegumで圧縮NFTをデリゲートする方法を学びます�
 - **前のリーフデリゲート**：前のデリゲート権限（存在する場合）。そうでなければ、これは**リーフ所有者**に設定する必要があります。
 - **新しいリーフデリゲート**：承認する新しいデリゲート権限。
 
-さらに、この命令はBubblegumツリー上のリーフを置き換えるため、圧縮NFTの整合性を検証するためにより多くのパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[次のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)でドキュメント化されています。幸いなことに、Metaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
+さらに、この命令はBubblegumツリー上のリーフを置き換えるため、圧縮NFTの整合性を検証するためにより多くのパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[次のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)でドキュメント化されています。幸いなことに、Trezoaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
 
 {% dialect-switcher title="圧縮NFTのデリゲート" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, delegate } from '@metaplex-foundation/mpl-bubblegum';
+import { getAssetWithProof, delegate } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, { truncateCanopy: true });
 await delegate(umi, {
@@ -54,7 +54,7 @@ await delegate(umi, {
 {% totem %}
 
 ```ts
-import { getAssetWithProof, delegate } from '@metaplex-foundation/mpl-bubblegum';
+import { getAssetWithProof, delegate } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 await delegate(umi, {

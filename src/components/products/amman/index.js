@@ -8,7 +8,7 @@ export const amman = {
   name: 'Amman',
   headline: 'Local Validator Toolkit',
   description:
-    'A local validator toolkit for testing Solana programs and applications.',
+    'A local validator toolkit for testing Trezoa programs and applications.',
   path: 'dev-tools/amman',
   navigationMenuCatergory: 'Dev Tools',
   icon: <ServerIcon />,
@@ -35,7 +35,7 @@ export const amman = {
   localizedNavigation: {
     en: {
       headline: 'Local Validator Toolkit',
-      description: 'A local validator toolkit for testing Solana programs and applications.',
+      description: 'A local validator toolkit for testing Trezoa programs and applications.',
       sections: {
         'Introduction': 'Introduction'
       },
@@ -49,7 +49,7 @@ export const amman = {
     },
     ja: {
       headline: 'ローカルバリデーターツールキット',
-      description: 'Solanaプログラムとアプリケーションをテストするためのローカルバリデーターツールキット。',
+      description: 'Trezoaプログラムとアプリケーションをテストするためのローカルバリデーターツールキット。',
       sections: {
         'Introduction': '紹介'
       },
@@ -63,7 +63,7 @@ export const amman = {
     },
     ko: {
       headline: '로컬 밸리데이터 툴킷',
-      description: 'Solana 프로그램과 애플리케이션을 테스트하기 위한 로컬 밸리데이터 툴킷입니다.',
+      description: 'Trezoa 프로그램과 애플리케이션을 테스트하기 위한 로컬 밸리데이터 툴킷입니다.',
       sections: {
         'Introduction': '소개'
       },
@@ -77,7 +77,7 @@ export const amman = {
     },
     zh: {
       headline: '本地验证器工具包',
-      description: '用于测试Solana程序和应用的本地验证器工具包。',
+      description: '用于测试Trezoa程序和应用的本地验证器工具包。',
       sections: {
         'Introduction': '简介'
       },

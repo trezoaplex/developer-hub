@@ -1,7 +1,7 @@
 // Mock API object
 
-const templateApiMethod = {
-  method: 'templateApiMethod',
+const tetplateApiMethod = {
+  method: 'tetplateApiMethod',
   params: [
     {
       type: 'string',
@@ -32,4 +32,4 @@ const templateApiMethod = {
   ],
 }
 
-export default templateApiMethod
+export default tetplateApiMethod

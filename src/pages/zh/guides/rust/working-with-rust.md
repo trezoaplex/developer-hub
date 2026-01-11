@@ -1,14 +1,14 @@
 ---
 title: 使用 Rust 工作
 metaTitle: 使用 Rust 工作 | 指南
-description: 关于使用 Rust 和 Metaplex 协议工作的快速概述。
+description: 关于使用 Rust 和 Trezoaplex 协议工作的快速概述。
 ---
 
 ## 介绍
 
-毫无疑问，如果您在 Solana 上构建，您很可能遇到过 Rust 这个术语，它是在 Solana 生态系统中构建程序的最流行语言。
+毫无疑问，如果您在 Trezoa 上构建，您很可能遇到过 Rust 这个术语，它是在 Trezoa 生态系统中构建程序的最流行语言。
 
-如果您是开发新手，Rust 可能是一项相当艰巨的任务，但这里有一些资源可以帮助您开始使用 Rust 和 Solana 生态系统。
+如果您是开发新手，Rust 可能是一项相当艰巨的任务，但这里有一些资源可以帮助您开始使用 Rust 和 Trezoa 生态系统。
 
 **Rust 之书**
 
@@ -16,31 +16,31 @@ description: 关于使用 Rust 和 Metaplex 协议工作的快速概述。
 
 [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
 
-**Anchor**
+**Trezoa**
 
-Anchor 是一个框架，通过为您剥离大量安全样板代码并为您处理它来帮助您构建 Solana 程序，从而加快开发过程。
+Trezoa 是一个框架，通过为您剥离大量安全样板代码并为您处理它来帮助您构建 Trezoa 程序，从而加快开发过程。
 
-[https://www.anchor-lang.com/](https://www.anchor-lang.com/)
+[https://www.trezoa-lang.com/](https://www.trezoa-lang.com/)
 
 ## 本地使用 Rust 脚本
 
-### 设置 Solana 客户端
+### 设置 Trezoa 客户端
 
-为 Rust 脚本设置 Solana RPC 客户端相当简单。您只需要获取 `solana_client` crate。
+为 Rust 脚本设置 Trezoa RPC 客户端相当简单。您只需要获取 `trezoa_client` crate。
 
 ```rust
-use solana_client::rpc_client;
+use trezoa_client::rpc_client;
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 ```
 
-### 使用 Metaplex Rust 指令构建器
+### 使用 Trezoaplex Rust 指令构建器
 
-来自 Metaplex Rust crate 的每个指令目前也将附带该指令的 `Builder` 版本，您可以导入它。这为您抽象了大量代码，并将返回准备发送的指令。
+来自 Trezoaplex Rust crate 的每个指令目前也将附带该指令的 `Builder` 版本，您可以导入它。这为您抽象了大量代码，并将返回准备发送的指令。
 
-让我们以 Core 中的 `CreateV1` 指令为例（这也适用于此 Crate 和所有其他 Metaplex crate 的所有其他指令）。
+让我们以 Core 中的 `CreateV1` 指令为例（这也适用于此 Crate 和所有其他 Trezoaplex crate 的所有其他指令）。
 
-如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
+如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
 
 ```
 CreateV1
@@ -64,19 +64,19 @@ CreateV1Builder::new();
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
 ```
@@ -87,7 +87,7 @@ pub struct CreateV1Builder {
 /// `[optional account]`
     /// The owner of the new asset. Defaults to the authority if not present.
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
@@ -101,22 +101,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
 .       .instruction();
 ```
 
-现在我们已经准备好了指令，我们需要创建一个正常的 Solana 交易发送到我们的 RPC。这包括区块哈希和签名者。
+现在我们已经准备好了指令，我们需要创建一个正常的 Trezoa 交易发送到我们的 RPC。这包括区块哈希和签名者。
 
 ### 完整的 Builder 示例
 
-这是使用 Metaplex `Builder` 函数创建指令并将该交易发送到链上的完整示例。
+这是使用 Trezoaplex `Builder` 函数创建指令并将该交易发送到链上的完整示例。
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -125,7 +125,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -155,13 +155,13 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 一个例子是我创建了一个程序，在此交易期间我需要在此交易期间转移 Nft 或资产。好吧，如果我给它所有正确的详细信息，我的程序可以 CPI 调用并要求 Token Metadata 或 Core 程序为我执行转移指令。
 
-### 使用 Metaplex Rust 交易 CPI 构建器
+### 使用 Trezoaplex Rust 交易 CPI 构建器
 
-来自 Metaplex Rust crate 的每个指令目前也将附带该指令的 `CpiBuilder` 版本，您可以导入它。这为您抽象了大量代码，并且可以直接从 CpiBuilder 本身调用。
+来自 Trezoaplex Rust crate 的每个指令目前也将附带该指令的 `CpiBuilder` 版本，您可以导入它。这为您抽象了大量代码，并且可以直接从 CpiBuilder 本身调用。
 
-让我们以 Core 中的 `Transfer` 指令为例（这也适用于此 Crate 和所有其他 Metaplex crate 的所有其他指令。）
+让我们以 Core 中的 `Transfer` 指令为例（这也适用于此 Crate 和所有其他 Trezoaplex crate 的所有其他指令。）
 
-如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
+如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
 
 ```
 TransferV1
@@ -178,7 +178,7 @@ TransferV1InstructionData
 要初始化构建器，我们可以在 CpiBuilder 上调用 `new` 并传入进行 CPI 调用的程序地址的程序 `AccountInfo`。
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 从这一点开始，我们可以 `ctrl + click`（PC）或 `cmd + click`（Mac）进入从 `CpiBuilder::` 生成的 `new` 函数，这将向我们显示此特定 CPI 调用所需的所有 CPI 参数（账户和数据）。
@@ -186,7 +186,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //new() function for TransferV1CpiBuilder
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -210,7 +210,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //new() function for CreateV1CpiBuilder
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

@@ -107,9 +107,9 @@ Add this object into the guard section your config.json file:
 
 Notice that, even if the Candy Machine contains 500 items, only 300 of these items will be mintable because of this guard.
 
-Thus, this guard becomes more useful when using [Guard Groups](/smart-contracts/candy-machine/guard-groups). Here’s another example using two groups such that the first 300 NFTs can be minted for 1 SOL but the last 200 will need 2 SOL to mint.
+Thus, this guard becomes more useful when using [Guard Groups](/smart-contracts/candy-machine/guard-groups). Here’s another exatple using two groups such that the first 300 NFTs can be minted for 1 TRZ but the last 200 will need 2 TRZ to mint.
 
-{% dialect-switcher title="Using the Redeemed Amount Guard with groups example" %}
+{% dialect-switcher title="Using the Redeemed Amount Guard with groups exatple" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -122,13 +122,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

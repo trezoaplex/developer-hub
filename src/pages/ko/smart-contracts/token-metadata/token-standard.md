@@ -4,11 +4,11 @@ metaTitle: 토큰 표준 | Token Metadata
 description: Token Metadata가 지원하는 다양한 토큰 표준에 대한 개요
 ---
 
-Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토큰과 "대체 불가능" 토큰보다 더 많은 유형의 토큰이 있다는 것이 명확해졌습니다.
+Trezoa에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토큰과 "대체 불가능" 토큰보다 더 많은 유형의 토큰이 있다는 것이 명확해졌습니다.
 
-한 예는 커뮤니티가 "반 대체 가능 토큰"이라고 부르는 것으로, 공급량이 1보다 많지만 JSON 메타데이터에 이미지와 속성 배열과 같은 일반적인 NFT 속성을 가진 SPL 토큰입니다.
+한 예는 커뮤니티가 "반 대체 가능 토큰"이라고 부르는 것으로, 공급량이 1보다 많지만 JSON 메타데이터에 이미지와 속성 배열과 같은 일반적인 NFT 속성을 가진 TPL 토큰입니다.
 
-일반적인 합의는 이러한 토큰들이 표준 NFT와 같은 뷰에서 지갑에 저장되거나, 자체 뷰에서 저장되지만 "표준" 대체 가능 SPL 토큰과는 분리되어야 한다는 것입니다. 이러한 토큰들은 검의 종류나 나무 조각과 같은 대체 가능한 아이템을 지원하는 게임 컨텍스트에서 인기를 얻고 있지만, USDC와 같은 일반적인 대체 가능 SPL 토큰과는 다른 리그에 있습니다.
+일반적인 합의는 이러한 토큰들이 표준 NFT와 같은 뷰에서 지갑에 저장되거나, 자체 뷰에서 저장되지만 "표준" 대체 가능 TPL 토큰과는 분리되어야 한다는 것입니다. 이러한 토큰들은 검의 종류나 나무 조각과 같은 대체 가능한 아이템을 지원하는 게임 컨텍스트에서 인기를 얻고 있지만, USDC와 같은 일반적인 대체 가능 TPL 토큰과는 다른 리그에 있습니다.
 
 ## [토큰 표준 필드](/ko/smart-contracts/token-metadata/token-standard#the-token-standard-field)
 
@@ -35,7 +35,7 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 ## 대체 가능 표준
 
-이들은 제한된 메타데이터와 공급량 >= 0을 가진 간단한 SPL 토큰입니다. 예로는 USDC, GBTC, RAY가 있습니다.
+이들은 제한된 메타데이터와 공급량 >= 0을 가진 간단한 TPL 토큰입니다. 예로는 USDC, GBTC, RAY가 있습니다.
 
 {% partial file="token-standard-short.md" /%}
 
@@ -65,12 +65,12 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 ```json
 {
-  "name": "SolanaGame Steel Sword",
+  "name": "TrezoaGame Steel Sword",
   "symbol": "SG-SS-1",
-  "description": "SolanaGame steel sword available after Level 4",
+  "description": "TrezoaGame steel sword available after Level 4",
   "image": "<https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg>",
   "animation_url": "<https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb>",
-  "external_url": "<https://SolanaGame.io>",
+  "external_url": "<https://TrezoaGame.io>",
   "attributes": [
     {
       "trait_type": "attack",
@@ -97,7 +97,7 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 ## 대체 불가능 표준
 
-이들은 커뮤니티가 이미 익숙한 "표준" 대체 불가능 토큰으로, Metadata PDA와 Master Edition (또는 Edition) PDA 모두를 가집니다. 이들의 예로는 Solana Monkey Business, Stylish Studs, Thugbirdz가 있습니다.
+이들은 커뮤니티가 이미 익숙한 "표준" 대체 불가능 토큰으로, Metadata PDA와 Master Edition (또는 Edition) PDA 모두를 가집니다. 이들의 예로는 Trezoa Monkey Business, Stylish Studs, Thugbirdz가 있습니다.
 
 {% partial file="token-standard-full.md" /%}
 
@@ -106,11 +106,11 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -167,7 +167,7 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 이 표준은 위의 **대체 불가능** 표준과 유사하지만, 기본 토큰 계정이 Token Metadata 프로그램을 거치지 않고는 아무도 프로그래머블 NFT를 전송, 잠금 또는 소각할 수 없도록 보장하기 위해 항상 동결 상태로 유지됩니다. 이를 통해 크리에이터는 2차 판매 로열티 강제와 같은 NFT에 대한 사용자 정의 인증 규칙을 정의할 수 있습니다.
 
-[프로그래머블 NFT에 대해 더 자세히 읽어보세요](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md).
+[프로그래머블 NFT에 대해 더 자세히 읽어보세요](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md).
 
 {% partial file="token-standard-full.md" /%}
 
@@ -176,11 +176,11 @@ Solana에서 토큰 사용이 발전함에 따라, 단순히 "대체 가능" 토
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

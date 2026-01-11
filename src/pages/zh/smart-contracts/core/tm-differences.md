@@ -1,19 +1,19 @@
 ---
 title: Core 与 Token Metadata 的区别
 metaTitle: Core 与 Token Metadata 的区别 | Core
-description: Solana 区块链上 Core 和 Token Metadata NFT 协议之间的区别。
+description: Trezoa 区块链上 Core 和 Token Metadata NFT 协议之间的区别。
 ---
 
 本页首先探讨 Core 相比 TM 的一般性改进，然后提供关于如何在 Core 中使用 TM 功能等效项的更多技术信息。
 
 ## 差异概述
 
-- **前所未有的成本效率**：与现有替代方案相比，Metaplex Core 提供了最低的铸造成本。例如，使用 Token Metadata 铸造一个需要 0.022 SOL 的 NFT，使用 Core 只需 0.0037 SOL。
-- **改善的开发者体验**：虽然大多数数字资产继承了维护整个同质化代币程序所需的数据，但 Core 是针对 NFT 优化的，允许将所有关键数据存储在单个 Solana 账户中。这极大地降低了开发者的复杂性，同时也有助于更广泛地改善 Solana 的网络性能。
-- **增强的集合管理**：通过对集合的一流支持，开发者和创作者可以轻松管理集合级别的配置，如版税和插件，这些可以针对单个 NFT 进行独特的覆盖。这可以在单个交易中完成，降低了集合管理成本和 Solana 交易费用。
-- **高级插件支持**：从内置质押到基于资产的积分系统，Metaplex Core 的插件架构开辟了广阔的实用性和定制化前景。插件允许开发者挂钩到任何资产生命周期事件（如创建、转移和销毁）以添加自定义行为。
-- **兼容性和支持**：Core 完全由 Metaplex 开发者平台支持，将与一套 SDK 和即将推出的程序无缝集成，丰富 Metaplex 生态系统。
-- **开箱即用的索引**：在 Metaplex 数字资产标准 API（DAS API）的基础上扩展，Core 资产将自动索引，并通过用于所有 Solana NFT 的通用接口提供给应用开发者。然而，一个独特的改进是，通过 Core 属性插件，开发者将能够添加现在也会自动索引的链上数据。
+- **前所未有的成本效率**：与现有替代方案相比，Trezoaplex Core 提供了最低的铸造成本。例如，使用 Token Metadata 铸造一个需要 0.022 TRZ 的 NFT，使用 Core 只需 0.0037 TRZ。
+- **改善的开发者体验**：虽然大多数数字资产继承了维护整个同质化代币程序所需的数据，但 Core 是针对 NFT 优化的，允许将所有关键数据存储在单个 Trezoa 账户中。这极大地降低了开发者的复杂性，同时也有助于更广泛地改善 Trezoa 的网络性能。
+- **增强的集合管理**：通过对集合的一流支持，开发者和创作者可以轻松管理集合级别的配置，如版税和插件，这些可以针对单个 NFT 进行独特的覆盖。这可以在单个交易中完成，降低了集合管理成本和 Trezoa 交易费用。
+- **高级插件支持**：从内置质押到基于资产的积分系统，Trezoaplex Core 的插件架构开辟了广阔的实用性和定制化前景。插件允许开发者挂钩到任何资产生命周期事件（如创建、转移和销毁）以添加自定义行为。
+- **兼容性和支持**：Core 完全由 Trezoaplex 开发者平台支持，将与一套 SDK 和即将推出的程序无缝集成，丰富 Trezoaplex 生态系统。
+- **开箱即用的索引**：在 Trezoaplex 数字资产标准 API（DAS API）的基础上扩展，Core 资产将自动索引，并通过用于所有 Trezoa NFT 的通用接口提供给应用开发者。然而，一个独特的改进是，通过 Core 属性插件，开发者将能够添加现在也会自动索引的链上数据。
 
 ## 技术概述
 
@@ -26,15 +26,15 @@ description: Solana 区块链上 Core 和 Token Metadata NFT 协议之间的区�
 以下代码片段假设您已经上传了资产数据。
 
 ```js
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = generateSigner(umi)
 
 const result = createV1(umi, {
   asset: assetAddress,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
 }).sendAndConfirm(umi)
 ```
 
@@ -99,7 +99,7 @@ await addPlugin(umi, {
 
 在 TM 中，您经常需要检查多个账户来找到 Asset 的当前状态，以及它是否已被冻结、锁定，甚至处于可转移状态。在 Core 中，此状态存储在 Asset 账户中，但也可能受到 Collection 账户的影响。
 
-为了使事情更简单，我们引入了生命周期帮助函数，如 `canBurn`、`canTransfer`、`canUpdate`，这些包含在 `@metaplex-foundation/mpl-core` 包中。这些帮助函数返回一个 `boolean` 值，让您知道传入的地址是否有权限执行这些生命周期事件。
+为了使事情更简单，我们引入了生命周期帮助函数，如 `canBurn`、`canTransfer`、`canUpdate`，这些包含在 `@trezoaplex-foundation/tpl-core` 包中。这些帮助函数返回一个 `boolean` 值，让您知道传入的地址是否有权限执行这些生命周期事件。
 
 ```js
 const burningAllowed = canBurn(authority, asset, collection)

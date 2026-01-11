@@ -12,21 +12,21 @@ sugar --version
 
 上述命令应该打印 Sugar 版本——例如 `sugar-cli 2.5.0`。
 
-默认情况下，Sugar 使用 `solana-cli` 的密钥对和 RPC 设置。您可以通过运行以下命令检查当前设置：
+默认情况下，Sugar 使用 `trezoa-cli` 的密钥对和 RPC 设置。您可以通过运行以下命令检查当前设置：
 
 ```bash
-solana config get
+trezoa config get
 ```
 
 您可以通过运行以下命令设置不同的设置：
 
 ```bash
-solana config set --url <rpc url> --keypair <path to keypair file>
+trezoa config set --url <rpc url> --keypair <path to keypair file>
 ```
 
 {% callout %}
 
-Sugar 不需要在系统上安装 `solana-cli`。Sugar 中的每个命令都接受 `-k`（密钥对）和 `-r`（RPC）标志来配置要使用的值。
+Sugar 不需要在系统上安装 `trezoa-cli`。Sugar 中的每个命令都接受 `-k`（密钥对）和 `-r`（RPC）标志来配置要使用的值。
 
 {% /callout %}
 
@@ -68,7 +68,7 @@ Sugar 不需要在系统上安装 `solana-cli`。Sugar 中的每个命令都接�
 
 ## 运行 Sugar
 
-在您的项目目录中，使用 `launch` 命令启动创建配置文件和将 Candy Machine 部署到 Solana 的交互式流程：
+在您的项目目录中，使用 `launch` 命令启动创建配置文件和将 Candy Machine 部署到 Trezoa 的交互式流程：
 
 ```bash
 sugar launch

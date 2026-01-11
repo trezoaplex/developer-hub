@@ -25,7 +25,7 @@ description: Token Metadata에서 자산의 크리에이터를 검증하는 방�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { verifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { verifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCreatorV1(umi, {
   metadata,
@@ -44,7 +44,7 @@ await verifyCreatorV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { unverifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unverifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCreatorV1(umi, {
   metadata,

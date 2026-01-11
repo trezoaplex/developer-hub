@@ -12,21 +12,21 @@ sugar --version
 
 The command above should print the Sugar version – e.g., `sugar-cli 2.5.0`.
 
-By default, Sugar uses the keypair and RPC settings from `solana-cli`. You can check your current settings by running:
+By default, Sugar uses the keypair and RPC settings from `trezoa-cli`. You can check your current settings by running:
 
 ```bash
-solana config get
+trezoa config get
 ```
 
 And you can set different settings by running:
 
 ```bash
-solana config set --url <rpc url> --keypair <path to keypair file>
+trezoa config set --url <rpc url> --keypair <path to keypair file>
 ```
 
 {% callout %}
 
-Sugar does not require `solana-cli` to be installed on the system. Every command in Sugar accept the flags `-k` (keypair) and `-r` (RPC) to configure the values to use.
+Sugar does not require `trezoa-cli` to be installed on the system. Every command in Sugar accept the flags `-k` (keypair) and `-r` (RPC) to configure the values to use.
 
 {% /callout %}
 
@@ -68,7 +68,7 @@ Your project directory will then look like:
 
 ## Running Sugar
 
-Within your project directory, use the `launch` command to start an interactive process of creating your config file and deploying a Candy Machine to Solana:
+Within your project directory, use the `launch` command to start an interactive process of creating your config file and deploying a Candy Machine to Trezoa:
 
 ```bash
 sugar launch

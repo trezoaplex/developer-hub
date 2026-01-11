@@ -10,7 +10,7 @@ description: Core Candy Machine과 다양한 설정을 업데이트하는 방법
 ```ts
 import {
   updateCandyMachine
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -82,7 +82,7 @@ mintAuthority: Signer;
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setMintAuthority } from '@metaplex-foundation/mpl-core-candy-machine'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = publicKey('11111111111111111111111111111111')
 const newAuthority = publicKey('22222222222222222222222222222222')
@@ -114,7 +114,7 @@ Core Candy Machine의 가드를 생성했던 것과 동일한 방식으로 업�
 따라서 설정이 변경되지 않더라도 활성화하려는 모든 가드에 대한 설정을 제공해야 합니다. 현재 가드로 폴백하기 위해 먼저 candy guard 계정을 가져오고 싶을 수 있습니다.
 
 ```tsx
-import { some, none, sol } from '@metaplex-foundation/umi'
+import { some, none, sol } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -130,7 +130,7 @@ await updateCandyGuard(umi, {
 })
 ```
 
-API 참조: [updateCandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 참조: [updateCandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -156,14 +156,14 @@ import {
   percentAmount,
   sol,
   dateTime
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createCandyMachine,
   createCandyGuard,
   findCandyGuardPda,
   wrap,
   unwrap
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 // Candy Guard 없이 Candy Machine을 생성합니다.
 const candyMachine = generateSigner(umi)
@@ -184,7 +184,7 @@ await createCandyMachine({
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 3,
-    prefixUri: 'https://example.com/',
+    prefixUri: 'https://exatple.com/',
     uriLength: 20,
     isSequential: false,
   }),
@@ -215,7 +215,7 @@ await unwrap({
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [createCandyMachine](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/createCandyMachine.html), [createCandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/createCandyGuard.html), [wrap](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/wrap.html), [unwrap](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/unwrap.html)
+API 참조: [createCandyMachine](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachine.html), [createCandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/createCandyGuard.html), [wrap](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/wrap.html), [unwrap](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/unwrap.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

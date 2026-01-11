@@ -1,20 +1,20 @@
 // [IMPORTS]
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize UMI
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 // [/SETUP]
 
 // [MAIN]
 // Create a new NFT asset
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 // [/MAIN]
 

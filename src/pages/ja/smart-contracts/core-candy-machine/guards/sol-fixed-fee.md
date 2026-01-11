@@ -1,12 +1,12 @@
 ---
 title: Sol Fixed Feeガード
 metaTitle: Sol Fixed Feeガード | Core Candy Machine
-description: Core Candy Machineの「Sol Fixed Fee」ガードは、ミント時に支払者にSOLでの金額を請求します
+description: Core Candy Machineの「Sol Fixed Fee」ガードは、ミント時に支払者にTRZでの金額を請求します
 ---
 
 ## 概要
 
-**Sol Fixed Fee**ガードは、ミント時に支払者にSOLでの金額を請求できます。SOLの金額と宛先アドレスの両方を設定できます。[Sol Payment](/ja/smart-contracts/core-candy-machine/guards/sol-payment)ガードと同様に機能します。
+**Sol Fixed Fee**ガードは、ミント時に支払者にTRZでの金額を請求できます。TRZの金額と宛先アドレスの両方を設定できます。[Sol Payment](/ja/smart-contracts/core-candy-machine/guards/trz-payment)ガードと同様に機能します。
 
 {% diagram  %}
 
@@ -70,7 +70,7 @@ Owner: System Program {% .whitespace-nowrap %}
 {% edge from="mint-candy-guard" to="payer" %}
 支払者から
 
-SOLを転送
+TRZを転送
 {% /edge %}
 {% edge from="mint-candy-guard" to="mint-candy-machine" path="straight" /%}
 
@@ -80,7 +80,7 @@ SOLを転送
 
 Sol Paymentガードには以下の設定が含まれます:
 
-- **Lamports**: 支払者に請求するSOL（またはlamports）の金額。
+- **Lamports**: 支払者に請求するTRZ（またはlamports）の金額。
 - **Destination**: このガードに関連するすべての支払いを受け取るウォレットのアドレス。
 
 {% dialect-switcher title="Sol Paymentガードを使用してCandy Machineをセットアップする" %}
@@ -94,14 +94,14 @@ create(umi, {
   // ...
   guards: {
     solFixedFee: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [SolFixedFee](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolFixedFee.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [SolFixedFee](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolFixedFee.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ Sol Fixed Feeガードには以下のミント設定が含まれます:
 
 - **Destination**: このガードに関連するすべての支払いを受け取るウォレットのアドレス。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#solfixedfee)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#solfixedfee)を参照してください。
 
 {% dialect-switcher title="Sol Fixed Feeガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -130,7 +130,7 @@ mintV1(umi, {
 });
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [SolFixedFeeMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolFixedFeeMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [SolFixedFeeMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolFixedFeeMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

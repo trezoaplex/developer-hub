@@ -1,10 +1,10 @@
 ---
 title: 添加插件
 metaTitle: 添加插件 | Core
-description: 了解如何向 MPL Core NFT 资产和集合添加插件。
+description: 了解如何向 TPL Core NFT 资产和集合添加插件。
 ---
 
-插件可以分配给 MPL Core 资产和 MPL Core 集合。MPL Core 资产和 MPL Core 集合共享相似的可用插件列表。要了解每个插件可以在哪里使用，请访问[插件概述](/zh/smart-contracts/core/plugins)区域。
+插件可以分配给 TPL Core 资产和 TPL Core 集合。TPL Core 资产和 TPL Core 集合共享相似的可用插件列表。要了解每个插件可以在哪里使用，请访问[插件概述](/zh/smart-contracts/core/plugins)区域。
 
 ## 向 Core 资产添加插件
 
@@ -27,8 +27,8 @@ description: 了解如何向 MPL Core NFT 资产和集合添加插件。
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 
@@ -45,16 +45,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -164,16 +164,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeDelegate, Plugin, PluginAuthority},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_plugin_with_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -214,10 +214,10 @@ pub async fn add_plugin_with_authority() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey("11111111111111111111111111111111")
 const delegate = publicKey('222222222222222222222222222222')
@@ -248,8 +248,8 @@ await addPlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 
@@ -278,16 +278,16 @@ await addCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddCollectionPluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_plugin_to_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -327,11 +327,11 @@ pub async fn add_plugin_to_collection() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   addCollectionPlugin,
   ruleSet,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('22222222222222222222222222222222')
@@ -353,16 +353,16 @@ await addCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddCollectionPluginV1Builder,
     types::{FreezeDelegate, Plugin, PluginAuthority},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_plugin_to_collection_with_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

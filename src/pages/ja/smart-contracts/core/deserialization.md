@@ -1,7 +1,7 @@
 ---
 title: デシリアライズ
 metaTitle: デシリアライズ | Core
-description: Metaplex Coreパッケージを使って、アセット/コレクション/プラグインのアカウントをデシリアライズする方法を学びます。
+description: Trezoaplex Coreパッケージを使って、アセット/コレクション/プラグインのアカウントをデシリアライズする方法を学びます。
 ---
 
 Core上のデジタルアセットは、ベースアセットデータとプラグインの両方を含む、ちょうど「1つのオンチェーンアカウント」で構成されています。
@@ -37,7 +37,7 @@ console.log({ assetData })
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -49,7 +49,7 @@ println!("assetV1: {:?}", asset_v1);
 ```
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 ```rust
 let asset = ctx.accounts.asset;
 
@@ -93,7 +93,7 @@ console.log({ assetData })
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -106,7 +106,7 @@ println!("collection_V1: {:?}", collection_v1);
 
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 
 ```rust
 let collection = ctx.accounts.collection;

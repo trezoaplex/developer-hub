@@ -1,7 +1,7 @@
 ---
 title: 搜索 Core 资产
 metaTitle: 搜索 Core 资产 | DAS API Core 扩展
-description: 根据搜索条件返回 MPL Core 资产列表
+description: 根据搜索条件返回 TPL Core 资产列表
 ---
 
 根据搜索条件返回 Core 资产列表。
@@ -17,9 +17,9 @@ description: 根据搜索条件返回 MPL Core 资产列表
 可以在[下方](#参数)找到其他可能的参数。
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 
@@ -59,7 +59,7 @@ console.log(asset);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],
@@ -101,4 +101,4 @@ console.log(asset);
 | `after`             |          | 检索指定 ID 之后的资产。    |
 | `jsonUri`           |          | JSON URI 的值。  |
 
-从技术上讲，该函数接受上述所有参数，因为它们是从标准 DAS 包继承的。但其中一些不建议使用，例如，该包无论如何都会为 MPL Core 过滤 `interface`。
+从技术上讲，该函数接受上述所有参数，因为它们是从标准 DAS 包继承的。但其中一些不建议使用，例如，该包无论如何都会为 TPL Core 过滤 `interface`。

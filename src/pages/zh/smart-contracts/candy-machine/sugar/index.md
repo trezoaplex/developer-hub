@@ -14,7 +14,7 @@ Sugar 是一个用于与 Candy Machine 交互的命令行工具。它允许您�
 设置 Sugar 就像打开您喜欢的终端应用程序并下载一个二进制文件一样简单。
 
 {% callout %}
-在[此处](/zh/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine)找到关于如何使用 sugar 创建 Candy Machine 的完整指南。
+在[此处](/zh/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine)找到关于如何使用 sugar 创建 Candy Machine 的完整指南。
 
 {% /callout %}
 
@@ -27,7 +27,7 @@ sugar
 这将显示命令列表及其简短描述：
 ```
 sugar-cli 2.7.1
-用于创建和管理 Metaplex Candy Machine 的命令行工具。
+用于创建和管理 Trezoaplex Candy Machine 的命令行工具。
 
 USAGE:
     sugar [OPTIONS] <SUBCOMMAND>
@@ -86,7 +86,7 @@ OPTIONS:
             打印帮助信息
 
     -k, --keypair <KEYPAIR>
-            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/solana/id.json"
+            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             日志级别：trace, debug, info, warn, error, off

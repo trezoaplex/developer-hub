@@ -5,7 +5,7 @@ description: 如何使用规则集运行验证
 ---
 
 ## 介绍
-Token Authorization Rules上的Validate指令接受操作、代币和负载，并使用该数据评估规则集以确定是否允许该操作。最常见的用途是Metaplex可编程NFT上的版税强制执行。在pNFT上，Delegate和Transfer指令是**操作**，正在委托或转移的NFT是**代币**，**负载**使用操作的不同属性构建。
+Token Authorization Rules上的Validate指令接受操作、代币和负载，并使用该数据评估规则集以确定是否允许该操作。最常见的用途是Trezoaplex可编程NFT上的版税强制执行。在pNFT上，Delegate和Transfer指令是**操作**，正在委托或转移的NFT是**代币**，**负载**使用操作的不同属性构建。
 
 ## 构建负载
 大多数**原始规则**包含一个**字段**。这意味着指示传入验证调用的负载中的字段。存储在这些字段中的值从负载HashMap获取，并用于评估各种规则。下面是Token Metadata如何为转移NFT构建负载的示例。
@@ -68,5 +68,5 @@ invoke_signed(&validate_ix, account_infos.as_slice(), &[])
 
 ## 资源
 
-- [Token Auth Rule GitHub仓库](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [JS客户端的TypeScript参考](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHub仓库](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [JS客户端的TypeScript参考](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

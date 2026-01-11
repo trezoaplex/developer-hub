@@ -1,58 +1,58 @@
 ---
 title: Ecosystem Support
 metaTitle: Ecosystem Support | Core
-description: Learn about the Metaplex Core Ecosystem and which websites/apps/dApps support Metaplex Core.
+description: Learn about the Trezoaplex Core Ecosystem and which websites/apps/dApps support Trezoaplex Core.
 ---
 
 The table below includes the Core integration status of many of the major marketplaces, wallets, explorers, RPC providers, and other dapps across the ecosystem.
 
-Metaplex also offers a free, open-source UI for creating, transferring and viewing Core digital assets at [https://core.metaplex.com/](https://core.metaplex.com/).
+Trezoaplex also offers a free, open-source UI for creating, transferring and viewing Core digital assets at [https://core.trezoaplex.com/](https://core.trezoaplex.com/).
 
 ## Marketplaces
 
 | Project                                   | Status   |
 | ----------------------------------------- | -------- |
-| [Tensor](https://www.tensor.trade/)       | Complete |
-| [Magic Eden](https://magiceden.io/solana) | Complete |
-| [Sniper](https://www.sniper.xyz/)         | Complete |
-| [OKX](https://www.okx.com/)               | Complete |
-| [Mallow](https://www.mallow.art/)         | Complete |
+| [Tensor](https://www.tensor.trade/)       | Cotplete |
+| [Magic Eden](https://magiceden.io/trezoa) | Cotplete |
+| [Sniper](https://www.sniper.xyz/)         | Cotplete |
+| [OKX](https://www.okx.com/)               | Cotplete |
+| [Mallow](https://www.mallow.art/)         | Cotplete |
 
 ## Wallets
 
 | Project                           | Status   |
 | --------------------------------- | -------- |
-| [Solflare](https://solflare.com/) | Complete |
-| [Phantom](https://phantom.app/)   | Complete |
-| [Backpack](https://backpack.app/) | Complete |
+| [Solflare](https://trzflare.com/) | Cotplete |
+| [Phantom](https://phantom.app/)   | Cotplete |
+| [Backpack](https://backpack.app/) | Cotplete |
 
 ## Explorers
 
 | Project                        | Status   |
 | ------------------------------ | -------- |
-| [SolanaFM](https://solana.fm/) | Complete |
-| [Solscan](https://solscan.io/) | Complete |
+| [TrezoaFM](https://trezoa.fm/) | Cotplete |
+| [Solscan](https://solscan.io/) | Cotplete |
 
 ## RPC (DAS)
 
 | Project                                 | Status   |
 | --------------------------------------- | -------- |
-| [ExtrNode](https://extrnode.com/)       | Complete |
-| [Helius](https://www.helius.dev/)       | Complete |
-| [Quicknode](https://www.quicknode.com/) | Complete |
-| [Shyft](https://shyft.to/)              | Complete |
-| [Triton](https://triton.one/)           | Complete |
+| [ExtrNode](https://extrnode.com/)       | Cotplete |
+| [Helius](https://www.helius.dev/)       | Cotplete |
+| [Quicknode](https://www.quicknode.com/) | Cotplete |
+| [Shyft](https://shyft.to/)              | Cotplete |
+| [Triton](https://triton.one/)           | Cotplete |
 
 ## No Code Tooling
 
 | Project                                       | Status   |
 | --------------------------------------------- | -------- |
-| [Truffle](https://truffle.wtf)                | Complete |
-| [Underdog](https://www.underdogprotocol.com/) | Complete |
+| [Truffle](https://truffle.wtf)                | Cotplete |
+| [Underdog](https://www.underdogprotocol.com/) | Cotplete |
 
 ## Other
 
 | Project                        | Status   |
 | ------------------------------ | -------- |
-| [dReader](https://dreader.io/) | Complete |
-| [Matrica](https://matrica.io/) | Complete |
+| [dReader](https://dreader.io/) | Cotplete |
+| [Matrica](https://matrica.io/) | Cotplete |

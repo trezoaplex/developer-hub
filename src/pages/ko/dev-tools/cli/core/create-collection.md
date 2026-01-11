@@ -1,10 +1,10 @@
 ---
 title: 컬렉션 생성
-metaTitle: 컬렉션 생성 | Metaplex CLI
-description: 다양한 방법을 사용하여 MPL Core 컬렉션 생성
+metaTitle: 컬렉션 생성 | Trezoaplex CLI
+description: 다양한 방법을 사용하여 TPL Core 컬렉션 생성
 ---
 
-`mplx core collection create` 명령어를 사용하면 세 가지 다른 방법으로 MPL Core 컬렉션을 생성할 수 있습니다: 간단한 생성, 파일 기반 생성 또는 대화형 마법사. 이 명령어는 일관된 출력 형식을 유지하면서 컬렉션을 생성하는 방법의 유연성을 제공합니다.
+`tplx core collection create` 명령어를 사용하면 세 가지 다른 방법으로 TPL Core 컬렉션을 생성할 수 있습니다: 간단한 생성, 파일 기반 생성 또는 대화형 마법사. 이 명령어는 일관된 출력 형식을 유지하면서 컬렉션을 생성하는 방법의 유연성을 제공합니다.
 
 ## 방법
 
@@ -12,21 +12,21 @@ description: 다양한 방법을 사용하여 MPL Core 컬렉션 생성
 명령줄 인수를 통해 메타데이터의 이름과 URI를 직접 제공하여 단일 컬렉션을 생성합니다.
 
 ```bash
-mplx core collection create --name "My Collection" --uri "https://example.com/metadata.json"
+tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. 파일 기반 생성
 이미지 파일과 JSON 메타데이터 파일을 제공하여 단일 컬렉션을 생성합니다. 명령어가 두 파일 업로드 및 컬렉션 생성을 처리합니다.
 
 ```bash
-mplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ### 3. 대화형 마법사
 파일 업로드 및 메타데이터 생성을 포함한 전체 프로세스를 안내하는 대화형 마법사를 사용하여 컬렉션을 생성합니다.
 
 ```bash
-mplx core collection create --wizard
+tplx core collection create --wizard
 ```
 
 ## 옵션
@@ -48,17 +48,17 @@ mplx core collection create --wizard
 
 1. 대화형 마법사를 사용하여 컬렉션 생성:
 ```bash
-mplx core collection create --wizard
+tplx core collection create --wizard
 ```
 
 2. 이름과 URI로 컬렉션 생성:
 ```bash
-mplx core collection create --name "My Collection" --uri "https://example.com/metadata.json"
+tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 3. 파일에서 컬렉션 생성:
 ```bash
-mplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ## 출력
@@ -69,7 +69,7 @@ mplx core collection create --files --image "./my-collection.png" --json "./meta
   Collection: <collection_address>
   Signature: <transaction_signature>
   Explorer: <explorer_url>
-  Core Explorer: https://core.metaplex.com/explorer/<collection_address>
+  Core Explorer: https://core.trezoaplex.com/explorer/<collection_address>
 --------------------------------
 ```
 

@@ -9,16 +9,16 @@ description: 在配置中管理 RPC 端点
 
 ```bash
 # 添加新的 RPC 端点
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 
 # 列出所有 RPC 端点
-mplx config rpcs list
+tplx config rpcs list
 
 # 删除 RPC 端点
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 
 # 设置活动 RPC 端点
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 ## 命令
@@ -28,7 +28,7 @@ mplx config rpcs set <name>
 将新的 RPC 端点添加到您的配置中。
 
 ```bash
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 ```
 
 #### 参数
@@ -41,7 +41,7 @@ mplx config rpcs add <name> <endpoint>
 #### 示例
 
 ```bash
-mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
+tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### 列出 RPC
@@ -49,7 +49,7 @@ mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
 显示所有已配置的 RPC 端点。
 
 ```bash
-mplx config rpcs list
+tplx config rpcs list
 ```
 
 #### 输出
@@ -59,11 +59,11 @@ mplx config rpcs list
 RPC Endpoints
 --------------------------------
 Name: mainnet
-Endpoint: https://api.mainnet-beta.solana.com
+Endpoint: https://api.mainnet-beta.trezoa.com
 Active: true
 
 Name: devnet
-Endpoint: https://api.devnet.solana.com
+Endpoint: https://api.devnet.trezoa.com
 Active: false
 --------------------------------
 ```
@@ -73,7 +73,7 @@ Active: false
 从您的配置中删除 RPC 端点。
 
 ```bash
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 ```
 
 #### 参数
@@ -85,7 +85,7 @@ mplx config rpcs remove <name>
 #### 示例
 
 ```bash
-mplx config rpcs remove devnet
+tplx config rpcs remove devnet
 ```
 
 ### 设置活动 RPC
@@ -93,7 +93,7 @@ mplx config rpcs remove devnet
 为您的配置设置活动 RPC 端点。
 
 ```bash
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 #### 参数
@@ -105,22 +105,22 @@ mplx config rpcs set <name>
 #### 示例
 
 ```bash
-mplx config rpcs set mainnet
+tplx config rpcs set mainnet
 ```
 
 ## 配置文件
 
-RPC 存储在 `~/.mplx/config.json` 的配置文件中:
+RPC 存储在 `~/.tplx/config.json` 的配置文件中:
 
 ```json
 {
   "rpcs": {
     "mainnet": {
-      "endpoint": "https://api.mainnet-beta.solana.com",
+      "endpoint": "https://api.mainnet-beta.trezoa.com",
       "active": true
     },
     "devnet": {
-      "endpoint": "https://api.devnet.solana.com",
+      "endpoint": "https://api.devnet.trezoa.com",
       "active": false
     }
   }

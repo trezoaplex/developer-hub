@@ -9,22 +9,22 @@ description: 用户在窗口期间存款并按比例获得代币的代币分配�
 工作原理：
 
 1. 特定数量的代币被分配到发行池合约。发行池在设定的时间段内保持开放。
-2. 发行池开放期间，用户可以存入SOL或提取其SOL（需支付提取费用）。
+2. 发行池开放期间，用户可以存入TRZ或提取其TRZ（需支付提取费用）。
 3. 发行池结束时，代币根据每个用户在总存款中的份额按比例分配。
 
 ## 概述
 
 发行池生命周期：
 
-1. **存款期** - 用户在定义的窗口内存入SOL
-2. **转换** - 结束行为执行（例如将收集的SOL发送到另一个桶）
+1. **存款期** - 用户在定义的窗口内存入TRZ
+2. **转换** - 结束行为执行（例如将收集的TRZ发送到另一个桶）
 3. **领取期** - 用户按其存款权重比例领取代币
 
 ## 费用
 
 {% protocol-fees program="genesis" config="launchPool" showTitle=false /%}
 
-存款费示例：用户存入10 SOL，结果是9.8 SOL计入用户的存款账户。
+存款费示例：用户存入10 TRZ，结果是9.8 TRZ计入用户的存款账户。
 
 ## 设置发行池
 
@@ -38,8 +38,8 @@ import {
   findLaunchPoolBucketV2Pda,
   findUnlockedBucketV2Pda,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // 派生桶PDA
 const [launchPoolBucket] = findLaunchPoolBucketV2Pda(umi, {
@@ -89,7 +89,7 @@ await addLaunchPoolBucketV2(umi, {
     triggeredTimestamp: NOT_TRIGGERED_TIMESTAMP,
   },
   minimumDepositAmount: null,
-  // 存款结束后将100%收集的SOL发送到解锁桶
+  // 存款结束后将100%收集的TRZ发送到解锁桶
   endBehaviors: [
     {
       __kind: 'SendQuoteTokenPercentage',
@@ -104,10 +104,10 @@ await addLaunchPoolBucketV2(umi, {
 
 ### 2. 添加解锁桶（可选）
 
-如果您的发行池使用`SendQuoteTokenPercentage`转发收集的SOL，您需要一个目标桶：
+如果您的发行池使用`SendQuoteTokenPercentage`转发收集的TRZ，您需要一个目标桶：
 
 ```typescript
-import { addUnlockedBucketV2 } from '@metaplex-foundation/genesis';
+import { addUnlockedBucketV2 } from '@trezoaplex-foundation/genesis';
 
 await addUnlockedBucketV2(umi, {
   genesisAccount,
@@ -135,7 +135,7 @@ await addUnlockedBucketV2(umi, {
 配置所有桶后，最终确定发行配置：
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -147,15 +147,15 @@ await finalizeV2(umi, {
 
 ### 存款
 
-用户在存款窗口期间存入wSOL。存款收取2%的费用。
+用户在存款窗口期间存入wTRZ。存款收取2%的费用。
 
 ```typescript
 import {
   depositLaunchPoolV2,
   findLaunchPoolDepositV2Pda,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
-const depositAmount = 10_000_000_000n; // 10 SOL（以lamports为单位）
+const depositAmount = 10_000_000_000n; // 10 TRZ（以lamports为单位）
 
 await depositLaunchPoolV2(umi, {
   genesisAccount,
@@ -181,14 +181,14 @@ console.log('已存入（扣除2%费用后）:', deposit.amountQuoteToken);
 用户可以在存款期间提取。提取收取2%的费用。
 
 ```typescript
-import { withdrawLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { withdrawLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 // 部分提取
 await withdrawLaunchPoolV2(umi, {
   genesisAccount,
   bucket: launchPoolBucket,
   baseMint: baseMint.publicKey,
-  amountQuoteToken: 3_000_000_000n, // 3 SOL
+  amountQuoteToken: 3_000_000_000n, // 3 TRZ
 }).sendAndConfirm(umi);
 ```
 
@@ -199,7 +199,7 @@ await withdrawLaunchPoolV2(umi, {
 存款期结束且领取开放后，用户按其存款权重比例领取代币：
 
 ```typescript
-import { claimLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { claimLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 await claimLaunchPoolV2(umi, {
   genesisAccount,
@@ -219,8 +219,8 @@ userTokens = (userDeposit / totalDeposits) * bucketTokenAllocation
 存款期结束后，执行转换以处理结束行为：
 
 ```typescript
-import { transitionV2, WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
+import { transitionV2, WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
 
 // 获取目标桶的报价代币账户
 const unlockedBucketQuoteTokenAccount = findAssociatedTokenPda(umi, {
@@ -254,7 +254,7 @@ await transitionV2(umi, {
 
 ### SendQuoteTokenPercentage
 
-将一定百分比的收集SOL发送到另一个桶：
+将一定百分比的收集TRZ发送到另一个桶：
 
 ```typescript
 endBehaviors: [
@@ -316,7 +316,7 @@ endBehaviors: [
 ### 桶状态
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -332,7 +332,7 @@ console.log('代币分配:', bucket.bucket.baseTokenAllocation);
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // 如果未找到则抛出异常
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);
@@ -350,4 +350,4 @@ if (deposit) {
 
 - [预售](/zh/smart-contracts/genesis/presale) - 固定价格代币销售
 - [聚合API](/zh/smart-contracts/genesis/aggregation) - 通过API查询发行数据
-- [发行池](https://github.com/metaplex-foundation/genesis/tree/main/clients/js/examples/launch-pool) - GitHub上的示例实现
+- [发行池](https://github.com/trezoaplex-foundation/genesis/tree/main/clients/js/exatples/launch-pool) - GitHub上的示例实现

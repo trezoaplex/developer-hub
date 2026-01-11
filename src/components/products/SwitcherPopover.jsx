@@ -19,7 +19,7 @@ export function SwitcherPopover({ children, menuItem, ...props }) {
             <div className='flex flex-row max-w-[1200px] w-full m-auto'>
               <div className='max-w-[200px] w-full border-r border-slate-600 pr-4'>
                 <h2 className="text-2xl font-bold text-white">{menuItem}</h2>
-                <p className='text-sm text-slate-500'>Learn about the Metaplex MPL programs to create and manage Token and NFT projects.</p>
+                <p className='text-sm text-slate-500'>Learn about the Trezoaplex MPL programs to create and manage Token and NFT projects.</p>
               </div>
               <div className="m-auto w-full overflow-hidden p-4 max-w-[1200px]">
                 <Grid

@@ -1,12 +1,12 @@
 ---
-title: Metaplex Rust SDK
-metaTitle: Metaplex Rust SDK | 가이드
-description: Metaplex Rust SDK에 대한 간단한 개요입니다.
+title: Trezoaplex Rust SDK
+metaTitle: Trezoaplex Rust SDK | 가이드
+description: Trezoaplex Rust SDK에 대한 간단한 개요입니다.
 ---
 
 ## 소개
 
-Metaplex는 대부분의 프로그램에 대해 일관성 있고 예측 가능한 출력과 기능을 가진 Rust SDK를 제공하여 우리 제품과 함께 작업하는 개발자들의 통합 시간을 개선합니다.
+Trezoaplex는 대부분의 프로그램에 대해 일관성 있고 예측 가능한 출력과 기능을 가진 Rust SDK를 제공하여 우리 제품과 함께 작업하는 개발자들의 통합 시간을 개선합니다.
 
 ## 모듈
 
@@ -21,17 +21,17 @@ Core Rust SDK는 여러 모듈로 구성되어 있습니다:
 
 **accounts** 모듈은 온체인 계정 구조를 기반으로 생성됩니다. 이들은 RAW 프로그램 생성을 사용하는지 또는 Anchor와 같은 프레임워크를 사용하는지에 따라 여러 다른 방법을 사용하여 역직렬화할 수 있습니다.
 
-이들은 `<crate_name>::accounts`에서 접근할 수 있습니다. `mpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
+이들은 `<crate_name>::accounts`에서 접근할 수 있습니다. `tpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
 
 ```rust
-mpl_core::accounts
+tpl_core::accounts
 ```
 
 ### Instructions
 
 각 SDK는 주어진 프로그램에서 제공되는 명령어의 여러 버전을 제공하는 **instructions** 모듈과 함께 제공되며, 필요에 따라 많은 보일러플레이트를 제거합니다.
 
-아래 예시는 `mpl-core` crate에서 오는 모든 `CreateV1` 명령어를 보여줍니다.
+아래 예시는 `tpl-core` crate에서 오는 모든 `CreateV1` 명령어를 보여줍니다.
 
 ```
 CreateV1
@@ -43,20 +43,20 @@ CreateV1InstructionArgs
 CreateV1InstructionData
 ```
 
-이들은 `<crate_name>::instructions`에서 접근할 수 있습니다. `mpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
+이들은 `<crate_name>::instructions`에서 접근할 수 있습니다. `tpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
 
 ```rust
-mpl_core::instructions
+tpl_core::instructions
 ```
 
 ### Types
 
-각 Metaplex Rust SDK는 초기 accounts 모듈 구조체에 없을 수 있는 모든 필요한 추가 타입을 제공하는 **types** 모듈과 함께 제공됩니다.
+각 Trezoaplex Rust SDK는 초기 accounts 모듈 구조체에 없을 수 있는 모든 필요한 추가 타입을 제공하는 **types** 모듈과 함께 제공됩니다.
 
-이들은 `<crate_name>::types`에서 접근할 수 있습니다. `mpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
+이들은 `<crate_name>::types`에서 접근할 수 있습니다. `tpl-core`의 경우 다음과 같이 계정에 접근할 수 있습니다:
 
 ```rust
-mpl_core::types
+tpl_core::types
 ```
 
 ### Errors
@@ -65,14 +65,14 @@ mpl_core::types
 
 ## 명령어 빌더
 
-Metaplex Rust SDK는 현재 임포트할 수 있는 각 명령어의 두 **Builder** 버전과 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 전송할 준비가 된 명령어를 반환합니다.
+Trezoaplex Rust SDK는 현재 임포트할 수 있는 각 명령어의 두 **Builder** 버전과 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 전송할 준비가 된 명령어를 반환합니다.
 
 여기에는 다음이 포함됩니다:
 
 - Builder
 - CpiBuilder
 
-[mpl-Core crate docs](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)의 `CreateV1`의 경우 이러한 명령어들이 현재 사용 가능합니다.
+[tpl-Core crate docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 `CreateV1`의 경우 이러한 명령어들이 현재 사용 가능합니다.
 
 ```
 CreateV1
@@ -100,19 +100,19 @@ CreateV1Builder::new();
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 ```
 
@@ -124,7 +124,7 @@ pub struct CreateV1Builder {
 /// `[optional account]`
     /// The owner of the new asset. Defaults to the authority if not present.
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
@@ -138,22 +138,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 ```
 
-이제 명령어가 준비되었으므로 RPC에 전송할 일반적인 Solana 트랜잭션을 생성해야 합니다. 여기에는 블록해시와 서명자가 포함됩니다.
+이제 명령어가 준비되었으므로 RPC에 전송할 일반적인 Trezoa 트랜잭션을 생성해야 합니다. 여기에는 블록해시와 서명자가 포함됩니다.
 
 ### 전체 빌더 예시
 
-다음은 Metaplex `Builder` 함수를 사용하여 명령어를 생성하고 해당 트랜잭션을 체인으로 전송하는 완전한 예시입니다.
+다음은 Trezoaplex `Builder` 함수를 사용하여 명령어를 생성하고 해당 트랜잭션을 체인으로 전송하는 완전한 예시입니다.
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -162,7 +162,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -183,8 +183,8 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 ### CpiBuilder
 
-`CpiBuilder` 명령어는 자신의 프로그램에서 Metaplex 프로그램의 명령어를 호출하고 실행하려고 할 때 사용하도록 설계되었습니다.
+`CpiBuilder` 명령어는 자신의 프로그램에서 Trezoaplex 프로그램의 명령어를 호출하고 실행하려고 할 때 사용하도록 설계되었습니다.
 
 `CpiBuilders`에 대해 논의하는 별도의 완전한 가이드가 있으며 여기에서 볼 수 있습니다:
 
-[Metaplex 프로그램에 CPI하기](/ko/guides/rust/how-to-cpi-into-a-metaplex-program)
+[Trezoaplex 프로그램에 CPI하기](/ko/guides/rust/how-to-cpi-into-a-metaplex-program)

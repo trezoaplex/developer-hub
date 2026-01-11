@@ -1,18 +1,18 @@
 ---
 title: CLIコマンド
 metaTitle: CLIコマンド | Amman
-description: Metaplex AmmanローカルバリデータツールキットのCLIコマンド。
+description: Trezoaplex AmmanローカルバリデータツールキットのCLIコマンド。
 ---
 
 ```sh
 amman [command]
 
 Commands:
-  amman start    solana-test-validatorと、設定された場合はammanリレーや
+  amman start    trezoa-test-validatorと、設定された場合はammanリレーや
                  モックストレージを起動します
-  amman stop     リレーとストレージを停止し、実行中のsolanaテスト
+  amman stop     リレーとストレージを停止し、実行中のtrezoaテスト
                  バリデータを終了します
-  amman logs     'solana logs'を起動し、美化機能を通してパイプします
+  amman logs     'trezoa logs'を起動し、美化機能を通してパイプします
   amman airdrop  指定されたSolをペイヤーにエアドロップします
   amman label    アカウントやトランザクションのラベルをammanに追加します
   amman account  PublicKeyまたはラベルのアカウント情報を取得するか、

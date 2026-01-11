@@ -1,14 +1,14 @@
 ---
 title: ファンジブルトークン
-metaTitle: ファンジブルトークン | Metaplex
-description: Metaplex SDKを使用してSolana上でファンジブルトークンを作成・管理する方法を学びます。
+metaTitle: ファンジブルトークン | Trezoaplex
+description: Trezoaplex SDKを使用してTrezoa上でファンジブルトークンを作成・管理する方法を学びます。
 ---
 
-Metaplex SDKを使用して、Solana上でファンジブルトークン（SPLトークン）を作成・管理します。 {% .lead %}
+Trezoaplex SDKを使用して、Trezoa上でファンジブルトークン（TPLトークン）を作成・管理します。 {% .lead %}
 
 ## 概要
 
-ファンジブルトークンは、各ユニットが他のユニットと同一の交換可能なデジタル資産です。一般的な例には、暗号通貨、ロイヤリティポイント、ゲーム内通貨などがあります。Solanaでは、ファンジブルトークンはSPL Tokenプログラムを使用して作成され、メタデータはToken Metadataプログラムによって管理されます。
+ファンジブルトークンは、各ユニットが他のユニットと同一の交換可能なデジタル資産です。一般的な例には、暗号通貨、ロイヤリティポイント、ゲーム内通貨などがあります。Trezoaでは、ファンジブルトークンはTPL Tokenプログラムを使用して作成され、メタデータはToken Metadataプログラムによって管理されます。
 
 ## できること
 
@@ -27,23 +27,23 @@ Metaplex SDKを使用して、Solana上でファンジブルトークン（SPL�
 始める前に、以下を確認してください：
 
 - Node.js 16以上がインストールされていること
-- トランザクション手数料用のSOLを持つSolanaウォレット
+- トランザクション手数料用のTRZを持つTrezoaウォレット
 - JavaScript/TypeScriptの基本的な知識
 
 ## クイックスタート
 
 ### CLIを使用する（簡単なタスクにおすすめ）
 
-Metaplex CLIをインストールして、トークンの作成と管理を素早く行います：
+Trezoaplex CLIをインストールして、トークンの作成と管理を素早く行います：
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 最初のトークンを作成します：
 
 ```bash
-mplx toolbox tm create --wizard --keypair <ウォレットファイルへのパス> --rpc-url <RPC URL>
+tplx toolbox tm create --wizard --keypair <ウォレットファイルへのパス> --rpc-url <RPC URL>
 ```
 
 詳細については、[CLIドキュメント](/ja/dev-tools/cli)をご覧ください。
@@ -53,7 +53,7 @@ mplx toolbox tm create --wizard --keypair <ウォレットファイルへのパ�
 必要なパッケージをインストールします：
 
 ```bash
-npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-toolbox @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/tpl-toolbox @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 その後、[トークンを作成する](/ja/tokens/create-a-token)ガイドに従って、最初のファンジブルトークンを作成してください。
@@ -62,6 +62,6 @@ npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-too
 
 より高度なトークン機能については、以下をご覧ください：
 
-- [Metaplex CLI](/ja/dev-tools/cli) - トークン操作のためのコマンドラインツール
+- [Trezoaplex CLI](/ja/dev-tools/cli) - トークン操作のためのコマンドラインツール
 - [Token Metadataプログラム](/ja/smart-contracts/token-metadata) - Token Metadataプログラムの完全なドキュメント
-- [MPL Toolbox](https://github.com/metaplex-foundation/mpl-toolbox) - 低レベルトークン操作
+- [TPL Toolbox](https://github.com/trezoaplex-foundation/tpl-toolbox) - 低レベルトークン操作

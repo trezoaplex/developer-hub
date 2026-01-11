@@ -35,11 +35,11 @@ const getNftEditions = {
       description: 'Retrieve editions after the specified ID',
     },
   ],
-  examples: [
+  exatples: [
     {
       name: 'Get NFT Editions',
       description: 'Get all editions by Edition NFT Address',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           mintAddress: '8L1wkbHnLWxUkcAb64yT37g6v5zRLM8LVAc5y4r2Pesq',
@@ -49,7 +49,7 @@ const getNftEditions = {
     {
       name: 'Get NFT Editions',
       description: 'Get all editions for a Master Edition NFT',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           mintAddress: 'J6tXe9TY2eKwj2AYFKU8B5VYcaCPvkwckghDhWUBEQgD',
@@ -57,7 +57,7 @@ const getNftEditions = {
       },
     },
   ],
-  exampleResponse: {
+  exatpleResponse: {
     "jsonrpc": "2.0",
     "result": {
       "total": 4,

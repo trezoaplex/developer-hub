@@ -1,13 +1,13 @@
 ---
 title: Solita
 metaTitle: Developer Tools | Solita
-description: generates a low level TypeScript SDK for your Solana Rust programs
+description: generates a low level TypeScript SDK for your Trezoa Rust programs
 ---
 
-Solita generates a low level TypeScript SDK for your Solana Rust programs from the IDL extracted by Anchor
+Solita generates a low level TypeScript SDK for your Trezoa Rust programs from the IDL extracted by Trezoa
 or [Shank](shank).
 
 🔗 **Helpful links:**
 
-- [GitHub Repository](https://github.com/metaplex-foundation/solita)
-- [NPM Package](https://www.npmjs.com/package/@metaplex-foundation/solita)
+- [GitHub Repository](https://github.com/trezoaplex-foundation/solita)
+- [NPM Package](https://www.npmjs.com/package/@trezoaplex-foundation/solita)

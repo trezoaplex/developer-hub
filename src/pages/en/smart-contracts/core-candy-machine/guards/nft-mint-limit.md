@@ -100,7 +100,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftMintLimit.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftMintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ The NFT Mint Limit guard contains the following Mint Settings:
 - **ID**: A unique identifier for this guard.
 - **Mint**: The mint address of the NFT to provide as proof that the payer owns an NFT from the required collection.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftmintlimit) for more details.
 
 {% dialect-switcher title="Mint with the NFT Mint Limit Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ When the `NftMintLimit` Guard is used a `NftMintCounter` Account is created for 
 import { 
   findNftMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findNftMintCounterPda(umi, {
   id: 1, // The nftMintLimit id you set in your guard config

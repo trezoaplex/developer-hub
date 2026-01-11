@@ -6,7 +6,7 @@ description: Token Metadataについてよく聞かれる質問
 
 ## `getProgramAccounts`を使用して、`creators`配列の後にあるフィールドでMetadataアカウントをフィルタリングするにはどうすればよいですか？
 
-[RPC APIの`getProgramAccounts`メソッド](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts)を使用する場合、`memcmp`フィルターを使用してフィールドでアカウントをフィルタリングしたい場合がよくあります。
+[RPC APIの`getProgramAccounts`メソッド](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts)を使用する場合、`memcmp`フィルターを使用してフィールドでアカウントをフィルタリングしたい場合がよくあります。
 
 `memcmp`フィルターはバイト配列を比較するため、このアプローチではアカウントのデータ構造の知識が必要です。さらに、そのデータ構造の長さが固定されている必要があります。これにより、すべての単一アカウントで探しているフィールドの位置を見つけることができます。
 
@@ -18,7 +18,7 @@ description: Token Metadataについてよく聞かれる質問
 
 - フィルタリングしようとしているすべての単一アカウントが**同じ数の作成者**を持っている場合、次のフィールドのオフセットを見つけることができます。これは、`creators`オフセットに`4 + 34 * n`を追加することで行えます。ここで`n`は固定の作成者数であり、`4`はベクターの長さを保存するために4バイトが使用されるためです。これにより、`creators`フィールドの後に存在する固定長のすべてのフィールドについてブロックが解除されます。残念ながら、別のベクターやオプションフィールドなど、別の可変サイズフィールドに到達するとすぐに問題が再発します。したがって、この解決策は、フィルタリングしようとしているフィールドの前にあるすべての可変フィールドの正確な長さがわかっている場合にのみ有効です。
 - 別の解決策は、**トランザクションをクロールして探しているアカウントを見つける**ことです。このアプローチは少し複雑で、ニーズに合うカスタム手順を実装する必要があります。例えば、`getSignaturesForAddress`を使用してアカウントに関連付けられたすべてのトランザクションを取得し、それぞれに`getTransaction`を使用してトランザクションデータにアクセスしてから、使用例に重要なものをフィルタリングできます。このアプローチは、新しいものに代わって廃止される可能性のある命令に依存する可能性があるため、最も将来性のある解決策ではない可能性があることも考慮に値します。
-- 最後に、**最も堅牢な解決策は、[Geyser Plugin](https://docs.solana.com/developing/plugins/geyser-plugins)を使用して探しているデータをインデックス化することです**。これには現在かなりのセットアップが必要ですが、Solanaブロックチェーンのデータをミラーする信頼性の高いデータストアになります。フィルタリングの問題を解決するだけでなく、データにアクセスするための非常に便利で効率的な方法も提供します。
+- 最後に、**最も堅牢な解決策は、[Geyser Plugin](https://docs.trezoa.com/developing/plugins/geyser-plugins)を使用して探しているデータをインデックス化することです**。これには現在かなりのセットアップが必要ですが、Trezoaブロックチェーンのデータをミラーする信頼性の高いデータストアになります。フィルタリングの問題を解決するだけでなく、データにアクセスするための非常に便利で効率的な方法も提供します。
 
 ## コレクションでMetadataアカウントをフィルタリングするにはどうすればよいですか？
 
@@ -32,18 +32,18 @@ Token Metadataでは、Soulbound Assetを作成できます。これを達成す
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createV1 } from "@metaplex-foundation/mpl-token-metadata";
-import { createAccount } from '@metaplex-foundation/mpl-toolbox';
+import { createV1 } from "@trezoaplex-foundation/tpl-token-metadata";
+import { createAccount } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   ExtensionType,
   createInitializeMintInstruction,
   getMintLen,
   createInitializeNonTransferableMintInstruction,
-} from '@solana/spl-token';
+} from '@trezoa/tpl-token';
 import {
   fromWeb3JsInstruction,
   toWeb3JsPublicKey,
-} from '@metaplex-foundation/umi-web3js-adapters';
+} from '@trezoaplex-foundation/umi-web3js-adapters';
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -107,7 +107,7 @@ await umi.rpc.confirmTransaction(signature, {
 await createV1(umi, {
   mint,
   name: 'My Soulbound NFT',
-  uri: 'https://example.com/my-soulbound-nft.json',
+  uri: 'https://exatple.com/my-soulbound-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.ProgrammableNonFungible,
   splTokenProgram: SPL_TOKEN_2022_PROGRAM_ID,
@@ -154,7 +154,7 @@ const SPL_TOKEN_2022_PROGRAM_ID = publicKey(
 await createV1(umi, {
   mint,
   name: 'My Token-2022 NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   splTokenProgram: SPL_TOKEN_2022_PROGRAM_ID, // Token-2022プログラムIDを指定
 }).sendAndConfirm(umi);

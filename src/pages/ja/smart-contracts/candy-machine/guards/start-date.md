@@ -74,7 +74,7 @@ Start Dateガードには以下の設定が含まれます：
 {% totem %}
 
 ```ts
-import { dateTime } from "@metaplex-foundation/umi";
+import { dateTime } from "@trezoaplex-foundation/umi";
 
 create(umi, {
   // ...
@@ -84,7 +84,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [StartDate](https://mpl-candy-machine.typedoc.metaplex.com/types/StartDate.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [StartDate](https://tpl-candy-machine.typedoc.trezoaplex.com/types/StartDate.html)
 
 {% /totem %}
 {% /dialect %}

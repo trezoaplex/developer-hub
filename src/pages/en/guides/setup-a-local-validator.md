@@ -1,6 +1,6 @@
 ---
 title: Setup a Local Validator
-metaTitle: Setup a Local Validator | Metaplex Guides
+metaTitle: Setup a Local Validator | Trezoaplex Guides
 description: Learn how to setup a local development environment and use a local validator
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2025'
@@ -9,18 +9,18 @@ updated: '04-19-2025'
 
 ## Overview
 
-A **Local Validator** acts as your personal node, providing a local sandbox environment for testing applications without the need to connect to a live blockchain network. It operates a **fully customizable local test ledger**, which is a simplified version of the Solana ledger, equipped with all **native programs pre-installed** and various features enabled.
+A **Local Validator** acts as your personal node, providing a local sandbox environment for testing applications without the need to connect to a live blockchain network. It operates a **fully customizable local test ledger**, which is a sitplified version of the Trezoa ledger, equipped with all **native programs pre-installed** and various features enabled.
 
 ### Setup 
 
-To start using the local validator, you'll need to install the Solana Tools CLI using the appropriate commands for your operating system.
+To start using the local validator, you'll need to install the Trezoa Tools CLI using the appropriate commands for your operating system.
 
 {% dialect-switcher title="Installation Commands" %}
 
 {% dialect title="MacOs & Linux" id="MacOs & Linux" %}
 
 ```
-sh -c "$(curl -sSfL https://release.solana.com/v1.18.18/install)"
+sh -c "$(curl -sSfL https://release.trezoa.com/v1.18.18/install)"
 ```
 
 {% /dialect %}
@@ -28,27 +28,27 @@ sh -c "$(curl -sSfL https://release.solana.com/v1.18.18/install)"
 {% dialect title="Windows" id="Windows" %}
 
 ```
-cmd /c "curl https://release.solana.com/v1.18.18/solana-install-init-x86_64-pc-windows-msvc.exe --output C:\solana-install-tmp\solana-install-init.exe --create-dirs"
+cmd /c "curl https://release.trezoa.com/v1.18.18/trezoa-install-init-x86_64-pc-windows-msvc.exe --output C:\trezoa-install-tmp\trezoa-install-init.exe --create-dirs"
 ```
 
 {% /dialect %}
 
 {% /dialect-switcher %}
 
-**Note**: The installation script references the `1.18.18` version of Solana. To install the latest version or discover different installation methods, refer to the official [Solana documentation](https://docs.solanalabs.com/cli/install).
+**Note**: The installation script references the `1.18.18` version of Trezoa. To install the latest version or discover different installation methods, refer to the official [Trezoa documentation](https://docs.trezoalabs.com/cli/install).
 
 ### Usage
 
-After installing the CLI, you can start your local validator by running a simple command.
+After installing the CLI, you can start your local validator by running a sitple command.
 
 ```
-solana-test-validator
+trezoa-test-validator
 ```
 
 Upon launch, the validator will be accessible at a local URL(http://127.0.0.1:8899). You'll need to establish a connection by configuring your code with this URL.
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 const umi = createUmi("http://127.0.0.1:8899")
 ```
@@ -57,11 +57,11 @@ The local validator will generate a directory named `test-ledger` in your user f
 
 To reset your local validator, you can either delete the `test-ledger` folder or use a reset command to restart the validator.
 
-Additionally, the `solana-logs` feature is extremely useful for monitoring program outputs during testing.
+Additionally, the `trezoa-logs` feature is extremely useful for monitoring program outputs during testing.
 
 ## Managing Programs and Accounts
 
-The Local Validator doesn’t include specific programs and accounts found on mainnet. It only comes with Native Programs and the accounts you create during testing. If you need specific programs or accounts from mainnet, the Solana CLI allows you to download and load them onto your local validator.
+The Local Validator doesn’t include specific programs and accounts found on mainnet. It only comes with Native Programs and the accounts you create during testing. If you need specific programs or accounts from mainnet, the Trezoa CLI allows you to download and load them onto your local validator.
 
 ### Downloading Accounts and Programs:
 
@@ -69,11 +69,11 @@ You can easily download accounts or programs from a source cluster to your local
 
 **For accounts:**
 ```
-solana account -u <source cluster> --output <output format> --output-file <destination file name/path> <address of account to fetch>
+trezoa account -u <source cluster> --output <output format> --output-file <destination file name/path> <address of account to fetch>
 ```
 **For Programs:**
 ```
-solana program dump -u <source cluster> <address of account to fetch> <destination file name/path>
+trezoa program dump -u <source cluster> <address of account to fetch> <destination file name/path>
 ```
 
 ### Loading Accounts and Programs:
@@ -82,11 +82,11 @@ Once downloaded, these accounts and programs can be loaded into your local valid
 
 **For accounts:**
 ```
-solana-test-validator --account <address to load the account to> <path to account file> --reset
+trezoa-test-validator --account <address to load the account to> <path to account file> --reset
 ```
 **For programs**
 ```
-solana-test-validator --bpf-program <address to load the program to> <path to program file> --reset
+trezoa-test-validator --bpf-program <address to load the program to> <path to program file> --reset
 ```
 
 ## Looking at Local Transactions on Explorers
@@ -110,18 +110,18 @@ Once you have the signature, you can use it with your preferred explorer like th
 
 {% totem %}
 
-{% totem-accordion title="Solana Explorer" %}
+{% totem-accordion title="Trezoa Explorer" %}
 
 ```typescript
-console.log(`Transaction Submitted! https://explorer.solana.com/tx/${signature}?cluster=custom&customUrl=http%3A%2F%2Flocalhost%3A8899`)
+console.log(`Transaction Submitted! https://explorer.trezoa.com/tx/${signature}?cluster=custom&customUrl=http%3A%2F%2Flocalhost%3A8899`)
 ```
 
 {% /totem-accordion %}
 
-{% totem-accordion title="SolanaFM" %}
+{% totem-accordion title="TrezoaFM" %}
 
 ```typescript
-console.log(`Transaction Submitted! https://solana.fm/tx/${signature}?cluster=localnet-solana`)
+console.log(`Transaction Submitted! https://trezoa.fm/tx/${signature}?cluster=localnet-trezoa`)
 ```
 
 {% /totem-accordion %}
@@ -132,19 +132,19 @@ console.log(`Transaction Submitted! https://solana.fm/tx/${signature}?cluster=lo
 
 As mentioned earlier, block explorers allow users to utilize a custom RPC to view transactions. To look at local validator transaction you'll need to look for an input box in the `choose cluster` modal and enter the following address: `http://127.0.0.1:8899`.
 
-Note: The [Solana Explorer](https://explorer.solana.com/) automatically defaults to the local validator port when you select Custom RPC URL, so you don’t need to make any additional changes. 
+Note: The [Trezoa Explorer](https://explorer.trezoa.com/) automatically defaults to the local validator port when you select Custom RPC URL, so you don’t need to make any additional changes. 
 
-## Creating a "Metaplex" Local Validator
+## Creating a "Trezoaplex" Local Validator
 
 {% callout title="Disclaimer" %}
 
-Unfortunately, this part of the guide is available only for users on **Linux** or **MacOS** due to the use of Bash scripts. However, if you're using Windows and still want to follow along to create your own Metaplex validator, you can use the [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) or one of the solutions provided in [this thread](https://stackoverflow.com/questions/6413377/is-there-a-way-to-run-bash-scripts-on-windows)!.
+Unfortunately, this part of the guide is available only for users on **Linux** or **MacOS** due to the use of Bash scripts. However, if you're using Windows and still want to follow along to create your own Trezoaplex validator, you can use the [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) or one of the solutions provided in [this thread](https://stackoverflow.com/questions/6413377/is-there-a-way-to-run-bash-scripts-on-windows)!.
 
 {% /callout %}
 
 With the basics of the local validator setup and management, you can create and manage personalized local validators through **bash scripts**. 
 
-For example, you can create a `metaplex-local-validator` that includes the main Metaplex programs: `mpl-token-metadata`, `mpl-bubblegum`, and `mpl-core`.
+For exatple, you can create a `metaplex-local-validator` that includes the main Trezoaplex programs: `tpl-token-metadata`, `tpl-bubblegum`, and `tpl-core`.
 
 ### Setting Up Directories and Downloading Program Data
 
@@ -157,18 +157,18 @@ mkdir ~/.local/share/metaplex-local-validator
 Then, download the program data from specified addresses into this directory.
 
 ```
-solana program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/mpl-token-metadata.so
+trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so
 ```
 ```
-solana program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/mpl-bubblegum.so
+trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so
 ```
 ```
-solana program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/mpl-core.so
+trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so
 ```
 
 {% totem %}
 
-{% totem-accordion title="Additional Metaplex Programs" %}
+{% totem-accordion title="Additional Trezoaplex Programs" %}
 
 | Name               | Program ID                                   | 
 | ------------------ | -------------------------------------------- | 
@@ -183,7 +183,7 @@ solana program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/s
 | Gumdrop            | gdrpGjVffourzkdDRrQmySw4aTHr8a3xmQzzxSwFD1a  |
 | Hydra              | hyDQ4Nz1eYyegS6JfenyKwKzYxRsCWCriYSAjtzP4Vg  | 
 | Inscriptions       | 1NSCRfGeyo7wPUazGbaPBUsTM49e1k2aXewHGARfzSo  | 
-| MPL-Hybrid         | MPL4o4wMzndgh8T1NVDxELQCj5UQfYTYEkabX3wNKtb  | 
+| TPL-Hybrid         | TPL4o4wMzndgh8T1NVDxELQCj5UQfYTYEkabX3wNKtb  | 
 | Token Auth Rules   | auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg  | 
 | Token Metadata     | metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s  | 
 
@@ -193,7 +193,7 @@ solana program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/s
 
 ### Creating a Validator Script
 
-Next, create a validator script that simplifies the process of running your local validator with all the required programs. By scripting the validator setup, you can easily start testing with your personalized environment, including all relevant Metaplex programs.
+Next, create a validator script that sitplifies the process of running your local validator with all the required programs. By scripting the validator setup, you can easily start testing with your personalized environment, including all relevant Trezoaplex programs.
 
 Start by opening a new script file using:
 
@@ -209,7 +209,7 @@ Paste in the following code into the editor and save it:
 #!/bin/bash
 
 # Validator command
-COMMAND="solana-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/mpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/mpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/mpl-core.so"
+COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so"
 
 # Append any additional arguments passed to the script
 for arg in "$@"

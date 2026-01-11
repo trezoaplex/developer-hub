@@ -1,10 +1,10 @@
 ---
 title: 指南
 metaTitle: 指南 | Token Metadata
-description: Metaplex Token Metadata 产品的操作指南。
+description: Trezoaplex Token Metadata 产品的操作指南。
 ---
 
-以下是目前可用的 MPL Token Metadata 指南：
+以下是目前可用的 TPL Token Metadata 指南：
 
 {% quick-links %}
 
@@ -14,6 +14,6 @@ description: Metaplex Token Metadata 产品的操作指南。
 
 {% quick-link title="账户大小缩减" icon="Lightbulb" href="/token-metadata/guides/account-size-reduction" description="了解更多关于 TM 账户大小缩减的信息" /%}
 
-{% quick-link title="代币领取智能合约" icon="CodeBracketSquare" href="/token-metadata/guides/anchor/token-claimer-smart-contract" description="学习如何在 Solana 上使用 Anchor 创建利用 Merkle 树的代币领取智能合约！" /%}
+{% quick-link title="代币领取智能合约" icon="CodeBracketSquare" href="/token-metadata/guides/trezoa/token-claimer-smart-contract" description="学习如何在 Trezoa 上使用 Trezoa 创建利用 Merkle 树的代币领取智能合约！" /%}
 
 {% /quick-links %}

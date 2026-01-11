@@ -13,12 +13,12 @@ This guide shows you how to find digital assets that belong to a specific collec
 The `searchAssets` method allows you to combine owner and collection filters for precise results.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -49,7 +49,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -79,7 +79,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 
 ```bash
 curl -X POST <ENDPOINT> \

@@ -1,18 +1,18 @@
 ---
 title: CLI Commands
 metaTitle: CLI Commands | Amman
-description: CLI Commands of the Metaplex Amman local validator toolkit.
+description: CLI Commands of the Trezoaplex Amman local validator toolkit.
 ---
 
 ```sh
 amman [command]
 
 Commands:
-  amman start    Launches a solana-test-validator and the amman relay and/or
+  amman start    Launches a trezoa-test-validator and the amman relay and/or
                  mock storage if so configured
-  amman stop     Stops the relay and storage and kills the running solana
+  amman stop     Stops the relay and storage and kills the running trezoa
                  test validator
-  amman logs     Launches 'solana logs' and pipes them through a prettifier
+  amman logs     Launches 'trezoa logs' and pipes them through a prettifier
   amman airdrop  Airdrops provided Sol to the payer
   amman label    Adds labels for accounts or transactions to amman
   amman account  Retrieves account information for a PublicKey or a label or

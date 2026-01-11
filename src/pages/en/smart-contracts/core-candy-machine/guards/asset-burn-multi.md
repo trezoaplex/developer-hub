@@ -103,7 +103,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetBurnMulti](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMulti.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetBurnMulti](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMulti.html)
 
 {% /totem %}
 {% /dialect %}
@@ -116,7 +116,7 @@ The Asset Burn Multi guard contains the following Mint Settings:
 - **Required Collection**: The mint address of the required Collection.
 - **[Address]**: An Array of Addresses of the Asset(s) to burn. These must be part of the required collection and must belong to the minter.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#asseturn) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn) for more details.
 
 {% dialect-switcher title="Mint with the Asset Burn Multi Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -137,7 +137,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMultiMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMultiMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

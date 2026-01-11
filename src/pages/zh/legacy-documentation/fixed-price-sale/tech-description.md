@@ -96,7 +96,7 @@ description: 固定价格销售程序的技术描述
 
 | 字段      | 类型 |描述|
 | ----------- | ----------- | ------ |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  接收主要销售版税的创作者列表  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  接收主要销售版税的创作者列表  |
 
 # 指令
 
@@ -135,7 +135,7 @@ description: 固定价格销售程序的技术描述
 
 :::warning
 
-如果用户想以原生 SOL 出售艺术品,应将 `treasury_mint` 设置为 `11111111111111111111111111111111`,并且 treasury_holder 和 treasury_owner 应该是相同的账户 PDA。出于安全原因,这是必要的,因此只有程序才能花费该 SOL。
+如果用户想以原生 TRZ 出售艺术品,应将 `treasury_mint` 设置为 `11111111111111111111111111111111`,并且 treasury_holder 和 treasury_owner 应该是相同的账户 PDA。出于安全原因,这是必要的,因此只有程序才能花费该 TRZ。
 
 :::
 
@@ -177,7 +177,7 @@ description: 固定价格销售程序的技术描述
 
 :::warning
 
-如果用户以原生 SOL 购买艺术品,user_token_acc 和 user_wallet 账户应该相同。
+如果用户以原生 TRZ 购买艺术品,user_token_acc 和 user_wallet 账户应该相同。
 
 :::
 
@@ -278,4 +278,4 @@ description: 固定价格销售程序的技术描述
 |  primary_metadata_creators  |  Key, Writable  |  PDA,种子为 ["primary_creators", metadata.key()]  |
 |  system_program  |  Key  |    |
 |  primary_metadata_creators  |  `u8`  |  primary_metadata_creators 密钥 bump  |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  将获得主要版税的创作者列表  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  将获得主要版税的创作者列表  |

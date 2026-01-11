@@ -1,12 +1,12 @@
 ---
 title: 转移NFT
 metaTitle: 转移NFT | NFT
-description: 学习如何使用Metaplex Core在Solana上的钱包之间转移NFT
+description: 学习如何使用Trezoaplex Core在Trezoa上的钱包之间转移NFT
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-在Solana上的钱包之间转移NFT所有权。 {% .lead %}
+在Trezoa上的钱包之间转移NFT所有权。 {% .lead %}
 
 ## 转移NFT
 
@@ -33,4 +33,4 @@ updated: '03-12-2025'
 
 ## NFT转移
 
-与SPL/同质化代币不同，Core NFT不需要接收者预先创建代币账户。所有权直接记录在NFT上，使转移更简单、更便宜。
+与TPL/同质化代币不同，Core NFT不需要接收者预先创建代币账户。所有权直接记录在NFT上，使转移更简单、更便宜。

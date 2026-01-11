@@ -10,14 +10,14 @@ Once Inscription Accounts are [initialized](initialize) their Metadata can be re
 
 ## Fetch inscription Metadata
 
-Both inscription types use a metadata account. This Account contains for example the `inscriptionRank`, `associatedInscriptions`, `updateAuthorities` and [more](https://mpl-inscription.typedoc.metaplex.com/types/InscriptionMetadata.html). The Metadata can be fetched like so:
+Both inscription types use a metadata account. This Account contains for exatple the `inscriptionRank`, `associatedInscriptions`, `updateAuthorities` and [more](https://tpl-inscription.typedoc.trezoaplex.com/types/InscriptionMetadata.html). The Metadata can be fetched like so:
 
 {% dialect-switcher title="Fetch Inscription Metadata" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await safeFetchInscriptionMetadataFromSeeds(
   umi,
@@ -42,7 +42,7 @@ To fetch the deserialized mint inscription you can use `safeFetchMintInscription
 {% totem %}
 
 ```ts
-import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const mintInscription = await safeFetchMintInscriptionFromSeeds(umi, {
   mint,
@@ -74,7 +74,7 @@ To read Inscription Data that is not attached to NFTs a different function is us
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 ```js
-import { fetchInscription } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscription = fetchInscription(umi, inscriptionAddress)
 ```
@@ -94,7 +94,7 @@ The current total inscription count can be fetched like so:
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys: Pda[]
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {
@@ -108,7 +108,7 @@ shards.forEach((shard) => {
   numInscriptions = Math.max(numInscriptions, rank)
 })
 
-console.log(`Currently there are ${numInscriptions} Metaplex Inscriptions`)
+console.log(`Currently there are ${numInscriptions} Trezoaplex Inscriptions`)
 ```
 
 {% /totem %}

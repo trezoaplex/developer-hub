@@ -8,7 +8,7 @@ description: 详细解释Candy Machine设置。
 
 ## 权限
 
-在Solana上创建账户时,最重要的信息之一是允许管理它们的钱包,称为**权限**。因此,在创建新的Candy Machine时,您需要提供权限的地址,该权限稍后能够更新它、向其插入项目、删除它等。
+在Trezoa上创建账户时,最重要的信息之一是允许管理它们的钱包,称为**权限**。因此,在创建新的Candy Machine时,您需要提供权限的地址,该权限稍后能够更新它、向其插入项目、删除它等。
 
 铸造过程还有一个额外的权限,专门称为**铸造权限**。当创建没有Candy Guard的Candy Machine时,此权限是唯一被允许从Candy Machine铸造的钱包。没有其他人可以铸造。然而,在实践中,此铸造权限设置为Candy Guard的地址,Candy Guard根据一些预配置的规则集(称为**guard**)控制铸造过程。
 
@@ -20,7 +20,7 @@ description: 详细解释Candy Machine设置。
 创建新的Candy Machine时,权限将默认为Umi身份。您可以通过向`authority`属性提供有效的签名者来明确设置此权限。
 
 ```tsx
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const myCustomAuthority = generateSigner(umi)
 const candyMachineSettings = {
@@ -59,8 +59,8 @@ Candy Machine设置的很大一部分用于定义将从它们铸造的NFT。这�
 您可以像这样明确提供这些属性中的任何一个。
 
 ```tsx
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const creatorA = generateSigner(umi).publicKey
 const creatorB = generateSigner(umi).publicKey
@@ -80,9 +80,9 @@ const candyMachineSettings = {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Metaplex认证集合
+## Trezoaplex认证集合
 
-每个Candy Machine必须与一个称为[Metaplex认证集合(MCC)](/zh/smart-contracts/token-metadata/collections)的特殊NFT相关联。此**集合NFT**使铸造的NFT能够分组在一起,并且可以在链上验证该信息。
+每个Candy Machine必须与一个称为[Trezoaplex认证集合(MCC)](/zh/smart-contracts/token-metadata/collections)的特殊NFT相关联。此**集合NFT**使铸造的NFT能够分组在一起,并且可以在链上验证该信息。
 
 为了确保没有其他人可以在他们的Candy Machine上使用您的集合NFT,需要**集合的更新权限**签署任何更改Candy Machine上集合的交易。因此,Candy Machine可以安全地自动验证所有铸造的NFT的集合。
 
@@ -97,8 +97,8 @@ const candyMachineSettings = {
 以下是一个示例。
 
 ```tsx
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 创建集合NFT。
 const collectionUpdateAuthority = generateSigner(umi)
@@ -107,7 +107,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: collectionUpdateAuthority,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -211,7 +211,7 @@ const candyMachineSettings = {
 以下是一个代码片段,展示了如何使用Umi库设置上述示例。
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   hiddenSettings: none(),
@@ -261,9 +261,9 @@ const candyMachineSettings = {
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -277,13 +277,13 @@ console.log(hash)
 以下是一个代码片段,展示了如何使用Umi库设置上述示例。
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
     name: 'My NFT Project #$ID+1$',
-    uri: 'https://example.com/path/to/teaser.json',
+    uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),
 }

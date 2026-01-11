@@ -10,7 +10,7 @@ A guard is a modular piece of code that can restrict access to the mint of a Cor
 
 There is a large set of guards to choose from and each of them can be activated and configured at will.
 
-We’ll touch on [all available guards](/smart-contracts/core-candy-machine/guards) later in this documentation but let’s go through a few examples here to illustrate that.
+We’ll touch on [all available guards](/smart-contracts/core-candy-machine/guards) later in this documentation but let’s go through a few exatples here to illustrate that.
 
 - When the **Start Date** guard is enabled, minting will be forbidden before the preconfigured date. There is also an **End Date** guard to forbid minting after a given date.
 - When the **Sol Payment** guard is enabled, the minting wallet will have to pay a configured amount to a configured destination wallet. Similar guards exist for paying with tokens or NFTs of a specific collection.
@@ -58,7 +58,7 @@ Mint Authority = Candy Guard {% .font-semibold %}
 {% node parent="mint-1" x=45 y=-20 label="Access Control" theme="transparent" /%}
 {% node parent="mint-1" x=-120 y=-35 theme="transparent" %}
 Anyone can mint as long \
-as they comply with the \
+as they cotply with the \
 activated guards.
 {% /node %}
 
@@ -96,7 +96,7 @@ Mint Authority = Alice {% .font-semibold %}
 
 {% /diagram %}
 
-Note that, since Core Candy Machine and Core Candy Guard accounts work hand and hand together, our SDKs treat them as one entity. When you create a Core Candy Machine with our SDKs, an associated Core Candy Guard account will also be created by default. The same goes when updating Core Candy Machines as they allow you to update guards at the same time. We will see some concrete examples on this page.
+Note that, since Core Candy Machine and Core Candy Guard accounts work hand and hand together, our SDKs treat them as one entity. When you create a Core Candy Machine with our SDKs, an associated Core Candy Guard account will also be created by default. The same goes when updating Core Candy Machines as they allow you to update guards at the same time. We will see some concrete exatples on this page.
 
 ## Why another program?
 
@@ -190,7 +190,7 @@ In the following list, we’ll provide a short description of each guard with a 
 - [**Bot Tax**](/smart-contracts/core-candy-machine/guards/bot-tax): Configurable tax to charge invalid transactions.
 - [**Edition**](/smart-contracts/core-candy-machine/guards/edition): Adds the Edition Plugin to the minted Core Asset. See the [Print Editions](/smart-contracts/core/guides/print-editions) guide for more information.
 - [**End Date**](/smart-contracts/core-candy-machine/guards/end-date): Determines a date to end the mint.
-- [**Freeze Sol Payment**](/smart-contracts/core-candy-machine/guards/freeze-sol-payment): Set the price of the mint in SOL with a freeze period.
+- [**Freeze Sol Payment**](/smart-contracts/core-candy-machine/guards/freeze-trz-payment): Set the price of the mint in TRZ with a freeze period.
 - [**Freeze Token Payment**](/smart-contracts/core-candy-machine/guards/freeze-token-payment): Set the price of the mint in token amount with a freeze period.
 - [**Gatekeeper**](/smart-contracts/core-candy-machine/guards/gatekeeper): Restricts minting via a Gatekeeper Network e.g. Captcha integration.
 - [**Mint Limit**](/smart-contracts/core-candy-machine/guards/mint-limit): Specifies a limit on the number of mints per wallet.
@@ -199,8 +199,8 @@ In the following list, we’ll provide a short description of each guard with a 
 - [**Nft Payment**](/smart-contracts/core-candy-machine/guards/nft-payment): Set the price of the mint as an NFT of a specified collection.
 - [**Program Gate**](/smart-contracts/core-candy-machine/guards/program-gate): Restricts the programs that can be in a mint transaction
 - [**Redeemed Amount**](/smart-contracts/core-candy-machine/guards/redeemed-amount): Determines the end of the mint based on the total amount minted.
-- [**Sol Fixed fee**](/smart-contracts/core-candy-machine/guards/sol-fixed-fee): Set the price of the mint in SOL with a fixed price. Similar to the [Sol Payment](/smart-contracts/core-candy-machine/guards/sol-payment) guard.
-- [**Sol Payment**](/smart-contracts/core-candy-machine/guards/sol-payment): Set the price of the mint in SOL.
+- [**Sol Fixed fee**](/smart-contracts/core-candy-machine/guards/trz-fixed-fee): Set the price of the mint in TRZ with a fixed price. Similar to the [Sol Payment](/smart-contracts/core-candy-machine/guards/trz-payment) guard.
+- [**Sol Payment**](/smart-contracts/core-candy-machine/guards/trz-payment): Set the price of the mint in TRZ.
 - [**Start Date**](/smart-contracts/core-candy-machine/guards/start-date): Determines the start date of the mint.
 - [**Third Party Signer**](/smart-contracts/core-candy-machine/guards/third-party-signer): Requires an additional signer on the transaction.
 - [**Token Burn**](/smart-contracts/core-candy-machine/guards/token-burn): Restricts the mint to holders of a specified token, requiring a burn of the tokens.

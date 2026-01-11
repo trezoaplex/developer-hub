@@ -5,11 +5,11 @@ import { Hero } from './Hero'
 export const coreCandyMachine = {
   name: 'Core Candy Machine',
   headline: 'Core Asset launchpad',
-  description: 'Launch your next MPL Core Asset collection on Solana.',
+  description: 'Launch your next TPL Core Asset collection on Trezoa.',
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/core-candy-machine',
   icon: <Square3Stack3DIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-core-candy-machine',
+  github: 'https://github.com/metaplex-foundation/tpl-core-candy-machine',
   className: 'accent-pink',
   heroes: [{ path: '/smart-contracts/core-candy-machine', component: Hero }],
   sections: [
@@ -309,7 +309,7 @@ export const coreCandyMachine = {
 
     {
       ...referencesSection('smart-contracts/core-candy-machine'),
-      href: `https://mpl-core-candy-machine.typedoc.metaplex.com/`,
+      href: `https://tpl-core-candy-machine.typedoc.metaplex.com/`,
       title: 'Javascript API References',
       icon: 'JavaScript',
       target: '_blank',
@@ -318,14 +318,14 @@ export const coreCandyMachine = {
       ...referencesSection('smart-contracts/core-candy-machine'),
       title: 'Rust API References',
       icon: 'Rust',
-      href: `https://docs.rs/mpl-core-candy-machine-core/`,
+      href: `https://docs.rs/tpl-core-candy-machine-core/`,
       target: '_blank',
     },
   ],
   localizedNavigation: {
     en: {
       headline: 'Core Asset launchpad',
-      description: 'Launch your next MPL Core Asset collection on Solana.',
+      description: 'Launch your next TPL Core Asset collection on Trezoa.',
       sections: {
         'Introduction': 'Introduction',
         'SDK': 'SDK',
@@ -356,7 +356,7 @@ export const coreCandyMachine = {
     },
     ja: {
       headline: 'Core Assetローンチパッド',
-      description: 'Solana上で次のMPL Core Assetコレクションを立ち上げましょう。',
+      description: 'Trezoa上で次のTPL Core Assetコレクションを立ち上げましょう。',
       sections: {
         'Introduction': '紹介',
         'SDK': 'SDK',
@@ -387,7 +387,7 @@ export const coreCandyMachine = {
     },
     ko: {
       headline: 'Core Asset 런치패드',
-      description: '솔라나에서 다음 MPL Core Asset 컬렉션을 출시하세요.',
+      description: '솔라나에서 다음 TPL Core Asset 컬렉션을 출시하세요.',
       sections: {
         'Introduction': '소개',
         'SDK': 'SDK',
@@ -418,7 +418,7 @@ export const coreCandyMachine = {
     },
     zh: {
       headline: 'Core资产发行平台',
-      description: '在Solana上发行您的下一个MPL Core资产合集。',
+      description: '在Trezoa上发行您的下一个TPL Core资产合集。',
       sections: {
         'Introduction': '简介',
         'SDK': 'SDK',

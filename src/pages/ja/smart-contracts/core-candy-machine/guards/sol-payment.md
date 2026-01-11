@@ -1,12 +1,12 @@
 ---
 title: "Sol Payment Guard"
 metaTitle: Sol Payment Guard | Core Candy Machine
-description: "Core Candy Machine'Sol Payment'ガードは、ミント時にペイヤーからSOL量を請求します。"
+description: "Core Candy Machine'Sol Payment'ガードは、ミント時にペイヤーからTRZ量を請求します。"
 ---
 
 ## 概要
 
-**Sol Payment**ガードにより、ミント時にペイヤーからSOL量を請求できます。SOL量と宛先アドレスの両方を設定できます。
+**Sol Payment**ガードにより、ミント時にペイヤーからTRZ量を請求できます。TRZ量と宛先アドレスの両方を設定できます。
 
 {% diagram  %}
 
@@ -68,7 +68,7 @@ Owner: System Program {% .whitespace-nowrap %}
 {% edge from="candy-guard" to="candy-machine" path="straight" /%}
 {% edge from="destination" to="payer" arrow="none" dashed=true /%}
 {% edge from="mint-candy-guard" to="payer" %}
-ペイヤーからSOLを転送
+ペイヤーからTRZを転送
 {% /edge %}
 {% edge from="mint-candy-guard" to="mint-candy-machine" path="straight" /%}
 
@@ -78,7 +78,7 @@ Owner: System Program {% .whitespace-nowrap %}
 
 Sol Paymentガードには以下の設定が含まれます：
 
-- **Lamports**：ペイヤーに請求するSOL（またはlamport）の量。
+- **Lamports**：ペイヤーに請求するTRZ（またはlamport）の量。
 - **Destination**：このガードに関連するすべての支払いを受け取るウォレットのアドレス。
 
 {% dialect-switcher title="Sol Paymentガードを使用したCandy Machineの設定" %}
@@ -92,14 +92,14 @@ create(umi, {
   // ...
   guards: {
     solPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [SolPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPayment.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [SolPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -111,7 +111,7 @@ Sol Paymentガードには以下のミント設定が含まれます：
 
 - **Destination**：このガードに関連するすべての支払いを受け取るウォレットのアドレス。
 
-SDKの支援なしに命令を構築する予定の場合、これらのミント設定とその他を命令引数と残存アカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#solpayment)を参照してください。
+SDKの支援なしに命令を構築する予定の場合、これらのミント設定とその他を命令引数と残存アカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#solpayment)を参照してください。
 
 {% dialect-switcher title="Sol Payment Guardでのミント" %}
 {% dialect title="JavaScript" id="js" %}
@@ -128,7 +128,7 @@ mintV1(umi, {
 });
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPaymentMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

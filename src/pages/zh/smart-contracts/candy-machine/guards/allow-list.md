@@ -217,7 +217,7 @@ Allow List 守卫包含以下设置：
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -236,7 +236,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 一旦我们计算出允许列表的 Merkle 根，我们就可以使用它在 Candy Machine 上设置 Allow List 守卫。
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -252,7 +252,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[AllowList](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowList.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[AllowList](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowList.html)
 
 {% /totem %}
 {% /dialect %}
@@ -279,7 +279,7 @@ Allow List 守卫包含以下铸造设置：
 
 请注意，在能够铸造之前，**我们必须通过提供 Merkle 证明来验证铸造钱包**。有关更多详细信息，请参阅下面的[验证 Merkle 证明](#validate-a-merkle-proof)。
 
-另请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将 Allow List Proof PDA 添加到铸造指令的剩余账户中。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allowlist)。
+另请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将 Allow List Proof PDA 添加到铸造指令的剩余账户中。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)。
 
 {% dialect-switcher title="使用 Allow List 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -288,7 +288,7 @@ Allow List 守卫包含以下铸造设置：
 您可以使用 `mintArgs` 参数传递 Allow List 守卫的铸造设置，如下所示。
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -304,7 +304,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[AllowListMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[AllowListMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -348,8 +348,8 @@ _路径：`proof`_
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -370,7 +370,7 @@ await route(umi, {
 
 `umi.identity` 钱包现在被允许从 Candy Machine 铸造。
 
-API 参考：[route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html)、[AllowListRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListRouteArgs.html)
+API 参考：[route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html)、[AllowListRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}

@@ -1,22 +1,22 @@
 ---
 title: 미리 만들어진 구성
 metaTitle: 미리 만들어진 구성 | Amman
-description: Metaplex Amman 로컬 검증자 도구 키트의 미리 만들어진 구성 세트.
+description: Trezoaplex Amman 로컬 검증자 도구 키트의 미리 만들어진 구성 세트.
 ---
 
-다음은 다양한 Metaplex 프로그램과 함께 작업하기 위한 Amman 구성의 몇 가지 기본 예제입니다. 필요에 맞게 이러한 파일을 수정해야 할 수 있습니다.
+다음은 다양한 Trezoaplex 프로그램과 함께 작업하기 위한 Amman 구성의 몇 가지 기본 예제입니다. 필요에 맞게 이러한 파일을 수정해야 할 수 있습니다.
 
 ## Bubblegum
 
-이 설정은 Metaplex Bubblegum을 테스트하고 작업하도록 설계되었습니다.
+이 설정은 Trezoaplex Bubblegum을 테스트하고 작업하도록 설계되었습니다.
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com",
+    accountsCluster: "https://api.devnet.trezoa.com",
     accounts: [
        {
         label: "Bubblegum",
@@ -34,22 +34,22 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },
       {
-        label: "SPL Account Compression",
+        label: "TPL Account Compression",
         accountId: "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK",
         executable: true
       },
       {
-        label: "SPL Noop Program",
+        label: "TPL Noop Program",
         accountId: "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV",
         executable: true
       },
@@ -77,15 +77,15 @@ module.exports = {
 
 ## Candy Machine
 
-이 설정은 Metaplex Candy Machine을 테스트하고 작업하도록 설계되었습니다.
+이 설정은 Trezoaplex Candy Machine을 테스트하고 작업하도록 설계되었습니다.
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com	",
+    accountsCluster: "https://api.devnet.trezoa.com	",
     accounts: [
        {
         label: "Candy Machine v3",
@@ -108,12 +108,12 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },
@@ -140,15 +140,15 @@ module.exports = {
 
 ## Core Candy Machine
 
-이 설정은 Metaplex Core Candy Machine을 테스트하고 작업하도록 설계되었습니다. 위의 Candy Machine 예제와 비교하여 다른 Candy Machine 프로그램 ID와 Candy Guard 프로그램 ID가 사용되고 MPL-Core 프로그램이 추가됩니다.
+이 설정은 Trezoaplex Core Candy Machine을 테스트하고 작업하도록 설계되었습니다. 위의 Candy Machine 예제와 비교하여 다른 Candy Machine 프로그램 ID와 Candy Guard 프로그램 ID가 사용되고 TPL-Core 프로그램이 추가됩니다.
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com",
+    accountsCluster: "https://api.devnet.trezoa.com",
     accounts: [
        {
         label: "Core Candy Machine",
@@ -161,7 +161,7 @@ module.exports = {
         executable: true,
       },
       {
-        label: "mpl-core",
+        label: "tpl-core",
         accountId: "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
         executable: true,
       },      
@@ -176,12 +176,12 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },

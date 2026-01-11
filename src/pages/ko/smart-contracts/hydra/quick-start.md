@@ -25,9 +25,9 @@ yarn add @glasseaters/hydra-sdk
 다음은 지갑 [멤버십 모델](/ko/smart-contracts/hydra#adding-members)로 Hydra를 설정하는 방법입니다.
 
 ```ts
-import { Connection, Keypair, LAMPORTS_PER_SOL } from "@solana/web3.js";
-import { ASSOCIATED_TOKEN_PROGRAM_ID, Token, TOKEN_PROGRAM_ID } from "@solana/spl-token";
-import { airdrop } from "@metaplex-foundation/amman";
+import { Connection, Keypair, LAMPORTS_PER_TRZ } from "@trezoa/web3.js";
+import { ASSOCIATED_TOKEN_PROGRAM_ID, Token, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
+import { airdrop } from "@trezoaplex-foundation/amman";
 import {
   Fanout,
   FanoutClient,
@@ -41,7 +41,7 @@ import {
 const connection = new Connection("devnet", "confirmed");
 const authorityWallet = Keypair.generate();
 
-await airdrop(connection, authorityWallet.publicKey, LAMPORTS_PER_SOL * 2);
+await airdrop(connection, authorityWallet.publicKey, LAMPORTS_PER_TRZ * 2);
 
 const fanoutSdk = new FanoutClient(
   connection,
@@ -113,6 +113,6 @@ if (!!tx.RpcResponseAndContext.value.err) {
   console.log(txdetails, tx.RpcResponseAndContext.value.err);
 }
 
-// Member1은 지갑에 0.2 sol이 더 있어야 합니다
+// Member1은 지갑에 0.2 trz이 더 있어야 합니다
 
 ```

@@ -1,7 +1,7 @@
 ---
 title: Token Burn Guard
 metaTitle: Token Burn Guard | Core Candy Machine
-description: "The Core Candy Machine 'Token Burn' guard allows minting by setting the minting currency to an SPL token address and value."
+description: "The Core Candy Machine 'Token Burn' guard allows minting by setting the minting currency to an TPL token address and value."
 ---
 
 ## Overview
@@ -81,7 +81,7 @@ the payer's token account
 The Token Burn guard contains the following settings:
 
 - **Amount**: The number of tokens to burn.
-- **Mint**: The address of the mint account defining the SPL Token we want to burn.
+- **Mint**: The address of the mint account defining the TPL Token we want to burn.
 
 {% dialect-switcher title="Set up a Candy Machine using the NFT Burn guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenBurn](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenBurnArgs.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenBurn](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenBurnArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,9 +109,9 @@ API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/fun
 
 The Token Burn guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to burn.
+- **Mint**: The address of the mint account defining the TPL Token we want to burn.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokenburn) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenburn) for more details.
 
 {% dialect-switcher title="Mint with the NFT Burn Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -128,7 +128,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenBurnMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenBurnMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenBurnMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

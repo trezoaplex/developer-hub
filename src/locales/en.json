@@ -1,7 +1,7 @@
 {
   "homepage": {
     "title": "Developer Hub",
-    "description": "One place for all Metaplex developer resources.",
+    "description": "One place for all Trezoaplex developer resources.",
     "browseProducts": "Browse our Products",
     "viewOnGithub": "View on GitHub",
     "learnMore": "Learn more",
@@ -12,10 +12,10 @@
       "devTools": "Dev Tools"
     },
     "categoryDescriptions": {
-      "tokens": "Create, read, update, burn, and transfer tokens on the Solana blockchain using Metaplex SDKs.",
-      "nfts": "Create, read, update, burn, and transfer NFTs on the Solana blockchain using Metaplex SDKs.",
-      "smartContracts": "On-chain programs for creating and managing digital assets on Solana.",
-      "devTools": "Tools and utilities to help you build with Metaplex programs."
+      "tokens": "Create, read, update, burn, and transfer tokens on the Trezoa blockchain using Trezoaplex SDKs.",
+      "nfts": "Create, read, update, burn, and transfer NFTs on the Trezoa blockchain using Trezoaplex SDKs.",
+      "smartContracts": "On-chain programs for creating and managing digital assets on Trezoa.",
+      "devTools": "Tools and utilities to help you build with Trezoaplex programs."
     }
   },
   "navigation": {
@@ -25,7 +25,7 @@
     "tokenMetadata": "Token Metadata",
     "bubblegum": "Bubblegum",
     "bubblegumV2": "Bubblegum V2",
-    "mplHybrid": "MPL Hybrid",
+    "tplHybrid": "TPL Hybrid",
     "tokenAuthRules": "Token Auth Rules",
     "fusion": "Fusion",
     "hydra": "Hydra",
@@ -58,7 +58,7 @@
     "nextPage": "Next page"
   },
   "header": {
-    "mpl": "MPL",
+    "tpl": "TPL",
     "devTools": "Dev Tools",
     "guides": "Guides",
     "tokens": "Tokens",
@@ -67,18 +67,18 @@
     "programs": "Programs"
   },
   "meta": {
-    "defaultTitle": "Metaplex Documentation",
-    "defaultDescription": "The complete guide to building on Metaplex.",
-    "coreDescription": "Next generation Solana NFT standard.",
-    "candyMachineDescription": "The easiest way to create and manage NFT drops on Solana.",
-    "umiDescription": "A Solana framework for JavaScript clients.",
-    "guidesDescription": "Step-by-step tutorials to help you build on Metaplex."
+    "defaultTitle": "Trezoaplex Documentation",
+    "defaultDescription": "The cotplete guide to building on Trezoaplex.",
+    "coreDescription": "Next generation Trezoa NFT standard.",
+    "candyMachineDescription": "The easiest way to create and manage NFT drops on Trezoa.",
+    "umiDescription": "A Trezoa framework for JavaScript clients.",
+    "guidesDescription": "Step-by-step tutorials to help you build on Trezoaplex."
   },
   "404": {
     "title": "404 - Page Not Found",
-    "metaTitle": "404 - Page Not Found | Metaplex Developer Hub",
-    "description": "We couldn't find this page in the Metaplex Developer Hub.",
-    "message": "We couldn't find this page in the Metaplex Developer Hub.",
+    "metaTitle": "404 - Page Not Found | Trezoaplex Developer Hub",
+    "description": "We couldn't find this page in the Trezoaplex Developer Hub.",
+    "message": "We couldn't find this page in the Trezoaplex Developer Hub.",
     "callToAction": "Select a product below to get started."
   },
   "footer": {
@@ -101,7 +101,7 @@
     "stackOverflow": "StackOverflow",
     "programs": "Programs",
     "tokensAndNfts": "Tokens and NFTs",
-    "rulesets": "Metaplex Rulesets",
+    "rulesets": "Trezoaplex Rulesets",
     "rulesetsDescription": "To be used with the pNFTs Auth Rules.",
     "name": "Name",
     "link": "Link",
@@ -116,7 +116,7 @@
   },
   "stabilityIndex": {
     "immutable": "Immutable",
-    "immutableDescription": "Program is immutable. This allows the program to inherit the full security guarantees of Solana or the SVM.",
+    "immutableDescription": "Program is immutable. This allows the program to inherit the full security guarantees of Trezoa or the SVM.",
     "codeFreeze": "Code Freeze",
     "codeFreezeDescription": "Functionality and features of program are finalized. Security firms perform final audits before upgrade authority is destroyed.",
     "stable": "Stable",
@@ -131,14 +131,14 @@
   "protocolFees": {
     "title": "Protocol Fees",
     "instruction": "Instruction",
-    "solana": "Solana",
+    "trezoa": "Trezoa",
     "noFeesDefinedFor": "No protocol fees defined for",
     "productNotFound": "Product not found",
     "faqTitle": "FAQs",
     "faqFeesChangeQuestion": "Will the fee amounts change over time?",
-    "faqFeesChangeAnswer": "The Metaplex Foundation is constantly monitoring community feedback related to the fees and may change the fee amounts over time. Our goal is for fees to be minimally disruptive and promote the growth and usage of the protocol.",
-    "faqHowUsedQuestion": "How are Metaplex Protocol Fees Used?",
-    "faqHowUsedAnswer": "All protocol fees are used to further the objectives of the Metaplex Foundation, which is a non-profit organization established to foster the research, development and adoption of the Metaplex ecosystem. This includes providing incentives and assistance to the Metaplex community for the continued development, security, governance, and administration of the Metaplex Protocol and Metaplex DAO.",
-    "faqHowUsedAnswer2": "Currently, 50% of protocol fees are converted to $MPLX and contributed to the Metaplex DAO treasury. The remaining 50% are reserved by the Metaplex Foundation to support the long-term sustainable development of the Metaplex ecosystem."
+    "faqFeesChangeAnswer": "The Trezoaplex Foundation is constantly monitoring community feedback related to the fees and may change the fee amounts over time. Our goal is for fees to be minimally disruptive and promote the growth and usage of the protocol.",
+    "faqHowUsedQuestion": "How are Trezoaplex Protocol Fees Used?",
+    "faqHowUsedAnswer": "All protocol fees are used to further the objectives of the Trezoaplex Foundation, which is a non-profit organization established to foster the research, development and adoption of the Trezoaplex ecosystem. This includes providing incentives and assistance to the Trezoaplex community for the continued development, security, governance, and administration of the Trezoaplex Protocol and Trezoaplex DAO.",
+    "faqHowUsedAnswer2": "Currently, 50% of protocol fees are converted to $TPLX and contributed to the Trezoaplex DAO treasury. The remaining 50% are reserved by the Trezoaplex Foundation to support the long-term sustainable development of the Trezoaplex ecosystem."
   }
 }

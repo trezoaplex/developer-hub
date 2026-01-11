@@ -15,9 +15,9 @@ inscription 계정을 닫으려면 **권한**이 있어야 합니다. 그 시점
 {% totem %}
 
 ```ts
-import { close, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription';
+import { close, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription';
 
-import { close, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription'
+import { close, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

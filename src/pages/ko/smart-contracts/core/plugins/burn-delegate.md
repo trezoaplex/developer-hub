@@ -14,8 +14,8 @@ Burn 플러그인은 다음과 같은 영역에서 작동합니다:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## 인수
 
@@ -23,12 +23,12 @@ Burn 플러그인은 전달할 인수를 포함하지 않습니다.
 
 ## 애셋에 Burn 플러그인 추가하기
 
-{% dialect-switcher title="MPL Core 애셋에 Burn 플러그인 추가하기" %}
+{% dialect-switcher title="TPL Core 애셋에 Burn 플러그인 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -43,16 +43,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{BurnDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_burn_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

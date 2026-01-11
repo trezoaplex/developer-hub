@@ -4,7 +4,7 @@ metaTitle: 获取同质化资产 | DAS API 指南
 description: 了解如何检索特定钱包拥有的所有同质化代币
 ---
 
-本指南展示如何使用 DAS API 检索特定钱包地址拥有的所有同质化代币（如 SPL 代币、SOL 等）。
+本指南展示如何使用 DAS API 检索特定钱包地址拥有的所有同质化代币（如 TPL 代币、TRZ 等）。
 
 ## 方法 1：使用带接口过滤器的搜索资产（推荐）
 
@@ -16,9 +16,9 @@ description: 了解如何检索特定钱包拥有的所有同质化代币
 {% totem-accordion title="UMI 示例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -100,9 +100,9 @@ curl -X POST <ENDPOINT> \
 {% totem %}
 {% totem-accordion title="UMI 示例" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -169,9 +169,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem %}
 {% totem-accordion title="UMI 示例" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 

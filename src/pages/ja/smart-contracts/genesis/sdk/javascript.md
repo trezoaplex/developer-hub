@@ -1,16 +1,16 @@
 ---
 title: JavaScript SDK
 metaTitle: JavaScript SDK | Genesis
-description: Solanaでのトークンローンチ用Genesis JavaScript SDKのインストールと設定方法を学びます。
+description: Trezoaでのトークンローンチ用Genesis JavaScript SDKのインストールと設定方法を学びます。
 ---
 
-MetaplexはGenesisプログラムと対話するためのJavaScriptライブラリを提供しています。[Umi Framework](/umi)上に構築されており、あらゆるJavaScriptまたはTypeScriptプロジェクトで使用できる軽量ライブラリです。
+TrezoaplexはGenesisプログラムと対話するためのJavaScriptライブラリを提供しています。[Umi Framework](/umi)上に構築されており、あらゆるJavaScriptまたはTypeScriptプロジェクトで使用できる軽量ライブラリです。
 
 {% quick-links %}
 
-{% quick-link title="APIリファレンス" target="_blank" icon="JavaScript" href="https://mpl-genesis.typedoc.metaplex.com/" description="Genesis JavaScript SDK自動生成APIドキュメント。" /%}
+{% quick-link title="APIリファレンス" target="_blank" icon="JavaScript" href="https://tpl-genesis.typedoc.trezoaplex.com/" description="Genesis JavaScript SDK自動生成APIドキュメント。" /%}
 
-{% quick-link title="NPMパッケージ" target="_blank" icon="JavaScript" href="https://www.npmjs.com/package/@metaplex-foundation/genesis" description="NPMのGenesis JavaScript SDK。" /%}
+{% quick-link title="NPMパッケージ" target="_blank" icon="JavaScript" href="https://www.npmjs.com/package/@trezoaplex-foundation/genesis" description="NPMのGenesis JavaScript SDK。" /%}
 
 {% quick-link title="GitHub" target="_blank" icon="GitHub" href="https://github.com/metaplex-foundation/genesis" description="GenesisプログラムとSDKのソースコード。" /%}
 
@@ -18,58 +18,58 @@ MetaplexはGenesisプログラムと対話するためのJavaScriptライブラ�
 
 ## インストール
 
-Genesis SDKと必要なMetaplexおよびSolanaの依存関係をインストールします：
+Genesis SDKと必要なTrezoaplexおよびTrezoaの依存関係をインストールします：
 
 ```bash
 npm install \
-  @metaplex-foundation/genesis \
-  @metaplex-foundation/umi \
-  @metaplex-foundation/umi-bundle-defaults \
-  @metaplex-foundation/mpl-toolbox \
-  @metaplex-foundation/mpl-token-metadata
+  @trezoaplex-foundation/genesis \
+  @trezoaplex-foundation/umi \
+  @trezoaplex-foundation/umi-bundle-defaults \
+  @trezoaplex-foundation/tpl-toolbox \
+  @trezoaplex-foundation/tpl-token-metadata
 ```
 
 ### パッケージ概要
 
 | パッケージ | 目的 |
 |---------|---------|
-| `@metaplex-foundation/genesis` | すべてのインストラクションとヘルパーを含むコアGenesis SDK |
-| `@metaplex-foundation/umi` | トランザクション構築のためのMetaplexのSolanaフレームワーク |
-| `@metaplex-foundation/umi-bundle-defaults` | デフォルトのUmiプラグインと設定 |
-| `@metaplex-foundation/mpl-toolbox` | SPLトークン操作のためのユーティリティ |
-| `@metaplex-foundation/mpl-token-metadata` | トークンメタデータプログラム統合 |
+| `@trezoaplex-foundation/genesis` | すべてのインストラクションとヘルパーを含むコアGenesis SDK |
+| `@trezoaplex-foundation/umi` | トランザクション構築のためのTrezoaplexのTrezoaフレームワーク |
+| `@trezoaplex-foundation/umi-bundle-defaults` | デフォルトのUmiプラグインと設定 |
+| `@trezoaplex-foundation/tpl-toolbox` | SPLトークン操作のためのユーティリティ |
+| `@trezoaplex-foundation/tpl-token-metadata` | トークンメタデータプログラム統合 |
 
 ## Umiセットアップ
 
-Genesis SDKは、MetaplexのSolana用JavaScriptフレームワークである[Umi](/ja/dev-tools/umi)上に構築されています。Umiをまだセットアップしていない場合は、[Umiはじめに](/ja/dev-tools/umi/getting-started)ガイドを確認してください。
+Genesis SDKは、TrezoaplexのTrezoa用JavaScriptフレームワークである[Umi](/ja/dev-tools/umi)上に構築されています。Umiをまだセットアップしていない場合は、[Umiはじめに](/ja/dev-tools/umi/getting-started)ガイドを確認してください。
 
 ### 基本設定
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { genesis } from '@metaplex-foundation/genesis';
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { genesis } from '@trezoaplex-foundation/genesis';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // Umiインスタンスを作成して設定
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 ```
 
-`genesis()`プラグインはすべてのGenesisインストラクションとアカウントデシリアライザーをUmiに登録します。Genesisはメタデータ付きのトークンを作成するため、`mplTokenMetadata()`プラグインが必要です。
+`genesis()`プラグインはすべてのGenesisインストラクションとアカウントデシリアライザーをUmiに登録します。Genesisはメタデータ付きのトークンを作成するため、`tplTokenMetadata()`プラグインが必要です。
 
 ### 開発 vs 本番
 
 ```typescript
 // 開発：devnetを使用
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 
 // 本番：信頼できるRPCでmainnetを使用
 const umi = createUmi('https://your-rpc-provider.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 ```
 
 ## サイナーのセットアップ
@@ -84,7 +84,7 @@ import {
   signerIdentity,
   type Signer,
   type Umi,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 // JSONエンコードされた秘密鍵からサイナーを作成するヘルパー
 const createSignerFromSecretKeyString = (
@@ -115,7 +115,7 @@ umi.use(signerIdentity(backendSigner));
 必要なすべてのimportを含む完全なセットアップ：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   createSignerFromKeypair,
   generateSigner,
@@ -123,7 +123,7 @@ import {
   publicKey,
   type Signer,
   type Umi,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   genesis,
   initializeV2,
@@ -131,13 +131,13 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   findGenesisAccountV2Pda,
-} from '@metaplex-foundation/genesis';
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/genesis';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // Umiを初期化
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 
 // バックエンドサイナーをセットアップ
 const createSignerFromSecretKeyString = (umi: Umi, secretKeyString: string): Signer => {

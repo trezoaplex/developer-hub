@@ -1,6 +1,6 @@
 ---
 title: ウォレット
-metaTitle: ウォレット | Metaplex CLI
+metaTitle: ウォレット | Trezoaplex CLI
 description: ウォレット設定の管理
 ---
 
@@ -10,19 +10,19 @@ CLI内のウォレット設定を管理します。異なる目的のために�
 
 ```bash
 # 新しいウォレットを作成
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 
 # 既存のウォレットを追加
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 
 # すべてのウォレットをリスト表示
-mplx config wallets list
+tplx config wallets list
 
 # ウォレットを削除
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 
 # アクティブなウォレットを設定
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 ## コマンド
@@ -32,7 +32,7 @@ mplx config wallets set <name>
 新しいウォレットを作成し、設定に追加します。
 
 ```bash
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 ```
 
 #### 引数
@@ -44,7 +44,7 @@ mplx config wallets new --name <name>
 #### 例
 
 ```bash
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 ```
 
 ### ウォレットを追加
@@ -52,7 +52,7 @@ mplx config wallets new --name dev1
 既存のウォレットを設定に追加します。
 
 ```bash
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 ```
 
 #### 引数
@@ -65,7 +65,7 @@ mplx config wallets add <name> <keypairPath>
 #### 例
 
 ```bash
-mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
+tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### ウォレットをリスト表示
@@ -73,7 +73,7 @@ mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
 設定されたすべてのウォレットを表示します。
 
 ```bash
-mplx config wallets list
+tplx config wallets list
 ```
 
 #### 出力
@@ -97,7 +97,7 @@ Active: false
 設定からウォレットを削除します。
 
 ```bash
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 ```
 
 #### 引数
@@ -109,7 +109,7 @@ mplx config wallets remove <name>
 #### 例
 
 ```bash
-mplx config wallets remove dev2
+tplx config wallets remove dev2
 ```
 
 ### アクティブなウォレットを設定
@@ -117,7 +117,7 @@ mplx config wallets remove dev2
 設定のアクティブなウォレットを設定します。
 
 ```bash
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 #### 引数
@@ -129,24 +129,24 @@ mplx config wallets set <name>
 #### 例
 
 ```bash
-mplx config wallets set dev1
+tplx config wallets set dev1
 ```
 
 ## 設定ファイル
 
-ウォレットは`~/.mplx/config.json`の設定ファイルに保存されます：
+ウォレットは`~/.tplx/config.json`の設定ファイルに保存されます：
 
 ```json
 {
   "wallets": {
     "dev1": {
       "publicKey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
-      "keypairPath": "~/.config/solana/devnet/dev1.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev1.json",
       "active": true
     },
     "dev2": {
       "publicKey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
-      "keypairPath": "~/.config/solana/devnet/dev2.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev2.json",
       "active": false
     }
   }

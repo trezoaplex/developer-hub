@@ -9,7 +9,7 @@ import { CodeTabsWithContext } from './CodeTabsWithContext'
  *
  * @param {Object} props
  * @param {string} props.from - Path to example file (e.g., "core/create-asset")
- * @param {string} props.frameworks - Comma-separated frameworks to show (e.g., "kit,umi,shank,anchor")
+ * @param {string} props.frameworks - Comma-separated frameworks to show (e.g., "kit,umi,shank,trezoa")
  * @param {string} props.defaultFramework - Default framework to show (defaults to "umi")
  * @param {boolean} props.showLineNumbers - Show line numbers in all tabs
  * @param {string} props.highlightLines - Lines to highlight (e.g., "1-5,7,10-12")
@@ -17,14 +17,14 @@ import { CodeTabsWithContext } from './CodeTabsWithContext'
  * @param {boolean} props.showCopy - Show copy button (default: true)
  *
  * @example
- * {% code-tabs-imported from="core/create-asset" frameworks="kit,umi,shank,anchor" %}
+ * {% code-tabs-imported from="core/create-asset" frameworks="kit,umi,shank,trezoa" %}
  *
  * @example
- * {% code-tabs-imported from="core/create-asset" frameworks="umi,anchor" defaultFramework="umi" showLineNumbers=true highlightLines="5-7" %}
+ * {% code-tabs-imported from="core/create-asset" frameworks="umi,trezoa" defaultFramework="umi" showLineNumbers=true highlightLines="5-7" %}
  */
 export function CodeTabsImported({
   from,
-  frameworks = 'kit,umi,shank,anchor',
+  frameworks = 'kit,umi,shank,trezoa',
   defaultFramework = 'umi',
   showLineNumbers = true,
   highlightLines = '',

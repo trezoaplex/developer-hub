@@ -106,7 +106,7 @@ from the payer{% .whitespace-nowrap %}
 토큰 결제 가드는 다음 설정을 포함합니다:
 
 - **Amount**: 지불자에게 청구할 토큰 개수입니다.
-- **Mint**: 결제하려는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 결제하려는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 보낼 연관 토큰 계정의 주소입니다. **Token Mint** 속성과 이 토큰을 받아야 하는 지갑의 주소를 사용하여 연관 토큰 주소 PDA를 찾으면 이 주소를 얻을 수 있습니다.
 
 {% dialect-switcher title="토큰 결제 가드를 사용하여 Candy Machine 설정" %}
@@ -116,7 +116,7 @@ from the payer{% .whitespace-nowrap %}
 이 예에서는 현재 신원을 목적지 지갑으로 사용하고 있습니다.
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -132,7 +132,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -157,10 +157,10 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 토큰 결제 가드는 다음 민팅 설정을 포함합니다:
 
-- **Mint**: 결제하려는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 결제하려는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 보낼 연관 토큰 계정의 주소입니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)를 참조하세요.
 
 {% dialect-switcher title="NFT 소각 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -180,7 +180,7 @@ mintV2(umi, {
 });
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

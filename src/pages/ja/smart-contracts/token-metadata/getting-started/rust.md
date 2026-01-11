@@ -4,17 +4,17 @@ metaTitle: Rust SDK | Token Metadata
 description: Token Metadata Rust SDKを使用してNFTの開発を始めましょう
 ---
 
-Rust開発者の場合、Token Metadataプログラムとやり取りするためにRustクライアントSDKも使用できます。MetaplexはRust専用のクライアントクレートを提供しており、これは依存関係が最小限の軽量なクレートです。
+Rust開発者の場合、Token Metadataプログラムとやり取りするためにRustクライアントSDKも使用できます。TrezoaplexはRust専用のクライアントクレートを提供しており、これは依存関係が最小限の軽量なクレートです。
 
-はじめるために、プロジェクトに`mpl-token-metadata`依存関係を追加する必要があります。プロジェクトのルートフォルダのターミナルから：
+はじめるために、プロジェクトに`tpl-token-metadata`依存関係を追加する必要があります。プロジェクトのルートフォルダのターミナルから：
 ```
-cargo add mpl-token-metadata
+cargo add tpl-token-metadata
 ```
 これにより、プロジェクトの依存関係リストにクレートの最新バージョンが追加されます。
 
 {% callout %}
 
-1.16より前のsolana-programバージョンを使用している場合、最初にプロジェクトに`solana-program`依存関係を追加してから`mpl-token-metadata`を追加してください。これにより、`borsh`クレートのコピーが1つだけ確実にあるようになります。
+1.16より前のtrezoa-programバージョンを使用している場合、最初にプロジェクトに`trezoa-program`依存関係を追加してから`tpl-token-metadata`を追加してください。これにより、`borsh`クレートのコピーが1つだけ確実にあるようになります。
 
 {% /callout %}
 
@@ -72,14 +72,14 @@ pub struct CreateV1 {
     /// Instructions sysvarアカウント
     pub sysvar_instructions: Pubkey,
 
-    /// SPL Tokenプログラム
-    pub spl_token_program: Pubkey,
+    /// TPL Tokenプログラム
+    pub tpl_token_program: Pubkey,
 }
 ```
 
 {% /totem %}
 
-命令アカウントフィールドを入力した後、`instruction(...)`メソッドを使用して対応するSolana `Instruction`を生成できます：
+命令アカウントフィールドを入力した後、`instruction(...)`メソッドを使用して対応するTrezoa `Instruction`を生成できます：
 
 {% totem %}
 {% totem-prose %}
@@ -116,8 +116,8 @@ let create_ix = CreateV1 {
     payer: payer_pubkey,
     update_authority: (payer_pubkey, true),
     system_program: system_program::ID,
-    sysvar_instructions: solana_program::sysvar::instructions::ID,
-    spl_token_program: spl_token::ID,
+    sysvar_instructions: trezoa_program::sysvar::instructions::ID,
+    tpl_token_program: tpl_token::ID,
 };
 
 // 命令を作成
@@ -214,10 +214,10 @@ pub struct TransferV1Cpi<'a> {
     /// Instructions sysvarアカウント
     pub sysvar_instructions: &'a AccountInfo<'a>,
 
-    /// SPL Tokenプログラム
-    pub spl_token_program: &'a AccountInfo<'a>,
+    /// TPL Tokenプログラム
+    pub tpl_token_program: &'a AccountInfo<'a>,
 
-    /// SPL Associated Token Accountプログラム
+    /// TPL Associated Token Accountプログラム
     pub spl_ata_program: &'a AccountInfo<'a>,
 
     /// Token Authorization Rulesプログラム
@@ -257,7 +257,7 @@ let cpi_transfer = TransferV1Cpi::new(
         payer: payer_info,
         system_program: system_program_info,
         sysvar_instructions: sysvar_instructions_info,
-        spl_token_program: spl_token_program_info,
+        tpl_token_program: tpl_token_program_info,
         spl_ata_program: spl_ata_program_info,
         edition: edition_info,
         token_record: None,
@@ -300,7 +300,7 @@ let cpi_transfer = TransferV1CpiBuilder::new(metadata_program_info)
     .payer(payer_info)
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .spl_ata_program(spl_ata_program_info)
     .amount(amount);
 
@@ -322,15 +322,15 @@ SDKのもう1つの便利なヘルパーセットはPDAルックアップです�
 {% /totem-prose %}
 
 ```rust
-impl Metadata {
+itpl Metadata {
     pub fn find_pda(mint: Pubkey) -> (Pubkey, u8) {
         Pubkey::find_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 
@@ -341,11 +341,11 @@ impl Metadata {
         Pubkey::create_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
                 &[bump],
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 }
@@ -372,6 +372,6 @@ let metadata_pubkey = Metadata::create_pda(mint, bump)?;
 
 ## 🔗 役立つリンク
 
-- [GitHubリポジトリ](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/clients/rust)
-- [クレートページ](https://crates.io/crates/mpl-token-metadata)
-- [APIリファレンス](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/index.html)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/clients/rust)
+- [クレートページ](https://crates.io/crates/tpl-token-metadata)
+- [APIリファレンス](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/index.html)

@@ -103,7 +103,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetBurnMulti](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMulti.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetBurnMulti](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMulti.html)
 
 {% /totem %}
 {% /dialect %}
@@ -116,7 +116,7 @@ Asset Burn Multiガードには以下のミント設定が含まれます:
 - **Required Collection**: 必要なコレクションのミントアドレス。
 - **[Address]**: バーンするアセットのアドレスの配列。これらは、必要なコレクションの一部であり、ミンターに属している必要があります。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)を参照してください。
 
 {% dialect-switcher title="Asset Burn Multiガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -137,7 +137,7 @@ mintV1(umi, {
 });
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMultiMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMultiMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

@@ -4,7 +4,7 @@ metaTitle: Pagination | DAS API
 description: Learn how to paginate DAS API Requests efficiently
 ---
 
-The Digital Asset Standard (DAS) API usually has a limit of 10,000 records per request. When you need to retrieve more data, pagination becomes essential. This guide covers the available pagination methods and best practices for implementing them efficiently.
+The Digital Asset Standard (DAS) API usually has a limit of 10,000 records per request. When you need to retrieve more data, pagination becomes essential. This guide covers the available pagination methods and best practices for itplementing them efficiently.
 
 ## Understanding Sort Options
 
@@ -21,7 +21,7 @@ In addition to the sorting options, you can also use the `sortDirection` paramet
 
 ## Page-Based Pagination (Recommended for Beginners)
 
-Page-based pagination is the easiest method to implement and understand. It's perfect for beginners and most common use cases.
+Page-based pagination is the easiest method to itplement and understand. It's perfect for beginners and most common use cases.
 
 ### How it works
 
@@ -36,16 +36,16 @@ Page-based pagination is the easiest method to implement and understand. It's pe
 
 ### Considerations
 
-- Simple to implement and understand
+- Sitple to itplement and understand
 - Works fine for most common use cases
 - Performance may degrade with large page numbers
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -95,7 +95,7 @@ const collectionAssets = await getAllAssetsByPage('J1S9H3QjnRtBbbuD4HjPV6RpRhwuk
 {% /totem %}
 
 {% totem %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 const url = '<ENDPOINT>'
@@ -172,11 +172,11 @@ For larger datasets or when performance is critical, cursor-based pagination off
 - `sortBy`: Must be set to `id` for cursor-based pagination
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -220,7 +220,7 @@ const collectionAssets = await getAllAssetsByCursor('COLLECTION_ADDRESS')
 {% /totem %}
 
 {% totem %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 const url = '<ENDPOINT>'
@@ -272,30 +272,30 @@ const collectionAssets = await getAllAssetsByCursor('COLLECTION_ADDRESS')
 
 ## Performance Comparison
 
-| Method | Complexity | Performance | Use Case |
+| Method | Cotplexity | Performance | Use Case |
 |--------|------------|-------------|----------|
-| Page-based | Low | Good for small datasets | Beginners, simple applications |
+| Page-based | Low | Good for small datasets | Beginners, sitple applications |
 | Cursor-based | Medium | Excellent | Production applications, large datasets |
 | Range-based | High | Excellent | Advanced queries, parallel processing |
 
 ## Best Practices
 
 ### Choose the Right Method
-- **Use page-based pagination** for simple use cases and beginners
+- **Use page-based pagination** for sitple use cases and beginners
 - **Use cursor-based pagination** for production applications and large collections
 - **Use range-based pagination** for advanced querying patterns
 
 ### Error Handling
 - Always check for empty result sets
-- Implement retry logic for failed requests
+- Itplement retry logic for failed requests
 - Handle rate limits appropriately
 - Add safety checks to prevent infinite loops
 
 ### Performance Optimization
 - Keep track of the last processed item
-- Implement proper caching strategies, but keep in mind that data, especially proofs can change quickly
+- Itplement proper caching strategies, but keep in mind that data, especially proofs can change quickly
 - Use appropriate sorting methods
-- Consider implementing checkpoints for long-running operations
+- Consider itplementing checkpoints for long-running operations
 
 ### Data Consistency
 - Always use sorting when paginating
@@ -305,11 +305,11 @@ const collectionAssets = await getAllAssetsByCursor('COLLECTION_ADDRESS')
 
 Choosing the right pagination strategy depends on your specific use case:
 
-- **For beginners and simple applications**: Use page-based pagination
+- **For beginners and sitple applications**: Use page-based pagination
 - **For production applications**: Use cursor-based pagination
 - **For advanced use cases**: Use range-based pagination
 
-Cursor-based pagination is generally the best choice for most applications as it provides excellent performance and is relatively simple to implement. Page-based pagination is perfect for learning and simple use cases, while range-based pagination offers maximum flexibility for advanced scenarios.
+Cursor-based pagination is generally the best choice for most applications as it provides excellent performance and is relatively sitple to itplement. Page-based pagination is perfect for learning and sitple use cases, while range-based pagination offers maximum flexibility for advanced scenarios.
 
 ## Further Reading
 

@@ -1,7 +1,7 @@
 ---
 title: 公式リンク
-metaTitle: Metaplex公式リンク | Developer Hub
-description: Metaplexの公式リンク
+metaTitle: Trezoaplex公式リンク | Developer Hub
+description: Trezoaplexの公式リンク
 ---
 
 {% official-links /%}

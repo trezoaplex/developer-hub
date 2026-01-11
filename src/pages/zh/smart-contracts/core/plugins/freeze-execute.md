@@ -1,7 +1,7 @@
 ---
 title: 冻结执行
 metaTitle: 冻结执行插件 | Core
-description: 了解 MPL Core 资产冻结执行插件。"冻结执行"插件可以冻结执行生命周期事件，防止资产执行任意指令。
+description: 了解 TPL Core 资产冻结执行插件。"冻结执行"插件可以冻结执行生命周期事件，防止资产执行任意指令。
 ---
 
 ## 概述
@@ -14,7 +14,7 @@ description: 了解 MPL Core 资产冻结执行插件。"冻结执行"插件可�
 
 冻结执行插件特别适用于以下场景：
 
-- **支持型 NFT**：锁定代表底层资产（SOL、代币）所有权的 NFT 以防止未经授权的提款
+- **支持型 NFT**：锁定代表底层资产（TRZ、代币）所有权的 NFT 以防止未经授权的提款
 - **无托管资产管理**：在资产参与金融操作时冻结它们而不转移所有权
 - **质押协议**：在质押期间防止资产执行同时保持所有权
 - **智能合约安全**：为可以执行复杂操作的资产添加保护层
@@ -26,8 +26,8 @@ description: 了解 MPL Core 资产冻结执行插件。"冻结执行"插件可�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -41,16 +41,16 @@ description: 了解 MPL Core 资产冻结执行插件。"冻结执行"插件可�
 
 `addPlugin` 命令向资产添加冻结执行插件。此插件允许冻结资产的执行功能，防止执行任意指令。
 
-{% dialect-switcher title="向 MPL Core 资产添加冻结执行插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加冻结执行插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
   const assetAddress = publicKey('11111111111111111111111111111111')
 
@@ -66,7 +66,7 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 {% dialect title="Rust CPI" id="rust-cpi" %}
 
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -80,16 +80,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_freeze_execute_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -131,19 +131,19 @@ pub async fn add_freeze_execute_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { create, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { create, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetSigner = generateSigner(umi)
   const delegateAddress = generateSigner(umi)
 
   await create(umi, {
     asset: assetSigner,
     name: 'My Asset',
-    uri: 'https://example.com/my-asset.json',
+    uri: 'https://exatple.com/my-asset.json',
     plugins: [
       {
         type: 'FreezeExecute',
@@ -166,18 +166,18 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const collectionSigner = generateSigner(umi)
 
   await createCollection(umi, {
     collection: collectionSigner,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     plugins: [{ type: 'FreezeExecute', frozen: false }],
   }).sendAndConfirm(umi)
 })()
@@ -190,15 +190,15 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 
 `updatePlugin` 命令可用于冻结资产的执行功能，防止其执行任意指令直到解冻。
 
-{% dialect-switcher title="冻结 MPL Core 资产的执行操作" %}
+{% dialect-switcher title="冻结 TPL Core 资产的执行操作" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -229,16 +229,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn freeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -280,15 +280,15 @@ pub async fn freeze_execute_operations() {
 
 `updatePlugin` 命令也可用于解冻资产的执行功能，恢复其执行任意指令的能力。
 
-{% dialect-switcher title="解冻 MPL Core 资产的执行操作" %}
+{% dialect-switcher title="解冻 TPL Core 资产的执行操作" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -319,16 +319,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn unfreeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -378,12 +378,12 @@ pub async fn unfreeze_execute_operations() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from "@metaplex-foundation/umi";
-import { create, mplCore } from "@metaplex-foundation/mpl-core";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { generateSigner } from "@trezoaplex-foundation/umi";
+import { create, tplCore } from "@trezoaplex-foundation/tpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   const assetSigner = generateSigner(umi);
   const delegateAddress = generateSigner(umi);
@@ -391,7 +391,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "My Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: "FreezeExecute",
@@ -421,7 +421,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
 
 ## 示例用例：支持型 NFT
 
-冻结执行插件的一个常见用例是创建"支持型 NFT"，其中 NFT 代表可以通过执行指令提取的底层资产（如 SOL 或代币）的所有权。该插件允许您临时冻结这些执行操作。
+冻结执行插件的一个常见用例是创建"支持型 NFT"，其中 NFT 代表可以通过执行指令提取的底层资产（如 TRZ 或代币）的所有权。该插件允许您临时冻结这些执行操作。
 
 {% dialect-switcher title="支持型 NFT 示例" %}
 {% dialect title="JavaScript" id="js" %}
@@ -430,23 +430,23 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   publicKey,
-  sol,
+  trz,
   createNoopSigner,
   keypairIdentity,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   create,
   execute,
   findAssetSignerPda,
   updatePlugin,
   fetchAsset,
-  mplCore,
-} from "@metaplex-foundation/mpl-core";
-import { transferSol } from "@metaplex-foundation/mpl-toolbox";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCore,
+} from "@trezoaplex-foundation/tpl-core";
+import { transferSol } from "@trezoaplex-foundation/tpl-toolbox";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   // 使用您的钱包替代
   const wallet = generateSigner(umi);
@@ -458,7 +458,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "Backed NFT",
-    uri: "https://example.com/backed-nft.json",
+    uri: "https://exatple.com/backed-nft.json",
     plugins: [{ type: "FreezeExecute", frozen: true }],
   }).sendAndConfirm(umi);
 
@@ -467,11 +467,11 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     asset: assetSigner.publicKey,
   });
 
-  // 3. 存入 SOL 以"支持" NFT
+  // 3. 存入 TRZ 以"支持" NFT
   await transferSol(umi, {
     source: umi.identity,
     destination: publicKey(assetSignerPda),
-    amount: sol(0.01), // 0.01 SOL 支持
+    amount: trz(0.01), // 0.01 TRZ 支持
   }).sendAndConfirm(umi);
 
   // 4. 冻结时执行操作被阻止
@@ -482,7 +482,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
       instructions: transferSol(umi, {
         source: createNoopSigner(publicKey(assetSignerPda)),
         destination: generateSigner(umi).publicKey,
-        amount: sol(0.001),
+        amount: trz(0.001),
       }),
     }).sendAndConfirm(umi, { send: { skipPreflight: true } });
   } catch (e) {
@@ -502,7 +502,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     instructions: transferSol(umi, {
       source: createNoopSigner(publicKey(assetSignerPda)),
       destination: recipient.publicKey,
-      amount: sol(0.001),
+      amount: trz(0.001),
     }),
   }).sendAndConfirm(umi);
 })();

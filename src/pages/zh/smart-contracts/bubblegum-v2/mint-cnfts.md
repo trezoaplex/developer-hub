@@ -19,22 +19,22 @@ Bubblegum程序提供**mintV2**指令，使我们能够从Bubblegum树铸造压�
 - **叶子所有者**：将被铸造的压缩NFT的所有者。默认为交易的付款人。
 - **叶子委托人**：允许管理铸造的cNFT的委托权限（如果有）。否则，设置为叶子所有者。
 - **集合权限**：允许管理给定集合的权限。
-- **Core集合**：压缩NFT将添加到的MPL-Core集合NFT。
+- **Core集合**：压缩NFT将添加到的TPL-Core集合NFT。
 - **元数据**：将被铸造的压缩NFT的元数据。它包含诸如NFT的**名称**、其**URI**、其**集合**、其**创作者**等信息。在Bubblegum V2中，元数据使用`MetadataArgsV2`，它排除了不需要的字段，如`uses`和集合的`verified`标志。
 
 {% dialect-switcher title="不带集合铸造压缩NFT" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi';
-import { mintV2 } from '@metaplex-foundation/mpl-bubblegum';
+import { none } from '@trezoaplex-foundation/umi';
+import { mintV2 } from '@trezoaplex-foundation/tpl-bubblegum';
 
 await mintV2(umi, {
   leafOwner: umi.identity.publicKey,
   merkleTree: merkleTree.publicKey,
   metadata: {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550,
     collection: none(),
     creators: [],
@@ -47,9 +47,9 @@ await mintV2(umi, {
 
 ## 铸造到集合
 
-虽然可以在铸造压缩NFT_之后_为其设置和验证集合，但Bubblegum V2允许您直接将压缩NFT铸造到给定的集合。Bubblegum V2使用MPL-Core集合对压缩NFT进行分组。为此使用相同的**mintV2**指令。除了上述参数外，您还需要传入核心集合并作为集合权限或委托人签名：
+虽然可以在铸造压缩NFT_之后_为其设置和验证集合，但Bubblegum V2允许您直接将压缩NFT铸造到给定的集合。Bubblegum V2使用TPL-Core集合对压缩NFT进行分组。为此使用相同的**mintV2**指令。除了上述参数外，您还需要传入核心集合并作为集合权限或委托人签名：
 
-- **Core集合**：传递给`coreCollection`参数的铸造地址，指向MPL-Core集合NFT…
+- **Core集合**：传递给`coreCollection`参数的铸造地址，指向TPL-Core集合NFT…
 - **集合权限**：允许管理给定集合NFT的权限。这可以是集合NFT的更新权限或委托的集合权限。无论Bubblegum树是否公开，此权限必须签署交易。
 
 请注意，**元数据**参数必须包含**集合**公钥。
@@ -59,8 +59,8 @@ await mintV2(umi, {
 {% totem %}
 
 ```ts
-import { some } from '@metaplex-foundation/umi';
-import { mintV2 } from '@metaplex-foundation/mpl-bubblegum';
+import { some } from '@trezoaplex-foundation/umi';
+import { mintV2 } from '@trezoaplex-foundation/tpl-bubblegum';
 
 await mintV2(umi, {
   collectionAuthority: umi.identity,
@@ -69,7 +69,7 @@ await mintV2(umi, {
   coreCollection: collectionSigner.publicKey,
   metadata: {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(collectionSigner.publicKey),
     creators: [],
@@ -77,21 +77,21 @@ await mintV2(umi, {
 }).sendAndConfirm(umi);
 ```
 
-{% totem-accordion title="创建MPL-Core集合" %}
+{% totem-accordion title="创建TPL-Core集合" %}
 
-如果您还没有集合，可以使用[`@metaplex-foundation/mpl-core`库](https://developers.metaplex.com/core/collections#creating-a-collection-with-plugins)创建一个。请记住，您还需要将`BubblegumV2`插件添加到集合中。
-npm install @metaplex-foundation/mpl-core
+如果您还没有集合，可以使用[`@trezoaplex-foundation/tpl-core`库](https://developers.trezoaplex.com/core/collections#creating-a-collection-with-plugins)创建一个。请记住，您还需要将`BubblegumV2`插件添加到集合中。
+npm install @trezoaplex-foundation/tpl-core
 然后像这样创建集合：
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi';
-import { createCollection } from '@metaplex-foundation/mpl-core';
+import { generateSigner } from '@trezoaplex-foundation/umi';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
 
 const collectionSigner = generateSigner(umi);
 await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-nft.json",
+    uri: "https://exatple.com/my-nft.json",
     plugins: [
       {
         type: "BubblegumV2",
@@ -121,7 +121,7 @@ await createCollection(umi, {
 import {
   mintV2,
   parseLeafFromMintV2Transaction,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const { signature } = await mintV2(umi, {
   // ... 详见上文

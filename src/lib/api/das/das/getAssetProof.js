@@ -10,10 +10,10 @@ const getAssetProof = {
         required: true
       },
     ],
-    examples: [
+    exatples: [
       {
         name: 'Saga Monkes #6233 (cNFT V1)',
-        chain: 'solanaMainnet',
+        chain: 'trezoaMainnet',
         description: 'Get an asset proof by its ID',
         body: {
           params: {
@@ -22,8 +22,8 @@ const getAssetProof = {
         },
       },
       {
-        name: 'Metaplex Test (cNFT V1)',
-        chain: 'solanaDevnet',
+        name: 'Trezoaplex Test (cNFT V1)',
+        chain: 'trezoaDevnet',
         description: 'Get an asset proof by its ID',
         body: {
           params: {
@@ -32,7 +32,7 @@ const getAssetProof = {
         },
       },
     ],
-    exampleResponse: {
+    exatpleResponse: {
       "jsonrpc": "2.0",
       "result": {
         "root": "55bo42a5Vz9pKsuXybLBDDijfL15aZ8yo4YvCKivsswm",

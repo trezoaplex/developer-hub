@@ -96,7 +96,7 @@ description: Fixed Price Sale 프로그램의 기술 설명
 
 | 필드      | 타입 |설명|
 | ----------- | ----------- | ------ |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  1차 판매 로열티를 받을 크리에이터 목록  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  1차 판매 로열티를 받을 크리에이터 목록  |
 
 # 명령어
 
@@ -278,4 +278,4 @@ Market::mutable == true인 경우에만 사용할 수 있습니다. 다음을 �
 |  primary_metadata_creators  |  Key, Writable  |  시드가 ["primary_creators", metadata.key()]인 PDA  |
 |  system_program  |  Key  |    |
 |  primary_metadata_creators  |  `u8`  |  primary_metadata_creators 키 범프  |
-|  creators  |  `Vec<mpl_token_metadata::state::Creator>`  |  1차 로열티를 받을 크리에이터 목록  |
+|  creators  |  `Vec<tpl_token_metadata::state::Creator>`  |  1차 로열티를 받을 크리에이터 목록  |

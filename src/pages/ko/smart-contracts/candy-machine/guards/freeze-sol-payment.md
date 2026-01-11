@@ -1,12 +1,12 @@
 ---
 title: Freeze Sol Payment Guard
 metaTitle: Freeze Sol Payment Guard | Candy Machine
-description: 'SOL로 가격을 설정하고 동결 기간을 적용합니다.'
+description: 'TRZ로 가격을 설정하고 동결 기간을 적용합니다.'
 ---
 
 ## 개요
 
-**Freeze Sol Payment** 가드는 지불자에게 SOL 금액을 청구하여 동결된 NFT를 민팅할 수 있게 합니다. 동결된 NFT는 해동될 때까지 전송하거나 마켓플레이스에 등록할 수 없습니다.
+**Freeze Sol Payment** 가드는 지불자에게 TRZ 금액을 청구하여 동결된 NFT를 민팅할 수 있게 합니다. 동결된 NFT는 해동될 때까지 전송하거나 마켓플레이스에 등록할 수 없습니다.
 
 동결된 NFT는 다음 조건 중 하나가 충족되면 누구나 해동할 수 있습니다:
 
@@ -80,7 +80,7 @@ _When all NFTs have been thawed._
 
 Freeze Sol Payment 가드는 다음 설정을 포함합니다:
 
-- **Lamports**: 지불자에게 청구할 SOL(또는 lamports) 금액입니다.
+- **Lamports**: 지불자에게 청구할 TRZ(또는 lamports) 금액입니다.
 - **Destination**: 이 가드와 관련된 모든 지불을 최종적으로 받을 지갑의 주소입니다.
 
 {% dialect-switcher title="Freeze Sol Payment 가드를 사용하여 Candy Machine 설정하기" %}
@@ -92,14 +92,14 @@ create(umi, {
   // ...
   guards: {
     freezeSolPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 })
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [FreezeSolPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPayment.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [FreezeSolPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,7 +109,7 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -125,7 +125,7 @@ Freeze Sol Payment 가드는 다음 민트 설정을 포함합니다:
 - **Destination**: 이 가드와 관련된 모든 지불을 최종적으로 받을 지갑의 주소입니다.
 - **NFT Rule Set** (선택사항): Programmable NFT를 Rule Set과 함께 민팅하는 경우, 민팅된 NFT의 Rule Set입니다.
 
-SDK의 도움 없이 명령어를 직접 구성하려는 경우, 이러한 민트 설정 등을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment)를 참조하세요.
+SDK의 도움 없이 명령어를 직접 구성하려는 경우, 이러한 민트 설정 등을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment)를 참조하세요.
 
 {% dialect-switcher title="Freeze Sol Payment 가드로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ mintV2(umi, {
 })
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [FreezeSolPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [FreezeSolPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -328,7 +328,7 @@ route(umi, {
 })
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
 
 {% /totem %}
 {% /dialect %}
@@ -363,7 +363,7 @@ sugar freeze initialize
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -479,7 +479,7 @@ route(umi, {
 })
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
 
 {% /totem %}
 {% /dialect %}
@@ -521,7 +521,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -638,7 +638,7 @@ route(umi, {
 })
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -673,7 +673,7 @@ sugar freeze unlock-funds
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off
@@ -736,17 +736,17 @@ Owner: Candy Machine Core Program {% .whitespace-nowrap %}
 {% node label="Owner: Candy Guard Program" theme="dimmed" /%}
 {% node #guards label="Guard Group 1" theme="mint" z=1/%}
 {% node #freezeSolPayment label="Freeze Sol Payment" /%}
-{% node #amount label="Amount = 1 SOL" /%}
+{% node #amount label="Amount = 1 TRZ" /%}
 {% node #destination label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-2 label="Guard Group 2" theme="mint" z=1/%}
 {% node #freezeSolPayment-2 label="Freeze Sol Payment" /%}
-{% node #amount-2 label="Amount = 2 SOL" /%}
+{% node #amount-2 label="Amount = 2 TRZ" /%}
 {% node #destination-2 label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-3 label="Guard Group 3" theme="mint" z=1/%}
 {% node #freezeSolPayment-3 label="Freeze Sol Payment" /%}
-{% node #amount-3 label="Amount = 3 SOL" /%}
+{% node #amount-3 label="Amount = 3 TRZ" /%}
 {% node #destination-3 label="Destination B" /%}
 {% node label="..." /%}
 {% /node %}

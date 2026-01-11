@@ -1,22 +1,22 @@
 ---
 title: 预制配置
 metaTitle: 预制配置 | Amman
-description: Metaplex Amman 本地验证器工具包的一套预制配置。
+description: Trezoaplex Amman 本地验证器工具包的一套预制配置。
 ---
 
-以下是一些用于使用不同 Metaplex 程序的 Amman 配置的基本示例。您可能需要修改这些文件以满足您的需求。
+以下是一些用于使用不同 Trezoaplex 程序的 Amman 配置的基本示例。您可能需要修改这些文件以满足您的需求。
 
 ## Bubblegum
 
-此设置旨在测试和使用 Metaplex Bubblegum。
+此设置旨在测试和使用 Trezoaplex Bubblegum。
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com",
+    accountsCluster: "https://api.devnet.trezoa.com",
     accounts: [
        {
         label: "Bubblegum",
@@ -34,22 +34,22 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },
       {
-        label: "SPL Account Compression",
+        label: "TPL Account Compression",
         accountId: "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK",
         executable: true
       },
       {
-        label: "SPL Noop Program",
+        label: "TPL Noop Program",
         accountId: "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV",
         executable: true
       },
@@ -77,15 +77,15 @@ module.exports = {
 
 ## Candy Machine
 
-此设置旨在测试和使用 Metaplex Candy Machine。
+此设置旨在测试和使用 Trezoaplex Candy Machine。
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com	",
+    accountsCluster: "https://api.devnet.trezoa.com	",
     accounts: [
        {
         label: "Candy Machine v3",
@@ -108,12 +108,12 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },
@@ -140,15 +140,15 @@ module.exports = {
 
 ## Core Candy Machine
 
-此设置旨在测试和使用 Metaplex Core Candy Machine。与上面的 Candy Machine 示例相比,使用了不同的 Candy Machine 程序 ID 和 Candy Guard 程序 ID,并添加了 MPL-Core 程序。
+此设置旨在测试和使用 Trezoaplex Core Candy Machine。与上面的 Candy Machine 示例相比,使用了不同的 Candy Machine 程序 ID 和 Candy Guard 程序 ID,并添加了 TPL-Core 程序。
 
 ```json
-const { LOCALHOST, tmpLedgerDir } = require("@metaplex-foundation/amman");
+const { LOCALHOST, tmpLedgerDir } = require("@trezoaplex-foundation/amman");
 
 module.exports = {
   validator: {
     killRunningValidators: true,
-    accountsCluster: "https://api.devnet.solana.com",
+    accountsCluster: "https://api.devnet.trezoa.com",
     accounts: [
        {
         label: "Core Candy Machine",
@@ -161,7 +161,7 @@ module.exports = {
         executable: true,
       },
       {
-        label: "mpl-core",
+        label: "tpl-core",
         accountId: "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
         executable: true,
       },
@@ -176,12 +176,12 @@ module.exports = {
         executable: true,
       },
       {
-        label: "Spl ATA Program",
+        label: "Tpl ATA Program",
         accountId: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
         executable: true,
       },
       {
-        label: "SPL Token Program",
+        label: "TPL Token Program",
         accountId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         executable: true,
       },

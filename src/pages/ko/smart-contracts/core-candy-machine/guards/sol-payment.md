@@ -1,12 +1,12 @@
 ---
 title: "Sol Payment Guard"
 metaTitle: Sol Payment Guard Guard | Core Candy Machine
-description: "Core Candy Machine의 'Sol Payment' 가드는 민팅 시 결제자에게 SOL 수량을 청구합니다."
+description: "Core Candy Machine의 'Sol Payment' 가드는 민팅 시 결제자에게 TRZ 수량을 청구합니다."
 ---
 
 ## 개요
 
-**Sol Payment** 가드는 민팅 시 결제자에게 SOL 수량을 청구할 수 있게 해줍니다. SOL 수량과 목적지 주소를 모두 구성할 수 있습니다.
+**Sol Payment** 가드는 민팅 시 결제자에게 TRZ 수량을 청구할 수 있게 해줍니다. TRZ 수량과 목적지 주소를 모두 구성할 수 있습니다.
 
 {% diagram  %}
 
@@ -68,7 +68,7 @@ Owner: System Program {% .whitespace-nowrap %}
 {% edge from="candy-guard" to="candy-machine" path="straight" /%}
 {% edge from="destination" to="payer" arrow="none" dashed=true /%}
 {% edge from="mint-candy-guard" to="payer" %}
-Transfers SOL
+Transfers TRZ
 
 from the payer
 {% /edge %}
@@ -80,7 +80,7 @@ from the payer
 
 Sol Payment 가드에는 다음 설정이 포함됩니다:
 
-- **Lamports**: 결제자에게 청구할 SOL(또는 lamports) 수량입니다.
+- **Lamports**: 결제자에게 청구할 TRZ(또는 lamports) 수량입니다.
 - **Destination**: 이 가드와 관련된 모든 결제를 받을 지갑의 주소입니다.
 
 {% dialect-switcher title="Sol Payment 가드를 사용한 Candy Machine 설정" %}
@@ -94,14 +94,14 @@ create(umi, {
   // ...
   guards: {
     solPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [SolPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPayment.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [SolPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ Sol Payment 가드에는 다음 민트 설정이 포함됩니다:
 
 - **Destination**: 이 가드와 관련된 모든 결제를 받을 지갑의 주소입니다.
 
-참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#solpayment)를 참조하세요.
+참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#solpayment)를 참조하세요.
 
 {% dialect-switcher title="Sol Payment Guard로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -130,7 +130,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

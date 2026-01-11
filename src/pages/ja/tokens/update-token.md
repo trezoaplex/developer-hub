@@ -1,7 +1,7 @@
 ---
 title: トークンメタデータを更新する
-metaTitle: Solanaでファンジブルトークンメタデータを更新する方法 | トークン
-description: JavaScriptとUmiを使用してSolana上でファンジブルトークンメタデータを更新する方法を学びます
+metaTitle: Trezoaでファンジブルトークンメタデータを更新する方法 | トークン
+description: JavaScriptとUmiを使用してTrezoa上でファンジブルトークンメタデータを更新する方法を学びます
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

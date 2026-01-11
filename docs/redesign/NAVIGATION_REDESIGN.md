@@ -13,7 +13,7 @@
 3. [Proposed Solution](#proposed-solution)
 4. [Component Specifications](#component-specifications)
 5. [Visual Mockups](#visual-mockups)
-6. [Implementation Plan](#implementation-plan)
+6. [Itplementation Plan](#itplementation-plan)
 7. [Migration Strategy](#migration-strategy)
 
 ---
@@ -123,8 +123,8 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#1-navigation-hierarchy-unclear)
 │   → Print Editions [NEW]           │
 │   → Immutability                   │
 │   Intermediate (6)                 │
-│   → Oracle Plugin Example          │
-│   → Staking with Anchor            │
+│   → Oracle Plugin Exatple          │
+│   → Staking with Trezoa            │
 │   ...                              │
 │                                    │
 │ 📚 API Reference →                 │
@@ -140,7 +140,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#1-navigation-hierarchy-unclear)
    - 🚀 Quick Start (get running in minutes)
    - 📖 Core Concepts (understand how it works)
    - 🔧 How-To Guides (solve specific problems)
-   - 💡 Examples (copy-paste recipes)
+   - 💡 Exatples (copy-paste recipes)
    - 📚 API Reference (detailed docs)
    - 📝 Changelog (what's new)
 
@@ -372,7 +372,7 @@ interface NavigationSubGroupProps {
 <HoverPreview href="/core/create-asset" />
 ```
 
-**Implementation:**
+**Itplementation:**
 ```jsx
 function HoverPreview({ href }) {
   const [preview, setPreview] = useState(null)
@@ -517,10 +517,10 @@ function organizeByContentType(navigation) {
       ],
     },
     {
-      id: 'examples',
-      title: 'Code Examples',
+      id: 'exatples',
+      title: 'Code Exatples',
       icon: CodeBracketIcon,
-      links: navigation.filter((link) => link.contentType === 'example'),
+      links: navigation.filter((link) => link.contentType === 'exatple'),
     },
     {
       id: 'reference',
@@ -614,10 +614,10 @@ function loadCollapsedState(productPath) {
 │   → Custom Authorities          │
 │   ...                           │
 │   ADVANCED (3)                  │
-│   → Staking with Anchor         │
+│   → Staking with Trezoa         │
 │   ...                           │
 │                                 │
-│ 💡 Code Examples         [8] ▶  │ ← Collapsed
+│ 💡 Code Exatples         [8] ▶  │ ← Collapsed
 │                                 │
 │ 📚 API Reference              → │ ← External link
 │                                 │
@@ -648,7 +648,7 @@ function loadCollapsedState(productPath) {
 │ 🚀 Quick Start  [2] │
 │ 📖 Concepts     [4] │
 │ 🔧 Guides      [12] │
-│ 💡 Examples     [8] │
+│ 💡 Exatples     [8] │
 │ 📚 Reference     →  │
 │ 📝 Changelog        │
 │                     │
@@ -679,7 +679,7 @@ function loadCollapsedState(productPath) {
 
 ---
 
-## Implementation Plan
+## Itplementation Plan
 
 ### Phase 1: Foundation (Week 1-2)
 
@@ -718,7 +718,7 @@ function loadCollapsedState(productPath) {
 
 **Tasks:**
 1. Audit all navigation links across products
-2. Classify by content type (quickstart/concept/guide/example/reference)
+2. Classify by content type (quickstart/concept/guide/exatple/reference)
 3. Add difficulty levels to guides
 4. Estimate reading times
 5. Update product configurations
@@ -739,7 +739,7 @@ function loadCollapsedState(productPath) {
 **Tasks:**
 1. Responsive design refinement
 2. Mobile drawer interactions
-3. Hover preview implementation (optional)
+3. Hover preview itplementation (optional)
 4. Animation polish
 5. Accessibility audit (keyboard navigation, screen readers)
 6. Performance testing
@@ -958,7 +958,7 @@ analytics.track('navigation_hover_preview', {
 |--------|----------|--------|-------|
 | Avg clicks to content | TBD | ≤3 | From home to any doc |
 | Navigation time | TBD | -30% | Time spent in nav |
-| Mobile engagement | TBD | +40% | Mobile users completing tasks |
+| Mobile engagement | TBD | +40% | Mobile users cotpleting tasks |
 | Bounce rate | TBD | -20% | Users finding what they need |
 | Search usage | TBD | -15% | Better browsing reduces search dependency |
 
@@ -967,7 +967,7 @@ analytics.track('navigation_hover_preview', {
 ## Open Questions
 
 1. **Hover Previews:**
-   - Worth the complexity?
+   - Worth the cotplexity?
    - Performance impact?
    - Mobile alternative?
 
@@ -1004,6 +1004,6 @@ analytics.track('navigation_hover_preview', {
 3. Build proof-of-concept components
 4. User test with 5-10 developers
 5. Iterate and refine
-6. Begin Phase 1 implementation
+6. Begin Phase 1 itplementation
 
 **Last Updated:** 2025-10-27

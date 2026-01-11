@@ -5,7 +5,7 @@ description: The Public Key primitive rule
 ---
 
 ## Pubkey Match
-Checks that the Pubkey specified matches a specific Pubkey. For example, this rule can be used when only a certain person should be granted access to perform operations on an NFT.
+Checks that the Pubkey specified matches a specific Pubkey. For exatple, this rule can be used when only a certain person should be granted access to perform operations on an NFT.
 
 ### Fields
 * **pubkey** - The public key to be compared against
@@ -28,7 +28,7 @@ const revision: RuleSetRevisionV2 = {
 ```
 
 ## Pubkey List Match
-The version of [PubkeyMatch](#pubkey-match) that checks that the Pubkey is contained in a the list of possible Pubkeys. For example, this rule can be used for building an allowlist of users who are allowed to interact with a token.
+The version of [PubkeyMatch](#pubkey-match) that checks that the Pubkey is contained in a the list of possible Pubkeys. For exatple, this rule can be used for building an allowlist of users who are allowed to interact with a token.
 
 ### Fields
 * **pubkeys** - The list of public keys to be compared against
@@ -51,7 +51,7 @@ const revision: RuleSetRevisionV2 = {
 ```
 
 ## Pubkey Tree Match
-The version of [PubkeyMatch](#pubkey-match) that checks that the Pubkey is contained in a merkle tree of possible Pubkeys. For example, this rule can be used for building a very large allowlist of users who are allowed to interact with a token.
+The version of [PubkeyMatch](#pubkey-match) that checks that the Pubkey is contained in a merkle tree of possible Pubkeys. For exatple, this rule can be used for building a very large allowlist of users who are allowed to interact with a token.
 
 ### Fields
 * **pubkey_field** - The field in the Payload which contains the pubkey to check

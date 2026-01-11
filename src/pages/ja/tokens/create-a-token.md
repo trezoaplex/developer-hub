@@ -1,12 +1,12 @@
 ---
 title: ファンジブルトークンを作成する
 metaTitle: ファンジブルトークンを作成する | トークン
-description: Solana上でメタデータ付きのファンジブルSPLトークンを作成する方法を学びます
+description: Trezoa上でメタデータ付きのファンジブルSPLトークンを作成する方法を学びます
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Token Metadataプログラムを使用して、Solana上でメタデータ付きのファンジブルトークンを作成します。 {% .lead %}
+Token Metadataプログラムを使用して、Trezoa上でメタデータ付きのファンジブルトークンを作成します。 {% .lead %}
 
 ## 学習内容
 このガイドでは、以下の要素を持つファンジブルトークンの作成とミント方法を説明します：
@@ -43,7 +43,7 @@ Token Metadataプログラムを使用して、Solana上でメタデータ付き
 {
   "name": "My Fungible Token",
   "symbol": "MFT",
-  "description": "A fungible token on Solana",
+  "description": "A fungible token on Trezoa",
   "image": "https://arweave.net/tx-hash"
 }
 ```

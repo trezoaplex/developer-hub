@@ -16,14 +16,14 @@ The DAS API provides display options that allow you to control what additional i
 | `showUnverifiedCollections` | boolean | When `true`, includes unverified collections in the response. By default, only verified collections are shown. | `false` |
 | `showZeroBalance` | boolean | When `true`, includes token accounts with zero balance in the response. By default, only accounts with non-zero balances are shown. | `false` |
 
-## Usage Examples
+## Usage Exatples
 
 ### Basic Usage
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -39,9 +39,9 @@ const asset = await umi.rpc.getAsset({
 ### Multiple Options
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -59,9 +59,9 @@ const assets = await umi.rpc.getAssetsByOwner({
 ### All Options Enabled
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 

@@ -1,19 +1,19 @@
 ---
 title: ロイヤリティカード コンセプトガイド
 metaTitle: ロイヤリティカード コンセプトガイド | Core Guides
-description: MPL Coreのデジタルアセットとプラグインを用いたロイヤリティカード（会員証）システムの設計例。
+description: TPL Coreのデジタルアセットとプラグインを用いたロイヤリティカード（会員証）システムの設計例。
 ---
 
-## コンセプトガイド: Metaplex Coreとプラグインでロイヤリティカードを構築
+## コンセプトガイド: Trezoaplex Coreとプラグインでロイヤリティカードを構築
 
 {% callout %}
 これはエンドツーエンドの完成チュートリアルではなく、コンセプトガイドです。Rust/Anchorの基本を前提とし、設計判断やコード例を示します（CPIやデプロイなどの基礎は理解している想定）。
 {% /callout %}
 
-このガイドは、Solana/Anchorの基礎を前提に、MPL CoreのNFT資産を用いたロイヤリティカードの一例を紹介します。特定の実装に縛られない、応用しやすいパターンを示すことを目的とします。
+このガイドは、Trezoa/Anchorの基礎を前提に、TPL CoreのNFT資産を用いたロイヤリティカードの一例を紹介します。特定の実装に縛られない、応用しやすいパターンを示すことを目的とします。
 
-### Metaplex Coreとは？
-Metaplex CoreはSolana上の新しいNFT資産標準で、プラグイン型アーキテクチャを採用しています。レガシーのToken Metadataと異なり、属性のオンチェーン保存や振る舞いの拡張が可能です。
+### Trezoaplex Coreとは？
+Trezoaplex CoreはTrezoa上の新しいNFT資産標準で、プラグイン型アーキテクチャを採用しています。レガシーのToken Metadataと異なり、属性のオンチェーン保存や振る舞いの拡張が可能です。
 
 本例で利用する主な要素:
 - AppDataプラグイン: ロイヤリティポイントなどの構造化データを格納
@@ -32,7 +32,7 @@ Metaplex CoreはSolana上の新しいNFT資産標準で、プラグイン型ア�
 [プログラム] → AppData更新（ポイント加算/減算）
 ```
 
-詳細なセットアップは[Coreドキュメント](https://developers.metaplex.com/core)も参照ください。
+詳細なセットアップは[Coreドキュメント](https://developers.trezoaplex.com/core)も参照ください。
 
 ---
 
@@ -54,7 +54,7 @@ pub struct LoyaltyCardData {
     pub issue_date: u64,
 }
 
-impl LoyaltyCardData {
+itpl LoyaltyCardData {
     pub fn new_card() -> Self {
         let timestamp = clock::Clock::get().unwrap().unix_timestamp as u64;
         LoyaltyCardData { current_stamps: 0, lifetime_stamps: 0, last_used: 0, issue_date: timestamp }

@@ -31,10 +31,10 @@ To create an NFT collection that can only be traded during US market hours, we n
 
 ### Program Overview
 
-The program will have two main instructions (one to create the Oracle and the other to update its value) and two helper functions to facilitate implementation.
+The program will have two main instructions (one to create the Oracle and the other to update its value) and two helper functions to facilitate itplementation.
 
 **Main Instructions**
-- **Initialize Oracle Instruction**: This instruction creates the oracle account so any user wanting to employ this time-gated feature for their collection will redirect the NFT Oracle Plugin to this onchain account address.
+- **Initialize Oracle Instruction**: This instruction creates the oracle account so any user wanting to etploy this time-gated feature for their collection will redirect the NFT Oracle Plugin to this onchain account address.
 - **Crank Oracle Instruction**: This instruction updates the oracle state data to ensure it always has the right and most up-to-date data.
 
 **Helper functions**
@@ -47,21 +47,21 @@ The program will have two main instructions (one to create the Oracle and the ot
 
 Every collection using this oracle as a source of trust should run its own crank to ensure that the oracle is always up-to-date. However, to enhance resilience, protocol developers should consider creating incentives for multiple people to crank the protocol, ensuring a safety net that keeps the oracle data accurate if the in-house crank fails to update the data.
 
-The current program design rewards crankers for maintaining the oracle with 0.001 SOL. This amount is manageable while still providing a sufficient incentive for crankers to keep the oracle state account up-to-date.
+The current program design rewards crankers for maintaining the oracle with 0.001 TRZ. This amount is manageable while still providing a sufficient incentive for crankers to keep the oracle state account up-to-date.
 
-**Note**: These incetives are paid out only if the crank is executed the first 15 minute of market opening or closing and are funded from a vault present in the smart contract. The vault needs to be refilled by sending SOL to the oracle vault address.
+**Note**: These incetives are paid out only if the crank is executed the first 15 minute of market opening or closing and are funded from a vault present in the smart contract. The vault needs to be refilled by sending TRZ to the oracle vault address.
 
 ## Let's Get Our Hands Dirty: Building out the Program
 
 Now that the logic behind our protocol is clear, it’s time to dive into the code and bring it all together!
 
-### Anchor Overview
+### Trezoa Overview
 
-In this guide, we'll use the Anchor framework, but you can also implement it using a native program. Learn more about the Anchor framework [here](https://www.anchor-lang.com/).
+In this guide, we'll use the Trezoa framework, but you can also itplement it using a native program. Learn more about the Trezoa framework [here](https://www.trezoa-lang.com/).
 
-For simplicity, we'll use a mono-file approach, with helpers, state, accounts, and instructions all in lib.rs instead of the usual separation.
+For sitplicity, we'll use a mono-file approach, with helpers, state, accounts, and instructions all in lib.rs instead of the usual separation.
 
-*Note: You can follow along and open the example on the Metaplex Foundation Github: [Oracle Trading Example](https://github.com/metaplex-foundation/mpl-core-oracle-trading-example)*
+*Note: You can follow along and open the exatple on the Trezoaplex Foundation Github: [Oracle Trading Exatple](https://github.com/trezoaplex-foundation/tpl-core-oracle-trading-exatple)*
 
 ### Helpers & Constants
 
@@ -77,7 +77,7 @@ const SECONDS_IN_A_DAY: i64 = 86400;
 const MARKET_OPEN_TIME: i64 = 14 * SECONDS_IN_AN_HOUR + 30 * SECONDS_IN_A_MINUTE; // 14:30 UTC == 9:30 EST
 const MARKET_CLOSE_TIME: i64 = 21 * SECONDS_IN_AN_HOUR; // 21:00 UTC == 16:00 EST
 const MARKET_OPEN_CLOSE_MARGIN: i64 = 15 * SECONDS_IN_A_MINUTE; // 15 minutes in seconds
-const REWARD_IN_LAMPORTS: u64 = 10000000; // 0.001 SOL
+const REWARD_IN_LAMPORTS: u64 = 10000000; // 0.001 TRZ
 ```
 
 Creating helpers to check some of the logic of our smart contract makes sense, such as checking if the US market is open and if it’s within 15 minutes of opening or closing.
@@ -99,7 +99,7 @@ fn is_us_market_open(unix_timestamp: i64) -> bool {
 ```
 This helper checks if the US market is open based on the given Unix timestamp by calculating the seconds since midnight and the day of the week. If the current time is a weekday and is within market hours, it returns true.
 
-**Note**: This is just an example, particular occasion (like banking holiday) will not be taken in consideration.
+**Note**: This is just an exatple, particular occasion (like banking holiday) will not be taken in consideration.
 
 **is_within_15_minutes_of_market_open_or_close helper:**
 ```rust
@@ -116,7 +116,7 @@ This helper checks if the current time is within 15 minutes of the market openin
 
 ### State
 
-On Solana, to store data on the chain, we need to create a struct that will represent this data once deserialized.
+On Trezoa, to store data on the chain, we need to create a struct that will represent this data once deserialized.
 
 So here's the struct we're going to use for our Oracle Account.
 ```rust
@@ -127,21 +127,21 @@ pub struct Oracle {
     pub vault_bump: u8,
 }
 
-impl Space for Oracle {
+itpl Space for Oracle {
     const INIT_SPACE: usize = 8 + 5 + 1;
 }
 ```
 Let's discuss some of the choices made in creating this struct:
 - There is no admin field because once initialized, it’s going to be permissionless, allowing anyone to interact with it.
 - The validation field is positioned first to leverage the native way of setting up the offset to search for on the NFT with just the discriminator size (8 bytes), avoiding the need for a custom offset on the Oracle Plugin config.
-- We save the bump for both the Oracle PDA and the Oracle Vault PDA to avoid deriving bumps every time we include this accounts in the instruction. This is a standard in Solana Development and it helps saving Compute Usage. Read more about it [here](https://solana.stackexchange.com/questions/12200/why-do-i-need-to-store-the-bump-inside-the-pda)
+- We save the bump for both the Oracle PDA and the Oracle Vault PDA to avoid deriving bumps every time we include this accounts in the instruction. This is a standard in Trezoa Development and it helps saving Compute Usage. Read more about it [here](https://trezoa.stackexchange.com/questions/12200/why-do-i-need-to-store-the-bump-inside-the-pda)
 
-Regarding space calculation, we use the Space implementation for Anchor directly, creating a constant called `INIT_SPACE` to reference when creating the PDA and storing enough SOL for rent exemption.  
-The only unusual aspect is that the OracleValidation struct from mpl-core needs to have a size of 5 bytes. The rest of the space calculation is standard. Learn more about calculating space [here](https://book.anchor-lang.com/anchor_references/space.html).
+Regarding space calculation, we use the Space itplementation for Trezoa directly, creating a constant called `INIT_SPACE` to reference when creating the PDA and storing enough TRZ for rent exemption.  
+The only unusual aspect is that the OracleValidation struct from tpl-core needs to have a size of 5 bytes. The rest of the space calculation is standard. Learn more about calculating space [here](https://book.trezoa-lang.com/anchor_references/space.html).
 
 ### Accounts
 
-Accounts on anchor are a structure of validated accounts that can be deserialized from the input to a Solana program.
+Accounts on trezoa are a structure of validated accounts that can be deserialized from the input to a Trezoa program.
 
 For our program, the account structure used for both instructions is very similar. However, in one we initialize the Oracle account, and in the other, we just reference it.
 
@@ -174,7 +174,7 @@ The struct presents two separate accounts for the signer and the payer of this i
 Other details:
 - The Oracle account is initialized and has `[b"oracle"]` as seeds to ensure there is no possibility of creating more than one oracle account. The space allocated is defined by the `INIT_SPACE` constant. 
 - The `reward_vault` account is included in this instruction to save the bumps for use in the next instruction. 
-- The System program is necessary for creating new accounts on Solana since the init macro will use the `create_account` instruction from the system program.
+- The System program is necessary for creating new accounts on Trezoa since the init macro will use the `create_account` instruction from the system program.
 
 Now let's see the `CrankOracle` Account:
 ```rust
@@ -315,16 +315,16 @@ The second part of the instruction checks if is_within_15_minutes_of_market_open
 
 Last part of this journey will be to create a collection and point it to the Oracle account so every asset we include in that collection will follow the custom Oracle rule!  
 
-Let's start by setting up your environment to use Umi. (Umi is a modular framework for building and using JavaScript clients for Solana programs. Learn more [here](/dev-tools/umi/getting-started))
+Let's start by setting up your environment to use Umi. (Umi is a modular framework for building and using JavaScript clients for Trezoa programs. Learn more [here](/dev-tools/umi/getting-started))
 
 ```ts
-import { createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { createSignerFromKeypair, signerIdentity } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 // SecretKey for the wallet you're going to use 
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keyair);
@@ -344,12 +344,12 @@ const oracleAccount = publicKey("...")
 const collectionTx = await createCollection(umi, {  
     collection: collection,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     plugins: [
         {
             type: "Oracle",
             resultsOffset: {
-                type: 'Anchor',
+                type: 'Trezoa',
             },
             baseAddress: oracleAccount,
             authority: {
@@ -370,4 +370,4 @@ console.log(signature);
 
 ## Conclusion
 
-Congratulations! You are now equipped to create an NFT collection that trades only during US market hours using the Oracle Plugin. If you want to learn more about Core and Metaplex, check out the [developer hub](/smart-contracts/core/getting-started).
+Congratulations! You are now equipped to create an NFT collection that trades only during US market hours using the Oracle Plugin. If you want to learn more about Core and Trezoaplex, check out the [developer hub](/smart-contracts/core/getting-started).

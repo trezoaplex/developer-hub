@@ -1,7 +1,7 @@
 ---
 title: Core JS SDK v1.0
 metaTitle: Core JS SDK v1.0 | Core
-description: Whats new in the Metaplex Core JS SDK v1.0?
+description: Whats new in the Trezoaplex Core JS SDK v1.0?
 ---
 
 ## The V1 Milestone!
@@ -20,7 +20,7 @@ Though while still present in the code base, the new wrappers allow for plugins 
 await createV1(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       plugin: createPluginV2({
@@ -39,7 +39,7 @@ await createV1(umi, {
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     { type: 'Attributes', attributeList: [{ key: 'key', value: 'value' }] },
   ],
@@ -84,7 +84,7 @@ const asset = publicKey('11111111111111111111111111111111')
 await updateV1(umi, {
   asset, // Takes a publicKey
   newName: 'New Asset Name',
-  newUri: 'https://example.com/new-uri',
+  newUri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -96,7 +96,7 @@ const asset = await fetchAssetV1(umi, asset)
 await update(umi, {
   asset, // Takes the entire Asset object.
   name: 'New Asset Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -108,7 +108,7 @@ Support for the Oracle External Plugin is live.
 
 ## New Improved Helpers
 
-The **Core JS SDK v1.0** comes with new and improved helper methods that strip away some of the complexity when dealing with Core Assets/Collections and their data.
+The **Core JS SDK v1.0** comes with new and improved helper methods that strip away some of the cotplexity when dealing with Core Assets/Collections and their data.
 
 ### Fetch Helpers
 

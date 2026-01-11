@@ -4,7 +4,7 @@ metaTitle: Get Fungible Assets | DAS API Guides
 description: Learn how to retrieve all fungible tokens owned by a specific wallet
 ---
 
-This guide shows you how to retrieve all fungible tokens (like SPL tokens, SOL, etc.) owned by a specific wallet address using the DAS API.
+This guide shows you how to retrieve all fungible tokens (like TPL tokens, TRZ, etc.) owned by a specific wallet address using the DAS API.
 
 ## Method 1: Using Search Assets with Interface Filter (Recommended)
 
@@ -13,12 +13,12 @@ The most effective way to get fungible assets is using `searchAssets` with the `
 While this method is the most effective, it's not supported by all DAS API Providers currently.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -43,7 +43,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -72,7 +72,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 ```bash
 curl -X POST <ENDPOINT> \
   -H "Content-Type: application/json" \
@@ -98,11 +98,11 @@ curl -X POST <ENDPOINT> \
 You can also use `getAssetsByOwner` and filter the results client-side:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -127,7 +127,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 ```javascript
 (async () => {
   const response = await fetch('<ENDPOINT>', {
@@ -167,11 +167,11 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 You can filter fungible tokens by various properties:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 
@@ -201,7 +201,7 @@ console.log(`Tokens by supply: ${tokensBySupply.items.length}`)
 console.log(`Creator tokens: ${creatorTokens.items.length}`)
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 ```javascript
 (async () => {
   // Get tokens with specific supply range
@@ -264,7 +264,7 @@ console.log(`Creator tokens: ${creatorTokens.items.length}`)
 ## Tips and Best Practices
 
 1. **Use Interface Filter**: see [Search Assets by Criteria](/dev-tools/das-api/guides/search-by-criteria) for more information.
-2. **Enable Show Fungible**: Use `showFungible: true` in display options to get complete token information as shown in [Display Options](/dev-tools/das-api/display-options).
+2. **Enable Show Fungible**: Use `showFungible: true` in display options to get cotplete token information as shown in [Display Options](/dev-tools/das-api/display-options).
 3. **Consider Decimals**: Check the `decimals` field to properly format token amounts.
 4. **Cache Results**: Token balances change frequently, but token metadata is relatively stable.
 

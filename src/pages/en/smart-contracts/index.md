@@ -1,9 +1,9 @@
 ---
 title: Smart Contracts
-metaTitle: Smart Contracts | Metaplex
-description: On-chain programs for creating and managing digital assets on Solana.
+metaTitle: Smart Contracts | Trezoaplex
+description: On-chain programs for creating and managing digital assets on Trezoa.
 ---
 
-On-chain programs for creating and managing digital assets on Solana. {% .lead %}
+On-chain programs for creating and managing digital assets on Trezoa. {% .lead %}
 
 {% product-card-grid category="Smart Contracts" /%}

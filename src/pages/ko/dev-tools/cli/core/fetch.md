@@ -1,23 +1,23 @@
 ---
 title: 자산 또는 컬렉션 가져오기
-metaTitle: 자산 또는 컬렉션 가져오기 | Metaplex CLI
-description: 민트 주소로 MPL Core 자산 또는 컬렉션 가져오기
+metaTitle: 자산 또는 컬렉션 가져오기 | Trezoaplex CLI
+description: 민트 주소로 TPL Core 자산 또는 컬렉션 가져오기
 ---
 
-`mplx core fetch` 명령어를 사용하면 민트 주소로 MPL Core 자산이나 컬렉션을 가져올 수 있습니다. 메타데이터를 보고 선택적으로 관련 파일을 다운로드할 수 있습니다.
+`tplx core fetch` 명령어를 사용하면 민트 주소로 TPL Core 자산이나 컬렉션을 가져올 수 있습니다. 메타데이터를 보고 선택적으로 관련 파일을 다운로드할 수 있습니다.
 
 ## 자산 가져오기
 
 ### 기본 사용법
 ```bash
-mplx core fetch asset <assetId>
+tplx core fetch asset <assetId>
 ```
 
 ### 다운로드 옵션
 ```bash
-mplx core fetch asset <assetId> --download --output ./assets
-mplx core fetch asset <assetId> --download --image
-mplx core fetch asset <assetId> --download --metadata
+tplx core fetch asset <assetId> --download --output ./assets
+tplx core fetch asset <assetId> --download --image
+tplx core fetch asset <assetId> --download --metadata
 ```
 
 ### 자산 가져오기 옵션
@@ -31,12 +31,12 @@ mplx core fetch asset <assetId> --download --metadata
 
 ### 기본 사용법
 ```bash
-mplx core fetch collection <collectionId>
+tplx core fetch collection <collectionId>
 ```
 
 ### 다운로드 옵션
 ```bash
-mplx core fetch collection <collectionId> --output ./collections
+tplx core fetch collection <collectionId> --output ./collections
 ```
 
 ### 컬렉션 가져오기 옵션
@@ -47,28 +47,28 @@ mplx core fetch collection <collectionId> --output ./collections
 ### 자산 가져오기 예시
 1. 단일 자산 가져오기:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. 자산 파일을 특정 디렉토리에 다운로드:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. 이미지만 다운로드:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
 ### 컬렉션 가져오기 예시
 1. 컬렉션 가져오기:
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. 컬렉션 파일을 특정 디렉토리에 다운로드:
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## 출력

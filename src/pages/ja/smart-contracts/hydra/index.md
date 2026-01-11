@@ -4,15 +4,15 @@ metaTitle: 概要 | Hydra
 description: Hydraウォレットの高レベルな概要を提供します。
 ---
 
-Hydraはウォレットのウォレットであり、ファンアウトウォレット（fanout wallet）とも言えます。これにより、中央ウォレットからの資金分配に参加できる極めて大きなメンバーシップセットが可能になります。SOLおよびあらゆるSPLトークンで動作します。 {% .lead %}
+Hydraはウォレットのウォレットであり、ファンアウトウォレット（fanout wallet）とも言えます。これにより、中央ウォレットからの資金分配に参加できる極めて大きなメンバーシップセットが可能になります。TRZおよびあらゆるTPLトークンで動作します。 {% .lead %}
 
 🔗 **役立つリンク:**
 
-- [Hydra UI](https://hydra.metaplex.com/)
-- [GitHub上のHydra UI](https://github.com/metaplex-foundation/hydra-ui)
-- [プログラムGitHubリポジトリ](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/hydra)
+- [Hydra UI](https://hydra.trezoaplex.com/)
+- [GitHub上のHydra UI](https://github.com/trezoaplex-foundation/hydra-ui)
+- [プログラムGitHubリポジトリ](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/hydra)
 - [JS SDK](https://www.npmjs.com/package/@glasseaters/hydra-sdk)
-- [UmiベースのJS SDK](https://www.npmjs.com/package/@metaplex-foundation/mpl-hydra)
+- [UmiベースのJS SDK](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-hydra)
 - [Rust Crate](https://crates.io/crates/hydra_wallet)
 
 {% callout %}
@@ -59,12 +59,12 @@ const init = await fanoutSdk.initializeFanout({
 })
 ```
 
-### SPLトークンも受け入れる
+### TPLトークンも受け入れる
 
-他の特定のSPLトークンも受け入れたい場合は、ウォレットを初期化した後に、指定されたトークンのpublic keyを指定してHydraウォレットを更新できます。
+他の特定のTPLトークンも受け入れたい場合は、ウォレットを初期化した後に、指定されたトークンのpublic keyを指定してHydraウォレットを更新できます。
 
 ```ts
-const mintPublicKey = 'SPL-Token-Public-Key'
+const mintPublicKey = 'TPL-Token-Public-Key'
 
 const { fanoutForMint, tokenAccount } = await fanoutSdk.initializeFanoutForMint(
   {
@@ -117,14 +117,14 @@ const { membershipAccount } = await fanoutSdk.addMemberNft({
 ...
 ```
 
-3. **トークン** - これは最も柔軟なメンバーシップモデルですが、少し複雑です。このモデルでは、メンバーシップは指定されたトークンのステーク済み所有権に関連付けられます。トークンモデルでHydraウォレットを作成する際、SPLトークンのミントを指定し、それらのトークンをメンバーに配布します（任意の割合で）。その後、メンバーは分配のシェアを請求するために、トークンをHydraウォレットにステークする必要があります。
+3. **トークン** - これは最も柔軟なメンバーシップモデルですが、少し複雑です。このモデルでは、メンバーシップは指定されたトークンのステーク済み所有権に関連付けられます。トークンモデルでHydraウォレットを作成する際、TPLトークンのミントを指定し、それらのトークンをメンバーに配布します（任意の割合で）。その後、メンバーは分配のシェアを請求するために、トークンをHydraウォレットにステークする必要があります。
 
    例えば、1000トークンの供給量をミントしてすべて配布したが、そのうち40トークンのみがステークされた場合、分配は総供給量の1000トークンではなく、ステークされた40トークンに基づいて計算されます。ステークしないメンバーは0％を受け取り、ステークしたメンバーは`ステーク済み / 40`の分配を受け取ります。
 
    このモデルにはいくつかの初期化問題があることを認識しているため、現在のところ、メンバーがトークンをステークする十分な時間を与えるまで、Hydraウォレットに資金を供給しないことをお勧めします。
 
 ```ts
-const membershipMintPublicKey = 'SPL-TokenPublicKey'
+const membershipMintPublicKey = 'TPL-TokenPublicKey'
 
 const { fanout } = await fanoutSdk.initializeFanout({
   totalShares: 0,
@@ -192,7 +192,7 @@ const ixs = await fanoutSdk.stakeForTokenMemberInstructions(
 
 ## 資金の分配
 
-Distributeメソッドは、Hydraウォレットの生涯にわたって何度も呼び出されることが期待されます。処理とメモリコストをSolanaの制限内に収めながら、任意に大きなメンバーシップセットを可能にするため、資金を分配したいメンバー（および該当する場合はメンバーのNFTまたはSPLミント）を指定する必要があります。
+Distributeメソッドは、Hydraウォレットの生涯にわたって何度も呼び出されることが期待されます。処理とメモリコストをTrezoaの制限内に収めながら、任意に大きなメンバーシップセットを可能にするため、資金を分配したいメンバー（および該当する場合はメンバーのNFTまたはTPLミント）を指定する必要があります。
 
 {% callout type="warning" %}
 
@@ -209,7 +209,7 @@ const member1.publicKey = "Member1.publicKey";
 const distributionBot = new Keypair();
 // これはDistributeメソッドの呼び出し元で、ボットまたはユーザーが可能です。
 // トランザクション手数料を支払うのに十分な資金があればよいです。この
-// コードを使用している場合は、distributionBotにsolをエアドロップしてください。
+// コードを使用している場合は、distributionBotにtrzをエアドロップしてください。
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -254,7 +254,7 @@ let distributeToMember1 = await fanoutSdk.distributeNftMemberInstructions(
 ウォレットと同じですが、distributeToMember1を以下に置き換えます：
 
 ```ts
-const membershiptMint.publicKey = "SPL-Token-PublicKey";
+const membershiptMint.publicKey = "TPL-Token-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
   {
@@ -267,14 +267,14 @@ let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
 );
 ```
 
-### SPLトークンの分配
+### TPLトークンの分配
 
 プロセスは基本的に同じで、分配したいトークンのミントを追加で指定し、distributeForMintをtrueに設定します。
 
 ウォレットメンバーモデルの例：
 
 ```ts
-const mint.publicKey = "SPL-Token-To-Distribute-PublicKey";
+const mint.publicKey = "TPL-Token-To-Distribute-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -320,5 +320,5 @@ instructions.push(
   }).instructions
 )
 
-///....instructionsをsolanaに送信
+///....instructionsをtrezoaに送信
 ```

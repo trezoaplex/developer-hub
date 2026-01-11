@@ -1,12 +1,12 @@
 ---
 title: 컴퓨트 유닛(CU)과 우선순위 수수료를 사용한 최적 트랜잭션 랜딩
 metaTitle: Umi - 컴퓨트 유닛(CU)과 우선순위 수수료를 사용한 최적 트랜잭션 랜딩
-description: 적절한 컴퓨트 유닛(CU)과 우선순위 수수료를 계산하고 설정하여 Solana 트랜잭션을 최적화하는 방법을 배우세요.
+description: 적절한 컴퓨트 유닛(CU)과 우선순위 수수료를 계산하고 설정하여 Trezoa 트랜잭션을 최적화하는 방법을 배우세요.
 created: '12-02-2024'
 updated: '12-02-2024'
 ---
 
-Solana에서 트랜잭션을 전송할 때, 두 가지 핵심 매개변수를 최적화하면 트랜잭션의 성공률과 비용 효율성을 크게 향상시킬 수 있습니다:
+Trezoa에서 트랜잭션을 전송할 때, 두 가지 핵심 매개변수를 최적화하면 트랜잭션의 성공률과 비용 효율성을 크게 향상시킬 수 있습니다:
 
 ## 우선순위 수수료
 
@@ -57,7 +57,7 @@ CU 제한 최적화의 이점:
 import {
   TransactionBuilder,
   Umi,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 export const getPriorityFee = async (
   umi: Umi,
@@ -183,30 +183,30 @@ export const getRequiredCU = async (
 {% totem %}
 {% totem-accordion title="전체 코드 예시" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
-  sol,
+  trz,
   publicKey,
   Transaction,
   Umi,
   generateSigner,
   keypairIdentity,
   TransactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   transferSol,
   setComputeUnitLimit,
   setComputeUnitPrice,
-  mplToolbox,
-} from "@metaplex-foundation/mpl-toolbox";
-import { base58, base64 } from "@metaplex-foundation/umi/serializers";
+  tplToolbox,
+} from "@trezoaplex-foundation/tpl-toolbox";
+import { base58, base64 } from "@trezoaplex-foundation/umi/serializers";
 
 /**
  * 최근 트랜잭션을 기반으로 최적 우선순위 수수료를 계산합니다
  * 이는 적절한 수수료를 제공하여 트랜잭션이 빠르게 처리되도록 도움을 줍니다
  * @param umi - Umi 인스턴스
  * @param transaction - 수수료를 계산할 트랜잭션
- * @returns 마이크로램포트 단위의 평균 우선순위 수수료 (1 람포트 = 0.000000001 SOL)
+ * @returns 마이크로램포트 단위의 평균 우선순위 수수료 (1 람포트 = 0.000000001 TRZ)
  */
 export const getPriorityFee = async (
   umi: Umi,
@@ -305,12 +305,12 @@ export const getRequiredCU = async (
 };
 
 /**
- * 사용 예시: 최적화된 컴퓨트 유닛과 우선순위 수수료로 SOL을 전송하는 방법을 보여줍니다
- * 이 예시는 Solana 트랜잭션을 생성하고 최적화하는 완전한 흐름을 보여줍니다
+ * 사용 예시: 최적화된 컴퓨트 유닛과 우선순위 수수료로 TRZ을 전송하는 방법을 보여줍니다
+ * 이 예시는 Trezoa 트랜잭션을 생성하고 최적화하는 완전한 흐름을 보여줍니다
  */
-const example = async () => {
+const exatple = async () => {
   // 1단계: RPC 엔드포인트로 Umi 초기화
-  const umi = createUmi("YOUR-ENDPOINT").use(mplToolbox());
+  const umi = createUmi("YOUR-ENDPOINT").use(tplToolbox());
 
   // 2단계: 테스트 지갑 설정
   const signer = generateSigner(umi);
@@ -318,12 +318,12 @@ const example = async () => {
 
   // 3단계: 지갑에 자금 조달 (devnet만)
   console.log("Requesting airdrop for testing...");
-  await umi.rpc.airdrop(signer.publicKey, sol(0.001));
+  await umi.rpc.airdrop(signer.publicKey, trz(0.001));
   await new Promise(resolve => setTimeout(resolve, 15000)); // 에어드롭 확인 대기
 
   // 4단계: 기본 전송 매개변수 설정
   const destination = publicKey("BeeryDvghgcKPTUw3N3bdFDFFWhTWdWHnsLuVebgsGSD");
-  const transferAmount = sol(0.00001); // 0.00001 SOL
+  const transferAmount = trz(0.00001); // 0.00001 TRZ
 
   // 5단계: 기본 트랜잭션 생성
   console.log("Creating base transfer transaction...");
@@ -363,7 +363,7 @@ const example = async () => {
 };
 
 // 예시 실행
-example().catch(console.error);
+exatple().catch(console.error);
 ```
 {% /totem-accordion  %}
 {% /totem %}

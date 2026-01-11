@@ -12,21 +12,21 @@ sugar --version
 
 위 명령은 Sugar 버전을 출력해야 합니다 – 예: `sugar-cli 2.5.0`.
 
-기본적으로 Sugar는 `solana-cli`의 키페어 및 RPC 설정을 사용합니다. 다음을 실행하여 현재 설정을 확인할 수 있습니다:
+기본적으로 Sugar는 `trezoa-cli`의 키페어 및 RPC 설정을 사용합니다. 다음을 실행하여 현재 설정을 확인할 수 있습니다:
 
 ```bash
-solana config get
+trezoa config get
 ```
 
 그리고 다음을 실행하여 다른 설정을 지정할 수 있습니다:
 
 ```bash
-solana config set --url <rpc url> --keypair <path to keypair file>
+trezoa config set --url <rpc url> --keypair <path to keypair file>
 ```
 
 {% callout %}
 
-Sugar는 시스템에 `solana-cli`가 설치되어 있을 필요가 없습니다. Sugar의 모든 명령은 사용할 값을 구성하기 위해 `-k` (키페어) 및 `-r` (RPC) 플래그를 허용합니다.
+Sugar는 시스템에 `trezoa-cli`가 설치되어 있을 필요가 없습니다. Sugar의 모든 명령은 사용할 값을 구성하기 위해 `-k` (키페어) 및 `-r` (RPC) 플래그를 허용합니다.
 
 {% /callout %}
 
@@ -68,7 +68,7 @@ Sugar는 시스템에 `solana-cli`가 설치되어 있을 필요가 없습니다
 
 ## Sugar 실행
 
-프로젝트 디렉토리 내에서 `launch` 명령을 사용하여 구성 파일 생성 및 Solana에 Candy Machine 배포의 대화형 프로세스를 시작하세요:
+프로젝트 디렉토리 내에서 `launch` 명령을 사용하여 구성 파일 생성 및 Trezoa에 Candy Machine 배포의 대화형 프로세스를 시작하세요:
 
 ```bash
 sugar launch

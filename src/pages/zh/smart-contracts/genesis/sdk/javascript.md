@@ -1,16 +1,16 @@
 ---
 title: JavaScript SDK
 metaTitle: JavaScript SDK | Genesis
-description: 学习如何安装和配置Genesis JavaScript SDK以在Solana上发行代币。
+description: 学习如何安装和配置Genesis JavaScript SDK以在Trezoa上发行代币。
 ---
 
-Metaplex提供了一个用于与Genesis程序交互的JavaScript库。它基于[Umi框架](/zh/dev-tools/umi)构建，作为轻量级库发布，可在任何JavaScript或TypeScript项目中使用。
+Trezoaplex提供了一个用于与Genesis程序交互的JavaScript库。它基于[Umi框架](/zh/dev-tools/umi)构建，作为轻量级库发布，可在任何JavaScript或TypeScript项目中使用。
 
 {% quick-links %}
 
-{% quick-link title="API参考" target="_blank" icon="JavaScript" href="https://mpl-genesis.typedoc.metaplex.com/" description="Genesis JavaScript SDK生成的API文档。" /%}
+{% quick-link title="API参考" target="_blank" icon="JavaScript" href="https://tpl-genesis.typedoc.trezoaplex.com/" description="Genesis JavaScript SDK生成的API文档。" /%}
 
-{% quick-link title="NPM包" target="_blank" icon="JavaScript" href="https://www.npmjs.com/package/@metaplex-foundation/genesis" description="NPM上的Genesis JavaScript SDK。" /%}
+{% quick-link title="NPM包" target="_blank" icon="JavaScript" href="https://www.npmjs.com/package/@trezoaplex-foundation/genesis" description="NPM上的Genesis JavaScript SDK。" /%}
 
 {% quick-link title="GitHub" target="_blank" icon="GitHub" href="https://github.com/metaplex-foundation/genesis" description="Genesis程序和SDK源代码。" /%}
 
@@ -18,58 +18,58 @@ Metaplex提供了一个用于与Genesis程序交互的JavaScript库。它基于[
 
 ## 安装
 
-安装Genesis SDK以及所需的Metaplex和Solana依赖：
+安装Genesis SDK以及所需的Trezoaplex和Trezoa依赖：
 
 ```bash
 npm install \
-  @metaplex-foundation/genesis \
-  @metaplex-foundation/umi \
-  @metaplex-foundation/umi-bundle-defaults \
-  @metaplex-foundation/mpl-toolbox \
-  @metaplex-foundation/mpl-token-metadata
+  @trezoaplex-foundation/genesis \
+  @trezoaplex-foundation/umi \
+  @trezoaplex-foundation/umi-bundle-defaults \
+  @trezoaplex-foundation/tpl-toolbox \
+  @trezoaplex-foundation/tpl-token-metadata
 ```
 
 ### 包概述
 
 | 包 | 用途 |
 |---------|---------|
-| `@metaplex-foundation/genesis` | 核心Genesis SDK，包含所有指令和辅助函数 |
-| `@metaplex-foundation/umi` | Metaplex的Solana框架，用于构建交易 |
-| `@metaplex-foundation/umi-bundle-defaults` | 默认Umi插件和配置 |
-| `@metaplex-foundation/mpl-toolbox` | 用于处理SPL代币的工具 |
-| `@metaplex-foundation/mpl-token-metadata` | 代币元数据程序集成 |
+| `@trezoaplex-foundation/genesis` | 核心Genesis SDK，包含所有指令和辅助函数 |
+| `@trezoaplex-foundation/umi` | Trezoaplex的Trezoa框架，用于构建交易 |
+| `@trezoaplex-foundation/umi-bundle-defaults` | 默认Umi插件和配置 |
+| `@trezoaplex-foundation/tpl-toolbox` | 用于处理SPL代币的工具 |
+| `@trezoaplex-foundation/tpl-token-metadata` | 代币元数据程序集成 |
 
 ## Umi设置
 
-Genesis SDK构建在[Umi](/zh/dev-tools/umi)之上，这是Metaplex的Solana JavaScript框架。如果您尚未设置Umi，请查看[Umi快速开始](/zh/dev-tools/umi/getting-started)指南。
+Genesis SDK构建在[Umi](/zh/dev-tools/umi)之上，这是Trezoaplex的Trezoa JavaScript框架。如果您尚未设置Umi，请查看[Umi快速开始](/zh/dev-tools/umi/getting-started)指南。
 
 ### 基本配置
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { genesis } from '@metaplex-foundation/genesis';
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { genesis } from '@trezoaplex-foundation/genesis';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // 创建并配置Umi实例
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 ```
 
-`genesis()`插件向Umi注册所有Genesis指令和账户反序列化器。`mplTokenMetadata()`插件是必需的，因为Genesis创建带有元数据的代币。
+`genesis()`插件向Umi注册所有Genesis指令和账户反序列化器。`tplTokenMetadata()`插件是必需的，因为Genesis创建带有元数据的代币。
 
 ### 开发与生产环境
 
 ```typescript
 // 开发：使用devnet
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 
 // 生产：使用mainnet和可靠的RPC
 const umi = createUmi('https://your-rpc-provider.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 ```
 
 ## 设置签名者
@@ -84,7 +84,7 @@ import {
   signerIdentity,
   type Signer,
   type Umi,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 // 从JSON编码的密钥创建签名者的辅助函数
 const createSignerFromSecretKeyString = (
@@ -115,7 +115,7 @@ umi.use(signerIdentity(backendSigner));
 以下是包含所有必需导入的完整设置：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   createSignerFromKeypair,
   generateSigner,
@@ -123,7 +123,7 @@ import {
   publicKey,
   type Signer,
   type Umi,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   genesis,
   initializeV2,
@@ -131,13 +131,13 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   findGenesisAccountV2Pda,
-} from '@metaplex-foundation/genesis';
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/genesis';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // 初始化Umi
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(genesis())
-  .use(mplTokenMetadata());
+  .use(tplTokenMetadata());
 
 // 设置后端签名者
 const createSignerFromSecretKeyString = (umi: Umi, secretKeyString: string): Signer => {

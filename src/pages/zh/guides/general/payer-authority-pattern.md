@@ -1,7 +1,7 @@
 ---
 title: 付款人-权限模式
 metaTitle: 付款人-权限模式
-description: Solana 指令使用单独的权限和付款人的常见编程模式。
+description: Trezoa 指令使用单独的权限和付款人的常见编程模式。
 # remember to update dates also in /components/guides/index.js
 created: '12-30-2024'
 updated: null
@@ -9,7 +9,7 @@ updated: null
 
 ## P-A 模式概述
 
-付款人-权限（P-A）模式是在支付存储或租金的一方（*付款人*）可以与拥有或控制账户的一方（*权限*）不同的场景中构建 Solana 程序指令的常见方法。在为最大可组合性设计协议时，它作为一种强大的默认行为，是 Metaplex 程序库中的主要内容。
+付款人-权限（P-A）模式是在支付存储或租金的一方（*付款人*）可以与拥有或控制账户的一方（*权限*）不同的场景中构建 Trezoa 程序指令的常见方法。在为最大可组合性设计协议时，它作为一种强大的默认行为，是 Trezoaplex 程序库中的主要内容。
 
 通过分离这些角色，您的程序可以适应更灵活的资金机制（一个或多个付款人）和更清晰的所有权或控制语义。例如，在游戏中，您可能希望用户支付初始化账户的费用，但让您的程序或 PDA 作为后续操作的权限。
 
@@ -26,7 +26,7 @@ updated: null
 
 ## Rust 示例
 
-以下是如何在 Shank 和 Anchor 中实现 P-A 模式的示例。我们还讨论了如何验证这些签名者条件以及如何构建使用此模式的客户端。
+以下是如何在 Shank 和 Trezoa 中实现 P-A 模式的示例。我们还讨论了如何验证这些签名者条件以及如何构建使用此模式的客户端。
 
 {% dialect-switcher title="Rust 中的付款人-权限模式" %}
 {% dialect title="Shank" id="shank" %}
@@ -44,7 +44,7 @@ updated: null
 {% /totem %}
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 {% totem %}
 
 ```rust
@@ -73,7 +73,7 @@ updated: null
 
 ## 约束检查
 
-在原生 Solana 代码中，您需要确保每个指令都存在正确的签名者。这通常意味着：
+在原生 Trezoa 代码中，您需要确保每个指令都存在正确的签名者。这通常意味着：
 
 ```rust
     // Check that the payer has signed the transaction and consented to paying storage fees.
@@ -124,6 +124,6 @@ updated: null
 
 ## 总结
 
-付款人-权限模式是处理账户资助者（付款人）与账户所有者或管理者（权限）不同的情况的优雅方式。通过要求单独的签名者并在链上逻辑中验证它们，您可以在程序中维护清晰、健壮和灵活的所有权语义。Rust（Shank 和 Anchor）中的示例代码和 Umi 客户端示例说明了如何端到端实现此模式。
+付款人-权限模式是处理账户资助者（付款人）与账户所有者或管理者（权限）不同的情况的优雅方式。通过要求单独的签名者并在链上逻辑中验证它们，您可以在程序中维护清晰、健壮和灵活的所有权语义。Rust（Shank 和 Trezoa）中的示例代码和 Umi 客户端示例说明了如何端到端实现此模式。
 
 每当您预期需要一个可能与支付账户创建或交易费用的实体不同的专门账户权限，或者在您希望用户 CPI 进入您的程序的情况下，请使用此模式。这确保您可以轻松处理更复杂的场景，而不会使核心程序逻辑复杂化。

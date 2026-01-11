@@ -8,13 +8,13 @@ description: Ammanローカルバリデータツールキットの設定。
 
 設定は、以下のプロパティのいずれかを持つ'validator'をエクスポートするJavaScriptモジュールである必要があります：
 
-- **killRunningValidators**: trueの場合、システム上で現在実行中のsolana-test-validatorを終了します。
+- **killRunningValidators**: trueの場合、システム上で現在実行中のtrezoa-test-validatorを終了します。
 - **programs**: テストバリデータにロードする必要があるBPFプログラム
 - **accountsCluster**: リモートアカウントをクローンするデフォルトクラスター
 - **accounts**: テストバリデータにロードするリモートアカウントの配列
 - **jsonRpcUrl**: テストバリデータがJSON RPCリクエストをリッスンするURL
 - **websocketUrl**: RPC WebSocket用
-- **ledgerDir**: solanaテストバリデータが台帳を書き込む場所
+- **ledgerDir**: trezoaテストバリデータが台帳を書き込む場所
 - **resetLedger**: trueの場合、台帳は起動時にジェネシスにリセットされます
 - **verifyFees**: trueの場合、バリデータはトランザクション手数料を請求するまで完全に起動されたとはみなされません
 
@@ -29,7 +29,7 @@ _amman-explorerリレー_は、_CI_環境で実行されていない限り、バ
 _モックストレージ_は、`storage`設定が提供された場合にのみ起動されます。既知の_ストレージポート_でストレージサーバーが既に実行中の場合は、まず終了されます。
 
 ```js
-import { LOCALHOST, tmpLedgerDir } from '@metaplex-foundation/amman'
+import { LOCALHOST, tmpLedgerDir } from '@trezoaplex-foundation/amman'
 
 module.exports = {
   validator: {
@@ -38,7 +38,7 @@ module.exports = {
       {
         label: 'Token Metadata Program',
         programId: programIds.metadata,
-        deployPath: localDeployPath('mpl_token_metadata'),
+        deployPath: localDeployPath('tpl_token_metadata'),
       },
     ],
     jsonRpcUrl: LOCALHOST,
@@ -69,7 +69,7 @@ Ammanは、お好みのクラスターからローカル使用とテスト用に
 module.exports = {
   validator: {
     // デフォルトでは、Ammanはaccounts Clusterからアカウントデータを取得します（アカウント単位で上書き可能）
-    accountsCluster: 'https://api.metaplex.solana.com',
+    accountsCluster: 'https://api.metaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -93,7 +93,7 @@ module.exports = {
 
 ### テストバリデータ機能の非アクティブ化
 
-_devnet_のような異なるクラスターでは、一部の機能が無効になっています。デフォルトでは、ローカルで実行されるsolana-test-validatorは機能を無効にしないため、提供されるクラスターとは異なる動作をします。
+_devnet_のような異なるクラスターでは、一部の機能が無効になっています。デフォルトでは、ローカルで実行されるtrezoa-test-validatorは機能を無効にしないため、提供されるクラスターとは異なる動作をします。
 
 特定のクラスターに対して実行される方法により近いシナリオでテストを実行するために、_matchFeatures_設定プロパティを介してその機能を一致させることができます：
 
@@ -122,5 +122,5 @@ module.exports = {
 
 #### リソース
 
-- [テストバリデータランタイム機能](https://docs.solana.com/developing/test-validator#appendix-ii-runtime-features)
-- [ランタイム新機能](https://docs.solana.com/developing/programming-model/runtime#new-features)
+- [テストバリデータランタイム機能](https://docs.trezoa.com/developing/test-validator#appendix-ii-runtime-features)
+- [ランタイム新機能](https://docs.trezoa.com/developing/programming-model/runtime#new-features)

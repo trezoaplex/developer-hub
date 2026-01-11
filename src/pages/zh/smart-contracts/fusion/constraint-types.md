@@ -8,7 +8,7 @@ description: Trifle组合规则的不同选项。
 
 无任何要求，允许转入任何代币。
 
-## Metaplex认证集合
+## Trezoaplex认证集合
 
 代币必须属于特定集合。
 

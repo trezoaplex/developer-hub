@@ -91,14 +91,14 @@ description: Token MetadataでNFTエディションを印刷する方法を学�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createNft(umi, {
   mint,
   name: 'My Printable NFT',
-  uri: 'https://example.com/my-printable-nft.json',
+  uri: 'https://exatple.com/my-printable-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   maxSupply: 10, // 10エディションの最大供給量
   // または無制限供給の場合は maxSupply: null
@@ -119,8 +119,8 @@ await createNft(umi, {
 import { 
   generateSigner,
   publicKey 
-} from '@metaplex-foundation/umi'
-import { printV2 } from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/umi'
+import { printV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 新しいエディション用のMint
 const editionMint = generateSigner(umi)
@@ -152,12 +152,12 @@ import {
   generateSigner,
   publicKey,
   unwrapOptionRecursively
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import { 
   printV2,
   fetchDigitalAsset,
   TokenStandard
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 元のpNFTのデータを取得
 const originalMint = publicKey('...')

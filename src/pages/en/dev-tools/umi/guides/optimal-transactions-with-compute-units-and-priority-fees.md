@@ -1,12 +1,12 @@
 ---
 title: Optimal transaction landing using Compute Units (CU) and priority fees
 metaTitle: Umi - Optimal transaction landing using Compute Units (CU) and priority fees
-description: Learn how to optimize your Solana transactions by calculating and setting appropriate Compute Units (CU) and priority fees.
+description: Learn how to optimize your Trezoa transactions by calculating and setting appropriate Compute Units (CU) and priority fees.
 created: '12-02-2024'
 updated: '12-02-2024'
 ---
 
-When sending transactions on Solana, optimizing two key parameters can significantly improve your transaction's success rate and cost-effectiveness:
+When sending transactions on Trezoa, optimizing two key parameters can significantly improve your transaction's success rate and cost-effectiveness:
 
 ## Priority Fees
 
@@ -29,14 +29,14 @@ Benefits of optimizing your CU limit:
 - Improved network efficiency by allowing more transactions per block
 - Still ensures sufficient resources for execution
 
-For example, a simple token transfer might only need 20,000 CUs, while an NFT mint could require 100,000 CUs. Setting these limits appropriately helps optimize both your costs and overall network throughput.
+For exatple, a sitple token transfer might only need 20,000 CUs, while an NFT mint could require 100,000 CUs. Setting these limits appropriately helps optimize both your costs and overall network throughput.
 
-## Implementation Guide
+## Itplementation Guide
 
 This guide demonstrates how to programmatically calculate optimal values rather than guessing. 
 
 {% callout type="warning" %}
-The code examples use `fetch` for RPC calls since Umi hasn't implemented these methods yet. When official support is added, prefer using Umi's built-in methods.
+The code exatples use `fetch` for RPC calls since Umi hasn't itplemented these methods yet. When official support is added, prefer using Umi's built-in methods.
 {% /callout %}
 
 ### Calculate Priority Fees
@@ -49,7 +49,7 @@ The following steps are necessary:
 2. Query recent fees paid for those accounts
 3. Calculate optimal fee based on market conditions
 
-At the bottom of the page you can find a full example where a Sol Transfer is done with this.
+At the bottom of the page you can find a full exatple where a Sol Transfer is done with this.
 
 {% totem %}
 {% totem-accordion title="Code Snippet" %}
@@ -57,7 +57,7 @@ At the bottom of the page you can find a full example where a Sol Transfer is do
 import {
   TransactionBuilder,
   Umi,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 export const getPriorityFee = async (
   umi: Umi,
@@ -178,36 +178,36 @@ export const getRequiredCU = async (
 {% /totem-accordion  %}
 {% /totem %}
 
-### Full example for Sol Transfer
+### Full exatple for Sol Transfer
 Following the code above and introducing some boilerplate to create the Umi instance could result in a script like this to create a Sol Transfer transaction:
 
 {% totem %}
-{% totem-accordion title="Full Code Example" %}
+{% totem-accordion title="Full Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
-  sol,
+  trz,
   publicKey,
   Transaction,
   Umi,
   generateSigner,
   keypairIdentity,
   TransactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   transferSol,
   setComputeUnitLimit,
   setComputeUnitPrice,
-  mplToolbox,
-} from "@metaplex-foundation/mpl-toolbox";
-import { base58, base64 } from "@metaplex-foundation/umi/serializers";
+  tplToolbox,
+} from "@trezoaplex-foundation/tpl-toolbox";
+import { base58, base64 } from "@trezoaplex-foundation/umi/serializers";
 
 /**
  * Calculates the optimal priority fee based on recent transactions
  * This helps ensure our transaction gets processed quickly by offering an appropriate fee
  * @param umi - The Umi instance
  * @param transaction - The transaction to calculate the fee for
- * @returns The average priority fee in microLamports (1 lamport = 0.000000001 SOL)
+ * @returns The average priority fee in microLamports (1 lamport = 0.000000001 TRZ)
  */
 export const getPriorityFee = async (
   umi: Umi,
@@ -306,12 +306,12 @@ export const getRequiredCU = async (
 };
 
 /**
- * Example usage: Demonstrates how to send SOL with optimized compute units and priority fees
- * This example shows a complete flow of creating and optimizing a Solana transaction
+ * Exatple usage: Demonstrates how to send TRZ with optimized compute units and priority fees
+ * This exatple shows a cotplete flow of creating and optimizing a Trezoa transaction
  */
-const example = async () => {
+const exatple = async () => {
   // Step 1: Initialize Umi with your RPC endpoint
-  const umi = createUmi("YOUR-ENDPOINT").use(mplToolbox());
+  const umi = createUmi("YOUR-ENDPOINT").use(tplToolbox());
   
   // Step 2: Set up a test wallet
   const signer = generateSigner(umi);
@@ -319,12 +319,12 @@ const example = async () => {
   
   // Step 3: Fund the wallet (devnet only)
   console.log("Requesting airdrop for testing...");
-  await umi.rpc.airdrop(signer.publicKey, sol(0.001));
+  await umi.rpc.airdrop(signer.publicKey, trz(0.001));
   await new Promise(resolve => setTimeout(resolve, 15000)); // Wait for airdrop confirmation
   
   // Step 4: Set up the basic transfer parameters
   const destination = publicKey("BeeryDvghgcKPTUw3N3bdFDFFWhTWdWHnsLuVebgsGSD");
-  const transferAmount = sol(0.00001); // 0.00001 SOL
+  const transferAmount = trz(0.00001); // 0.00001 TRZ
   
   // Step 5: Create the base transaction
   console.log("Creating base transfer transaction...");
@@ -363,8 +363,8 @@ const example = async () => {
   console.log("Transaction confirmed! Signature:", base58.deserialize(signature.signature)[0]);
 };
 
-// Run the example
-example().catch(console.error);
+// Run the exatple
+exatple().catch(console.error);
 
 ```
 {% /totem-accordion  %}

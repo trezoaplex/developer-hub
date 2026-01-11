@@ -6,7 +6,7 @@ description: プラグインのデリゲートが任意の時点でアセット�
 
 ## 概要
 
-Permanent Burnプラグインは「Permanent」プラグインで、追加されたMPL CoreアセットまたはMPL Coreコレクション上に常に存在します。Permanentプラグインはアセットまたはコレクションの作成時にのみ追加できます。本プラグインにより、プラグインの権限者は任意のタイミングでアセットをBurnできます。
+Permanent Burnプラグインは「Permanent」プラグインで、追加されたTPL CoreアセットまたはTPL Coreコレクション上に常に存在します。Permanentプラグインはアセットまたはコレクションの作成時にのみ追加できます。本プラグインにより、プラグインの権限者は任意のタイミングでアセットをBurnできます。
 
 主な用途:
 
@@ -16,8 +16,8 @@ Permanent Burnプラグインは「Permanent」プラグインで、追加され
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ### 挙動
 - **Asset**: 委任されたアドレスでアセットのBurnが可能。
@@ -33,8 +33,8 @@ Permanent Burnプラグインに追加引数はありません。
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 const delegate = publicKey('33333333333333333333333333333')
@@ -42,7 +42,7 @@ const delegate = publicKey('33333333333333333333333333333')
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'PermanentBurnDelegate',
@@ -57,15 +57,15 @@ await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{PermanentBurnDelegate, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_permanent_burn_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -74,7 +74,7 @@ pub async fn create_asset_with_permanent_burn_delegate_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::PermanentBurnDelegate(PermanentBurnDelegate {}),
             authority: Some(PluginAuthority::None),

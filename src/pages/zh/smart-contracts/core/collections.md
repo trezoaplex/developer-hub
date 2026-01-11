@@ -1,7 +1,7 @@
 ---
 title: 管理集合
 metaTitle: 已验证的集合 | Core
-description: 了解如何使用 Metaplex Core 包管理 Core 资产集合，例如添加和删除集合中的资产。
+description: 了解如何使用 Trezoaplex Core 包管理 Core 资产集合，例如添加和删除集合中的资产。
 ---
 
 ## 什么是集合？
@@ -44,7 +44,7 @@ description: 了解如何使用 Metaplex Core 包管理 Core 资产集合，例�
 | plugins | 您希望集合拥有的插件。              |
 
 在我们的 SDK 中，某些账户和参数可能会被抽象化和/或可选，以便于使用。
-可以在 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L30) 上查看链上指令的完整详细信息。
+可以在 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L30) 上查看链上指令的完整详细信息。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -53,19 +53,19 @@ description: 了解如何使用 Metaplex Core 包管理 Core 资产集合，例�
 
 以下代码片段创建了一个没有插件或任何特殊内容的简单集合。
 
-{% dialect-switcher title="创建 MPL Core 集合" %}
+{% dialect-switcher title="创建 TPL Core 集合" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/mpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
 })
 ```
 
@@ -74,12 +74,12 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::CreateCollectionV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateCollectionV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -88,7 +88,7 @@ pub async fn create_collection() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .instruction();
 
     let signers = vec![&collection, &payer];
@@ -118,12 +118,12 @@ pub async fn create_collection() {
 
 以下代码片段创建了一个附加了[版税插件](/zh/smart-contracts/core/plugins/royalties)的集合。您可以按照[此处](/zh/smart-contracts/core/plugins)所述附加其他插件。
 
-{% dialect-switcher title="创建带有插件的 MPL Core 集合" %}
+{% dialect-switcher title="创建带有插件的 TPL Core 集合" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection, ruleSet } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -133,7 +133,7 @@ const creator2 = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'Royalties',
@@ -159,16 +159,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -179,7 +179,7 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Royalties(Royalties {
                 basis_points: 500,
@@ -224,8 +224,8 @@ pub async fn create_collection_with_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchCollectionV1 } from '@metaplex-foundation/mpl-core'
-import { publicKey } from '@metaplex-foundation/umi'
+import { fetchCollectionV1 } from '@trezoaplex-foundation/tpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const collectionId = publicKey('11111111111111111111111111111111')
 
@@ -240,12 +240,12 @@ console.log(collection)
 
 ```rust
 use std::str::FromStr;
-use mpl_core::Collection;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::pubkey::Pubkey;
+use tpl_core::Collection;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub async fn fetch_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let collection_id = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -276,17 +276,17 @@ pub async fn fetch_collection() {
 | authority          | 新资产的权限。                      |
 | newUpdateAuthority | 集合的新更新权限。                  |
 | systemProgram      | 系统程序账户。                      |
-| logWrapper         | SPL Noop 程序。                     |
+| logWrapper         | TPL Noop 程序。                     |
 
 **指令参数**
 
 | 参数 | 描述                                |
 | ---- | ----------------------------------- |
-| name | 您的 MPL Core 资产的名称。          |
+| name | 您的 TPL Core 资产的名称。          |
 | uri  | 链外 json 元数据 uri。              |
 
 在我们的 SDK 中，某些账户和参数可能会被抽象化和/或可选，以便于使用。
-可以在 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L167C4-L167C23) 上查看链上指令的完整详细信息。
+可以在 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L167C4-L167C23) 上查看链上指令的完整详细信息。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -297,8 +297,8 @@ pub async fn fetch_collection() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollection } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('1111111111111111111111111111111')
 
@@ -315,13 +315,13 @@ await updateCollection(umi, {
 ```rust
 use std::str::FromStr;
 
-use mpl_core::instructions::UpdateCollectionV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::UpdateCollectionV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn update_collection() {
 
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -330,7 +330,7 @@ pub async fn update_collection() {
         .collection(collection)
         .payer(authority.pubkey())
         .new_name("My Collection".into())
-        .new_uri("https://example.com/my-collection.json".into())
+        .new_uri("https://exatple.com/my-collection.json".into())
         .instruction();
 
     let signers = vec![&authority];
@@ -371,7 +371,7 @@ pub async fn update_collection() {
 | payer         | 支付存储费用的账户。                |
 | authority     | 新资产的权限。                      |
 | systemProgram | 系统程序账户。                      |
-| logWrapper    | SPL Noop 程序。                     |
+| logWrapper    | TPL Noop 程序。                     |
 
 **指令参数**
 
@@ -380,7 +380,7 @@ pub async fn update_collection() {
 | plugin | 您希望更新的插件。                  |
 
 在我们的 SDK 中，某些账户可能会被抽象化和/或可选，以便于使用。
-可以在 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L81) 上查看链上指令的完整详细信息。
+可以在 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L81) 上查看链上指令的完整详细信息。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -391,8 +391,8 @@ pub async fn update_collection() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('1111111111111111111111111111111')
 
@@ -415,15 +415,15 @@ await updateCollectionPlugin(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::UpdateCollectionPluginV1Builder,
     types::{Creator, Plugin, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn update_collection_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

@@ -5,15 +5,15 @@ description: Umiのインターフェースの概要
 ---
 ## コアインターフェース
 
-Umiは、Solanaブロックチェーンとの相互作用を簡単にするコアインターフェースのセットを定義します。具体的には、以下の通りです：
-- [`Signer`](https://umi.typedoc.metaplex.com/interfaces/umi.Signer.html): トランザクションとメッセージに署名できるウォレットを表すインターフェース。
-- [`EddsaInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html): EdDSAアルゴリズムを使用してキーペアの作成、PDAの検索、メッセージの署名/検証を行うインターフェース。
-- [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html): Solana RPCクライアントを表すインターフェース。
-- [`TransactionFactoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html): トランザクションの作成とシリアライゼーションを可能にするインターフェース。
-- [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html): ファイルをアップロードし、それらにアクセスするためのURIを取得するインターフェース。
-- [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html): 指定されたURIからファイルをダウンロードするインターフェース。
-- [`HttpInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.HttpInterface.html): HTTPリクエストを送信するインターフェース。
-- [`ProgramRepositoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.ProgramRepositoryInterface.html): プログラムの登録と取得のためのインターフェース。
+Umiは、Trezoaブロックチェーンとの相互作用を簡単にするコアインターフェースのセットを定義します。具体的には、以下の通りです：
+- [`Signer`](https://umi.typedoc.trezoaplex.com/interfaces/umi.Signer.html): トランザクションとメッセージに署名できるウォレットを表すインターフェース。
+- [`EddsaInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html): EdDSAアルゴリズムを使用してキーペアの作成、PDAの検索、メッセージの署名/検証を行うインターフェース。
+- [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html): Trezoa RPCクライアントを表すインターフェース。
+- [`TransactionFactoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html): トランザクションの作成とシリアライゼーションを可能にするインターフェース。
+- [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html): ファイルをアップロードし、それらにアクセスするためのURIを取得するインターフェース。
+- [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html): 指定されたURIからファイルをダウンロードするインターフェース。
+- [`HttpInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.HttpInterface.html): HTTPリクエストを送信するインターフェース。
+- [`ProgramRepositoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.ProgramRepositoryInterface.html): プログラムの登録と取得のためのインターフェース。
 
 ## Contextインターフェース
 
@@ -50,12 +50,12 @@ interface Umi extends Context {
 したがって、エンドユーザーは次のように`Umi`インスタンスにプラグインを追加できます：
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters';
-import { awsUploader } from '@metaplex-foundation/umi-uploader-aws';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters';
+import { awsUploader } from '@trezoaplex-foundation/umi-uploader-aws';
 import { myProgramRepository } from '../plugins';
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(walletAdapterIdentity(...))
   .use(awsUploader(...))
   .use(myProgramRepository());

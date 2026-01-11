@@ -20,9 +20,9 @@ description: 解释如何管理拍卖行上的资产交易。
 
 资产卖方可以根据列出资产的价格创建两种类型的列表:
 
-1. **以大于 0 的价格列出**: 当用户以大于 0 SOL(或任何其他 SPL 代币)的价格列出资产时。在这种情况下,卖方的钱包需要是签名者,因此此钱包应该
+1. **以大于 0 的价格列出**: 当用户以大于 0 TRZ(或任何其他 TPL 代币)的价格列出资产时。在这种情况下,卖方的钱包需要是签名者,因此此钱包应该
 
-2. **以 0 的价格列出**: 当用户以 0 SOL(或任何其他 SPL 代币)列出资产时。在这种情况下,如果在[拍卖行设置页面](/zh/legacy-documentation/auction-house/settings)中讨论的 `canChangeSalePrice` 选项设置为 `true`,权限可以代表卖方签名。当发生这种情况时,拍卖行代表卖方找到非 0 的匹配出价。只有在卖方作为签名者时,资产才能以 0 的价格列出和出售。必须有且只有一个签名者;权限或卖方必须签名。
+2. **以 0 的价格列出**: 当用户以 0 TRZ(或任何其他 TPL 代币)列出资产时。在这种情况下,如果在[拍卖行设置页面](/zh/legacy-documentation/auction-house/settings)中讨论的 `canChangeSalePrice` 选项设置为 `true`,权限可以代表卖方签名。当发生这种情况时,拍卖行代表卖方找到非 0 的匹配出价。只有在卖方作为签名者时,资产才能以 0 的价格列出和出售。必须有且只有一个签名者;权限或卖方必须签名。
 
 根据列出的代币类型,创建卖单时也可以指定要列出的代币数量:
 
@@ -35,11 +35,11 @@ description: 解释如何管理拍卖行上的资产交易。
 
 让我们看一个在拍卖行上进行列表或卖单的示例。
 
-在以下代码片段中,我们正在为 3 个 DUST 代币(可替代代币)创建总价为 5 SOL 的卖单。这里要注意的重要一点是,如果我们为 NFT 创建卖单,我们不必指定要列出的代币数量,因为它将默认为 1 个代币。指定任何其他金额将导致错误。
+在以下代码片段中,我们正在为 3 个 DUST 代币(可替代代币)创建总价为 5 TRZ 的卖单。这里要注意的重要一点是,如果我们为 NFT 创建卖单,我们不必指定要列出的代币数量,因为它将默认为 1 个代币。指定任何其他金额将导致错误。
 
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         auctionHouse,                              // 与此列表相关的拍卖行模型
@@ -67,7 +67,7 @@ await metaplex
 
 与卖单的情况一样,买单也可以根据列出的资产类型指定要出价的代币数量:
 
-1. **部分买单**: 我们讨论了列出可替代资产时列出超过 1 个代币的情况。当存在这样的卖单时,用户可以出价只购买列出代币的一部分,或进行部分买单。例如: 如果 Alice 以 `5 SOL` 的价格列出了 `3 DUST` 代币,Alice 可以出价以 `2 SOL` 购买 `2 DUST` 代币。换句话说,用户可以创建小于卖单的 `token_size` 的所述资产的买单。
+1. **部分买单**: 我们讨论了列出可替代资产时列出超过 1 个代币的情况。当存在这样的卖单时,用户可以出价只购买列出代币的一部分,或进行部分买单。例如: 如果 Alice 以 `5 TRZ` 的价格列出了 `3 DUST` 代币,Alice 可以出价以 `2 TRZ` 购买 `2 DUST` 代币。换句话说,用户可以创建小于卖单的 `token_size` 的所述资产的买单。
 
 2. **完整买单**: 这是买方创建出价以购买卖单中列出的所有代币的情况。在非同质化资产(NFT)的情况下,每个卖单只能列出 1 个代币,因此创建完整买单。在可替代代币的情况下也可以创建完整买单。
 
@@ -76,12 +76,12 @@ await metaplex
 
 让我们看一个在拍卖行上进行出价或买单的示例。
 
-在以下代码片段中,我们正在为 3 个 DUST 代币(可替代代币)创建总价为 5 SOL 的买单。这里要注意的重要一点是,如果我们为 NFT 创建卖单,我们不必指定要列出的代币数量,因为它将默认为 1 个代币。指定任何其他金额将导致错误。
+在以下代码片段中,我们正在为 3 个 DUST 代币(可替代代币)创建总价为 5 TRZ 的买单。这里要注意的重要一点是,如果我们为 NFT 创建卖单,我们不必指定要列出的代币数量,因为它将默认为 1 个代币。指定任何其他金额将导致错误。
 
 这是私人出价的示例,因为我们正在指定卖方账户和代币账户。如果在创建出价时未指定其中任何一个,出价将是公开的。
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         auctionHouse,                              // 与此列表相关的拍卖行模型
@@ -118,11 +118,11 @@ await metaplex
 以下是对列出资产感兴趣的用户直接购买资产的示例。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 我们将在接下来的页面中看到如何获取列表
 
-const directBuyResponse = await metaplex
+const directBuyResponse = await trezoaplex
     .auctionHouse()
     .buy({
         auctionHouse,                   // 在其中创建出价并执行销售的拍卖行
@@ -147,11 +147,11 @@ const directBuyResponse = await metaplex
 以下是对资产出价感兴趣的用户直接出售资产的示例。
 
 ```tsx
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...}) // 我们将在接下来的页面中看到如何获取出价
 
-const directSellResponse = await metaplex
+const directSellResponse = await trezoaplex
     .auctionHouse()
     .sell({
         auctionHouse,                              // 在其中创建列表并执行销售的拍卖行
@@ -177,15 +177,15 @@ const directSellResponse = await metaplex
 以下是独立销售执行的示例。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 我们将在接下来的页面中看到如何获取列表
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 我们将在接下来的页面中看到如何获取出价
 
-const executeSaleResponse = await metaplex
+const executeSaleResponse = await trezoaplex
     .auctionHouse()
     .executeSale({
         auctionHouse,                   // 在其中创建出价并执行销售的拍卖行
@@ -213,16 +213,16 @@ const executeSaleResponse = await metaplex
 以下是使用 JS SDK 取消出价和列表的示例。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 我们将在接下来的页面中看到如何获取列表
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 我们将在接下来的页面中看到如何获取出价
 
 // 取消出价
-const cancelBidResponse = await metaplex
+const cancelBidResponse = await trezoaplex
     .auctionHouse()
     .cancelBid({
         auctionHouse,            // 在其中取消出价的拍卖行
@@ -230,7 +230,7 @@ const cancelBidResponse = await metaplex
     });
 
 // 取消列表
-const cancelListingResponse = await metaplex
+const cancelListingResponse = await trezoaplex
     .auctionHouse()
     .cancelListing({
         auctionHouse,            // 在其中取消列表的拍卖行

@@ -16,7 +16,7 @@ inscription의 업데이트 권한은 inscription이 각인되지 않은 상태�
 
 ```ts
 
-import { clearData, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription'
+import { clearData, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

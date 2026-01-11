@@ -1,19 +1,19 @@
-# Create a Fungible Token using the Metaplex CLI
+# Create a Fungible Token using the Trezoaplex CLI
 
 # Interactive wizard mode (recommended for beginners)
-mplx toolbox token create --wizard
+trz toolbox token create --wizard
 
 # Basic token creation (required: --name, --symbol, --mint-amount)
-mplx toolbox token create \
+trz toolbox token create \
   --name "My Token" \
   --symbol "MYT" \
   --mint-amount 1000000
 
 # Full token creation with all options
-mplx toolbox token create \
+trz toolbox token create \
   --name "My Token" \
   --symbol "MYT" \
-  --description "A fungible token on Solana" \
+  --description "A fungible token on Trezoa" \
   --image ./token-image.png \
   --decimals 9 \
   --mint-amount 1000000000000000

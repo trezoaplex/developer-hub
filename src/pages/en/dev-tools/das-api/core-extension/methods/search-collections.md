@@ -1,14 +1,14 @@
 ---
 title: Search Core Collections
 metaTitle: Search Core Collections | DAS API Core Extension
-description: Return the list of MPL Core Collections given a search criteria
+description: Return the list of TPL Core Collections given a search criteria
 ---
 
 Return the list of Core assets given a search criteria. 
 
-## Code example
+## Code exatple
 
-In this example two filters are applied:
+In this exatple two filters are applied:
 1. The Public Key of the Owner
 2. The Metadata uri `jsonUri`
 
@@ -17,9 +17,9 @@ Like this only the NFTs with the given URI owned by that wallet are returned.
 Additional possible Parameters can be found [below](#parameters).
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 
@@ -31,7 +31,7 @@ const asset = await das.searchAssets(umi, {
 console.log(asset);
 ```
 
-## Example Response
+## Exatple Response
 ```json
 [
   {
@@ -59,7 +59,7 @@ console.log(asset);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],
@@ -102,4 +102,4 @@ console.log(asset);
 | `after`             |          | Retrieve assets after the specified ID.    |
 | `jsonUri`           |          | The value for the JSON URI.  |
 
-Technically the function accepts all the above parameters since they are inherited from the standard DAS package. Some of them are not recommended to use though, e.g. the package filters the `interface` for MPL Core either way. 
+Technically the function accepts all the above parameters since they are inherited from the standard DAS package. Some of them are not recommended to use though, e.g. the package filters the `interface` for TPL Core either way. 

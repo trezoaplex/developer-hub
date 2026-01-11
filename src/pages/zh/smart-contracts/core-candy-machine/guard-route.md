@@ -93,10 +93,10 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 // 准备允许列表。
-// 假设列表上的第一个钱包是 Metaplex 身份。
+// 假设列表上的第一个钱包是 Trezoaplex 身份。
 const allowList = [
   'GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS',
   '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -132,7 +132,7 @@ await route(umi, {
 // 如果我们现在尝试铸造，它将成功。
 ```
 
-API 参考: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API 参考: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -154,8 +154,8 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { base58PublicKey, some } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { base58PublicKey, some } from "@trezoaplex-foundation/umi";
 
 // 准备允许列表。
 const allowListA = [...];
@@ -196,7 +196,7 @@ await route(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API 参考: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API 参考: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

@@ -4,7 +4,7 @@ metaTitle: 표준 DAS를 Core 타입으로 변환 | DAS API Core 확장
 description: DAS 자산을 Core 자산 또는 컬렉션으로 변환
 ---
 
-Core 자산뿐만 아니라 Token Metadata와 같은 다른 자산으로 작업하는 경우, `@metaplex-foundation/digital-asset-standard-api`를 사용하여 페칭할 때 다른 DAS 자산 타입과 함께 변환 헬퍼에 직접 액세스하는 것이 유용할 수 있습니다.
+Core 자산뿐만 아니라 Token Metadata와 같은 다른 자산으로 작업하는 경우, `@trezoaplex-foundation/digital-asset-standard-api`를 사용하여 페칭할 때 다른 DAS 자산 타입과 함께 변환 헬퍼에 직접 액세스하는 것이 유용할 수 있습니다.
 
 ## 자산 변환 예제
 
@@ -14,7 +14,7 @@ Core 자산뿐만 아니라 Token Metadata와 같은 다른 자산으로 작업�
 3. 모든 표준 자산을 Core 자산으로 캐스팅
 
 ```js
-// ... @metaplex-foundation/digital-asset-standard-api에 대한 표준 설정
+// ... @trezoaplex-foundation/digital-asset-standard-api에 대한 표준 설정
 
 const dasAssets = await umi.rpc.getAssetsByOwner({ owner: publicKey('<pubkey>') });
 
@@ -33,7 +33,7 @@ const coreAssets = await das.dasAssetsToCoreAssets(umi, dasCoreAssets)
 3. 모든 표준 자산을 Core 자산으로 캐스팅
 
 ```js
-// ... @metaplex-foundation/digital-asset-standard-api에 대한 표준 설정
+// ... @trezoaplex-foundation/digital-asset-standard-api에 대한 표준 설정
 
 const dasAssets = await umi.rpc.getAssetsByOwner({ owner: publicKey('<pubkey>') });
 

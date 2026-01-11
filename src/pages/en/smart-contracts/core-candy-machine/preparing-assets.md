@@ -24,7 +24,7 @@ Assets support the following categories:
 
 ## Preparing Images
 
-While there are no inherent rules regarding images, it's in best practice to optimize you images to be as `web deliverable` as possible. You need to take into account that not all users may not have access to a super quick broadband connection. Users might be in remote areas where access to the internet is sparse so trying to get your user to view a 8mb image may impact their experience with your project.
+While there are no inherent rules regarding images, it's in best practice to optimize you images to be as `web deliverable` as possible. You need to take into account that not all users may not have access to a super quick broadband connection. Users might be in remote areas where access to the internet is sparse so trying to get your user to view a 8mb image may impact their experience with your trezoa.
 
 Even if your Asset is of the type `audio`, `video`, `html`, or `vr` it is still worth preparing images as these will be used as fallback for areas such as wallets or marketplaces that may not support the loading of the other Asset types.
 
@@ -43,13 +43,13 @@ The following file types have been tested and confirmed working in nearly all ma
 
 ## Preparing JSON Metadata
 
-Your json metadata files will be following the same Token Standard used by the other Metaplex standards of nfts, pNfts, and cNfts.
+Your json metadata files will be following the same Token Standard used by the other Trezoaplex standards of nfts, pNfts, and cNfts.
 
 {% partial file="token-standard-full.md" /%}
 
 ## Image and Metadata Generators
 
-There are several automated scripts and websites where you can supply the generator with your art layers and some basic information about your project and it will generate x number of Asset Image and JSON Metadata combos based on your paramenters given.
+There are several automated scripts and websites where you can supply the generator with your art layers and some basic information about your trezoa and it will generate x number of Asset Image and JSON Metadata combos based on your paramenters given.
 
 | Name                                                        | type   | Difficulty | Requirements | Free |
 | ----------------------------------------------------------- | ------ | ---------- | ------------ | ---- |
@@ -66,9 +66,9 @@ There are several automated scripts and websites where you can supply the genera
 
 _"The Arweave network is like Bitcoin, but for data: A permanent and decentralized web inside an open ledger." - [arweave.org](https://arweave.org)_
 
-As Arweave is it's own blockchain we need to use a bridge in order to get our files stored on Arweave. [Irys](https://irys.xyz/) acts as a middle man between Solana and Arweave allowing you to pay for storage in SOL instead of AR while they handle the uploading of data to the Arweave chain for you.
+As Arweave is it's own blockchain we need to use a bridge in order to get our files stored on Arweave. [Irys](https://irys.xyz/) acts as a middle man between Trezoa and Arweave allowing you to pay for storage in TRZ instead of AR while they handle the uploading of data to the Arweave chain for you.
 
-You can either implement this manually via their own [SDK](https://docs.irys.xyz/) or use an UMI plugin to upload to Arweave via Irys.
+You can either itplement this manually via their own [SDK](https://docs.irys.xyz/) or use an UMI plugin to upload to Arweave via Irys.
 
 #### Self Hosting
 
@@ -89,10 +89,10 @@ For a more indepth look at uploaded files with Umi please visit [Umi Storage.](/
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 
-const umi = createUmi("https://api.devnet.solana.com").use(irysUploader())
+const umi = createUmi("https://api.devnet.trezoa.com").use(irysUploader())
 
 const uriUploadArray = await umi.uploader.upload([myFile1, myFile2])
 
@@ -112,8 +112,8 @@ The goal of this point is to have a list full list of URI's of where your media 
 
 ```js
 [
-  https://example.com/1.jpg
-  https://example.com/2.jpg
+  https://exatple.com/1.jpg
+  https://exatple.com/2.jpg
   ...
 ]
 
@@ -127,12 +127,12 @@ Image URIs would be inserted into the `image:` field, and also into the `propert
 {
   "name": "My Nft #1",
   "description": "This is My Nft Collection",
-  "image": "https://example.com/1.jpg", <---- Fill here.
+  "image": "https://exatple.com/1.jpg", <---- Fill here.
   ...
   "properties": {
     "files": [
       {
-        "uri": "https://example.com/1.jpg",
+        "uri": "https://exatple.com/1.jpg",
         "type": "image/jpg"
       }, <---- Make an object entry into the files array.
     ]
@@ -151,8 +151,8 @@ At this point you should have a folder of JSON metadata files locally built out 
 {
   "name": "My Nft #1",
   "description": "This is My Nft Collection",
-  "image": "https://example.com/1.jpg",
-  "external_url": "https://example.com",
+  "image": "https://exatple.com/1.jpg",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -166,7 +166,7 @@ At this point you should have a folder of JSON metadata files locally built out 
   "properties": {
     "files": [
       {
-        "uri": "https://example.com/1.jpg",
+        "uri": "https://exatple.com/1.jpg",
         "type": "image/jpg"
       }
     ],
@@ -182,36 +182,36 @@ You will need to upload all your JSON metadata to a storage medium of choice and
 
 ## Create Collection Asset
 
-The final step in preparation for your Core Candy Machine creation is create a Core Collection that the Core Candy Machine can use to group all the Assets together that the users purchase from your Core Candy Machine. For this we will require the `mpl-core` package.
+The final step in preparation for your Core Candy Machine creation is create a Core Collection that the Core Candy Machine can use to group all the Assets together that the users purchase from your Core Candy Machine. For this we will require the `tpl-core` package.
 
 {% callout %}
 You will need to upload an image and also prepare and upload the JSON metadata like in the previous steps to have the necessary data to create your Core Collection.
 {% /callout %}
 
-The below example creates a basic Core Collection with no plugins. To view a list of available plugins and more advanced Core Collection creation you can view the documentation over at Core's [Collection Management](/smart-contracts/core/collections).
+The below exatple creates a basic Core Collection with no plugins. To view a list of available plugins and more advanced Core Collection creation you can view the documentation over at Core's [Collection Management](/smart-contracts/core/collections).
 
-{% dialect-switcher title="Create a MPL Core Collection" %}
+{% dialect-switcher title="Create a TPL Core Collection" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, umi } from '@metaplex-foundation/umi'
-import { createCollectionV1 } from '@metaplex-foundation/mpl-core'
+import { generateSigner, umi } from '@trezoaplex-foundation/umi'
+import { createCollectionV1 } from '@trezoaplex-foundation/tpl-core'
 
-const mainnet = 'https://api.mainnet-beta.solana.com'
-const devnet = 'https://api.devnet.solana.com'
+const mainnet = 'https://api.mainnet-beta.trezoa.com'
+const devnet = 'https://api.devnet.trezoa.com'
 
 const keypair = // assign keypair
 
 const umi = createUmi(mainnet)
 .use(keypairIdentity(keypair)) // Assign identity signer of your choice.
-.use(mplCore())
+.use(tplCore())
 
 const collectionSigner = generateSigner(umi)
 
 await createCollectionV1(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
 }).sendAndConfirm(umi)
 ```
 
@@ -220,7 +220,7 @@ await createCollectionV1(umi, {
 
 ## Conclusion
 
-At this point you should have all completed all the preparations needed in order to create a Core Candy Machine.
+At this point you should have all cotpleted all the preparations needed in order to create a Core Candy Machine.
 
 - Upload images and other media files.
 - Assign image and media file URIs to JSON Metadata files.

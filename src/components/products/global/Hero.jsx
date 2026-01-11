@@ -7,8 +7,8 @@ const codeProps = {
     { name: 'create-token.js', isActive: true },
   ],
   language: 'javascript',
-  code: `import { createFungible } from '@metaplex-foundation/mpl-token-metadata'
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+  code: `import { createFungible } from '@trezoaplex-foundation/tpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 
 const mint = generateSigner(umi)
 
@@ -28,7 +28,7 @@ export function Hero({ page }) {
     <BaseHero
       page={page}
       title={t('title', 'Developer Hub')}
-      description={t('description', 'One place for all Metaplex developer resources.')}
+      description={t('description', 'One place for all Trezoaplex developer resources.')}
       primaryCta={{ title: t('browseProducts', 'Browse our Products'), href: '/programs-and-tools' }}
     >
       <HeroCode {...codeProps} />

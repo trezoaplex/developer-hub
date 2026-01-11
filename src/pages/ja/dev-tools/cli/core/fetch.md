@@ -1,23 +1,23 @@
 ---
 title: アセットまたはコレクションの取得
-metaTitle: アセットまたはコレクションの取得 | Metaplex CLI
-description: ミントアドレスによるMPLコアアセットまたはコレクションの取得
+metaTitle: アセットまたはコレクションの取得 | Trezoaplex CLI
+description: ミントアドレスによるTPLコアアセットまたはコレクションの取得
 ---
 
-`mplx core fetch`コマンドを使用すると、ミントアドレスによってMPLコアアセットまたはコレクションを取得できます。メタデータを表示し、オプションで関連ファイルをダウンロードすることができます。
+`tplx core fetch`コマンドを使用すると、ミントアドレスによってTPLコアアセットまたはコレクションを取得できます。メタデータを表示し、オプションで関連ファイルをダウンロードすることができます。
 
 ## アセットの取得
 
 ### 基本的な使用法
 ```bash
-mplx core fetch asset <assetId>
+tplx core fetch asset <assetId>
 ```
 
 ### ダウンロードオプション
 ```bash
-mplx core fetch asset <assetId> --download --output ./assets
-mplx core fetch asset <assetId> --download --image
-mplx core fetch asset <assetId> --download --metadata
+tplx core fetch asset <assetId> --download --output ./assets
+tplx core fetch asset <assetId> --download --image
+tplx core fetch asset <assetId> --download --metadata
 ```
 
 ### アセット取得オプション
@@ -31,12 +31,12 @@ mplx core fetch asset <assetId> --download --metadata
 
 ### 基本的な使用法
 ```bash
-mplx core fetch collection <collectionId>
+tplx core fetch collection <collectionId>
 ```
 
 ### ダウンロードオプション
 ```bash
-mplx core fetch collection <collectionId> --output ./collections
+tplx core fetch collection <collectionId> --output ./collections
 ```
 
 ### コレクション取得オプション
@@ -47,28 +47,28 @@ mplx core fetch collection <collectionId> --output ./collections
 ### アセット取得の例
 1. 単一アセットを取得：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. アセットファイルを特定のディレクトリにダウンロード：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. 画像のみをダウンロード：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
 ### コレクション取得の例
 1. コレクションを取得：
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. コレクションファイルを特定のディレクトリにダウンロード：
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## 出力

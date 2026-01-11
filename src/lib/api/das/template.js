@@ -1,7 +1,7 @@
 // Mock API object
 
 const testApiMethod = {
-  method: 'template',
+  method: 'tetplate',
   params: [
     {
       type: 'string',

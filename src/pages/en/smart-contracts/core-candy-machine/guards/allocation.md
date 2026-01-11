@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [Allocation](https://mpl-core-candy-machine.typedoc.metaplex.com/types/Allocation.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Allocation](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/Allocation.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ The Allocation guard contains the following Mint Settings:
 
 - **ID**: A unique identifier for this guard.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#allocation) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation) for more details.
 
 {% dialect-switcher title="Mint with the Allocation Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -244,7 +244,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [AllocationRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllocationRouteArgs.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllocationRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllocationRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -263,7 +263,7 @@ When the `Allocation` Guard is used a `allocationTracker` Account is created aft
 ```js
 import {
   safeFetchAllocationTrackerFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allocationTracker = await safeFetchAllocationTrackerFromSeeds(umi, {
   id: 1, // The allocation id you set in your guard config

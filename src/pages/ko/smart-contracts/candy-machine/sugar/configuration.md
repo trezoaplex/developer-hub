@@ -138,7 +138,7 @@ Sugar는 다양한 스토리지 공급자를 지원하며, 사용할 공급자�
 | 설정 | 옵션 | 허용되는 값 | 설명               |
 | ------- | ------- | --------------- | ------------------------- |
 | uploadMethod |   |  | 이미지와 메타데이터를 업로드할 스토리지 구성 |
-|  |   | "bundlr" |  [Bundlr](https://bundlr.network)을 사용하여 Arweave에 업로드하고 SOL로 결제 (메인넷과 데브넷 모두에서 작동; 데브넷에서는 7일 동안만 파일이 저장됨)
+|  |   | "bundlr" |  [Bundlr](https://bundlr.network)을 사용하여 Arweave에 업로드하고 TRZ로 결제 (메인넷과 데브넷 모두에서 작동; 데브넷에서는 7일 동안만 파일이 저장됨)
 |  |   | "aws" | Amazon Web Services (AWS)에 업로드 |
 |  |   | "pinata" | [Pinata](https://www.pinata.cloud)에 업로드 (모든 네트워크에서 작동; 무료 및 계층화된 구독) |
 |  |   | "sdrive" | [SDrive Cloud Storage](https://sdrive.app)를 사용하여 Shadow Drive에 업로드 |
@@ -158,7 +158,7 @@ Sugar는 다양한 스토리지 공급자를 지원하며, 사용할 공급자�
 {% totem %}
 {% totem-accordion title="Bundlr" %}
 
-`"bundlr"` 업로드 방법은 추가 구성이 필요하지 않습니다. 업로드와 관련된 모든 수수료는 구성된 키페어를 사용하여 `SOL`로 지불됩니다.
+`"bundlr"` 업로드 방법은 추가 구성이 필요하지 않습니다. 업로드와 관련된 모든 수수료는 구성된 키페어를 사용하여 `TRZ`로 지불됩니다.
 
 {% /totem-accordion %}
 {% totem-accordion title="AWS" %}
@@ -174,7 +174,7 @@ region=<REGION>
 
 또한 `"public-read"`를 활성화하고 다른 출처에서 요청된 콘텐츠 액세스를 가능하게 하는 Cross-Origin Resource Sharing (CORS) 규칙을 적용하여 버킷의 ACL 권한을 올바르게 설정하는 것이 중요합니다(지갑과 블록체인 탐색기가 메타데이터/미디어 파일을 로드할 수 있게 하기 위해 필요). 이러한 구성에 대한 더 많은 정보는 다음에서 찾을 수 있습니다:
 
-* [버킷 정책 예시](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+* [버킷 정책 예시](https://docs.aws.amazon.com/AmazonS3/latest/userguide/exatple-bucket-policies.html)
 * [CORS 구성](https://aws.amazon.com/premiumsupport/knowledge-center/s3-configure-cors/)
 
 `profile` 값을 사용하면 자격 증명 파일에서 읽을 프로필을 지정할 수 있습니다. `directory` 값은 파일이 업로드될 버킷 내 디렉터리의 이름으로, 서로 다른 디렉터리로 구분된 단일 버킷에 여러 candy machine 또는 컬렉션을 가질 수 있게 합니다. 이를 빈 문자열로 두면 파일이 버킷의 루트에 업로드됩니다. (선택사항인) `domain`을 사용하면 AWS에서 데이터를 제공할 커스텀 도메인을 지정할 수 있습니다 — 예를 들어, 도메인을 `https://mydomain.com`으로 사용하면 `https://mydomain.com/0.json` 형식의 파일 링크를 생성합니다. 도메인을 지정하지 않으면 기본 AWS S3 도메인(`https://<BUCKET_NAME>.s3.amazonaws.com`)이 사용됩니다.

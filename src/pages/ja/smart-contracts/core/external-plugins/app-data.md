@@ -1,7 +1,7 @@
 ---
 title: AppDataプラグイン
 metaTitle: AppDataプラグイン | Core
-description: MPL CoreのAppDataプラグインについて学び、データ権限のみが書き込める安全なデータ領域をアセットに持たせる方法を理解します。
+description: TPL CoreのAppDataプラグインについて学び、データ権限のみが書き込める安全なデータ領域をアセットに持たせる方法を理解します。
 ---
 
 ## AppDataプラグインとは？
@@ -16,10 +16,10 @@ description: MPL CoreのAppDataプラグインについて学び、データ権�
 
 |                       |     |
 | --------------------- | --- |
-| MPL Core Asset        | ✅  |
-| MPL Core Collection\* | ✅  |
+| TPL Core Asset        | ✅  |
+| TPL Core Collection\* | ✅  |
 
-\* MPL Core Collectionでは`LinkedAppData`プラグインも利用できます。
+\* TPL Core Collectionでは`LinkedAppData`プラグインも利用できます。
 
 ## LinkedAppDataプラグインとは？
 
@@ -49,7 +49,7 @@ const dataAuthority = {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::PluginAuthority;
+use tpl_core::types::PluginAuthority;
 
 let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 ```
@@ -73,7 +73,7 @@ let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 // Binary, Json, MsgPack から選択
 const schema = ExternalPluginAdapterSchema.Json
@@ -95,12 +95,12 @@ let schema = ExternalPluginAdapterSchema::Json
 
 ## アセットへAppDataプラグインを追加
 
-{% dialect-switcher title="MPL CoreアセットへAttributeプラグインを追加" %}
+{% dialect-switcher title="TPL CoreアセットへAttributeプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi);
 const dataAuthority = publicKey('11111111111111111111111111111111')
@@ -108,7 +108,7 @@ const dataAuthority = publicKey('11111111111111111111111111111111')
 await create(umi, {
   asset: asset.publicKey,
   name: "My Asset",
-  uri: "https://example.com/my-assets.json",
+  uri: "https://exatple.com/my-assets.json",
   plugins: [
     {
       type: 'AppData',

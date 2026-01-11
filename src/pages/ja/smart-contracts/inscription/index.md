@@ -1,22 +1,22 @@
 ---
 title: 概要
 metaTitle: 概要 | Inscription
-description: Metaplex Inscriptions標準の高レベル概要を提供します。
+description: Trezoaplex Inscriptions標準の高レベル概要を提供します。
 ---
 
-Metaplex Inscription Programを使用すると、ブロックチェーンをデータストレージの方法として使用して、Solanaに直接データを書き込むことができます。Inscription programはまた、このデータストレージをオプションでNFTにリンクさせることも可能です。この概要では、このプログラムがどのように動作するかと、そのさまざまな機能を高レベルでどのように活用できるかを説明します。 {% .lead %}
+Trezoaplex Inscription Programを使用すると、ブロックチェーンをデータストレージの方法として使用して、Trezoaに直接データを書き込むことができます。Inscription programはまた、このデータストレージをオプションでNFTにリンクさせることも可能です。この概要では、このプログラムがどのように動作するかと、そのさまざまな機能を高レベルでどのように活用できるかを説明します。 {% .lead %}
 
 {% quick-links %}
 
-{% quick-link title="はじめに" icon="InboxArrowDown" href="/ja/smart-contracts/inscription/getting-started" description="お好みの言語やライブラリを選択して、SolanaでデジタルアセットのOSセットを開始しましょう。" /%}
+{% quick-link title="はじめに" icon="InboxArrowDown" href="/ja/smart-contracts/inscription/getting-started" description="お好みの言語やライブラリを選択して、TrezoaでデジタルアセットのOSセットを開始しましょう。" /%}
 
-{% quick-link title="APIリファレンス" icon="CodeBracketSquare" href="https://mpl-inscription.typedoc.metaplex.com/" target="_blank" description="何か特定のものを探していますか？APIリファレンスをご覧いただき、答えを見つけてください。" /%}
+{% quick-link title="APIリファレンス" icon="CodeBracketSquare" href="https://tpl-inscription.typedoc.trezoaplex.com/" target="_blank" description="何か特定のものを探していますか？APIリファレンスをご覧いただき、答えを見つけてください。" /%}
 
 {% /quick-links %}
 
 ## はじめに
 
-NFTのJSONデータと画像は、従来ArweaveやIPFSなどの分散ストレージプロバイダーに保存されてきました。Inscription programは、そのデータをチェーンに直接書き込むことを可能にし、NFTデータストレージのためのもう一つの選択肢としてSolanaを導入します。Metaplex Inscription programは、NFTの関連データがすべてSolana上に保存されるという新しい使用例を導入します。これにより、特性ベースの入札を持つSolanaプログラム、プログラムによって更新される動的画像、さらにはオンチェーンのRPGゲーム状態など、多くの新しい使用例が可能になります。
+NFTのJSONデータと画像は、従来ArweaveやIPFSなどの分散ストレージプロバイダーに保存されてきました。Inscription programは、そのデータをチェーンに直接書き込むことを可能にし、NFTデータストレージのためのもう一つの選択肢としてTrezoaを導入します。Trezoaplex Inscription programは、NFTの関連データがすべてTrezoa上に保存されるという新しい使用例を導入します。これにより、特性ベースの入札を持つTrezoaプログラム、プログラムによって更新される動的画像、さらにはオンチェーンのRPGゲーム状態など、多くの新しい使用例が可能になります。
 
 Inscriptionには2つの異なる種類があります：
 
@@ -102,7 +102,7 @@ inscriptionMetadataAccount
 
 {% /diagram %}
 
-以下のスクリプトは、これらのアカウントを両方作成し、新しくミントされたNFTをMetaplexゲートウェイに向けます。これにより、あなたのNFTは完全にオンチェーンになります。
+以下のスクリプトは、これらのアカウントを両方作成し、新しくミントされたNFTをTrezoaplexゲートウェイに向けます。これにより、あなたのNFTは完全にオンチェーンになります。
 
 {% dialect-switcher title="Gatewayを使用した新しいNFTのデータの刻印" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,8 +110,8 @@ inscriptionMetadataAccount
 
 ```js
 const umi = await createUmi()
-umi.use(mplTokenMetadata())
-umi.use(mplInscription())
+umi.use(tplTokenMetadata())
+umi.use(tplInscription())
 
 // 刻印するNFTを作成してミントします。
 const mint = generateSigner(umi)
@@ -121,7 +121,7 @@ const inscriptionAccount = await findMintInscriptionPda(umi, {
 await createV1(umi, {
   mint,
   name: 'My NFT',
-  uri: `https://igw.metaplex.com/devnet/${inscriptionAccount[0]}`,
+  uri: `https://igw.trezoaplex.com/devnet/${inscriptionAccount[0]}`,
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.NonFungible,
 }).sendAndConfirm(umi)
@@ -330,17 +330,17 @@ await builder.sendAndConfirm(umi, { confirm: { commitment: 'finalized' } })
 
 ## 関連Inscriptionアカウント
 
-[Metaplex JSON標準](/ja/smart-contracts/token-metadata/token-standard)には、JSONスキーマのfilesプロパティを介してトークンに関連ファイルをリンクするオプションが含まれています。Inscription programは、PDAの力を使用して追加データを関連付ける新しい方法を導入します！PDAはInscriptionと**アソシエーションタグ**から派生されており、高価なJSON逆シリアル化と解析を必要とせず、追加の刻印されたデータをプログラムで導出する方法になります。
+[Trezoaplex JSON標準](/ja/smart-contracts/token-metadata/token-standard)には、JSONスキーマのfilesプロパティを介してトークンに関連ファイルをリンクするオプションが含まれています。Inscription programは、PDAの力を使用して追加データを関連付ける新しい方法を導入します！PDAはInscriptionと**アソシエーションタグ**から派生されており、高価なJSON逆シリアル化と解析を必要とせず、追加の刻印されたデータをプログラムで導出する方法になります。
 
 ## Inscription Gateway
 
 [Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway)と一緒に、通常のToken Metadata Standardを使用し、URIをゲートウェイに向けるだけで、ウォレットやエクスプローラーなどのすべてのツールがデータを通常NFTが読まれるのと違う方法でデータを読む必要なく、直接チェーンからデータを読み取ることができます。
 
-Metaplexがホストする以下のURL構造のゲートウェイを使用できます：`https://igw.metaplex.com/<network>/<account>`（例：[https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF)）、またはカスタムURLでゲートウェイを自分でホストすることができます。
+Trezoaplexがホストする以下のURL構造のゲートウェイを使用できます：`https://igw.trezoaplex.com/<network>/<account>`（例：[https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF)）、またはカスタムURLでゲートウェイを自分でホストすることができます。
 
 ## Inscriptionランク
 
-Inscriptionランクは、各inscriptionの一意の番号です。この番号は、作成時の総Inscription数に基づく、存在するすべてのMetaplex Inscriptionの連続的でグローバルなランキングを表します。Inscriptionランクは、[Inscription Sharding](/ja/smart-contracts/inscription/sharding)でさらに説明されている並列化されたカウンターを通じて管理されます。
+Inscriptionランクは、各inscriptionの一意の番号です。この番号は、作成時の総Inscription数に基づく、存在するすべてのTrezoaplex Inscriptionの連続的でグローバルなランキングを表します。Inscriptionランクは、[Inscription Sharding](/ja/smart-contracts/inscription/sharding)でさらに説明されている並列化されたカウンターを通じて管理されます。
 
 あなたのInscriptionの`inscriptionRank`を見つけるには、`inscriptionMetadata`アカウントを取得し、`inscriptionRank` `bigint`を読み取る必要があります：
 
@@ -380,7 +380,7 @@ const randomShard = Math.floor(Math.random() * 32)
 {% /dialect %}
 {% /dialect-switcher %}
 
-Solana上のMetaplex Inscriptionの総数は、以下のように計算できます：
+Trezoa上のTrezoaplex Inscriptionの総数は、以下のように計算できます：
 
 {% dialect-switcher title="総Inscription数を取得" %}
 {% dialect title="JavaScript" id="js" %}
@@ -390,7 +390,7 @@ Solana上のMetaplex Inscriptionの総数は、以下のように計算できま
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys = []
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {

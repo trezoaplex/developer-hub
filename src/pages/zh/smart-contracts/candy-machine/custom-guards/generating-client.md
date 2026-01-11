@@ -10,13 +10,13 @@ description: 如何为您的自定义guard生成与Umi兼容的客户端。
 
 ### 配置Shankjs
 
-Shankjs是一个IDL生成器,适用于Anchor和非Anchor程序。您需要使用新的自定义Candy Guard部署密钥进行配置,以正确生成可用的客户端。编辑位于mpl-candy-machine仓库中的`/configs/shank.cjs`文件。
+Shankjs是一个IDL生成器,适用于Trezoa和非Trezoa程序。您需要使用新的自定义Candy Guard部署密钥进行配置,以正确生成可用的客户端。编辑位于tpl-candy-machine仓库中的`/configs/shank.cjs`文件。
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // 您的自定义Candy Guard部署的程序密钥。
   idlDir,
@@ -27,14 +27,14 @@ generateIdl({
 ```
 
 {% callout %}
-如果您使用anchor 28生成,由于缺少crates.io crate,您需要在Shankjs IDL生成器中添加一个回退到anchor 27。
+如果您使用trezoa 28生成,由于缺少crates.io crate,您需要在Shankjs IDL生成器中添加一个回退到trezoa 27。
 {% /callout %}
 
 ```js
 /configs/shank.cjs
 
 generateIdl({
-  generator: "anchor",
+  generator: "trezoa",
   programName: "candy_guard",
   programId: "Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g", // 您的自定义Candy Guard部署的程序密钥。
   idlDir,
@@ -71,7 +71,7 @@ pnpm run generate
 您可以随意命名您的guard,但我将我的示例命名为`customGuard.ts`
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi'
+import { PublicKey } from '@trezoaplex-foundation/umi'
 import {
   getCustomGuardSerializer,
   CustomGuard,

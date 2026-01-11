@@ -1,19 +1,19 @@
 ---
-title: Metaplex Solana NextJs Tailwind 템플릿
-metaTitle: Metaplex Solana NextJs Tailwind 템플릿 | 웹 UI 템플릿
-description: Nextjs, Tailwind, Metaplex Umi, Solana WalletAdapter 및 Zustand를 사용하는 웹 UI 템플릿입니다.
+title: Trezoaplex Trezoa NextJs Tailwind 템플릿
+metaTitle: Trezoaplex Trezoa NextJs Tailwind 템플릿 | 웹 UI 템플릿
+description: Nextjs, Tailwind, Trezoaplex Umi, Trezoa WalletAdapter 및 Zustand를 사용하는 웹 UI 템플릿입니다.
 ---
 
-프론트엔드 프레임워크로 Nextjs와 Tailwind를 활용하고 사용 편의성을 위해 Metaplex Umi, Solana WalletAdapter, Zustand 전역 스토어가 미리 설치된 다운로드 가능하고 재사용 가능한 템플릿입니다.
+프론트엔드 프레임워크로 Nextjs와 Tailwind를 활용하고 사용 편의성을 위해 Trezoaplex Umi, Trezoa WalletAdapter, Zustand 전역 스토어가 미리 설치된 다운로드 가능하고 재사용 가능한 템플릿입니다.
 
-{% image src="/images/metaplex-next-js-template.png" classes="m-auto" /%}
+{% image src="/images/metaplex-next-js-tetplate.png" classes="m-auto" /%}
 
 ## 기능
 
 - Nextjs React 프레임워크
 - Tailwind
-- Solana WalletAdapter
-- Metaplex Umi
+- Trezoa WalletAdapter
+- Trezoaplex Umi
 - Zustand
 - 다크/라이트 모드
 - Umi 헬퍼
@@ -25,18 +25,18 @@ description: Nextjs, Tailwind, Metaplex Umi, Solana WalletAdapter 및 Zustand를
 ### Tailwind
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template.git
+git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate.git
 ```
 
-Github 저장소 - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template)
+Github 저장소 - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-tetplate)
 
 ### Tailwind + Shadcn
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template.git
+git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate.git
 ```
 
-Github 저장소 - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template)
+Github 저장소 - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate)
 
 _다음 섹션들은 이 페이지에 나열된 모든 템플릿이 공유하는 공통 기능을 다룹니다. 템플릿별 기능은 여기에 포함되지 않습니다; 개별 템플릿에 대한 자세한 문서는 각각의 GitHub 저장소를 참조하세요._
 
@@ -55,7 +55,7 @@ _다음 섹션들은 이 페이지에 나열된 모든 템플릿이 공유하는
 ```ts
 const useUmiStore = create<UmiState>()((set) => ({
   // 여기에 자신의 RPC를 추가하세요.
-  umi: createUmi("https://api.devnet.solana.com").use(
+  umi: createUmi("https://api.devnet.trezoa.com").use(
     signerIdentity(
       createNoopSigner(publicKey('11111111111111111111111111111111'))
     )
@@ -117,15 +117,15 @@ Umi 헬퍼는 다양한 시나리오에서 호출할 수 있는 여러 영역으
 
 이 함수는 또한 제공된 경우 `blockhash`, `send`, `confirm`에 걸쳐 커밋먼트 레벨을 제공하고 고정합니다. 기본적으로 값이 전달되지 않으면 `confirmed`의 커밋먼트 레벨이 사용됩니다.
 
-체인에서 실패한 트랜잭션을 디버그해야 하는 경우 활성화할 수 있는 `skipPreflight` 플래그도 있습니다. 트랜잭션 오류에 대한 자세한 정보는 이 가이드를 참조할 수 있습니다 [Solana에서 트랜잭션 오류를 진단하는 방법](/ko/guides/general/how-to-diagnose-solana-transaction-errors).
+체인에서 실패한 트랜잭션을 디버그해야 하는 경우 활성화할 수 있는 `skipPreflight` 플래그도 있습니다. 트랜잭션 오류에 대한 자세한 정보는 이 가이드를 참조할 수 있습니다 [Trezoa에서 트랜잭션 오류를 진단하는 방법](/ko/guides/general/how-to-diagnose-trezoa-transaction-errors).
 
 `sendAndConfirmWalletAdapter()`는 `setComputeUnitPrice` 명령어를 통해 우선순위 수수료를 위한 준비가 되어 있습니다. 이들은 상황에 따라 검토하고 조정하거나 제거해야 합니다.
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
-import { TransactionBuilder, signerIdentity } from '@metaplex-foundation/umi'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
+import { TransactionBuilder, signerIdentity } from '@trezoaplex-foundation/umi'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 
 
 const sendAndConfirmWalletAdapter = async (
@@ -184,7 +184,7 @@ export default sendAndConfirmWalletAdapter
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { signerIdentity } from '@metaplex-foundation/umi'
+import { signerIdentity } from '@trezoaplex-foundation/umi'
 
 const umiWithCurrentWalletAdapter = () => {
   // Zustand가 Umi 인스턴스를 저장하는 데 사용되기 때문에, Umi 인스턴스는
@@ -207,7 +207,7 @@ export default umiWithCurrentWalletAdapter
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { Signer, signerIdentity } from '@metaplex-foundation/umi'
+import { Signer, signerIdentity } from '@trezoaplex-foundation/umi'
 
 const umiWithSigner = (signer: Signer) => {
   const umi = useUmiStore.getState().umi
@@ -230,9 +230,9 @@ export default umiWithSigner
 // React 컴포넌트가 아닌 ts 파일에서 useUmiStore에서 umi를 가져와
 // 한 계정에서 다른 계정으로 SOL을 전송하는 함수의 예시입니다.
 
-import { transferSol } from '@metaplex-foundation/mpl-toolbox'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
 import umiWithCurrentWalletAdapter from './umi/umiWithCurrentWalletAdapter'
-import { publicKey, sol } from '@metaplex-foundation/umi'
+import { publicKey, sol } from '@trezoaplex-foundation/umi'
 import sendAndConfirmWalletAdapter from './umi/sendAndConfirmWithWalletAdapter'
 
 // 이 함수는 현재 지갑에서 대상 계정으로 SOL을 전송하며
@@ -248,7 +248,7 @@ const transferSolToDestination = async ({
   // `umiWithCurrentWalletAdapter`에서 Umi를 가져옵니다.
   const umi = umiWithCurrentWalletAdapter()
 
-  // mpl-toolbox의 `transferSol` 함수를 사용하여 transactionBuilder를 생성합니다.
+  // tpl-toolbox의 `transferSol` 함수를 사용하여 transactionBuilder를 생성합니다.
   // Umi는 기본적으로 현재 서명자(walletAdapter)를 사용하여 `from` 계정도 설정합니다.
   const tx = transferSol(umi, {
     destination: publicKey(destination),

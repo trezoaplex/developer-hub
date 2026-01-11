@@ -1,19 +1,19 @@
 ---
 title: "插入项目"
-metaTitle: "MPLX CLI - 插入项目命令"
-description: "使用 MPLX CLI 将上传的资产插入您的 MPL Core Candy Machine。"
+metaTitle: "TPLX CLI - 插入项目命令"
+description: "使用 TPLX CLI 将上传的资产插入您的 TPL Core Candy Machine。"
 ---
 
-`mplx cm insert` 命令将缓存文件中的上传资产插入链上 candy machine,使其可用于铸造。它具有智能加载检测、高效的批处理和详细的交易跟踪。
+`tplx cm insert` 命令将缓存文件中的上传资产插入链上 candy machine,使其可用于铸造。它具有智能加载检测、高效的批处理和详细的交易跟踪。
 
 ## 用法
 
 ```bash
 # 从当前 candy machine 目录插入项目
-mplx cm insert
+tplx cm insert
 
 # 从特定 candy machine 目录插入项目
-mplx cm insert <directory>
+tplx cm insert <directory>
 ```
 
 ## 要求
@@ -22,28 +22,28 @@ mplx cm insert <directory>
 
 1. **资产缓存**: 带有上传 URI 的有效 `asset-cache.json`
 2. **Candy Machine**: 在缓存中创建的带有 ID 的 candy machine
-3. **钱包余额**: 足够的 SOL 用于交易费用
-4. **网络访问**: 稳定的 Solana 网络连接
+3. **钱包余额**: 足够的 TRZ 用于交易费用
+4. **网络访问**: 稳定的 Trezoa 网络连接
 
 ### 前置条件
 
 ```bash
 # 1. 必须创建 candy machine
-mplx cm create
+tplx cm create
 
 # 2. 上传资产
-mplx cm upload
+tplx cm upload
 
 # 3. 然后插入项目
-mplx cm insert
+tplx cm insert
 ```
 
 ## 相关命令
 
-- [`mplx cm upload`](/zh/dev-tools/cli/cm/upload) - 上传资产(插入前必需)
-- [`mplx cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(插入前必需)
-- [`mplx cm validate`](/zh/dev-tools/cli/cm/validate) - 验证缓存和上传
-- [`mplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 验证插入状态
+- [`tplx cm upload`](/zh/dev-tools/cli/cm/upload) - 上传资产(插入前必需)
+- [`tplx cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(插入前必需)
+- [`tplx cm validate`](/zh/dev-tools/cli/cm/validate) - 验证缓存和上传
+- [`tplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 验证插入状态
 
 ## 下一步
 

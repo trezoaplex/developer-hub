@@ -4,15 +4,15 @@ metaTitle: Priority Fees and Compute Management | Toolbox
 description: How to use Priority Fees and the Compute Budget Program with Umi.
 ---
 
-The Compute Budget Program allows us to set a custom Compute Unit limit and price. You can read more about this program in [Solana's official documentation](https://docs.solana.com/developing/programming-model/runtime#compute-budget).
+The Compute Budget Program allows us to set a custom Compute Unit limit and price. You can read more about this program in [Trezoa's official documentation](https://docs.trezoa.com/developing/programming-model/runtime#compute-budget).
 
 ## Set Compute Unit limit
 
 This instruction allows you to set a custom Compute Unit limit for your transaction.
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitLimit(umi, { units: 600_000 })) // Set the Compute Unit limit.
@@ -25,8 +25,8 @@ await transactionBuilder()
 This instruction allows you to set a custom price per Compute Unit for your transaction
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitPrice(umi, { microLamports: 1 })) // Set the price per Compute Unit in micro-lamports.

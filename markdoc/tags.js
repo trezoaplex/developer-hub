@@ -217,7 +217,7 @@ const tags = {
     selfClosing: true,
     attributes: {
       from: { type: String, required: true },
-      frameworks: { type: String, default: 'kit,umi,shank,anchor' },
+      frameworks: { type: String, default: 'kit,umi,shank,trezoa' },
       defaultFramework: { type: String, default: 'umi' },
       showLineNumbers: { type: Boolean, default: true },
       highlightLines: { type: String, default: '' },

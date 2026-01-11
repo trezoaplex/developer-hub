@@ -1,12 +1,12 @@
 ---
-title: MPL Coreアセット
+title: TPL Coreアセット
 metaTitle: Coreアセットとは | Core
-description: MPL Coreアセットとは何か、そしてなぜそれがSolana NFTの未来なのかを学びます。
+description: TPL Coreアセットとは何か、そしてなぜそれがTrezoa NFTの未来なのかを学びます。
 ---
 
 ## 概要
 
-[SolanaのTokenプログラム](https://spl.solana.com/token)などの既存のアセットプログラムとは異なり、Metaplex CoreとCore Asset（Core NFT Assetとも呼ばれる）は、Associated Token Accountなどの複数のアカウントに依存しません。代わりに、Core Assetはウォレットと「mint」アカウントとの関係をアセット自体の中に保存します。
+[TrezoaのTokenプログラム](https://spl.trezoa.com/token)などの既存のアセットプログラムとは異なり、Trezoaplex CoreとCore Asset（Core NFT Assetとも呼ばれる）は、Associated Token Accountなどの複数のアカウントに依存しません。代わりに、Core Assetはウォレットと「mint」アカウントとの関係をアセット自体の中に保存します。
 
 {% diagram %}
 {% node %}
@@ -59,13 +59,13 @@ Core Assetアカウントは、デジタルアセットに必要な最小限の�
 {% totem %}
 {% totem-accordion title="オンチェーンアセットアカウント構造" %}
 
-MPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/metaplex-foundation/mpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/mpl-core/src/state/asset.rs#L19)
+TPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 名前             | 型              | サイズ | 説明                                               |                                                                                                                            |
 | ---------------- | --------------- | ---- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | アカウントタイプの識別子                               |                                                                                                                            |
 | owner            | pubKey          | 32   | アセットの所有者                                      |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | 新しいアセットの権限またはCollectionID                | [リンク](https://github.com/metaplex-foundation/mpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | 新しいアセットの権限またはCollectionID                | [リンク](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | アセットの名前                                        |                                                                                                                            |
 | uri              | string          | 204  | オフチェーンデータを指すアセットのURI                   |                                                                                                                            |
 | seq              | string          |      | 圧縮を使用したインデックス化のために使用されるシーケンス番号 |                                                                                                                            |
@@ -75,9 +75,9 @@ MPL Core Assetのオンチェーンアカウント構造。[リンク](https://g
 
 ## 私のアセットはコレクションに含まれていますか？
 
-MPL Core Assetはコレクションに属することができます。MPL Core Assetデータの`updateAuthority`フィールドは、アセットの更新権限を報告するか、それが属するMPL Core CollectionのpublicKeyを提供するかの2つの役割を提供します。
+TPL Core Assetはコレクションに属することができます。TPL Core Assetデータの`updateAuthority`フィールドは、アセットの更新権限を報告するか、それが属するTPL Core CollectionのpublicKeyを提供するかの2つの役割を提供します。
 
-`updateAuthority`フィールドに直接アクセスするか、MPL Core Assetの`collectionAddress`ヘルパーを介してアクセスする場合、返される結果は以下のいずれかの結果になります：
+`updateAuthority`フィールドに直接アクセスするか、TPL Core Assetの`collectionAddress`ヘルパーを介してアクセスする場合、返される結果は以下のいずれかの結果になります：
 
 **Collection**
 
@@ -90,7 +90,7 @@ MPL Core Assetはコレクションに属することができます。MPL Core 
   __kind: 'Collection'
   fields: [PublicKey]
 }
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -108,7 +108,7 @@ asset: {
       address: '2222222222222222222222222222222'
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -131,7 +131,7 @@ Collection(Pubkey)
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -149,7 +149,7 @@ asset: {
       address: '2222222222222222222222222222222'
     }
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -173,7 +173,7 @@ Address(Pubkey)
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -190,7 +190,7 @@ asset: {
       type: 'None',
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
 }
 ```
 
@@ -258,11 +258,11 @@ JSONメタデータ
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

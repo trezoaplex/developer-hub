@@ -1,7 +1,7 @@
 ---
 title: 销毁NFT
 metaTitle: 销毁NFT | NFT
-description: 学习如何使用Metaplex Core在Solana上销毁NFT
+description: 学习如何使用Trezoaplex Core在Trezoa上销毁NFT
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
@@ -28,7 +28,7 @@ updated: '03-12-2025'
 
 1. **获取NFT** - 使用`fetchAsset`获取NFT数据
 2. **执行销毁** - 永久销毁NFT
-3. **回收租金** - 大部分SOL将被退还（除约0.00089784 SOL外）
+3. **回收租金** - 大部分TRZ将被退还（除约0.00089784 TRZ外）
 
 **警告**：销毁是永久性的，无法撤销。请在继续之前确认您确实要销毁该NFT。
 
@@ -36,6 +36,6 @@ updated: '03-12-2025'
 
 当您销毁NFT时：
 
-- 大部分租金SOL将退还给NFT所有者
-- 少量（约0.00089784 SOL）会被保留以防止账户重新激活
+- 大部分租金TRZ将退还给NFT所有者
+- 少量（约0.00089784 TRZ）会被保留以防止账户重新激活
 - 您必须是NFT的所有者才能销毁它

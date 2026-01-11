@@ -121,10 +121,10 @@ export function AllProductCardGrids() {
     };
     const key = categoryKeys[category];
     const defaultDescriptions = {
-      'Tokens': 'Create, read, update, burn, and transfer tokens on the Solana blockchain using Metaplex SDKs.',
-      'NFTs': 'Create, read, update, burn, and transfer NFTs on the Solana blockchain using Metaplex SDKs.',
-      'Smart Contracts': 'On-chain programs for creating and managing digital assets on Solana.',
-      'Dev Tools': 'Tools and utilities to help you build with Metaplex programs.',
+      'Tokens': 'Create, read, update, burn, and transfer tokens on the Trezoa blockchain using Trezoaplex SDKs.',
+      'NFTs': 'Create, read, update, burn, and transfer NFTs on the Trezoa blockchain using Trezoaplex SDKs.',
+      'Smart Contracts': 'On-chain programs for creating and managing digital assets on Trezoa.',
+      'Dev Tools': 'Tools and utilities to help you build with Trezoaplex programs.',
     };
     return key ? t(`categoryDescriptions.${key}`, defaultDescriptions[category] || '') : '';
   };

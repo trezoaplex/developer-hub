@@ -1,9 +1,9 @@
 ---
 title: 직렬화기
 metaTitle: 직렬화기 | Umi
-description: Metaplex Umi의 직렬화기와 역직렬화기
+description: Trezoaplex Umi의 직렬화기와 역직렬화기
 ---
-블록체인에 데이터를 전송하거나 읽을 때 직렬화는 프로세스의 큰 부분을 차지합니다. 직렬화 로직은 프로그램마다 다를 수 있으며, Borsh 직렬화가 Solana 프로그램에서 가장 인기 있는 선택이지만 유일한 선택은 아닙니다.
+블록체인에 데이터를 전송하거나 읽을 때 직렬화는 프로세스의 큰 부분을 차지합니다. 직렬화 로직은 프로그램마다 다를 수 있으며, Borsh 직렬화가 Trezoa 프로그램에서 가장 인기 있는 선택이지만 유일한 선택은 아닙니다.
 
 Umi는 자체 직렬화기를 구축할 수 있는 유연하고 확장 가능한 직렬화 프레임워크를 제공하여 이를 돕습니다. 구체적으로 다음을 포함합니다:
 - `From`을 `Uint8Array`로 직렬화하고 `Uint8Array`를 `From`으로 기본 설정되는 `To`로 역직렬화할 수 있는 객체를 나타내는 일반적인 `Serializer<From, To = From>` 타입
@@ -45,21 +45,21 @@ type Serializer<From, To extends From = From> = {
 
 ## 직렬화기 사용
 
-Umi 프레임워크와 함께 번들로 제공되는 `@metaplex-foundation/umi/serializers` 서브모듈에서 `Serializer` 타입과 직렬화기 관련 모든 것을 가져올 수 있습니다. 프레임워크의 나머지 부분 없이 사용하려면 독립 실행형 `@metaplex-foundation/umi-serializers` 라이브러리로 가져올 수도 있습니다.
+Umi 프레임워크와 함께 번들로 제공되는 `@trezoaplex-foundation/umi/serializers` 서브모듈에서 `Serializer` 타입과 직렬화기 관련 모든 것을 가져올 수 있습니다. 프레임워크의 나머지 부분 없이 사용하려면 독립 실행형 `@trezoaplex-foundation/umi-serializers` 라이브러리로 가져올 수도 있습니다.
 
 ```ts
 // Umi와 함께 번들
-import { Serializer } from '@metaplex-foundation/umi/serializers';
+import { Serializer } from '@trezoaplex-foundation/umi/serializers';
 
 // 독립 실행형 라이브러리로
-import { Serializer } from '@metaplex-foundation/umi-serializers';
+import { Serializer } from '@trezoaplex-foundation/umi-serializers';
 ```
 
 가져온 후 Umi가 제공하는 모든 내장 직렬화기와 헬퍼를 사용할 수 있습니다. 다음 섹션에서 각각을 자세히 살펴보겠지만, 지금은 작동 방식을 보여주는 간단한 예시를 살펴보겠습니다. `string` 타입의 `name` 속성, `PublicKey` 타입의 `publicKey` 속성, 각 숫자가 `u32` 정수인 `number[]` 타입의 `numbers` 속성을 포함하는 다양한 속성이 있는 `MyObject` 타입이 있다고 가정해봅시다. 다음과 같이 직렬화기를 만들 수 있습니다.
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi';
-import { Serializer, struct, string, publicKey, array, u32 } from '@metaplex-foundation/umi/serializers';
+import { PublicKey } from '@trezoaplex-foundation/umi';
+import { Serializer, struct, string, publicKey, array, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 type MyObject = {
   name: string;
@@ -77,7 +77,7 @@ const mySerializer: Serializer<MyObject> = struct([
 제공된 각 직렬화기는 자체 인수를 정의합니다(예: `array` 함수는 첫 번째 인수로 항목 직렬화기가 필요함). 하지만 대부분은 끝에 직렬화기의 동작을 조정하는 데 사용할 수 있는 선택적 `options` 인수를 갖습니다. `options` 인수 내의 속성은 직렬화기마다 다를 수 있지만 모두 하나의 공통 속성인 `description`을 공유합니다. 이는 생성된 직렬화기의 특정 설명을 제공하는 데 사용할 수 있습니다. 생략하면 충분한 설명이 자동으로 생성됩니다.
 
 ```ts
-import { string } from '@metaplex-foundation/umi/serializers';
+import { string } from '@trezoaplex-foundation/umi/serializers';
 
 string().description; // -> 'string(utf8; u32(le))'.
 string({ description: 'My custom string description' });
@@ -290,11 +290,11 @@ bytes({ size: 5 }).serialize(new Uint8Array([42])); // -> 0x2a00000000
 
 ### 공개 키
 
-`publicKey` 직렬화기는 공개 키를 직렬화하고 역직렬화하는 데 사용할 수 있는 `Serializer<PublicKey>`를 반환합니다. 다음은 동일한 공개 키를 직렬화하고 역직렬화하는 예시입니다. `publicKey` 함수는 메인 `@metaplex-foundation/umi` 패키지에서도 내보내지며 다양한 입력에서 공개 키를 생성할 수 있게 해준다는 점에 주목하세요. 따라서 충돌을 피하기 위해 가져오기에 별칭을 사용해야 할 수 있습니다.
+`publicKey` 직렬화기는 공개 키를 직렬화하고 역직렬화하는 데 사용할 수 있는 `Serializer<PublicKey>`를 반환합니다. 다음은 동일한 공개 키를 직렬화하고 역직렬화하는 예시입니다. `publicKey` 함수는 메인 `@trezoaplex-foundation/umi` 패키지에서도 내보내지며 다양한 입력에서 공개 키를 생성할 수 있게 해준다는 점에 주목하세요. 따라서 충돌을 피하기 위해 가져오기에 별칭을 사용해야 할 수 있습니다.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers';
 
 const myPublicKey = publicKey('...');
 const buffer = publicKeySerializer().serialize(myPublicKey);

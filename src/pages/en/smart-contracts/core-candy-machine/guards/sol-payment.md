@@ -1,12 +1,12 @@
 ---
 title: "Sol Payment Guard"
 metaTitle: Sol Payment Guard Guard | Core Candy Machine
-description: "The Core Candy Machine 'Sol Payment' guard charges the payer an amount in SOL when minting."
+description: "The Core Candy Machine 'Sol Payment' guard charges the payer an amount in TRZ when minting."
 ---
 
 ## Overview
 
-The **Sol Payment** guard allows us to charge the payer an amount in SOL when minting. Both the amount of SOL and the destination address can be configured.
+The **Sol Payment** guard allows us to charge the payer an amount in TRZ when minting. Both the amount of TRZ and the destination address can be configured.
 
 {% diagram  %}
 
@@ -68,7 +68,7 @@ Owner: System Program {% .whitespace-nowrap %}
 {% edge from="candy-guard" to="candy-machine" path="straight" /%}
 {% edge from="destination" to="payer" arrow="none" dashed=true /%}
 {% edge from="mint-candy-guard" to="payer" %}
-Transfers SOL
+Transfers TRZ
 
 from the payer
 {% /edge %}
@@ -80,28 +80,28 @@ from the payer
 
 The Sol Payment guard contains the following settings:
 
-- **Lamports**: The amount in SOL (or lamports) to charge the payer.
+- **Lamports**: The amount in TRZ (or lamports) to charge the payer.
 - **Destination**: The address of the wallet that should receive all payments related to this guard.
 
 {% dialect-switcher title="Set up a Candy Machine using the Sol Payment guard" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-Note that, in this example, we’re using the current identity as the destination wallet.
+Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```ts
 create(umi, {
   // ...
   guards: {
     solPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [SolPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPayment.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [SolPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ The Sol Payment guard contains the following Mint Settings:
 
 - **Destination**: The address of the wallet that should receive all payments related to this guard.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#solpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#solpayment) for more details.
 
 {% dialect-switcher title="Mint with the Sol Payment Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -130,7 +130,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/SolPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [SolPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/SolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

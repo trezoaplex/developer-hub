@@ -8,7 +8,7 @@ description: 了解如何创建和获取可以容纳压缩NFT的新默克尔树�
 
 虽然压缩NFT的数据存储在交易中而不是链上账户中，但我们仍然需要一些链上账户来跟踪默克尔树及其配置。因此，在开始铸造压缩NFT之前，我们需要创建两个账户：
 
-- **默克尔树账户**。此账户持有一个通用默克尔树，可用于验证任何类型数据的真实性。它由[MPL Account Compression程序](https://github.com/metaplex-foundation/mpl-account-compression)拥有，该程序从[SPL Account Compression程序](https://spl.solana.com/account-compression)分叉。在我们的案例中，我们将使用它来验证压缩NFT的真实性。
+- **默克尔树账户**。此账户持有一个通用默克尔树，可用于验证任何类型数据的真实性。它由[TPL Account Compression程序](https://github.com/trezoaplex-foundation/tpl-account-compression)拥有，该程序从[TPL Account Compression程序](https://tpl.trezoa.com/account-compression)分叉。在我们的案例中，我们将使用它来验证压缩NFT的真实性。
 - **TreeConfigV2账户**。第二个账户是从默克尔树账户地址派生的PDA。它允许我们存储特定于压缩NFT的默克尔树额外配置——例如，树创建者、已铸造cNFT数量等。
 
 有了这两个账户，我们就有了开始铸造压缩NFT所需的一切。请注意，我们将带有关联Tree Config账户的默克尔树账户称为**Bubblegum树**。
@@ -40,7 +40,7 @@ description: 了解如何创建和获取可以容纳压缩NFT的新默克尔树�
 - **树创建者**：能够管理Bubblegum树和铸造压缩NFT的账户地址。
 - **最大深度**和**最大缓冲区大小**：**最大深度**参数用于计算默克尔树可以容纳的最大叶子数——因此也是压缩NFT数。此最大值按`2^maxDepth`计算。**最大缓冲区大小**参数指示默克尔树的最小并发限制。换句话说，它定义了树中可以并行发生多少更改。这两个参数不能任意选择，必须从预定义的值集中选择，如下表所示。
 
-以下是我们推荐的与Solana生态系统兼容的树设置。
+以下是我们推荐的与Trezoa生态系统兼容的树设置。
 
 | cNFT数量 | 树深度 | 树冠深度 | 并发缓冲区 | 树成本 | 每个cNFT成本 |
 | --------------- | ---------- | ------------ | ------------------ | --------- | ------------- |
@@ -98,8 +98,8 @@ description: 了解如何创建和获取可以容纳压缩NFT的新默克尔树�
 {% totem %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createTreeV2 } from '@metaplex-foundation/mpl-bubblegum'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createTreeV2 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTree = generateSigner(umi)
 const builder = await createTreeV2(umi, {
@@ -146,7 +146,7 @@ const builder = await createTreeV2(umi, {
 ```ts
 import {
   fetchMerkleTree,
-} from "@metaplex-foundation/mpl-account-compression";
+} from "@trezoaplex-foundation/tpl-account-compression";
 
 const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 ```
@@ -172,7 +172,7 @@ Tree Config账户包含特定于压缩NFT的数据。它存储：
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchTreeConfigFromSeeds } from '@metaplex-foundation/mpl-bubblegum';
+import { fetchTreeConfigFromSeeds } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const treeConfig = await fetchTreeConfigFromSeeds(umi, { merkleTree });
 ```

@@ -1,12 +1,12 @@
 ---
 title: 'Freeze Sol Payment ガード'
 metaTitle: Freeze Sol Payment ガード | Core Candy Machine
-description: "Core Candy Machine の 'Freeze Sol Payment' を使用すると、ミント価格を SOL で設定しつつ、購入されたCore NFT Asset を一定期間凍結することができます。"
+description: "Core Candy Machine の 'Freeze Sol Payment' を使用すると、ミント価格を TRZ で設定しつつ、購入されたCore NFT Asset を一定期間凍結することができます。"
 ---
 
 ## 概要
 
-**Freeze Sol Payment** ガードは、支払者から SOL で料金を徴収することで凍結された Asset のミントを可能にします。凍結された Asset は解凍されるまで転送やマーケットプレイスへの出品ができません。
+**Freeze Sol Payment** ガードは、支払者から TRZ で料金を徴収することで凍結された Asset のミントを可能にします。凍結された Asset は解凍されるまで転送やマーケットプレイスへの出品ができません。
 
 凍結された Asset は、以下のいずれかの条件が満たされていれば誰でも解凍できます:
 
@@ -80,7 +80,7 @@ _すべての Asset が解凍された場合。_
 
 Freeze Sol Payment ガードには以下の設定が含まれます:
 
-- **Lamports**: 支払者に請求する SOL(またはlamports)の金額。
+- **Lamports**: 支払者に請求する TRZ(またはlamports)の金額。
 - **Destination**: このガードに関連するすべての支払いを最終的に受け取るウォレットのアドレス。
 
 {% dialect-switcher title="Freeze Sol Payment ガードを使用して Candy Machine を設定" %}
@@ -92,14 +92,14 @@ create(umi, {
   // ...
   guards: {
     freezeSolPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 })
 ```
 
-API リファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [FreezeSolPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPayment.html)
+API リファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [FreezeSolPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,7 +109,7 @@ config.json ファイルの guard セクションに、このオブジェクト�
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -124,7 +124,7 @@ Freeze Sol Payment ガードには以下のミント設定が含まれます:
 
 - **Destination**: このガードに関連するすべての支払いを最終的に受け取るウォレットのアドレス。
 
-注意: SDK の助けを借りずに命令を構築する場合は、これらのミント設定とその他を命令引数と残りアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#freezesolpayment)を参照してください。
+注意: SDK の助けを借りずに命令を構築する場合は、これらのミント設定とその他を命令引数と残りアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#freezesolpayment)を参照してください。
 
 {% dialect-switcher title="Freeze Sol Payment ガードを使用してミント" %}
 {% dialect title="JavaScript" id="js" %}
@@ -141,7 +141,7 @@ mintV1(umi, {
 })
 ```
 
-API リファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [FreezeSolPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentMintArgs.html)
+API リファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [FreezeSolPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -327,7 +327,7 @@ route(umi, {
 })
 ```
 
-API リファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
+API リファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsInitialize](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
 
 {% /totem %}
 {% /dialect %}
@@ -430,7 +430,7 @@ route(umi, {
 })
 ```
 
-API リファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
+API リファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsThaw](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
 
 {% /totem %}
 {% /dialect %}
@@ -531,7 +531,7 @@ route(umi, {
 })
 ```
 
-API リファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
+API リファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [FreezeSolPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -583,17 +583,17 @@ Freeze Escrow アカウントは Destination アドレスから派生した PDA 
 {% node label="所有者: Candy Guard Program" theme="dimmed" /%}
 {% node #guards label="Guard Group 1" theme="mint" z=1/%}
 {% node #freezeSolPayment label="Freeze Sol Payment" /%}
-{% node #amount label="Amount = 1 SOL" /%}
+{% node #amount label="Amount = 1 TRZ" /%}
 {% node #destination label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-2 label="Guard Group 2" theme="mint" z=1/%}
 {% node #freezeSolPayment-2 label="Freeze Sol Payment" /%}
-{% node #amount-2 label="Amount = 2 SOL" /%}
+{% node #amount-2 label="Amount = 2 TRZ" /%}
 {% node #destination-2 label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-3 label="Guard Group 3" theme="mint" z=1/%}
 {% node #freezeSolPayment-3 label="Freeze Sol Payment" /%}
-{% node #amount-3 label="Amount = 3 SOL" /%}
+{% node #amount-3 label="Amount = 3 TRZ" /%}
 {% node #destination-3 label="Destination B" /%}
 {% node label="..." /%}
 {% /node %}

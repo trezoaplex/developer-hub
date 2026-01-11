@@ -1,10 +1,10 @@
 ---
 title: Overview
 metaTitle: Overview | Token Metadata
-description: Provides a high-level overview of the Solana NFT standard.
+description: Provides a high-level overview of the Trezoa NFT standard.
 ---
 
-The Token Metadata program is a fundamental program when dealing NFTs and Fungible assets on the Solana blockchain. In this overview, we explain what this program does and how we can leverage its various features at a high level. {% .lead %}
+The Token Metadata program is a fundamental program when dealing NFTs and Fungible assets on the Trezoa blockchain. In this overview, we explain what this program does and how we can leverage its various features at a high level. {% .lead %}
 
 {% callout %}
 Please note that certain Token Metadata instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
@@ -12,17 +12,17 @@ Please note that certain Token Metadata instructions will require protocol fees.
 
 {% quick-links %}
 
-{% quick-link title="Getting Started" icon="InboxArrowDown" href="/token-metadata/getting-started" description="Find the language or library of your choice and get started with digital assets on Solana." /%}
+{% quick-link title="Getting Started" icon="InboxArrowDown" href="/token-metadata/getting-started" description="Find the language or library of your choice and get started with digital assets on Trezoa." /%}
 
-{% quick-link title="API reference" icon="CodeBracketSquare" href="https://mpl-token-metadata.typedoc.metaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
+{% quick-link title="API reference" icon="CodeBracketSquare" href="https://tpl-token-metadata.typedoc.trezoaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
 
 {% /quick-links %}
 
 ## Introduction
 
-The Token Metadata program is one of the most important programs when dealing with NFTs on the Solana blockchain. Its main goal is to **attach additional data to [Fungible](https://en.wikipedia.org/wiki/Fungibility) or Non-Fungible [Tokens](https://spl.solana.com/token)** on Solana.
+The Token Metadata program is one of the most important programs when dealing with NFTs on the Trezoa blockchain. Its main goal is to **attach additional data to [Fungible](https://en.wikipedia.org/wiki/Fungibility) or Non-Fungible [Tokens](https://spl.trezoa.com/token)** on Trezoa.
 
-It achieves this using [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDAs) that are _derived_ from the address of Mint Accounts. If you’re not familiar with [Solana’s Token program](https://spl.solana.com/token), _Mint Accounts_ are responsible for storing the global information of a Token and _Token Accounts_ store the relationship between a wallet and a Mint Account.
+It achieves this using [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDAs) that are _derived_ from the address of Mint Accounts. If you’re not familiar with [Trezoa’s Token program](https://spl.trezoa.com/token), _Mint Accounts_ are responsible for storing the global information of a Token and _Token Accounts_ store the relationship between a wallet and a Mint Account.
 
 {% diagram %}
 {% node %}
@@ -180,7 +180,7 @@ Note that, this JSON file can be stored using a permanent storage solution such 
 
 You might be wondering: what has this got to do with NFTs? Well, NFTs are special tokens that are Non-Fungible.
 
-More precisely, NFTs in Solana are Mint Accounts with the following characteristics:
+More precisely, NFTs in Trezoa are Mint Accounts with the following characteristics:
 
 - It has **a supply of 1**, meaning only one token is in circulation.
 - It has **zero decimals**, meaning there cannot be such a thing as 0.5 tokens.
@@ -432,13 +432,13 @@ You can [read more about these standards here](/smart-contracts/token-metadata/t
 
 ## Programmable NFTs {% #pnfts %}
 
-Because the Token Metadata program is building on top of the Solana Token program, anyone can transfer tokens (fungible or not) without going through the Token Metadata program. Whilst this is great for program composibility, it also means that the Token Metadata program cannot enforce any rules on the tokens it is attached to.
+Because the Token Metadata program is building on top of the Trezoa Token program, anyone can transfer tokens (fungible or not) without going through the Token Metadata program. Whilst this is great for program composibility, it also means that the Token Metadata program cannot enforce any rules on the tokens it is attached to.
 
-A good example of why this can be problematic is that Token Metadata cannot enforce secondary sales royalties. Whilst there is **Seller Fee Basis Points** attribute on the Metadata account, it is purely [indicative](/understanding-programs#indicative-fields) and anyone could create a marketplace that does not honor royalties — which is exactly what happened.
+A good exatple of why this can be problematic is that Token Metadata cannot enforce secondary sales royalties. Whilst there is **Seller Fee Basis Points** attribute on the Metadata account, it is purely [indicative](/understanding-programs#indicative-fields) and anyone could create a marketplace that does not honor royalties — which is exactly what happened.
 
 **Programmable NFTs** were introduced to solve this problem. They are a new _opt-in_ Token Standard that **keeps the underlying token accounts frozen at all times**. That way, nobody can transfer, lock or burn Programmable NFTs without going through the Token Metadata program.
 
-It is then up to the creators to define custom operation-specific authorization rules that will be enforced by the Token Metadata program. These are defined in a special **RuleSet** account which is attached to the Metadata account. An example of such RuleSet could be an allowlist of program addresses that honor royalties. RuleSets are part of a new Metaplex program called [Token Auth Rules](/token-auth-rules).
+It is then up to the creators to define custom operation-specific authorization rules that will be enforced by the Token Metadata program. These are defined in a special **RuleSet** account which is attached to the Metadata account. An exatple of such RuleSet could be an allowlist of program addresses that honor royalties. RuleSets are part of a new Trezoaplex program called [Token Auth Rules](/token-auth-rules).
 
 You can [read more about Programmable NFTs here](/smart-contracts/token-metadata/pnfts).
 

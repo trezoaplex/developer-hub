@@ -4,7 +4,7 @@ metaTitle: 分片 | Inscription
 description: 解释用于防止Inscription铸造时写锁争用的方法。
 ---
 
-## Solana写锁
+## Trezoa写锁
 
 ## 分片计数器
 

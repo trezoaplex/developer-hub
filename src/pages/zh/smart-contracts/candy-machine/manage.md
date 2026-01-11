@@ -31,9 +31,9 @@ description: 解释如何管理 Candy Machine。
 import {
   createNft,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 
 // 创建 Collection NFT。
 const collectionMint = generateSigner(umi)
@@ -41,7 +41,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: umi.identity,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -79,7 +79,7 @@ await create(umi, {
 如上所述，此操作还将负责创建并关联一个新的 Candy Guard 账户到已创建的 Candy Machine。这是因为没有 Candy Guard 的 Candy Machine 不是很有用，您大多数时候都会想要这样做。不过，如果您想禁用该行为，可以改用 `createCandyMachineV2` 方法。
 
 ```tsx
-import { createCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { createCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await createCandyMachineV2(umi, {
   // ...
@@ -88,7 +88,7 @@ await createCandyMachineV2(umi, {
 
 在这些示例中，我们只关注了必需的参数，但您可能想查看以下 API 参考，了解可以使用此 `create` 函数做什么。
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html)。
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -114,12 +114,12 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 
 请注意，最后这一部分故意没有在程序上反序列化，但我们的 SDK 会以人性化的格式为您解析所有这些数据。
 
-有关 Candy Machine 账户的更多详细信息，请查看[程序的 API 参考](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core#account)。
+有关 Candy Machine 账户的更多详细信息，请查看[程序的 API 参考](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)。
 
 {% dialect-switcher title="Candy Machine 账户内部" %}
 {% dialect title="JavaScript" id="js" %}
 
-检查 Umi 库中 Candy Machine 建模方式的最佳方法是查看 [`CandyMachine` 账户的 API 参考](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyMachine.html)。您可能还想查看 [`candyGuard` 账户的 API 参考](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html)，因为使用 `create` 函数时会为每个 candy machine 自动创建一个。
+检查 Umi 库中 Candy Machine 建模方式的最佳方法是查看 [`CandyMachine` 账户的 API 参考](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyMachine.html)。您可能还想查看 [`candyGuard` 账户的 API 参考](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html)，因为使用 `create` 函数时会为每个 candy machine 自动创建一个。
 
 以下是展示一些 Candy Machine 属性的小代码示例。
 
@@ -127,7 +127,7 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -155,17 +155,17 @@ candyMachine.items[0].minted // 第一个项目是否已被铸造。
 以下是如何使用地址获取 Candy Machine 及其关联的 Candy Guard 账户（如果有）。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, publicKey('...'))
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 ```
 
-API 参考：[fetchCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyMachine.html)、[fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html)。
+API 参考：[fetchCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyMachine.html)、[fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -183,11 +183,11 @@ API 参考：[fetchCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/
 以下是如何使用 Umi 库更新 Candy Machine 的权限。请注意，在大多数情况下，您还需要更新关联的 Candy Guard 账户的权限。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   setCandyMachineAuthority,
   setCandyGuardAuthority,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newAuthority = generateSigner(umi)
 await setCandyMachineAuthority(umi, {
@@ -208,8 +208,8 @@ await setCandyMachineAuthority(umi, {
 虽然您可能永远不想直接更新 `mintAuthority`，因为它会覆盖关联的 Candy Guard 账户，但以下是操作方法。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { setMintAuthority } from '@metaplex-foundation/mpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newMintAuthority = generateSigner(umi)
 await setMintAuthority(umi, {
@@ -219,7 +219,7 @@ await setMintAuthority(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[setCandyMachineAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyMachineAuthority.html)、[setCandyGuardAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyGuardAuthority.html)、[setMintAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setMintAuthority.html)。
+API 参考：[setCandyMachineAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyMachineAuthority.html)、[setCandyGuardAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyGuardAuthority.html)、[setMintAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setMintAuthority.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -236,11 +236,11 @@ API 参考：[setCandyMachineAuthority](https://mpl-candy-machine.typedoc.metapl
 以下是更新 Candy Machine 上一些共享 NFT 数据的示例。
 
 ```tsx
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -254,7 +254,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html)。
+API 参考：[updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -271,8 +271,8 @@ API 参考：[updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com
 以下是使用 Umi 更新 Candy Machine 上代币标准和规则集的示例。
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -286,8 +286,8 @@ await setTokenStandard(umi, {
 请注意，如果您的 candy machine 使用账户版本 `V1`，您需要显式设置 `collectionAuthorityRecord` 账户，因为它使用旧版集合委托权限记录账户。
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   // ...
@@ -300,7 +300,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)。
+API 参考：[setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -329,8 +329,8 @@ await setCollectionV2(umi, {
 请注意，如果您的 candy machine 使用账户版本 `V1`，您需要显式设置 `collectionDelegateRecord` 账户，因为它使用旧版集合委托权限记录账户。
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   // ...
@@ -343,7 +343,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)。
+API 参考：[setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -367,7 +367,7 @@ Candy Machine 的项目设置也可以更新，但有一些限制。
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -387,7 +387,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html)。
+API 参考：[updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -405,7 +405,7 @@ API 参考：[updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com
 import {
   deleteCandyMachine,
   deleteCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 await deleteCandyMachine(umi, {
   candyMachine: candyMachine.publicKey,
@@ -416,7 +416,7 @@ await deleteCandyGuard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[deleteCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyMachine.html)、[deleteCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyGuard.html)。
+API 参考：[deleteCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyMachine.html)、[deleteCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyGuard.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}

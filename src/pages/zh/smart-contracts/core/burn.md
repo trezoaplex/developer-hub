@@ -1,10 +1,10 @@
 ---
 title: 销毁资产
 metaTitle: 销毁资产 | Core
-description: 了解如何使用 Metaplex Core 包销毁 Core NFT 资产。
+description: 了解如何使用 Trezoaplex Core 包销毁 Core NFT 资产。
 ---
 
-资产可以使用 `burn` 指令销毁。这将把租金豁免费用退还给所有者。只有非常少量的 SOL (0.00089784) 将保留在账户中以防止其被重新打开。
+资产可以使用 `burn` 指令销毁。这将把租金豁免费用退还给所有者。只有非常少量的 TRZ (0.00089784) 将保留在账户中以防止其被重新打开。
 
 {% totem %}
 {% totem-accordion title="技术指令详情" %}
@@ -12,15 +12,15 @@ description: 了解如何使用 Metaplex Core 包销毁 Core NFT 资产。
 
 | 账户          | 描述                                |
 | ------------- | ----------------------------------- |
-| asset         | MPL Core 资产的地址。               |
+| asset         | TPL Core 资产的地址。               |
 | collection    | Core 资产所属的集合。               |
 | payer         | 支付存储费用的账户。                |
 | authority     | 资产的所有者或委托。                |
 | systemProgram | 系统程序账户。                      |
-| logWrapper    | SPL Noop 程序。                     |
+| logWrapper    | TPL Noop 程序。                     |
 
 在我们的 SDK 中，某些账户可能会被抽象化和/或可选，以便于使用。
-可以在 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L123) 上查看链上指令的完整详细信息。
+可以在 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L123) 上查看链上指令的完整详细信息。
 {% /totem-accordion %}
 {% /totem %}
 
@@ -32,13 +32,13 @@ description: 了解如何使用 Metaplex Core 包销毁 Core NFT 资产。
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -52,13 +52,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -99,16 +99,16 @@ pub async fn burn_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { burnV1, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { burnV1, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -131,13 +131,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

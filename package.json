@@ -9,7 +9,7 @@
     "lint": "next lint",
     "sitemap": "node generate-sitemap.mjs",
     "validate-translations": "node scripts/validate-translations.js",
-    "build-examples": "node scripts/build-examples.js"
+    "build-exatples": "node scripts/build-exatples.js"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {

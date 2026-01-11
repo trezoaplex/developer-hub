@@ -1,14 +1,14 @@
 ---
-title: 使用 Anchor 创建质押程序
-metaTitle: 使用 Anchor 创建质押程序 | Core 指南
-description: 本指南将向您展示如何利用 FreezeDelegate 和 Attribute 插件使用 Metaplex Core 数字资产标准创建质押程序！
+title: 使用 Trezoa 创建质押程序
+metaTitle: 使用 Trezoa 创建质押程序 | Core 指南
+description: 本指南将向您展示如何利用 FreezeDelegate 和 Attribute 插件使用 Trezoaplex Core 数字资产标准创建质押程序！
 ---
 
-本开发者指南演示如何使用 Anchor 利用 `Attribute` 和 `Freeze Delegate` 插件为您的集合创建质押程序。这种方法使用智能合约来处理质押背后的所有逻辑，如时间计算和资产状态管理（质押/取消质押），但数据不会像 Core 之前的标准那样保存在 PDA 中，而是保存在资产本身上。
+本开发者指南演示如何使用 Trezoa 利用 `Attribute` 和 `Freeze Delegate` 插件为您的集合创建质押程序。这种方法使用智能合约来处理质押背后的所有逻辑，如时间计算和资产状态管理（质押/取消质押），但数据不会像 Core 之前的标准那样保存在 PDA 中，而是保存在资产本身上。
 
 ## 起步：理解程序背后的逻辑
 
-该程序使用标准 Anchor 操作，采用单文件方法，所有必要的宏都可以在 lib.rs 文件中找到：
+该程序使用标准 Trezoa 操作，采用单文件方法，所有必要的宏都可以在 lib.rs 文件中找到：
 - declare_id：指定程序的链上地址。
 - #[program]：指定包含程序指令逻辑的模块。
 - #[derive(Accounts)]：应用于结构体以指示指令所需的账户列表。
@@ -34,7 +34,7 @@ _在[这里](/zh/smart-contracts/core/plugins/freeze-delegate)了解更多_
 
 **Attribute 插件**是一个**权限管理的插件**，这意味着它需要权限的签名才能应用于资产。对于包含在集合中的资产，集合权限充当权限，因为资产的权限字段被集合地址占用。
 
-此插件允许**直接在资产上存储数据，作为链上属性或特征**。这些特征可以直接被链上程序访问，因为它们不像 mpl-token-metadata 程序那样存储在链下。
+此插件允许**直接在资产上存储数据，作为链上属性或特征**。这些特征可以直接被链上程序访问，因为它们不像 tpl-token-metadata 程序那样存储在链下。
 
 **此插件接受 AttributeList 字段**，它由键值对数组组成，键和值都是字符串。
 
@@ -60,16 +60,16 @@ _Stake 和 Unstake 函数都以不同方式使用之前介绍的插件_。
 
 在编写智能合约之前，让我们看看我们需要什么 crate 以及从它们中需要什么函数来确保我们的智能合约工作！
 
-在这个示例中，我们主要使用启用了 [anchor](/zh/smart-contracts/core/using-core-in-anchor) 功能的 mpl_core crate：
+在这个示例中，我们主要使用启用了 [trezoa](/zh/smart-contracts/core/using-core-in-trezoa) 功能的 tpl_core crate：
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] }
+tpl-core = { version = "x.x.x", features = ["trezoa"] }
 ```
 
 该 crate 中不同的函数如下：
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     ID as CORE_PROGRAM_ID,
     fetch_plugin,
     accounts::{BaseAssetV1, BaseCollectionV1},
@@ -78,21 +78,21 @@ use mpl_core::{
 };
 ```
 
-### Anchor 概述
+### Trezoa 概述
 
-在本指南中，我们将使用 Anchor 框架，但您也可以使用原生程序来实现。在这里了解更多关于 Anchor 框架的信息：[Anchor 框架](https://book.anchor-lang.com/introduction/what_is_anchor.html)。
+在本指南中，我们将使用 Trezoa 框架，但您也可以使用原生程序来实现。在这里了解更多关于 Trezoa 框架的信息：[Trezoa 框架](https://book.trezoa-lang.com/introduction/what_is_anchor.html)。
 
 为了简单起见和本练习的目的，我们将使用单文件方法，将账户和指令都放在 lib.rs 中，而不是通常的分离方式。
 
-**注意**：您可以跟随并在 Solana Playground（一个用于构建和部署 Solana 程序的在线工具）中打开示例：Solana Playground。
+**注意**：您可以跟随并在 Trezoa Playground（一个用于构建和部署 Trezoa 程序的在线工具）中打开示例：Trezoa Playground。
 
 在所有指令的账户结构中，我们将分离 Signer 和 Payer。这是一个标准程序，因为 PDA 无法支付账户创建费用，所以如果用户希望 PDA 成为指令的权限，需要两个不同的字段。虽然这种分离对我们的指令不是严格必要的，但这被认为是良好的实践。
 
 ### Account 结构
 
-对于此示例，我们使用 mpl-core crate 的 anchor 标志直接从账户结构反序列化 Asset 和 Collection 账户，并对其添加一些约束。
+对于此示例，我们使用 tpl-core crate 的 trezoa 标志直接从账户结构反序列化 Asset 和 Collection 账户，并对其添加一些约束。
 
-_在[这里](/zh/smart-contracts/core/using-core-in-anchor)了解更多_
+_在[这里](/zh/smart-contracts/core/using-core-in-trezoa)了解更多_
 
 我们将对 `stake` 和 `unstake` 指令使用单个账户结构 `Stake`，因为它们使用相同的账户和相同的约束。
 
@@ -125,16 +125,16 @@ pub struct Stake<'info> {
 - 资产的 `owner` 与账户结构中的 `owner` 相同。
 - 资产的 `update_authority` 是一个 Collection，该集合的地址与账户结构中的 `collection` 相同。
 - 集合的 `update_authority` 与账户结构中的 `update_authority` 相同，因为这将成为资产的 `update_authority`。
-- `core_program` 与 `mpl_core` crate 中的 `ID`（我将其重命名为 `CORE_PROGRAM_ID`）相同。
+- `core_program` 与 `tpl_core` crate 中的 `ID`（我将其重命名为 `CORE_PROGRAM_ID`）相同。
 
 ### 质押指令
 
-我们首先使用 mpl-core crate 的 `fetch_plugin` 函数检索有关资产 attribute 插件的信息。
+我们首先使用 tpl-core crate 的 `fetch_plugin` 函数检索有关资产 attribute 插件的信息。
 
 ```rust
 match fetch_plugin::<BaseAssetV1, Attributes>(
     &ctx.accounts.asset.to_account_info(),
-    mpl_core::types::PluginType::Attributes
+    tpl_core::types::PluginType::Attributes
 )
 ```
 
@@ -249,7 +249,7 @@ AddPluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 ```rust
 pub fn stake(ctx: Context<Stake>) -> Result<()> {
     // 检查资产是否已经有 attribute 插件
-    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
         Ok((_, fetched_attribute_list, _)) => {
             // 如果有，检查资产是否已经质押，以及质押属性是否已经初始化
             let mut attribute_list: Vec<Attribute> = Vec::new();
@@ -334,10 +334,10 @@ pub fn stake(ctx: Context<Stake>) -> Result<()> {
 
 取消质押指令会更简单，因为取消质押指令只能在质押指令之后调用，所以许多检查本质上已经被质押指令覆盖了。
 
-我们首先使用 mpl-core crate 的 `fetch_plugin` 函数检索有关资产 attribute 插件的信息。
+我们首先使用 tpl-core crate 的 `fetch_plugin` 函数检索有关资产 attribute 插件的信息。
 
 ```rust
-match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)
+match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)
 ```
 但这次如果我们找不到 Attribute 插件，我们会抛出一个硬错误。
 
@@ -454,7 +454,7 @@ RemovePluginV1CpiBuilder::new(&ctx.accounts.core_program)
 ```rust
 pub fn unstake(ctx: Context<Unstake>) -> Result<()> {
     // 检查资产是否已经有 attribute 插件
-    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
         Ok((_, fetched_attribute_list, _)) => {
             let mut attribute_list: Vec<Attribute> = Vec::new();
             let mut is_initialized: bool = false;
@@ -533,4 +533,4 @@ pub fn unstake(ctx: Context<Unstake>) -> Result<()> {
 
 ## 结论
 
-恭喜！您现在已经具备为您的 NFT 集合创建质押解决方案的能力！如果您想了解更多关于 Core 和 Metaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。
+恭喜！您现在已经具备为您的 NFT 集合创建质押解决方案的能力！如果您想了解更多关于 Core 和 Trezoaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。

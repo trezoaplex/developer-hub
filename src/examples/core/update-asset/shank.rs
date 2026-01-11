@@ -1,6 +1,6 @@
 // [IMPORTS]
-use mpl_core::instructions::UpdateV1;
-use solana_sdk::{pubkey::Pubkey, signer::Signer};
+use tpl_core::instructions::UpdateV1;
+use trezoa_sdk::{pubkey::Pubkey, signer::Signer};
 // [/IMPORTS]
 
 // [MAIN]
@@ -11,7 +11,7 @@ let asset = Pubkey::from_str("AssetAddressHere...").unwrap();
 let update_ix = UpdateV1 {
     asset,
     new_name: Some("Updated NFT Name".to_string()),
-    new_uri: Some("https://updated-example.com/metadata.json".to_string()),
+    new_uri: Some("https://updated-exatple.com/metadata.json".to_string()),
     ..Default::default()
 };
 

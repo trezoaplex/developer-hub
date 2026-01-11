@@ -1,28 +1,28 @@
 ---
 title: 会员卡概念指南
 metaTitle: 会员卡概念指南 | Core 指南
-description: 本指南描述如何使用 MPL Core NFT Assets 和 MPL Core 插件系统在 Solana 上构建会员卡程序。
+description: 本指南描述如何使用 TPL Core NFT Assets 和 TPL Core 插件系统在 Trezoa 上构建会员卡程序。
 ---
 
-## 概念指南：使用 Metaplex Core 和插件设置会员卡
+## 概念指南：使用 Trezoaplex Core 和插件设置会员卡
 
 {% callout %}
 
-⚠️ 这是一个**概念指南**，不是完整的端到端教程。它适用于对 Rust 和 Solana 有工作理解的开发者，特别是使用 Anchor 框架的开发者。虽然它介绍了关键的架构决策和代码示例，但它假设您熟悉程序结构、CPI 和部署 Solana 智能合约。
+⚠️ 这是一个**概念指南**，不是完整的端到端教程。它适用于对 Rust 和 Trezoa 有工作理解的开发者，特别是使用 Trezoa 框架的开发者。虽然它介绍了关键的架构决策和代码示例，但它假设您熟悉程序结构、CPI 和部署 Trezoa 智能合约。
 
 {% /callout %}
 
-本指南假设您对使用 Anchor 的 Solana 和 Rust 有一些基本了解。它探索了使用 Solana 上的 Core NFT Assets 实现会员卡系统的一种方式，由 Metaplex Core 提供支持。本指南旨在展示一种灵活的模式，您可以根据自己的项目进行调整，而不是规定一种僵化的方法。
+本指南假设您对使用 Trezoa 的 Trezoa 和 Rust 有一些基本了解。它探索了使用 Trezoa 上的 Core NFT Assets 实现会员卡系统的一种方式，由 Trezoaplex Core 提供支持。本指南旨在展示一种灵活的模式，您可以根据自己的项目进行调整，而不是规定一种僵化的方法。
 
-### 什么是 Metaplex Core？
-Metaplex Core 是 Solana 上的现代 NFT Asset 标准，提供基于插件的架构。与传统的 Token Metadata 程序不同，Core 允许开发者将模块化功能附加到 NFT 上，例如自定义数据存储、所有权控制和规则执行。
+### 什么是 Trezoaplex Core？
+Trezoaplex Core 是 Trezoa 上的现代 NFT Asset 标准，提供基于插件的架构。与传统的 Token Metadata 程序不同，Core 允许开发者将模块化功能附加到 NFT 上，例如自定义数据存储、所有权控制和规则执行。
 
-在这个示例中，您将使用 Metaplex Core 的三个组件：
+在这个示例中，您将使用 Trezoaplex Core 的三个组件：
 - **AppData 插件**：用于存储自定义结构化数据（如会员积分）。
 - **Freeze Delegate 插件**：用于锁定 NFT，使用户无法转移或销毁它们（灵魂绑定行为）。
 - **Update Delegate Authority（通过 PDA）**：让您的程序有权更新在特定集合下铸造的子 NFT。
 
-我们还将使用 **CPI builders**（例如 `CreateV2CpiBuilder`）与 Metaplex Core 程序交互。这些构建器简化了您构建和调用指令的方式，使代码更易于阅读和维护。
+我们还将使用 **CPI builders**（例如 `CreateV2CpiBuilder`）与 Trezoaplex Core 程序交互。这些构建器简化了您构建和调用指令的方式，使代码更易于阅读和维护。
 
 ### 快速生命周期概述
 ```
@@ -35,13 +35,13 @@ Metaplex Core 是 Solana 上的现代 NFT Asset 标准，提供基于插件的�
 [程序] → 更新 AppData 插件中的会员数据
 ```
 
-有关更多设置详情，请参阅 [Metaplex Core 文档](https://developers.metaplex.com/core)。
+有关更多设置详情，请参阅 [Trezoaplex Core 文档](https://developers.trezoaplex.com/core)。
 
 ---
 
 ## 会员系统架构
 
-这个示例概述了使用 Solana 区块链上的 Metaplex Core 创建会员卡系统的一种潜在结构。会员卡是 NFT，每个都与管理其行为和存储数据的插件相关联。
+这个示例概述了使用 Trezoa 区块链上的 Trezoaplex Core 创建会员卡系统的一种潜在结构。会员卡是 NFT，每个都与管理其行为和存储数据的插件相关联。
 
 ### 为什么使用灵魂绑定 NFT Assets？
 
@@ -51,7 +51,7 @@ Metaplex Core 是 Solana 上的现代 NFT Asset 标准，提供基于插件的�
 
 每张会员卡都需要跟踪用户特定的数据，例如他们购买或兑换了多少咖啡。由于 Core NFT 被设计为轻量级和可扩展的，我们使用 AppData 插件以二进制格式直接在 NFT 上存储这些结构化的会员数据。
 
-此插件附加到 NFT 上，只能由铸造期间设置的权限写入——在这种情况下，是每张会员卡派生的 PDA（下面解释）。您的 Solana 程序将在每次获得或兑换印章时写入此插件。
+此插件附加到 NFT 上，只能由铸造期间设置的权限写入——在这种情况下，是每张会员卡派生的 PDA（下面解释）。您的 Trezoa 程序将在每次获得或兑换印章时写入此插件。
 
 以下是您可能存储的数据结构示例：
 
@@ -63,7 +63,7 @@ pub struct LoyaltyCardData {
     pub issue_date: u64,
 }
 
-impl LoyaltyCardData {
+itpl LoyaltyCardData {
     pub fn new_card() -> Self {
         let timestamp = clock::Clock::get().unwrap().unix_timestamp as u64;
         LoyaltyCardData {
@@ -111,13 +111,13 @@ let (loyalty_authority, bump) = Pubkey::find_program_address(seeds, &program_id)
 
 ### 步骤 1：创建会员卡集合
 
-此步骤可以使用 Metaplex JS SDK 或 CLI 等工具在链下处理。您可以创建一个代表您的会员计划的集合 NFT（例如，"Sol Coffee 会员卡"）。此集合可以作为单个会员卡 NFT 的父级，为您的程序提供一种高效的管理方式。
+此步骤可以使用 Trezoaplex JS SDK 或 CLI 等工具在链下处理。您可以创建一个代表您的会员计划的集合 NFT（例如，"Sol Coffee 会员卡"）。此集合可以作为单个会员卡 NFT 的父级，为您的程序提供一种高效的管理方式。
 
-将 PDA 分配为集合的更新权限允许您的程序以编程方式发行和修改卡。虽然将此作为 Solana 程序指令实现不是严格必需的，但如果您正在构建用于入职"manager"账户或为多个企业支持白标会员计划的功能，这可能会很有用。
+将 PDA 分配为集合的更新权限允许您的程序以编程方式发行和修改卡。虽然将此作为 Trezoa 程序指令实现不是严格必需的，但如果您正在构建用于入职"manager"账户或为多个企业支持白标会员计划的功能，这可能会很有用。
 
 将 PDA 分配为集合的更新权限允许您的程序以编程方式发行和修改卡。这不是严格必需的，但有助于简化控制。
 
-要了解更多关于铸造 Core Collection 的信息，您可以访问[创建 Core Collection](https://developers.metaplex.com/core/collections#creating-a-collection)。
+要了解更多关于铸造 Core Collection 的信息，您可以访问[创建 Core Collection](https://developers.trezoaplex.com/core/collections#creating-a-collection)。
 
 
 ### 步骤 2：铸造灵魂绑定会员卡
@@ -160,7 +160,7 @@ CreateV2CpiBuilder::new(&ctx.accounts.core_program)
 当客户进行购买或兑换奖励时，您需要相应地更新他们会员卡的数据。在这个示例中，该行为由从前端或客户端作为参数传递给指令的 `redeem` 标志控制。此标志确定用户是兑换积分换取免费物品还是进行常规购买。以下是基于该 `redeem` 标志使用 `match` 语句的一种方法：
 
 - 如果 `redeem = true`，您检查用户是否有足够的积分并扣除它们。
-- 如果 `redeem = false`，您转移 lamports（SOL）并添加一个印章。
+- 如果 `redeem = false`，您转移 lamports（TRZ）并添加一个印章。
 
 在两种情况下，您都更新 `last_used` 时间戳并将更新的结构写回 AppData 插件。
 
@@ -202,7 +202,7 @@ WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.core_program)
 
 ## 总结
 
-本指南介绍了使用 Metaplex Core 的会员卡系统的概念实现。我们探讨了如何：
+本指南介绍了使用 Trezoaplex Core 的会员卡系统的概念实现。我们探讨了如何：
 
 - 为会员卡创建集合 NFT
 
@@ -228,6 +228,6 @@ WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.core_program)
 
 - **通知或钩子**：集成链下系统，通知用户获得的奖励或会员里程碑。
 
-通过将 Metaplex Core 的插件系统与您自己的创造力相结合，您可以构建一个真正有价值且独特的会员平台。
+通过将 Trezoaplex Core 的插件系统与您自己的创造力相结合，您可以构建一个真正有价值且独特的会员平台。
 
 此模式提供了一种灵活、模块化的方法来管理链上会员系统。您可以自定义和扩展此方法以符合您程序的特定目标。

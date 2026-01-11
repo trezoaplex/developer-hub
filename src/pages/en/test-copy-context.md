@@ -22,7 +22,7 @@ Try both modes and paste the result to see the difference!
 
 ---
 
-## Example 1: Create an Asset
+## Exatple 1: Create an Asset
 
 {% code-tabs-imported from="core/create-asset" /%}
 
@@ -33,24 +33,24 @@ Try both modes and paste the result to see the difference!
 // Create a new NFT asset
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 ```
 
 **With imports mode** (full runnable code):
 ```
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 
 // Initialize UMI
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // Create a new NFT asset
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Asset created:', asset.publicKey)
@@ -58,7 +58,7 @@ console.log('Asset created:', asset.publicKey)
 
 ---
 
-## Example 2: Transfer an Asset
+## Exatple 2: Transfer an Asset
 
 {% code-tabs-imported from="core/transfer-asset" /%}
 
@@ -72,7 +72,7 @@ console.log('Asset created:', asset.publicKey)
 
 ## Only Rust Frameworks
 
-{% code-tabs-imported from="core/transfer-asset" frameworks="shank,anchor" defaultFramework="anchor" /%}
+{% code-tabs-imported from="core/transfer-asset" frameworks="shank,trezoa" defaultFramework="trezoa" /%}
 
 ---
 

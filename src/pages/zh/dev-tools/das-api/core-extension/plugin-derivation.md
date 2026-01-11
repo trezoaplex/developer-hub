@@ -17,14 +17,14 @@ const assetsByOwner = await das.getAssetsByOwner(umi, {
 ```
 
 ## 手动插件派生
-如果您之前已经获取了集合，也可以使用 mpl-core JavaScript SDK 手动为资产派生插件，如下所示：
+如果您之前已经获取了集合，也可以使用 tpl-core JavaScript SDK 手动为资产派生插件，如下所示：
 
 ```js
-import { deriveAssetPlugins } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { deriveAssetPlugins } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const collectionId = publicKey('<PublicKey>');

@@ -1,27 +1,27 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-toolbox @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+// npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/tpl-toolbox @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 import {
   createFungible,
-  mplTokenMetadata,
-} from '@metaplex-foundation/mpl-token-metadata'
+  tplTokenMetadata,
+} from '@trezoaplex-foundation/tpl-token-metadata'
 import {
   createTokenIfMissing,
   findAssociatedTokenPda,
   mintTokensTo,
-} from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-toolbox'
 import {
   generateSigner,
   keypairIdentity,
   percentAmount,
   some,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { readFileSync } from 'fs'
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize Umi with your RPC endpoint
-const umi = createUmi('https://api.devnet.solana.com').use(mplTokenMetadata())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplTokenMetadata())
 
 // Load your wallet keypair
 const wallet = '<your wallet file path>'
@@ -39,7 +39,7 @@ await createFungible(umi, {
   mint,
   name: 'My Fungible Token',
   symbol: 'MFT',
-  uri: 'https://example.com/my-token-metadata.json',
+  uri: 'https://exatple.com/my-token-metadata.json',
   sellerFeeBasisPoints: percentAmount(0),
   decimals: some(9),
 }).sendAndConfirm(umi)

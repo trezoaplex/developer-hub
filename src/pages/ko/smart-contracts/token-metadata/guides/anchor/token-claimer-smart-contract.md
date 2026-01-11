@@ -1,13 +1,13 @@
 ---
 title: 머클 트리를 활용한 토큰 클레이머 스마트 컨트랙트 만들기
 metaTitle: 토큰 클레이머 스마트 컨트랙트 만들기 | Token Metadata 가이드
-description: 머클 트리를 활용하고 Anchor를 사용하여 Solana에서 토큰 클레이머 스마트 컨트랙트를 만드는 방법을 배우세요!
+description: 머클 트리를 활용하고 Trezoa를 사용하여 Trezoa에서 토큰 클레이머 스마트 컨트랙트를 만드는 방법을 배우세요!
 # /components/guides/index.js의 날짜도 업데이트하는 것을 잊지 마세요
 created: '01-13-2025'
 updated: '01-13-2025'
 ---
 
-이 가이드는 머클 트리와 압축을 활용하여 Anchor를 사용한 Token Metadata 토큰을 위한 저비용 토큰 클레이머를 만드는 방법을 다룹니다.
+이 가이드는 머클 트리와 압축을 활용하여 Trezoa를 사용한 Token Metadata 토큰을 위한 저비용 토큰 클레이머를 만드는 방법을 다룹니다.
 
 ## 전제조건
 
@@ -88,22 +88,22 @@ Root = Hash(Parent1 + Parent2)
 
 - **주요 장점**: 비용 효율적인 저장소: 머클 루트(32바이트)만 온체인에 저장되어 저장 비용을 크게 줄입니다. 검증은 머클 증명을 입력으로 전달하여 달성됩니다.
 - **확장성**: 증명 크기는 항목 수에 대해 로그 증가하므로 이 방법은 대용량 데이터셋 관리에 이상적입니다.
-- **프라이버시와 효율성**: 전체 머클 트리는 오프체인에서 생성하고 관리할 수 있어 전체 데이터셋을 비공개로 유지합니다. 압축 NFT와 같은 프로그램은 Solana의 noop 프로그램과 함께 이 접근법을 사용하여 프라이버시를 유지하면서 성능을 최적화합니다.
+- **프라이버시와 효율성**: 전체 머클 트리는 오프체인에서 생성하고 관리할 수 있어 전체 데이터셋을 비공개로 유지합니다. 압축 NFT와 같은 프로그램은 Trezoa의 noop 프로그램과 함께 이 접근법을 사용하여 프라이버시를 유지하면서 성능을 최적화합니다.
 
 ### 동시 머클 트리
 
-Solana의 상태 압축은 트리의 무결성과 유효성을 유지하면서 트리에 대한 여러 변경을 가능하게 하는 독특한 유형의 머클 트리를 사용합니다.
+Trezoa의 상태 압축은 트리의 무결성과 유효성을 유지하면서 트리에 대한 여러 변경을 가능하게 하는 독특한 유형의 머클 트리를 사용합니다.
 
 동시 머클 트리라고 하는 이 특수한 트리는 온체인 변경 로그를 유지하여 증명을 무효화하지 않고 동일한 트리에 대한 여러 빠른 업데이트(예: 모두 동일한 블록 내에서)를 허용합니다.
 
-이 기능은 블록당 계정당 하나의 작성자만 허용되는 Solana에서 필수적입니다. 이는 업데이트를 블록당 단일 변경으로 제한하므로 런타임이 계정의 보안을 보장하고 손상을 방지할 수 있습니다. 모든 작업에는 쓰기가 필요하므로 동시 머클 트리는 동일한 블록 내에서 여러 업데이트를 원활하게 관리하는 효율적인 솔루션을 제공합니다.
+이 기능은 블록당 계정당 하나의 작성자만 허용되는 Trezoa에서 필수적입니다. 이는 업데이트를 블록당 단일 변경으로 제한하므로 런타임이 계정의 보안을 보장하고 손상을 방지할 수 있습니다. 모든 작업에는 쓰기가 필요하므로 동시 머클 트리는 동일한 블록 내에서 여러 업데이트를 원활하게 관리하는 효율적인 솔루션을 제공합니다.
 
 ## 설정
 
 - 선택한 코드 에디터 (**Rust Analyzer 플러그인**이 있는 **Visual Studio Code** 권장)
-- Anchor **0.30.1** 이상.
+- Trezoa **0.30.1** 이상.
 
-또한 이 가이드에서는 필요한 모든 매크로를 `lib.rs` 파일에서 찾을 수 있는 **Anchor**에 대한 모노 파일 접근법을 활용할 것입니다:
+또한 이 가이드에서는 필요한 모든 매크로를 `lib.rs` 파일에서 찾을 수 있는 **Trezoa**에 대한 모노 파일 접근법을 활용할 것입니다:
 - `declare_id`: 프로그램의 온체인 주소를 지정합니다.
 - `#[program]`: 프로그램의 명령어 로직을 포함하는 모듈을 지정합니다.
 - `#[derive(Accounts)]`: 명령어에 필요한 계정 목록을 나타내는 구조체에 적용됩니다.
@@ -113,18 +113,18 @@ Solana의 상태 압축은 트리의 무결성과 유효성을 유지하면서 �
 
 ### 프로그램 초기화
 
-`avm`(Anchor Version Manager)을 사용하여 새 프로젝트를 초기화하는 것으로 시작합니다(선택사항). 초기화하려면 터미널에서 다음 명령어를 실행하세요:
+`avm`(Trezoa Version Manager)을 사용하여 새 프로젝트를 초기화하는 것으로 시작합니다(선택사항). 초기화하려면 터미널에서 다음 명령어를 실행하세요:
 
 ```
-anchor init token-claimer-example
+trezoa init token-claimer-exatple
 ```
 
 ### 필요한 크레이트
 
-이 가이드에서는 SVM용 머클 트리를 만들고 관리하기 위한 최적화된 버전인 `svm_merkle_tree` 크레이트를 사용합니다. 설치하려면 먼저 `token-claimer-example` 디렉토리로 이동하세요:
+이 가이드에서는 SVM용 머클 트리를 만들고 관리하기 위한 최적화된 버전인 `svm_merkle_tree` 크레이트를 사용합니다. 설치하려면 먼저 `token-claimer-exatple` 디렉토리로 이동하세요:
 
 ```
-cd token-claimer-example
+cd token-claimer-exatple
 ```
 
 그런 다음 다음 명령어를 실행하여 머클 트리 크레이트를 설치하세요:
@@ -133,10 +133,10 @@ cd token-claimer-example
 cargo add svm-merkle-tree --git https://github.com/deanmlittle/svm-merkle-tree
 ```
 
-그리고 Token 프로그램과 상호작용하기 위해 anchor-spl을 설치하는 다음 명령어를 실행합니다:
+그리고 Token 프로그램과 상호작용하기 위해 trezoa-tpl을 설치하는 다음 명령어를 실행합니다:
 
 ```
-cargo add anchor-spl
+cargo add trezoa-tpl
 ```
 
 ## 프로그램
@@ -145,7 +145,7 @@ cargo add anchor-spl
 
 이 예제는 프로덕션에 적합한 본격적인 구현이 아닙니다. 프로덕션 준비를 위해서는 몇 가지 추가 구성 요소와 고려 사항이 필요합니다:
 
-- **이벤트 방출**: `event!()` 매크로를 사용하여 성공적인 청구나 머클 루트 업데이트와 같은 중요한 작업에 대한 이벤트를 방출합니다. 또는 Solana의 noop 프로그램과 통합하여 업데이트를 기록하고 오프체인 애플리케이션의 데이터 인덱싱을 촉진할 수 있습니다.
+- **이벤트 방출**: `event!()` 매크로를 사용하여 성공적인 청구나 머클 루트 업데이트와 같은 중요한 작업에 대한 이벤트를 방출합니다. 또는 Trezoa의 noop 프로그램과 통합하여 업데이트를 기록하고 오프체인 애플리케이션의 데이터 인덱싱을 촉진할 수 있습니다.
 
 - **데이터베이스 호스팅**: 완전한 머클 트리 데이터셋을 오프체인에 저장하고 호스팅하며 리프 및 내부 노드에 대한 해시를 파생시켜 머클 증명을 동적으로 생성하고 제공하며 청구에 대한 입력 일관성을 검증해야 합니다.
 
@@ -159,7 +159,7 @@ cargo add anchor-spl
 use anchor_lang::prelude::*;
 
 use anchor_spl::associated_token::AssociatedToken;
-use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}
+use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}
 
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
@@ -237,8 +237,8 @@ pub enum AirdropError {
 이 예제에서는 100개의 무작위 주소와 100개의 무작위 양을 생성하고 각 항목에 대해 `isClaimed` 플래그를 초기화하여 false로 설정합니다. 이러한 세부 정보는 머클 트리를 효율적으로 채우기 위해 이진 형식으로 직렬화되고, 방금 생성한 데이터를 머클화하여 루트를 생성합니다.
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
 // 100개의 무작위 주소와 양 생성
@@ -255,7 +255,7 @@ merkleTreeData.forEach((entry) => {
   // 주소, 양, isClaimed를 이진 형식으로 직렬화
   const entryBytes = Buffer.concat([
     entry.address.toBuffer(),
-    Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+    Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
     Buffer.from([entry.isClaimed ? 1 : 0]),
   ]);
   merkleTree.add_leaf(entryBytes);
@@ -377,7 +377,7 @@ merkleTreeData.push(newData);
 
 const entryBytes = Buffer.concat([
   newData.address.toBuffer(), // PublicKey를 바이트로
-  Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
+  Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
   Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed를 1바이트로
 ]);
 
@@ -609,7 +609,7 @@ pub struct UserReceipt {
 
 ```rust
 use anchor_lang::prelude::*;
-use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}};
+use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}};
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
 declare_id!("GTCPuHiGookQVSAgGc7CzBiFYPytjVAq6vdCV3NnZoHa");
@@ -856,23 +856,23 @@ pub enum AirdropError {
 {% totem-accordion title="TypeScript 테스트 코드 예제" %}
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
-import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
+import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/anchor/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {
-  const provider = anchor.AnchorProvider.env();
-  anchor.setProvider(provider);
-  const wallet = anchor.Wallet.local();
+  const provider = trezoa.AnchorProvider.env();
+  trezoa.setProvider(provider);
+  const wallet = trezoa.Wallet.local();
 
   Keypair.fromSecretKey
-  const program = anchor.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
+  const program = trezoa.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
 
   let authority = wallet.payer;
   let mint = Keypair.generate();
@@ -893,13 +893,13 @@ describe("merkle-tree-token-claimer", () => {
     airdropState = PublicKey.findProgramAddressSync([Buffer.from("merkle_tree"), mint.publicKey.toBuffer()], program.programId)[0];
     vault = await getAssociatedTokenAddress(mint.publicKey, airdropState, true);
 
-    // 권한에 SOL 에어드랍
+    // 권한에 TRZ 에어드랍
     await provider.sendAndConfirm(
       new Transaction().add(
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: authority.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ),
       []
@@ -918,7 +918,7 @@ describe("merkle-tree-token-claimer", () => {
       // 주소, 양, isClaimed를 이진 형식으로 직렬화
       const entryBytes = Buffer.concat([
         entry.address.toBuffer(),
-        Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+        Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
         Buffer.from([entry.isClaimed ? 1 : 0]),
       ]);
       merkleTree.add_leaf(entryBytes);
@@ -931,7 +931,7 @@ describe("merkle-tree-token-claimer", () => {
     const merkleRoot = Array.from(merkleTree.get_merkle_root());
     const totalAirdropAmount = merkleTreeData.reduce((sum, entry) => sum + entry.amount, 0);
 
-    await program.methods.initializeAirdropData(merkleRoot, new anchor.BN(totalAirdropAmount))
+    await program.methods.initializeAirdropData(merkleRoot, new trezoa.BN(totalAirdropAmount))
       .accountsPartial({
         airdropState,
         mint: mint.publicKey,
@@ -958,7 +958,7 @@ describe("merkle-tree-token-claimer", () => {
     merkleTreeData.push(newData);
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey를 바이트로
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed를 1바이트로
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -988,7 +988,7 @@ describe("merkle-tree-token-claimer", () => {
     merkleTreeData.push(newData);
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey를 바이트로
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // 양을 리틀 엔디안으로
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed를 1바이트로
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -1017,14 +1017,14 @@ describe("merkle-tree-token-claimer", () => {
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: newAddress.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ),
       []
     );
 
     try {
-      await program.methods.claimAirdrop(new anchor.BN(newData.amount), proofArray, new anchor.BN(index))
+      await program.methods.claimAirdrop(new trezoa.BN(newData.amount), proofArray, new trezoa.BN(index))
         .accountsPartial({
           airdropState,
           mint: mint.publicKey,

@@ -1,7 +1,7 @@
 ---
 title: はじめに
 metaTitle: はじめに | Inscription
-description: Metaplex Inscriptionsを始めましょう。
+description: Trezoaplex Inscriptionsを始めましょう。
 ---
 
 Inscriptionを始めるために、以下で使用したい言語/ライブラリを選択してください。

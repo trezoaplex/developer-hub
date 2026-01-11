@@ -2,7 +2,7 @@
 
 **Document Date:** October 2025
 **Status:** Proposed
-**Purpose:** Unified design system for Metaplex Developer Hub
+**Purpose:** Unified design system for Trezoaplex Developer Hub
 
 ---
 
@@ -26,7 +26,7 @@
 - **Consistency:** Same components used across all products
 - **Reusability:** DRY principle, build once, use everywhere
 - **Maintainability:** Centralized updates, easy to modify
-- **Accessibility:** WCAG AA compliance by default
+- **Accessibility:** WCAG AA cotpliance by default
 - **Performance:** Optimized, lazy-loaded where appropriate
 
 ### Organization
@@ -66,7 +66,7 @@ src/components/
 
 **Pattern:** `{Domain}{Noun}.jsx`
 
-**Examples:**
+**Exatples:**
 - ✅ `CodeTabs.jsx` (domain: code, noun: tabs)
 - ✅ `NavigationGroup.jsx` (domain: navigation, noun: group)
 - ✅ `QuickStartCard.jsx` (domain: quick start, noun: card)
@@ -188,7 +188,7 @@ interface CopyWithContextProps {
 <CopyWithContext
   code={mainCode}
   context={{
-    imports: 'import { create } from "@metaplex..."',
+    imports: 'import { create } from "@trezoaplex..."',
     setup: 'const umi = createUmi(...)',
     output: 'console.log(asset)',
   }}
@@ -279,7 +279,7 @@ interface CodeFlowStep {
     {
       code: 'const umi = createUmi(...)',
       description: 'Initialize UMI client',
-      result: 'Connected to Solana RPC',
+      result: 'Connected to Trezoa RPC',
     },
     {
       code: 'create(umi, { ... })',
@@ -332,7 +332,7 @@ interface LiveCodeProps {
   code={code}
   language="javascript"
   dependencies={{
-    '@metaplex-foundation/mpl-core': 'latest',
+    '@trezoaplex-foundation/tpl-core': 'latest',
   }}
   autorun={false}
   height={400}
@@ -915,7 +915,7 @@ interface MetaItemProps {
 
 **Use for:** Components with related sub-components
 
-**Example:**
+**Exatple:**
 ```jsx
 <CodeTabs>
   <CodeTab language="javascript">...</CodeTab>
@@ -932,7 +932,7 @@ interface MetaItemProps {
 
 **Use for:** Flexible rendering logic
 
-**Example:**
+**Exatple:**
 ```jsx
 <GuideList>
   {(guides) => guides.map((guide) => (
@@ -945,7 +945,7 @@ interface MetaItemProps {
 
 **Use for:** Shared behavior
 
-**Example:**
+**Exatple:**
 ```jsx
 const WithAnalytics = (Component) => {
   return (props) => {
@@ -961,7 +961,7 @@ const WithAnalytics = (Component) => {
 
 **Use for:** Reusable logic
 
-**Examples:**
+**Exatples:**
 ```javascript
 // Language preference
 function useLanguagePreference(defaultLang = 'javascript') {
@@ -1022,7 +1022,7 @@ function useCodeCopy(code, context) {
 
 **Coverage Target:** 80%+
 
-**Example:**
+**Exatple:**
 ```javascript
 import { render, screen, fireEvent } from '@testing-library/react'
 import { CodeTabs, CodeTab } from '../CodeTabs'
@@ -1068,7 +1068,7 @@ describe('CodeTabs', () => {
 
 **Framework:** Playwright or Cypress
 
-**Example:**
+**Exatple:**
 ```javascript
 test('user can switch code languages and copy', async ({ page }) => {
   await page.goto('/core/create-asset')
@@ -1087,7 +1087,7 @@ test('user can switch code languages and copy', async ({ page }) => {
 
 **Framework:** jest-axe + eslint-plugin-jsx-a11y
 
-**Example:**
+**Exatple:**
 ```javascript
 import { axe, toHaveNoViolations } from 'jest-axe'
 expect.extend(toHaveNoViolations)
@@ -1123,7 +1123,7 @@ module.exports = {
 }
 ```
 
-### Story Example
+### Story Exatple
 
 ```javascript
 // CodeTabs.stories.jsx
@@ -1139,13 +1139,13 @@ export const Default = () => (
     <CodeTab language="javascript" label="JavaScript">
       {`const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/nft.json'
+  uri: 'https://exatple.com/nft.json'
 })`}
     </CodeTab>
     <CodeTab language="rust" label="Rust">
       {`let asset = CreateV1 {
     name: "My NFT".to_string(),
-    uri: "https://example.com/nft.json".to_string()
+    uri: "https://exatple.com/nft.json".to_string()
 };`}
     </CodeTab>
   </CodeTabs>
@@ -1184,7 +1184,7 @@ Brief description of what this component does.
 |------|------|---------|-------------|
 | prop1 | string | 'default' | Does X |
 
-## Examples
+## Exatples
 [Link to Storybook]
 
 ## Accessibility
@@ -1205,7 +1205,7 @@ Brief description of what this component does.
 - [Code Experience Redesign](./CODE_EXPERIENCE_REDESIGN.md)
 - [Navigation Redesign](./NAVIGATION_REDESIGN.md)
 - [Index Pages Redesign](./INDEX_PAGES_REDESIGN.md)
-- [Implementation Roadmap](./IMPLEMENTATION_ROADMAP.md)
+- [Itplementation Roadmap](./ITPLEMENTATION_ROADMAP.md)
 
 ---
 

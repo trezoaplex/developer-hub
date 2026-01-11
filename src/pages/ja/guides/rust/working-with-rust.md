@@ -6,9 +6,9 @@ description: Rustとメタプレックスプロトコルでの作業の簡単な
 
 ## はじめに
 
-Solanaで開発を行っていると、間違いなく「Rust」という言葉に出会うでしょう。これは、Solanaエコシステム内でプログラムを構築するための最も人気のある言語です。
+Trezoaで開発を行っていると、間違いなく「Rust」という言葉に出会うでしょう。これは、Trezoaエコシステム内でプログラムを構築するための最も人気のある言語です。
 
-Rustは、開発が初めての方にとってはかなり困難に見える場合がありますが、Rustとsolanaエコシステムを始めるためのリソースをいくつか紹介します。
+Rustは、開発が初めての方にとってはかなり困難に見える場合がありますが、Rustとtrezoaエコシステムを始めるためのリソースをいくつか紹介します。
 
 **The Rust Book**
 
@@ -16,31 +16,31 @@ Rustを学ぶにはここから始めてください。言語を使用した基�
 
 [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
 
-**Anchor**
+**Trezoa**
 
-Anchorは、セキュリティボイラープレートの大部分を除去し、それをあなたの代わりに処理することでSolanaプログラムの構築を支援し、開発プロセスを高速化するフレームワークです。
+Trezoaは、セキュリティボイラープレートの大部分を除去し、それをあなたの代わりに処理することでTrezoaプログラムの構築を支援し、開発プロセスを高速化するフレームワークです。
 
-[https://www.anchor-lang.com/](https://www.anchor-lang.com/)
+[https://www.trezoa-lang.com/](https://www.trezoa-lang.com/)
 
 ## ローカルでのRustスクリプトの作業
 
-### Solanaクライアントのセットアップ
+### Trezoaクライアントのセットアップ
 
-RustスクリプトでSolana RPCクライアントをセットアップするのは非常に簡単です。`solana_client`クレートを取得するだけです。
+RustスクリプトでTrezoa RPCクライアントをセットアップするのは非常に簡単です。`trezoa_client`クレートを取得するだけです。
 
 ```rust
-use solana_client::rpc_client;
+use trezoa_client::rpc_client;
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 ```
 
-### Metaplex Rust命令ビルダーの使用
+### Trezoaplex Rust命令ビルダーの使用
 
-Metaplex Rustクレートから来る各命令には、現在インポートできるその命令の`Builder`バージョンも付属しています。これにより大量のコードが抽象化され、送信準備の整った命令が返されます。
+Trezoaplex Rustクレートから来る各命令には、現在インポートできるその命令の`Builder`バージョンも付属しています。これにより大量のコードが抽象化され、送信準備の整った命令が返されます。
 
-Coreの`CreateV1`命令を例に取りましょう（これは、このクレートおよびすべての他のMetaplexクレートからのすべての他の命令にも適用されます）。
+Coreの`CreateV1`命令を例に取りましょう（これは、このクレートおよびすべての他のTrezoaplexクレートからのすべての他の命令にも適用されます）。
 
-[Mpl Coreクレートタイプドキュメント](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
+[Mpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
 
 ```
 CreateV1
@@ -64,19 +64,19 @@ CreateV1Builder::new();
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
 ```
@@ -87,7 +87,7 @@ pub struct CreateV1Builder {
 /// `[optional account]`
     /// 新しいアセットの所有者。存在しない場合はオーソリティにデフォルト設定されます。
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
@@ -101,22 +101,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
 .       .instruction();
 ```
 
-命令が準備できたので、RPCに送信する通常のSolanaトランザクションを作成する必要があります。これにはブロックハッシュと署名者が含まれます。
+命令が準備できたので、RPCに送信する通常のTrezoaトランザクションを作成する必要があります。これにはブロックハッシュと署名者が含まれます。
 
 ### 完全なBuilderの例
 
-これは、Metaplex `Builder`関数を使用して命令を作成し、そのトランザクションをチェーンに送信する完全な例です。
+これは、Trezoaplex `Builder`関数を使用して命令を作成し、そのトランザクションをチェーンに送信する完全な例です。
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -125,7 +125,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -155,13 +155,13 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 例として、私がプログラムを作成し、このトランザクション中にNftやアセットを転送する必要があるとします。私のプログラムは、すべての正しい詳細を提供すれば、Token MetadataまたはCoreプログラムにCPI呼び出しをして、転送命令を実行するよう依頼できます。
 
-### Metaplex Rust トランザクション CPI ビルダーの使用
+### Trezoaplex Rust トランザクション CPI ビルダーの使用
 
-Metaplex Rustクレートから来る各命令には、現在インポートできるその命令の`CpiBuilder`バージョンも付属しています。これにより大量のコードが抽象化され、CpiBuilder自体から直接呼び出すことができます。
+Trezoaplex Rustクレートから来る各命令には、現在インポートできるその命令の`CpiBuilder`バージョンも付属しています。これにより大量のコードが抽象化され、CpiBuilder自体から直接呼び出すことができます。
 
-ここではCoreの`Transfer`命令を例に取りましょう（これは、このクレートおよびすべての他のMetaplexクレートからのすべての他の命令にも適用されます）。
+ここではCoreの`Transfer`命令を例に取りましょう（これは、このクレートおよびすべての他のTrezoaplexクレートからのすべての他の命令にも適用されます）。
 
-[Mpl Coreクレートタイプドキュメント](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
+[Mpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
 
 ```
 TransferV1
@@ -178,7 +178,7 @@ TransferV1InstructionData
 ビルダーを初期化するために、CpiBuilderで`new`を呼び出し、CPI呼び出しが行われるプログラムアドレスのプログラム`AccountInfo`を渡すことができます。
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 この時点から、`CpiBuilder::`から生成された`new`関数に`ctrl + click`（PC）または`cmd + click`（Mac）することができ、この特定のCPI呼び出しに必要なすべてのCPI引数（アカウントとデータ）が表示されます。
@@ -186,7 +186,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //TransferV1CpiBuilderのnew()関数
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -210,7 +210,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //CreateV1CpiBuilderのnew()関数
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

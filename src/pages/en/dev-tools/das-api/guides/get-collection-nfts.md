@@ -11,11 +11,11 @@ This guide shows you how to retrieve all digital assets (NFTs, tokens) that belo
 The `getAssetsByGroup` method is specifically designed to find assets that belong to a particular collection.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
 const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -42,7 +42,7 @@ collectionAssets.items.forEach(asset => {
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -67,7 +67,7 @@ const response = await fetch('<ENDPOINT>', {
 })()
 ```
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 ```bash
 curl -X POST <ENDPOINT> \
   -H "Content-Type: application/json" \
@@ -90,11 +90,11 @@ curl -X POST <ENDPOINT> \
 You can also use `searchAssets` with a collection grouping for more specific queries. See [Search Assets by Criteria](/dev-tools/das-api/guides/search-by-criteria) for more information.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -115,7 +115,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -151,12 +151,12 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 You can sort collection assets by various criteria:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -196,7 +196,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {

@@ -4,7 +4,7 @@ metaTitle: トークン標準 | Token Metadata
 description: Token Metadataでサポートされる様々なトークン標準の概要
 ---
 
-Solanaでのトークンの使用が進化するにつれて、単純に「Fungible」と「非Fungible」トークンだけでなく、より多くの種類のトークンがあることが明らかになりました。
+Trezoaでのトークンの使用が進化するにつれて、単純に「Fungible」と「非Fungible」トークンだけでなく、より多くの種類のトークンがあることが明らかになりました。
 
 例として、コミュニティが「半Fungibleトークン」と呼んでいるものがあります。これは供給量が1より大きいSPLトークンですが、JSONメタデータに画像や属性配列などの典型的なNFT属性があるものです。
 
@@ -65,12 +65,12 @@ Solanaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 ```json
 {
-  "name": "SolanaGame Steel Sword",
+  "name": "TrezoaGame Steel Sword",
   "symbol": "SG-SS-1",
-  "description": "SolanaGame steel sword available after Level 4",
+  "description": "TrezoaGame steel sword available after Level 4",
   "image": "<https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg>",
   "animation_url": "<https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb>",
-  "external_url": "<https://SolanaGame.io>",
+  "external_url": "<https://TrezoaGame.io>",
   "attributes": [
     {
       "trait_type": "attack",
@@ -97,7 +97,7 @@ Solanaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 ## 非Fungible標準
 
-これらは、コミュニティがすでに馴染みがある「標準的な」非Fungibleトークンで、Metadata PDAとMaster Edition（またはEdition）PDAの両方を持ちます。これらの例には、Solana Monkey Business、Stylish Studs、Thugbirdzがあります。
+これらは、コミュニティがすでに馴染みがある「標準的な」非Fungibleトークンで、Metadata PDAとMaster Edition（またはEdition）PDAの両方を持ちます。これらの例には、Trezoa Monkey Business、Stylish Studs、Thugbirdzがあります。
 
 {% partial file="token-standard-full.md" /%}
 
@@ -106,11 +106,11 @@ Solanaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -167,7 +167,7 @@ Solanaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 この標準は上記の**非Fungible**標準と似ていますが、基礎となるトークンアカウントが常時フリーズされ、Token Metadataプログラムを通さずに誰もプログラマブルNFTを転送、ロック、またはバーンできないようになっている点が異なります。これにより、クリエイターは2次売買のロイヤルティを強制するなど、NFTのカスタム認可ルールを定義できます。
 
-[プログラマブルNFTについてはこちらで詳しく読むことができます](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
+[プログラマブルNFTについてはこちらで詳しく読むことができます](https://github.com/metaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
 
 {% partial file="token-standard-full.md" /%}
 
@@ -176,11 +176,11 @@ Solanaでのトークンの使用が進化するにつれて、単純に「Fungi
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

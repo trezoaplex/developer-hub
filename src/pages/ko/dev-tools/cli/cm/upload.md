@@ -1,19 +1,19 @@
 ---
 title: "자산 업로드"
-metaTitle: "MPLX CLI - 자산 업로드 명령어"
-description: "MPLX CLI를 사용하여 캔디 머신 자산을 분산 스토리지에 업로드합니다. 지능형 캐싱, 진행 상황 추적 및 포괄적인 검증."
+metaTitle: "TPLX CLI - 자산 업로드 명령어"
+description: "TPLX CLI를 사용하여 캔디 머신 자산을 분산 스토리지에 업로드합니다. 지능형 캐싱, 진행 상황 추적 및 포괄적인 검증."
 ---
 
-`mplx cm upload` 명령어는 자산을 분산 스토리지에 업로드하고 업로드 URI 및 메타데이터를 포함하는 `asset-cache.json` 파일을 생성합니다. 이 명령은 지능형 캐싱, 진행 상황 추적 및 포괄적인 검증을 제공합니다.
+`tplx cm upload` 명령어는 자산을 분산 스토리지에 업로드하고 업로드 URI 및 메타데이터를 포함하는 `asset-cache.json` 파일을 생성합니다. 이 명령은 지능형 캐싱, 진행 상황 추적 및 포괄적인 검증을 제공합니다.
 
 ## 사용법
 
 ```bash
 # 현재 캔디 머신 디렉토리에서 자산 업로드
-mplx cm upload
+tplx cm upload
 
 # 특정 캔디 머신 디렉토리에서 자산 업로드
-mplx cm upload <directory>
+tplx cm upload <directory>
 ```
 
 ### 디렉토리 구조
@@ -74,10 +74,10 @@ my-candy-machine/
 
 ## 관련 명령어
 
-- [`mplx cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성 (자동으로 업로드 가능)
-- [`mplx cm validate`](/ko/dev-tools/cli/cm/validate) - 업로드된 자산 검증
-- [`mplx cm insert`](/ko/dev-tools/cli/cm/insert) - 업로드된 자산을 캔디 머신에 삽입
-- [`mplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 및 자산 정보 보기
+- [`tplx cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성 (자동으로 업로드 가능)
+- [`tplx cm validate`](/ko/dev-tools/cli/cm/validate) - 업로드된 자산 검증
+- [`tplx cm insert`](/ko/dev-tools/cli/cm/insert) - 업로드된 자산을 캔디 머신에 삽입
+- [`tplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 및 자산 정보 보기
 
 ## 다음 단계
 

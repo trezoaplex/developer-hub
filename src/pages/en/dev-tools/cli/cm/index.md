@@ -1,17 +1,17 @@
 ---
 title: "Candy Machine Commands"
-metaTitle: "MPLX CLI - Candy Machine Commands"
-description: "Create and manage MPL Core Candy Machines using the MPLX CLI. Interactive wizard, asset upload, and complete candy machine lifecycle management."
+metaTitle: "TPLX CLI - Candy Machine Commands"
+description: "Create and manage TPL Core Candy Machines using the TPLX CLI. Interactive wizard, asset upload, and cotplete candy machine lifecycle management."
 ---
 
-The MPLX CLI provides comprehensive support for creating and managing **MPL Core Candy Machines** on Solana. These commands allow you to create NFT collections with configurable minting rules, upload assets, and manage the entire candy machine lifecycle through an intuitive command-line interface.
+The TPLX CLI provides comprehensive support for creating and managing **TPL Core Candy Machines** on Trezoa. These commands allow you to create NFT collections with configurable minting rules, upload assets, and manage the entire candy machine lifecycle through an intuitive command-line interface.
 
 ## Quick Start
 
 Get started quickly with the interactive wizard:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 This single command handles everything to create a candy machine: asset validation, upload, candy machine creation including guard configuration, item insertion with progress tracking.
@@ -20,7 +20,7 @@ This single command handles everything to create a candy machine: asset validati
 
 | Command | Purpose | Key Features |
 |---------|---------|--------------|
-| [`create`](/dev-tools/cli/cm/create) | Create a new candy machine | Interactive wizard, template generation, manual config |
+| [`create`](/dev-tools/cli/cm/create) | Create a new candy machine | Interactive wizard, tetplate generation, manual config |
 | [`upload`](/dev-tools/cli/cm/upload) | Upload assets to storage | Intelligent caching, progress tracking, validation |
 | [`insert`](/dev-tools/cli/cm/insert) | Insert items into candy machine | Smart loading detection, batch processing |
 | [`validate`](/dev-tools/cli/cm/validate) | Validate asset cache | Comprehensive validation, error reporting |
@@ -47,7 +47,7 @@ This single command handles everything to create a candy machine: asset validati
 
 - **Guard Support**: All Core Candy Machine guards supported
 - **Guard Groups**: Create different minting phases with distinct rules
-- **Template Generation**: Quick directory structure setup
+- **Tetplate Generation**: Quick directory structure setup
 - **Manual Configuration**: Advanced users can create custom configs
 
 ## Directory Structure
@@ -75,7 +75,7 @@ my-candy-machine/
 Perfect for beginners and most use cases:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 **What it does:**
@@ -84,7 +84,7 @@ mplx cm create --wizard
 2. Uploads all assets with progress tracking
 3. Creates the candy machine on-chain
 4. Inserts all items with transaction progress
-5. Provides comprehensive completion summary
+5. Provides comprehensive cotpletion summary
 
 ### Option 2: Manual Mode (Advanced)
 
@@ -96,16 +96,16 @@ mkdir my-candy-machine && cd my-candy-machine
 # (create assets/ directory and add your assets)
 
 # 2. Upload assets
-mplx cm upload
+tplx cm upload
 
 # 3. Create candy machine
-mplx cm create
+tplx cm create
 
 # 4. Insert items
-mplx cm insert
+tplx cm insert
 
 # 5. Validate (optional)
-mplx cm validate
+tplx cm validate
 ```
 
 ## Guard Configuration
@@ -213,9 +213,9 @@ For detailed guard documentation, see the [Core Candy Machine Guards](/smart-con
 
 ## Related Documentation
 
-- [Core Candy Machine Overview](/smart-contracts/core-candy-machine) - Understanding MPL Core Candy Machines
-- [Core Candy Machine Guards](/smart-contracts/core-candy-machine/guards) - Complete guard reference
-- [CLI Installation](/dev-tools/cli/installation) - Setting up the MPLX CLI
+- [Core Candy Machine Overview](/smart-contracts/core-candy-machine) - Understanding TPL Core Candy Machines
+- [Core Candy Machine Guards](/smart-contracts/core-candy-machine/guards) - Cotplete guard reference
+- [CLI Installation](/dev-tools/cli/installation) - Setting up the TPLX CLI
 - [CLI Configuration](/dev-tools/cli/config/wallets) - Wallet and RPC setup
 
 ## Next Steps

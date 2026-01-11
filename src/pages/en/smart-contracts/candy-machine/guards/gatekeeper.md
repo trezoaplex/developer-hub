@@ -8,15 +8,15 @@ description: "The Gatekeeper guard checks whether the minting wallet has a valid
 
 The **Gatekeeper** guard checks whether the minting wallet has a valid **Gateway Token** from a specified **Gatekeeper Network**.
 
-In most cases, this token will be obtained after completing a Captcha challenge but any Gatekeeper Network may be used.
+In most cases, this token will be obtained after cotpleting a Captcha challenge but any Gatekeeper Network may be used.
 
 There isn’t much to set up on the Candy Machine side but, depending on the selected Gatekeeper Network, you may need to ask the minting wallet to perform so pre-validation checks to grant them the required Gateway Token.
 
 Here are some additional recommended materials you may find helpful when setting up a Gatekeep Network.
 
 - [The CIVIC Documentation](https://docs.civic.com/civic-pass/overview)
-- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/solana-gateway-ts)
-- [Gateway React Components](https://www.npmjs.com/package/@civic/solana-gateway-react)
+- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/trezoa-gateway-ts)
+- [Gateway React Components](https://www.npmjs.com/package/@civic/trezoa-gateway-react)
 
 {% diagram  %}
 
@@ -117,7 +117,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [Gatekeeper](https://mpl-candy-machine.typedoc.metaplex.com/types/Gatekeeper.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Gatekeeper](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Gatekeeper.html)
 
 {% /totem %}
 {% /dialect %}
@@ -145,7 +145,7 @@ The Gatekeeper guard accepts the following mint settings:
 - **Expire On Use**: Whether we should mark the Gateway Token of the minting wallet as expired after the NFT has been minting.
 - **Token Account** (optional): As a little disclaimer, you should very rarely need to provide this setting but it’s here if you need to. This refers to the Gateway Token PDA derived from the payer and the Gatekeeper Network which is used to verify the payer's eligibility to mint. This PDA address can be inferred by our SDKs which is why you do not need to provide it. However, some Gatekeeper Networks may issue multiple Gateway Tokens to the same wallet. To differentiate their PDA addresses, it uses a **Seeds** array which defaults to `[0, 0, 0, 0, 0, 0, 0, 0]`.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#gatekeeper) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#gatekeeper) for more details.
 
 {% dialect-switcher title="Mint with the Gatekeeper Guard" %}
 {% dialect title="JavaScript" id="js" %}

@@ -98,14 +98,14 @@ Aliceのみ \
 
 設定されたキャンディガードアカウント経由でキャンディマシンからミントするには、`mintV2`関数を使用し、ミントされたNFTが属するコレクションNFTのミントアドレスと更新権限を提供できます。`minter`署名者と`payer`署名者も提供できますが、それらはそれぞれUmiのアイデンティティとペイヤーにデフォルト設定されます。
 
-上述のとおり、`mintV2`命令が成功することを確実にするためにトランザクションの計算ユニット制限を増やす必要がある場合があります。以下のコードスニペットで示すように、`mpl-toolbox` Umiライブラリの`setComputeUnitLimit`ヘルパー関数を使用してこれを行えます。
+上述のとおり、`mintV2`命令が成功することを確実にするためにトランザクションの計算ユニット制限を増やす必要がある場合があります。以下のコードスニペットで示すように、`tpl-toolbox` Umiライブラリの`setComputeUnitLimit`ヘルパー関数を使用してこれを行えます。
 
-pNFT（例えばロイヤリティ強制のため）をミントしたく、キャンディマシンをそれに応じて設定している場合は、`tokenStandard`フィールドを追加する必要があります。デフォルトでは`NonFungible`が使用されます。事前にキャンディマシンを取得した場合は`candyMachine.tokenStandard`を使用できます。そうでなければ`@metaplex-foundation/mpl-token-metadata`から`tokenStandard: TokenStandard.ProgrammableNonFungible`を使用して自分で割り当てる必要があります。
+pNFT（例えばロイヤリティ強制のため）をミントしたく、キャンディマシンをそれに応じて設定している場合は、`tokenStandard`フィールドを追加する必要があります。デフォルトでは`NonFungible`が使用されます。事前にキャンディマシンを取得した場合は`candyMachine.tokenStandard`を使用できます。そうでなければ`@trezoaplex-foundation/tpl-token-metadata`から`tokenStandard: TokenStandard.ProgrammableNonFungible`を使用して自分で割り当てる必要があります。
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -122,15 +122,15 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-`mintV2`命令はデフォルトでミントおよびトークンアカウントを作成し、NFT所有者を`minter`に設定することに注意してください。事前にこれらを自分で作成したい場合は、署名者ではなく公開鍵としてNFTミントアドレスを単純に指定できます。`mpl-toolbox` Umiライブラリの`createMintWithAssociatedToken`関数を使用した例を次に示します：
+`mintV2`命令はデフォルトでミントおよびトークンアカウントを作成し、NFT所有者を`minter`に設定することに注意してください。事前にこれらを自分で作成したい場合は、署名者ではなく公開鍵としてNFTミントアドレスを単純に指定できます。`tpl-toolbox` Umiライブラリの`createMintWithAssociatedToken`関数を使用した例を次に示します：
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -151,9 +151,9 @@ await transactionBuilder()
 キャンディマシンコアプログラムから直接ミントすることを希望するまれなケースでは、代わりに`mintFromCandyMachineV2`関数を使用できます。この関数はキャンディマシンのミント権限を署名者として提供する必要があり、明示的な`nftOwner`属性を受け入れます。
 
 ```ts
-import { mintFromCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintFromCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -172,7 +172,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintFromCandyMachineV2.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintFromCandyMachineV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -254,9 +254,9 @@ import {
   some,
   generateSigner,
   transactionBuilder,
-} from '@metaplex-foundation/umi'
-import { create, mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/umi'
+import { create, mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 // ガード付きキャンディマシンを作成します。
 const thirdPartySigner = generateSigner()
@@ -287,7 +287,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -446,7 +446,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -578,4 +578,4 @@ APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/f
 興味を持たれるかもしれない追加の読み物リソースは次のとおりです：
 
 - [利用可能なすべてのガード](/ja/smart-contracts/candy-machine/guards)：利用可能なすべてのガードを見て、必要なものを厳選できます。
-- [初めてのキャンディマシンを作成](/ja/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine)：このハウツーガイドは、「[Sugar](/ja/smart-contracts/candy-machine/sugar)」というCLIツールを使用してアセットをアップロードし、ゼロから新しいキャンディマシンを作成するのに役立ちます。
+- [初めてのキャンディマシンを作成](/ja/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine)：このハウツーガイドは、「[Sugar](/ja/smart-contracts/candy-machine/sugar)」というCLIツールを使用してアセットをアップロードし、ゼロから新しいキャンディマシンを作成するのに役立ちます。

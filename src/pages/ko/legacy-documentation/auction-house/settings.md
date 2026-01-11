@@ -22,7 +22,7 @@ description: Auction House 설정을 매우 자세하게 설명합니다.
 JS SDK를 사용할 때 Auction House의 권한은 항상 Auction House를 만드는 데 사용되는 지갑으로 기본 설정됩니다. authority 속성에 유효한 서명자를 제공하여 이 권한을 명시적으로 설정할 수 있습니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const myCustomAuthority = Keypair.generate();
 const auctionHouseSettings = {
@@ -37,18 +37,18 @@ const auctionHouseSettings = {
 
 이것은 Auction House에 설정할 수 있는 거래 특정 설정입니다. 이러한 설정은 사용자가 마켓플레이스와 상호 작용하는 방식을 정의하는 데 도움이 됩니다:
 
-1. `treasuryMint`: 이것은 마켓플레이스에서 교환 통화로 사용할 SPL-token의 민트 계정을 정의합니다. Solana의 대부분의 마켓플레이스는 일반적으로 교환 및 자산 거래 통화로 SOL을 사용합니다. 이 설정을 사용하여 Auction House의 권한은 주어진 마켓플레이스에서 자산을 사고 파는 데 사용할 SPL-token을 설정할 수 있습니다.
+1. `treasuryMint`: 이것은 마켓플레이스에서 교환 통화로 사용할 TPL-token의 민트 계정을 정의합니다. Trezoa의 대부분의 마켓플레이스는 일반적으로 교환 및 자산 거래 통화로 TRZ을 사용합니다. 이 설정을 사용하여 Auction House의 권한은 주어진 마켓플레이스에서 자산을 사고 파는 데 사용할 TPL-token을 설정할 수 있습니다.
 
 2. `sellerFeeBasisPoints`: 이것은 주어진 마켓플레이스에서 모든 자산의 각 판매에 대해 마켓플레이스가 받는 2차 판매 로열티를 정의합니다. `250`은 `2.5%` 로열티 몫을 의미합니다.
 
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-이 스니펫에서는 spl-token을 만들고 Auction House의 `treasuryMint`로 설정합니다. 또한 `sellerFeeBasisPoints`를 사용하여 마켓플레이스 로열티를 설정합니다.
+이 스니펫에서는 tpl-token을 만들고 Auction House의 `treasuryMint`로 설정합니다. 또한 `sellerFeeBasisPoints`를 사용하여 마켓플레이스 로열티를 설정합니다.
 
 ```tsx
-import { clusterApiUrl, Connection, Keypair } from "@solana/web3.js";
-import { Token, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { clusterApiUrl, Connection, Keypair } from "@trezoa/web3.js";
+import { Token, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 
 const myKeypair = Keypair.generate();
 const connection = new Connection(
@@ -70,7 +70,7 @@ const auctionHouseSettings = {
 
 Auction House가 제대로 작동하는 데 필요한 여러 계정이 있습니다. Auction House에서 설정하면 권한은 원하는 대로 이러한 계정을 재설정하고 구성할 수 있습니다.
 
-Auction House 프로그램에서 생성하고 제어하는 일부 계정이 있습니다. 이러한 계정은 [여기](https://solanacookbook.com/core-concepts/pdas.html)에서 자세히 읽을 수 있는 Program Derived Address (PDA)입니다. 이러한 계정을 설정하는 데 사용할 수 있는 두 가지 설정은 다음과 같습니다:
+Auction House 프로그램에서 생성하고 제어하는 일부 계정이 있습니다. 이러한 계정은 [여기](https://trezoacookbook.com/core-concepts/pdas.html)에서 자세히 읽을 수 있는 Program Derived Address (PDA)입니다. 이러한 계정을 설정하는 데 사용할 수 있는 두 가지 설정은 다음과 같습니다:
 
 1. `auctionHouseFeeAccount`: 사용자를 대신하여 Auction House 관련 트랜잭션 비용을 지불하기 위한 자금을 저장하는 수수료 계정의 공개 키입니다.
 
@@ -88,7 +88,7 @@ Auction House 프로그램에서 생성되지 않지만 Auction House에서 권�
 다음 코드 스니펫은 위에서 논의한 네 가지 계정에 해당하는 네 개의 서로 다른 키 쌍을 빌드하고 설정합니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const feeAccount = Keypair.generate();
 const treasuryAccount = Keypair.generate();
@@ -129,7 +129,7 @@ const auctionHouseSettings = {
 
 ## Can Change Sale Price
 
-`canChangeSalePrice`를 사용하면 사용자가 의도적으로 자산을 무료로 또는 0 SOL(또는 다른 SPL-token)에 목록에 올릴 때 마켓플레이스가 자산의 판매 가격을 변경할 수 있습니다. 자산을 0 SOL에 목록에 올림으로써 사용자는 마켓플레이스가 "자유롭게" 목록에 올린 자산에 대한 최상의 가격 일치를 찾기 위해 사용자 정의 매칭 알고리즘을 적용할 수 있도록 합니다.
+`canChangeSalePrice`를 사용하면 사용자가 의도적으로 자산을 무료로 또는 0 TRZ(또는 다른 TPL-token)에 목록에 올릴 때 마켓플레이스가 자산의 판매 가격을 변경할 수 있습니다. 자산을 0 TRZ에 목록에 올림으로써 사용자는 마켓플레이스가 "자유롭게" 목록에 올린 자산에 대한 최상의 가격 일치를 찾기 위해 사용자 정의 매칭 알고리즘을 적용할 수 있도록 합니다.
 
 
 여기서 주목해야 할 중요한 점은 `canChangeSalePrice`는 `requireSignOff`도 `true`로 설정된 경우에만 `true`로 설정할 수 있다는 것입니다. 이는 권한이 없는 목록 게시 및 입찰의 경우 사용자 정의 매칭이 불가능하기 때문입니다. Auction House는 일치하는 입찰에 "승인"하고 자산의 판매를 실행할 수 있어야 합니다.
@@ -167,8 +167,8 @@ Auction House에서 구성할 수 있는 Auctioneer와 관련된 세 가지 설�
 다음 코드 스니펫은 `hasAuctioneer`를 `true`로 설정합니다. 또한 `auctioneerAuthority`를 생성된 공개 키로 지정하고 `auctioneerScopes`를 설정하여 Auctioneer가 Auction House를 대신하여 구매, 판매 및 판매 실행을 할 수 있도록 합니다.
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
+import { Keypair } from "@trezoa/web3.js";
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
 
 const newAuthority = Keypair.generate();
 const auctionHouseSettings = {

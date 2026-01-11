@@ -15,7 +15,7 @@ Asset 또는 Collection에 오라클 플러그인을 추가할 때 오라클 플
 
 ## 오라클 플러그인이란?
 
-오라클 플러그인은 MPL Core Asset 또는 Collection 외부에서 권한에 의해 생성된 온체인 계정입니다. Asset 또는 Collection에 오라클 어댑터가 활성화되고 오라클 계정이 할당되어 있으면, 오라클 계정이 MPL Core 프로그램에 의해 라이프사이클 이벤트에 대한 검증을 위해 로드됩니다.
+오라클 플러그인은 TPL Core Asset 또는 Collection 외부에서 권한에 의해 생성된 온체인 계정입니다. Asset 또는 Collection에 오라클 어댑터가 활성화되고 오라클 계정이 할당되어 있으면, 오라클 계정이 TPL Core 프로그램에 의해 라이프사이클 이벤트에 대한 검증을 위해 로드됩니다.
 
 오라클 플러그인은 `create`, `transfer`, `burn`, `update`의 4가지 라이프사이클 이벤트와 관련된 데이터를 저장하며 **거부** 검증을 수행하도록 구성할 수 있습니다.
 
@@ -25,8 +25,8 @@ Asset 또는 Collection에 오라클 플러그인을 추가할 때 오라클 플
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 허용되는 검증
 
@@ -43,7 +43,7 @@ Asset 또는 Collection에 오라클 플러그인을 추가할 때 오라클 플
 오라클 계정은 다음과 같은 온체인 계정 구조를 가져야 합니다.
 
 {% dialect-switcher title="오라클 계정의 온체인 계정 구조" %}
-{% dialect title="Anchor" id="rust-anchor" %}
+{% dialect title="Trezoa" id="rust-trezoa" %}
 
 ```rust
 #[account]
@@ -51,9 +51,9 @@ pub struct Validation {
     pub validation: OracleValidation,
 }
 
-impl Validation {
+itpl Validation {
     pub fn size() -> usize {
-        8 // anchor discriminator
+        8 // trezoa discriminator
         + 5 // validation
     }
 }
@@ -85,7 +85,7 @@ pub struct Validation {
     pub validation: OracleValidation,
 }
 
-impl Validation {
+itpl Validation {
     pub fn size() -> usize {
         1 // shank discriminator
         + 5 // validation
@@ -114,10 +114,10 @@ pub enum ExternalValidationResult {
 
 ### 오라클 계정 오프셋
 
-계정 구조는 계정에 필요한 구분자 크기로 인해 계정 프레임워크(Anchor, Shank 등)에 따라 약간 다릅니다:
+계정 구조는 계정에 필요한 구분자 크기로 인해 계정 프레임워크(Trezoa, Shank 등)에 따라 약간 다릅니다:
 
 - `OracleValidation` 구조체가 오라클 계정의 데이터 섹션 시작 부분에 위치한다면, `ValidationResultsOffset`에 대해 `NoOffset`을 선택하세요.
-- 오라클 계정이 `OracleValidation` 구조체만 포함하지만 Anchor 프로그램에 의해 관리된다면, Anchor 계정 구분자 다음에서 구조체를 찾을 수 있도록 `ValidationResultsOffset`에 대해 `Anchor`를 선택하세요.
+- 오라클 계정이 `OracleValidation` 구조체만 포함하지만 Trezoa 프로그램에 의해 관리된다면, Trezoa 계정 구분자 다음에서 구조체를 찾을 수 있도록 `ValidationResultsOffset`에 대해 `Trezoa`를 선택하세요.
 - `OracleValidation` 구조체가 오라클 계정의 다른 오프셋에 위치한다면, `Custom` 오프셋을 사용하세요.
 
 {% dialect-switcher title="resultsOffset / result_offset" %}
@@ -126,7 +126,7 @@ pub enum ExternalValidationResult {
 ```js
 const resultsOffset: ValidationResultsOffset =
   | { type: 'NoOffset' }
-  | { type: 'Anchor' }
+  | { type: 'Trezoa' }
   | { type: 'Custom'; offset: bigint };
 ```
 
@@ -137,7 +137,7 @@ const resultsOffset: ValidationResultsOffset =
 ```rust
 pub enum ValidationResultsOffset {
     NoOffset,
-    Anchor,
+    Trezoa,
     Custom(u64),
 }
 
@@ -184,28 +184,28 @@ pub struct Oracle {
 
 ```rust
 pub enum ExtraAccount {
-    /// 씨드 \["mpl-core"\]를 가진 프로그램 기반 PDA
+    /// 씨드 \["tpl-core"\]를 가진 프로그램 기반 PDA
     PreconfiguredProgram {
         /// 계정이 서명자인지
         is_signer: bool,
         /// 계정이 쓰기 가능한지
         is_writable: bool,
     },
-    /// 씨드 \["mpl-core", collection_pubkey\]를 가진 컬렉션 기반 PDA
+    /// 씨드 \["tpl-core", collection_pubkey\]를 가진 컬렉션 기반 PDA
     PreconfiguredCollection {
         /// 계정이 서명자인지
         is_signer: bool,
         /// 계정이 쓰기 가능한지
         is_writable: bool,
     },
-    /// 씨드 \["mpl-core", owner_pubkey\]를 가진 소유자 기반 PDA
+    /// 씨드 \["tpl-core", owner_pubkey\]를 가진 소유자 기반 PDA
     PreconfiguredOwner {
         /// 계정이 서명자인지
         is_signer: bool,
         /// 계정이 쓰기 가능한지
         is_writable: bool,
     },
-    /// 씨드 \["mpl-core", recipient_pubkey\]를 가진 수령자 기반 PDA
+    /// 씨드 \["tpl-core", recipient_pubkey\]를 가진 수령자 기반 PDA
     /// 라이프사이클 이벤트에 수령자가 없으면 도출이 실패합니다.
     PreconfiguredRecipient {
         /// 계정이 서명자인지
@@ -213,7 +213,7 @@ pub enum ExtraAccount {
         /// 계정이 쓰기 가능한지
         is_writable: bool,
     },
-    /// 씨드 \["mpl-core", asset_pubkey\]를 가진 asset 기반 PDA
+    /// 씨드 \["tpl-core", asset_pubkey\]를 가진 asset 기반 PDA
     PreconfiguredAsset {
         /// 계정이 서명자인지
         is_signer: bool,
@@ -247,15 +247,15 @@ pub enum ExtraAccount {
 
 ### 오라클 플러그인과 함께 Asset 생성
 
-{% dialect-switcher title="오라클 플러그인과 함께 MPL Core Asset 생성" %}
+{% dialect-switcher title="오라클 플러그인과 함께 TPL Core Asset 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
 import {
   create,
   CheckResult
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -267,7 +267,7 @@ const asset = await create(umi, {
         {
         type: 'Oracle',
         resultsOffset: {
-          type: 'Anchor',
+          type: 'Trezoa',
         },
         baseAddress: oracleAccount,
         lifecycleChecks: {
@@ -284,19 +284,19 @@ const asset = await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV2Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent, OracleInitInfo,
         ValidationResultsOffset
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_asset_with_oracle_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -307,7 +307,7 @@ pub async fn create_asset_with_oracle_plugin() {
     .asset(asset.pubkey())
     .payer(payer.pubkey())
     .name("My Asset".into())
-    .uri("https://example.com/my-asset.json".into())
+    .uri("https://exatple.com/my-asset.json".into())
     .external_plugin_adapters(vec![ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
         base_address: oracle_plugin,
         init_plugin_authority: None,
@@ -318,7 +318,7 @@ pub async fn create_asset_with_oracle_plugin() {
             ),
         ],
         base_address_config: None,
-        results_offset: Some(ValidationResultsOffset::Anchor),
+        results_offset: Some(ValidationResultsOffset::Trezoa),
     })])
     .instruction();
 
@@ -466,8 +466,8 @@ pub enum ExtraAccount {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -477,7 +477,7 @@ addPlugin(umi, {
   plugin: {
     type: 'Oracle',
     resultsOffset: {
-      type: 'Anchor',
+      type: 'Trezoa',
     },
     lifecycleChecks: {
       create: [CheckResult.CAN_REJECT],
@@ -491,19 +491,19 @@ addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddExternalPluginAdapterV1Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent,
         OracleInitInfo, ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_oracle_plugin_to_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -514,7 +514,7 @@ pub async fn add_oracle_plugin_to_asset() {
         .payer(authority.pubkey())
         .init_info(ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: oracle_plugin,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
             lifecycle_checks: vec![(
                 HookableLifecycleEvent::Transfer,
                 ExternalCheckResult { flags: 4 },
@@ -554,11 +554,11 @@ pub async fn add_oracle_plugin_to_asset() {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
 import {
   create,
   CheckResult
-  } from '@metaplex-foundation/mpl-core'
+  } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 const oracleAccount = publicKey('11111111111111111111111111111111')
@@ -569,7 +569,7 @@ const collection = await createCollection(umi, {
         {
         type: 'Oracle',
         resultsOffset: {
-          type: 'Anchor',
+          type: 'Trezoa',
         },
         baseAddress: oracleAccount,
         lifecycleChecks: {
@@ -585,19 +585,19 @@ const collection = await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV2Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent, OracleInitInfo,
         ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_oracle_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -608,7 +608,7 @@ pub async fn create_collection_with_oracle_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .external_plugin_adapters(vec![ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: onchain_oracle_plugin,
             init_plugin_authority: None,
@@ -617,7 +617,7 @@ pub async fn create_collection_with_oracle_plugin() {
                 ExternalCheckResult { flags: 4 },
             )],
             base_address_config: None,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
         })])
         .instruction();
 
@@ -651,8 +651,8 @@ pub async fn create_collection_with_oracle_plugin() {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addCollectionPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addCollectionPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -662,7 +662,7 @@ await addCollectionPlugin(umi, {
   plugin: {
     type: 'Oracle',
     resultsOffset: {
-      type: 'Anchor',
+      type: 'Trezoa',
     },
     lifecycleChecks: {
       update: [CheckResult.CAN_REJECT],
@@ -676,19 +676,19 @@ await addCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddCollectionExternalPluginAdapterV1Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent,
         OracleInitInfo, ValidationResultsOffset,
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_oracle_plugin_to_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -699,7 +699,7 @@ pub async fn add_oracle_plugin_to_collection() {
         .payer(authority.pubkey())
         .init_info(ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: oracle_plugin,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
             lifecycle_checks: vec![(
                 HookableLifecycleEvent::Transfer,
                 ExternalCheckResult { flags: 4 },
@@ -733,7 +733,7 @@ pub async fn add_oracle_plugin_to_collection() {
 
 {% /dialect-switcher %}
 
-## Metaplex에서 배포한 기본 오라클
+## Trezoaplex에서 배포한 기본 오라클
 [소울바운드 NFT](/ko/smart-contracts/core/guides/create-soulbound-nft-asset)와 같은 드문 경우에 라이프사이클 이벤트를 항상 거부하거나 승인하는 오라클이 유용할 수 있습니다. 이를 위해 다음 오라클들이 배포되어 있으며 누구나 사용할 수 있습니다:
 
 - **Transfer Oracle**: 항상 전송을 거부합니다. `AwPRxL5f6GDVajyE1bBcfSWdQT58nWMoS36A1uFtpCZY`
@@ -758,5 +758,5 @@ pub async fn add_oracle_plugin_to_collection() {
 
 - 원하는 프로그램에서 온체인 오라클 플러그인을 생성합니다.
 - 거부 검증을 원하는 라이프사이클 이벤트를 지정하여 Asset에 오라클 플러그인 어댑터를 추가합니다.
-- 개발자는 동일한 PRECONFIGURED_ASSET 계정을 도출할 수 있는 오라클 계정에 쓸 수 있는 Anchor 프로그램을 작성합니다.
+- 개발자는 동일한 PRECONFIGURED_ASSET 계정을 도출할 수 있는 오라클 계정에 쓸 수 있는 Trezoa 프로그램을 작성합니다.
 - 개발자는 마켓플레이스의 가격을 감시하고, '빨간 모자' 특성을 가진 Asset의 알려진 해시리스트와 함께 관련 오라클 계정을 업데이트하고 쓰는 web2 스크립트를 작성합니다.

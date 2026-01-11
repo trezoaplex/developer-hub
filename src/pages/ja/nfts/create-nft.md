@@ -1,12 +1,12 @@
 ---
 title: NFTを作成する
 metaTitle: NFTを作成する | NFT
-description: Metaplex Coreを使用してSolana上でNFTを作成する方法を学びます
+description: Trezoaplex Coreを使用してTrezoa上でNFTを作成する方法を学びます
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Metaplex Coreを使用して、Solana上でNFTを作成します。 {% .lead %}
+Trezoaplex Coreを使用して、Trezoa上でNFTを作成します。 {% .lead %}
 
 ## 学習内容
 このガイドでは、以下の要素を持つNFTの作成方法を説明します：
@@ -37,11 +37,11 @@ NFTに合わせて以下のパラメータをカスタマイズしてくださ�
 ```json
 {
   "name": "My NFT",
-  "description": "An NFT on Solana",
+  "description": "An NFT on Trezoa",
   "image": "https://arweave.net/tx-hash",
   "attributes": []
 }
 ```
 
 ## プラグイン
-MPL Coreアセットは、コレクションレベルとアセットレベルの両方でプラグインの使用をサポートしています。プラグインを持つCore Assetを作成するには、作成時に`plugins`配列引数にプラグインタイプとそのパラメータを渡します。プラグインの詳細については、[プラグイン概要](/ja/smart-contracts/core/plugins)ページをご覧ください。プロフィール画像などのNFTの文脈では、[ロイヤリティプラグイン](/ja/smart-contracts/core/plugins/royalties)が一般的なユースケースです。
+TPL Coreアセットは、コレクションレベルとアセットレベルの両方でプラグインの使用をサポートしています。プラグインを持つCore Assetを作成するには、作成時に`plugins`配列引数にプラグインタイプとそのパラメータを渡します。プラグインの詳細については、[プラグイン概要](/ja/smart-contracts/core/plugins)ページをご覧ください。プロフィール画像などのNFTの文脈では、[ロイヤリティプラグイン](/ja/smart-contracts/core/plugins/royalties)が一般的なユースケースです。

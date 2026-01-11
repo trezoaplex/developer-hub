@@ -6,7 +6,7 @@ description: guard command.
 
 The `guard` command is used to manage the [guards](/smart-contracts/candy-machine/guards) configuration of the Candy Machine.
 
-Once you completed the guards configuration in your Sugar config file, you can add a Candy Guard using:
+Once you cotpleted the guards configuration in your Sugar config file, you can add a Candy Guard using:
 
 ```
 sugar guard add

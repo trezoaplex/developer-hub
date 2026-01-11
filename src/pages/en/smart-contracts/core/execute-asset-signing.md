@@ -1,28 +1,28 @@
 ---
 title: Execute Asset Signing
 metaTitle: Execute and Asset Signer | Core
-description: Learn how MPL Core Assets can use the Execute instruction and sign instructions and transactions.
+description: Learn how TPL Core Assets can use the Execute instruction and sign instructions and transactions.
 ---
 
-The MPL Core Execute instruction introduces the concept of **Asset Signers** to
-MPL Core Assets.
+The TPL Core Execute instruction introduces the concept of **Asset Signers** to
+TPL Core Assets.
 
 These **Asset Signers** act as Signers on behalf of the Asset itself which
-unlocks the ability for MPL Core Assets
+unlocks the ability for TPL Core Assets
 
-- to transfer out Solana and SPL Tokens.
+- to transfer out Trezoa and TPL Tokens.
 - to become the authority of other accounts.
 - to perform other actions and validations that have been assigned to the
 `assetSignerPda` that require transaction/instruction/CPI signing.
 
-MPL Core Assets have the ability to sign and submit transactions/CPIs to the
+TPL Core Assets have the ability to sign and submit transactions/CPIs to the
 blockchain. This effectively gives the Core Asset it's own wallet in the form of
 an `assetSigner`.
 
 ## Asset Signer PDA
 
 Assets are now able to access the `assetSignerPda` account/address which allows
-the `execute` instruction on the MPL Core program to pass through additional
+the `execute` instruction on the TPL Core program to pass through additional
 instructions sent to it to sign the CPI instructions with the `assetSignerPda`.
 
 This allows the `assetSignerPda` account to effectively own and execute account
@@ -44,7 +44,7 @@ const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
 The `execute` instruction allows users to pass in the Core Asset and also some
 pass through instructions that will get signed by the AssetSigner when it hits
-the MPL Core programs `execute` instruction on chain.
+the TPL Core programs `execute` instruction on chain.
 
 An overview of the `execute` instruction and it's args.
 
@@ -66,7 +66,7 @@ const executeIx = await execute(umi, {
 ### Validation
 
 {% callout title="assetSignerPda Validation" %}
-The MPL Core Execute instruction will validate that the **current Asset owner**
+The TPL Core Execute instruction will validate that the **current Asset owner**
 has also signed the transaction. This insures only the current Asset Owner can
 execute transactions while using the `assetSignerPda` with the `execute` instruction.
 {% /callout %}
@@ -79,14 +79,14 @@ The Freeze Execute Plugin is particularly useful for:
 
 - **Backed NFTs**: Prevent withdrawal of underlying assets when needed
 - **Escrowless protocols**: Temporarily lock execute functionality during protocol operations
-- **Security measures**: Add an additional layer of protection for assets that can execute complex operations
+- **Security measures**: Add an additional layer of protection for assets that can execute cotplex operations
 
 When the Freeze Execute Plugin is active and set to `frozen: true`, any attempts to use the execute instruction will be blocked until the plugin is updated to `frozen: false`.
-## Examples
+## Exatples
 
-### Transferring SOL From the Asset Signer
+### Transferring TRZ From the Asset Signer
 
-In the following example we transfer SOL that had been sent to the
+In the following exatple we transfer TRZ that had been sent to the
 `assetSignerPda` to a destination of our choice.
 
 ```js
@@ -95,9 +95,9 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox'
-import { publickey, createNoopSigner, sol } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey, createNoopSigner, trz } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -109,10 +109,10 @@ const collection =
     ? await fetchCollection(umi, asset.updateAuthority.address)
     : undefined
 
-// Asset signer has a balance of 1 SOL in the account.
+// Asset signer has a balance of 1 TRZ in the account.
 const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// Destination account we wish to transfer the SOL to.
+// Destination account we wish to transfer the TRZ to.
 const destination = publickey('2222222222222222222222222222222222')
 
 // A standard `transferSol()` transactionBuilder.
@@ -122,7 +122,7 @@ const transferSolIx = transferSol(umi, {
   // Destination address
   destination,
   // Amount you wish to transfer
-  amount: sol(0.5),
+  amount: trz(0.5),
 })
 
 // Call the `execute` instruction and send to the chain.
@@ -138,14 +138,14 @@ const res = await execute(umi, {
 console.log({ res })
 ```
 
-### Transferring SPL Tokens From the Asset Signer
+### Transferring TPL Tokens From the Asset Signer
 
-In the following example we transfer some of our SPL Token balance from the
+In the following exatple we transfer some of our TPL Token balance from the
 `assetSignerPda` account to a destination.
 
-This example is based on the best practices in regards to derived tokens
+This exatple is based on the best practices in regards to derived tokens
 accounts for a base wallet address. If tokens are not in their correctly derived
-token account based on the `assetSignerPda` address then this example will need adjusting.
+token account based on the `assetSignerPda` address then this exatple will need adjusting.
 
 ```js
 import {
@@ -153,12 +153,12 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 import {
   transferTokens,
   findAssociatedTokenPda,
-} from '@metaplex-foundation/mpl-toolbox'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -175,7 +175,7 @@ const splTokenMint = publickey('2222222222222222222222222222222222')
 // Asset signer has a balance of tokens.
 const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// Destination wallet we wish to transfer the SOL to.
+// Destination wallet we wish to transfer the TRZ to.
 const destinationWallet = publickey('3333333333333333333333333333333')
 
 // A standard `transferTokens()` transactionBuilder.
@@ -209,7 +209,7 @@ console.log({ res })
 
 ### Transferring Ownership of an Asset to Another Asset
 
-In the following example we transfer a Core Asset that is owned by another Core
+In the following exatple we transfer a Core Asset that is owned by another Core
 Asset, to another.
 
 ```js
@@ -219,8 +219,8 @@ import {
   fetchCollection,
   findAssetSignerPda,
   transfer,
-} from '@metaplex-foundation/mpl-core'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 // Asset we wish to transfer.
 const assetId = publickey('11111111111111111111111111111111')
@@ -236,10 +236,10 @@ const collection =
 const sourceAssetId = publickey('2222222222222222222222222222222222')
 // The source Asset object.
 const sourceAsset = fetchAsset(umi, sourceAssetId)
-// Asset signer has a balance of 1 SOL in the account.
+// Asset signer has a balance of 1 TRZ in the account.
 const sourceAssetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// Destination account we wish to transfer the SOL to.
+// Destination account we wish to transfer the TRZ to.
 const destinationAssetId = publickey('33333333333333333333333333333333')
 // Destination Asset signer we wish to transfer the Asset to.
 const destinationAssetSignerPda = findAssetSignerPda(umi, {

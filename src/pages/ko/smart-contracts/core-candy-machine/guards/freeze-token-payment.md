@@ -1,7 +1,7 @@
 ---
 title: 'Freeze Token Payment Guard'
 metaTitle: 'Freeze Token Payment Guard | Core Candy Machine'
-description: "Core Candy Machine의 'Freeze Token Payment' 가드를 사용하면 SPL 토큰을 민팅 화폐로 설정하고 그 값을 설정하는 동시에 구매 시 민팅된 Core NFT Asset을 설정된 기간 동안 동결할 수 있습니다."
+description: "Core Candy Machine의 'Freeze Token Payment' 가드를 사용하면 TPL 토큰을 민팅 화폐로 설정하고 그 값을 설정하는 동시에 구매 시 민팅된 Core NFT Asset을 설정된 기간 동안 동결할 수 있습니다."
 ---
 
 ## 개요
@@ -81,7 +81,7 @@ _When all Assets have been thawed._
 Freeze Token Payment 가드에는 다음 설정이 포함됩니다:
 
 - **Amount**: 지불자에게 청구할 토큰의 개수입니다.
-- **Mint**: 지불하고자 하는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불하고자 하는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연관 토큰 계정의 주소입니다. **Mint** 속성과 이러한 토큰을 받아야 하는 지갑의 주소를 사용하여 Associated Token Address PDA를 찾아 이 주소를 얻을 수 있습니다.
 
 {% dialect-switcher title="Freeze Token Payment 가드를 사용한 Candy Machine 설정" %}
@@ -91,7 +91,7 @@ Freeze Token Payment 가드에는 다음 설정이 포함됩니다:
 다음은 Freeze Token Payment 가드를 사용하여 Candy Machine을 생성하는 방법입니다. 이 예제에서는 Umi의 identity를 목적지 지갑으로 사용합니다.
 
 ```tsx
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -116,10 +116,10 @@ create(umi, {
 
 Freeze Token Payment 가드에는 다음 민팅 설정이 포함됩니다:
 
-- **Mint**: 지불하고자 하는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불하고자 하는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연관 토큰 계정의 주소입니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)를 참조하세요.
 
 {% dialect-switcher title="Freeze Token Payment 가드를 사용한 Candy Machine 설정" %}
 {% dialect title="JavaScript" id="js" %}
@@ -171,7 +171,7 @@ Freeze Escrow PDA 계정은 다음과 같은 여러 매개변수를 추적합니
 이 Freeze Escrow 계정을 초기화할 때는 가드의 route instruction에 다음 인수를 제공해야 합니다:
 
 - **Path** = `initialize`: route instruction에서 실행할 경로를 선택합니다.
-- **Mint**: 지불하고자 하는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불하고자 하는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연관 토큰 계정의 주소입니다.
 - **Period**: 동결 기간이 지속되어야 하는 초 단위의 시간입니다. 이는 최대 30일(2,592,000초)이 될 수 있으며, 이 가드를 통해 민팅된 첫 번째 동결된 Asset부터 시작됩니다. 동결 기간은 Candy Machine이 완전히 민팅되지 않더라도 동결된 Asset이 결국 해제될 수 있도록 하는 안전 메커니즘을 제공합니다.
 - **Candy Guard Authority**: Candy Guard 계정의 권한자가 서명자로 포함되어야 합니다.
@@ -346,7 +346,7 @@ Freeze Escrow의 토큰은 모든 Asset이 해제될 때까지 양도할 수 없
 동결된 Asset을 해제하려면 가드의 route instruction에 다음 인수를 제공해야 합니다:
 
 - **Path** = `thaw`: route instruction에서 실행할 경로를 선택합니다.
-- **Mint**: 지불하고자 하는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불하고자 하는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연관 토큰 계정의 주소입니다.
 - **Asset Address**: 해제할 동결된 Asset의 민트 주소입니다.
 - **Asset Owner**: 해제할 동결된 Asset의 소유자 주소입니다.
@@ -444,7 +444,7 @@ _Path: `unlockFunds`_
 자금을 잠금 해제하려면 가드의 route instruction에 다음 인수를 제공해야 합니다:
 
 - **Path** = `unlockFunds`: route instruction에서 실행할 경로를 선택합니다.
-- **Mint**: 지불하고자 하는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 지불하고자 하는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 - **Destination Associated Token Address (ATA)**: 토큰을 최종적으로 보낼 연관 토큰 계정의 주소입니다.
 - **Candy Guard Authority**: Core Candy Guard 계정의 권한자가 서명자로 포함되어야 합니다.
 
@@ -551,7 +551,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}

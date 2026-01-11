@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document coordinates native-speaker review of Japanese and Korean translations used in the Metaplex Developer Hub navigation system.
+This document coordinates native-speaker review of Japanese and Korean translations used in the Trezoaplex Developer Hub navigation system.
 
 ## Location
 
@@ -133,7 +133,7 @@ For questions about the translation system or review process:
 
 ## Timeline
 
-**Target Review Completion**: [To be determined]
+**Target Review Cotpletion**: [To be determined]
 **Assigned Reviewers**:
 - Japanese: [To be assigned]
 - Korean: [To be assigned]

@@ -1,7 +1,7 @@
 ---
 title: Initialize Inscriptions
 metaTitle: Initialize Inscriptions | Inscription
-description: Learn how to create Metaplex Inscriptions
+description: Learn how to create Trezoaplex Inscriptions
 ---
 
 The `initialize` instruction creates the inscription accounts for you where the data will be stored. There are three types of initializations:
@@ -34,7 +34,7 @@ It can be done like this:
 import {
   findInscriptionShardPda,
   initializeFromMint,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionShardAccount = await findInscriptionShardPda(umi, {
   shardNumber: 0, //random number between 0 and 31
@@ -68,7 +68,7 @@ import {
   findInscriptionMetadataPda,
   findInscriptionShardPda,
   initialize,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionAccount = generateSigner(umi)
 
@@ -92,7 +92,7 @@ await initialize(umi, {
 
 ## `initializeAssociatedInscription`
 
-One Inscription account can have multiple Associated Inscription Accounts. They are derived based on the `associationTag`. For example the tag can be the datatype of the file, e.g. `image/png`.
+One Inscription account can have multiple Associated Inscription Accounts. They are derived based on the `associationTag`. For exatple the tag can be the datatype of the file, e.g. `image/png`.
 
 Pointers to the associated inscriptions are stored in an array in the `inscriptionMetadata` Account in the field `associatedInscriptions`.
 
@@ -106,7 +106,7 @@ To initialize a new Associated Inscription you can use the following function:
 import {
   findInscriptionMetadataPda,
   initializeAssociatedInscription,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

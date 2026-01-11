@@ -48,7 +48,7 @@ UMIの内蔵アップローダーは、**Irys**や**ArDrive Turbo**のような�
 ```typescript
 import fs from "fs";
 import mime from "mime";
-import { createGenericFile } from "@metaplex-foundation/umi";
+import { createGenericFile } from "@trezoaplex-foundation/umi";
 
 const umi = // umiインスタンスをインポートまたは作成します。
 

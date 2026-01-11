@@ -1,7 +1,7 @@
 ---
 title: トークンをローンチする
 metaTitle: トークンをローンチする | トークン
-description: SolanaでGenesis Launch Poolsを使用してトークンをローンチするためのエンドツーエンドガイド。
+description: TrezoaでGenesis Launch Poolsを使用してトークンをローンチするためのエンドツーエンドガイド。
 ---
 
 [Genesis](/ja/smart-contracts/genesis) Launch Poolsを使用してトークンをローンチします。ユーザーは設定した期間中にSOLを預け入れ、総預入額に対する自分のシェアに比例してトークンを受け取ります。 {% .lead %}
@@ -31,7 +31,7 @@ Launch Poolトークンローンチには3つのフェーズがあります：
 mkdir my-token-launch
 cd my-token-launch
 npm init -y
-npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-toolbox
+npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-toolbox
 ```
 
 ## 完全なローンチスクリプト
@@ -39,13 +39,13 @@ npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foun
 以下は完全な実行可能スクリプトです。各セクションには説明のコメントが付いています。このスクリプトを**1回**実行してローンチをセットアップします。
 
 {% callout type="warning" title="キーペアが必要です" %}
-トランザクションに署名するには、マシン上にSolanaキーペアファイルが必要です。これは通常、`~/.config/solana/id.json`にあるSolana CLIウォレットです。スクリプト内の`walletFile`パスをキーペアファイルを指すように更新してください。このウォレットにトランザクション手数料用のSOLがあることを確認してください。
+トランザクションに署名するには、マシン上にTrezoaキーペアファイルが必要です。これは通常、`~/.config/trezoa/id.json`にあるTrezoa CLIウォレットです。スクリプト内の`walletFile`パスをキーペアファイルを指すように更新してください。このウォレットにトランザクション手数料用のSOLがあることを確認してください。
 {% /callout %}
 
 `launch.ts`というファイルを作成します：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   initializeV2,
@@ -56,19 +56,19 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
   // ============================================
   // セットアップ: 接続とウォレットを設定
   // ============================================
 
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // マシン上のファイルからウォレットキーペアを読み込み
-  // これは通常、~/.config/solana/id.jsonにあるSolana CLIウォレットです
+  // これは通常、~/.config/trezoa/id.jsonにあるTrezoa CLIウォレットです
   // または、アクセス可能な任意のキーペアファイルを使用
   const walletFile = '/path/to/your/keypair.json'; // <-- このパスを更新
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
@@ -82,7 +82,7 @@ async function main() {
   // トークンの詳細
   const TOKEN_NAME = 'My Token';
   const TOKEN_SYMBOL = 'MTK';
-  const TOKEN_URI = 'https://example.com/metadata.json'; // メタデータJSON URL
+  const TOKEN_URI = 'https://exatple.com/metadata.json'; // メタデータJSON URL
   const TOTAL_SUPPLY = 1_000_000_000_000n; // 1兆トークン（必要に応じて調整）
 
   // タイミング（現在からの秒数）
@@ -269,17 +269,17 @@ npx ts-node launch.ts
 預入期間が終了したら、収集したSOLをアンロックバケットに移動するために**トランジション**を実行する必要があります。`transition.ts`というファイルを作成します：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   transitionV2,
   WRAPPED_SOL_MINT,
-} from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // ウォレットキーペアを読み込み（ローンチで使用したのと同じウォレット）
@@ -343,15 +343,15 @@ userTokens = (userDeposit / totalDeposits) * totalTokenSupply
 ユーザーはフロントエンドまたはこのスクリプトを使用して請求できます（`claim.ts`を作成）：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   claimLaunchPoolV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // ユーザーのウォレットキーペアを読み込み（SOLを預け入れた人）
@@ -391,16 +391,16 @@ main().catch(console.error);
 `revoke.ts`を作成：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   revokeMintAuthorityV2,
   revokeFreezeAuthorityV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // ウォレットキーペアを読み込み（ローンチで使用したのと同じウォレット）

@@ -1,21 +1,21 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+// npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 import {
   fetchDigitalAsset,
-  mplTokenMetadata,
+  tplTokenMetadata,
   updateV1,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 import {
   keypairIdentity,
   publicKey,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { readFileSync } from 'fs'
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize Umi with your RPC endpoint
-const umi = createUmi('https://api.devnet.solana.com').use(mplTokenMetadata())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplTokenMetadata())
 
 // Load your wallet keypair (must be the update authority)
 const wallet = '<your wallet file path>'
@@ -39,7 +39,7 @@ await updateV1(umi, {
     ...asset.metadata,
     name: 'Updated Token Name',
     symbol: 'UTN',
-    uri: 'https://example.com/updated-metadata.json',
+    uri: 'https://exatple.com/updated-metadata.json',
   },
 }).sendAndConfirm(umi)
 // [/MAIN]
@@ -48,5 +48,5 @@ await updateV1(umi, {
 console.log('Token metadata updated successfully')
 console.log('Mint:', mintAddress)
 console.log('New name:', 'Updated Token Name')
-console.log('New URI:', 'https://example.com/updated-metadata.json')
+console.log('New URI:', 'https://exatple.com/updated-metadata.json')
 // [/OUTPUT]

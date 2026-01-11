@@ -1,12 +1,12 @@
 ---
 title: NFT 전송하기
 metaTitle: NFT 전송하기 | NFT
-description: Metaplex Core를 사용하여 Solana에서 지갑 간 NFT를 전송하는 방법을 알아보세요
+description: Trezoaplex Core를 사용하여 Trezoa에서 지갑 간 NFT를 전송하는 방법을 알아보세요
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Solana에서 지갑 간 NFT 소유권을 전송합니다. {% .lead %}
+Trezoa에서 지갑 간 NFT 소유권을 전송합니다. {% .lead %}
 
 ## NFT 전송하기
 
@@ -33,4 +33,4 @@ Solana에서 지갑 간 NFT 소유권을 전송합니다. {% .lead %}
 
 ## NFT 전송
 
-SPL/대체 가능 토큰과 달리, Core NFT는 수신자가 먼저 토큰 계정을 생성할 필요가 없습니다. 소유권은 NFT에 직접 기록되어 전송이 더 간단하고 저렴해집니다.
+TPL/대체 가능 토큰과 달리, Core NFT는 수신자가 먼저 토큰 계정을 생성할 필요가 없습니다. 소유권은 NFT에 직접 기록되어 전송이 더 간단하고 저렴해집니다.

@@ -1,10 +1,10 @@
 ---
 title: Master Edition Plugin
 metaTitle: Master Edition Plugin | Core
-description: Learn about the MPL Core Master Edition Plugin.
+description: Learn about the TPL Core Master Edition Plugin.
 ---
 
-The Master Edition Plugin is a `Authority Managed` plugin that is used with Core Collections to group [Editions](/smart-contracts/core/plugins/edition), provide provenance and store the maximum edition supply. Together with the Edition Plugin those Editions could be compared to the [Edition concept in Metaplex Token Metadata](/smart-contracts/token-metadata/print).
+The Master Edition Plugin is a `Authority Managed` plugin that is used with Core Collections to group [Editions](/smart-contracts/core/plugins/edition), provide provenance and store the maximum edition supply. Together with the Edition Plugin those Editions could be compared to the [Edition concept in Trezoaplex Token Metadata](/smart-contracts/token-metadata/print).
 
 The Master Edition Plugin will work in areas such as:
 
@@ -24,8 +24,8 @@ We recommend to
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -39,25 +39,25 @@ These values can be changed by the Authority at any time. They are purely inform
 
 ## Creating a Collection with the Master Edition plugin
 
-{% dialect-switcher title="Create a MPL Core Collection with Master Edition Plugin" %}
+{% dialect-switcher title="Create a TPL Core Collection with Master Edition Plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'MasterEdition',
       maxSupply: 100,
       name: 'My Master Edition',
-      uri: 'https://example.com/my-master-edition.json',
+      uri: 'https://exatple.com/my-master-edition.json',
     },
   ],
 }).sendAndConfirm(umi)
@@ -68,16 +68,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -86,12 +86,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition"
-                uri: "https://example.com/my-master-edition.json",
+                uri: "https://exatple.com/my-master-edition.json",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -129,8 +129,8 @@ If the Master Edition Plugin is mutable it can be updated similar to other Colle
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePluginV1, createPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePluginV1, createPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -140,7 +140,7 @@ await updatePlugin(umi, {
     type: 'MasterEdition',
     maxSupply: 110,
     name: 'My Master Edition',
-    uri: 'https://example.com/my-master-edition',
+    uri: 'https://exatple.com/my-master-edition',
   },
 }).sendAndConfirm(umi)
 ```

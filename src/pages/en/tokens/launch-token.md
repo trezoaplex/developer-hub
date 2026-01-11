@@ -1,17 +1,17 @@
 ---
 title: Launch a Token
 metaTitle: Launch a Token | Tokens
-description: End-to-end guide for launching a token with Genesis Launch Pools on Solana.
+description: End-to-end guide for launching a token with Genesis Launch Pools on Trezoa.
 ---
 
-Launch a token using [Genesis](/smart-contracts/genesis) Launch Pools, where users deposit SOL during a window and receive tokens proportional to their share of total deposits. {% .lead %}
+Launch a token using [Genesis](/smart-contracts/genesis) Launch Pools, where users deposit TRZ during a window and receive tokens proportional to their share of total deposits. {% .lead %}
 
 ## Overview
 
 A Launch Pool token launch has three phases:
 
 1. **Setup** (you run once) - Create the token, configure the launch, and activate it
-2. **Deposit Period** (users interact) - Users deposit SOL during the window you configured
+2. **Deposit Period** (users interact) - Users deposit TRZ during the window you configured
 3. **Post-Launch** (you + users) - Execute the transition, users claim tokens, you revoke authorities
 
 This guide walks you through creating **four separate scripts** that you'll run at different stages:
@@ -19,33 +19,33 @@ This guide walks you through creating **four separate scripts** that you'll run 
 | Script | When to Run | Purpose |
 |--------|-------------|---------|
 | `launch.ts` | Once, to start | Creates your token and activates the launch |
-| `transition.ts` | After deposits close | Moves collected SOL to your unlocked bucket |
+| `transition.ts` | After deposits close | Moves collected TRZ to your unlocked bucket |
 | `claim.ts` | After transition | Users run this to claim their tokens |
-| `revoke.ts` | When launch is complete | Permanently removes mint/freeze authorities |
+| `revoke.ts` | When launch is cotplete | Permanently removes mint/freeze authorities |
 
 ## Prerequisites
 
-Create a new project and install dependencies:
+Create a new trezoa and install dependencies:
 
 ```bash
 mkdir my-token-launch
 cd my-token-launch
 npm init -y
-npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-toolbox
+npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-toolbox
 ```
 
-## The Complete Launch Script
+## The Cotplete Launch Script
 
-Below is a complete, runnable script. Each section is commented to explain what it does. You'll run this script **once** to set up your launch.
+Below is a cotplete, runnable script. Each section is commented to explain what it does. You'll run this script **once** to set up your launch.
 
 {% callout type="warning" title="Keypair Required" %}
-You need a Solana keypair file on your machine to sign transactions. This is typically your Solana CLI wallet located at `~/.config/solana/id.json`. Update the `walletFile` path in the script to point to your keypair file. Make sure this wallet has SOL for transaction fees.
+You need a Trezoa keypair file on your machine to sign transactions. This is typically your Trezoa CLI wallet located at `~/.config/trezoa/id.json`. Update the `walletFile` path in the script to point to your keypair file. Make sure this wallet has TRZ for transaction fees.
 {% /callout %}
 
 Create a file called `launch.ts`:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   initializeV2,
@@ -56,19 +56,19 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
   // ============================================
   // SETUP: Configure your connection and wallet
   // ============================================
 
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // Load your wallet keypair from a file on your machine
-  // This is typically your Solana CLI wallet at ~/.config/solana/id.json
+  // This is typically your Trezoa CLI wallet at ~/.config/trezoa/id.json
   // Or use any keypair file you have access to
   const walletFile = '/path/to/your/keypair.json'; // <-- UPDATE THIS PATH
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
@@ -82,7 +82,7 @@ async function main() {
   // Token details
   const TOKEN_NAME = 'My Token';
   const TOKEN_SYMBOL = 'MTK';
-  const TOKEN_URI = 'https://example.com/metadata.json'; // Your metadata JSON URL
+  const TOKEN_URI = 'https://exatple.com/metadata.json'; // Your metadata JSON URL
   const TOTAL_SUPPLY = 1_000_000_000_000n; // 1 trillion tokens (adjust as needed)
 
   // Timing (in seconds from now)
@@ -123,7 +123,7 @@ async function main() {
 
   // ============================================
   // STEP 2: Add Launch Pool bucket
-  // This is where users will deposit SOL
+  // This is where users will deposit TRZ
   // ============================================
   console.log('\nStep 2: Adding Launch Pool bucket...');
 
@@ -171,7 +171,7 @@ async function main() {
         __kind: 'SendQuoteTokenPercentage',
         padding: Array(4).fill(0),
         destinationBucket: publicKey(unlockedBucket),
-        percentageBps: 10000, // 100% of collected SOL goes to unlocked bucket
+        percentageBps: 10000, // 100% of collected TRZ goes to unlocked bucket
         processed: false,
       },
     ],
@@ -182,7 +182,7 @@ async function main() {
 
   // ============================================
   // STEP 3: Add Unlocked bucket
-  // This receives the collected SOL for your team
+  // This receives the collected TRZ for your team
   // ============================================
   console.log('\nStep 3: Adding Unlocked bucket...');
 
@@ -228,7 +228,7 @@ async function main() {
   // SUMMARY: Save these addresses!
   // ============================================
   console.log('\n========================================');
-  console.log('LAUNCH COMPLETE - SAVE THESE ADDRESSES:');
+  console.log('LAUNCH COTPLETE - SAVE THESE ADDRESSES:');
   console.log('========================================');
   console.log('Token mint:', baseMint.publicKey);
   console.log('Genesis account:', genesisAccount);
@@ -259,27 +259,27 @@ After running the launch script, your launch is live. Here's what happens during
 
 ### During the Deposit Period
 
-Users deposit SOL using your frontend or directly via the SDK. Each deposit:
+Users deposit TRZ using your frontend or directly via the SDK. Each deposit:
 - Has a fee applied
 - Is tracked in a deposit PDA
 - Can be partially or fully withdrawn (with fee)
 
 ### After Deposits Close
 
-Once the deposit period ends, you need to run the **transition** to move the collected SOL to the unlocked bucket. Create a file called `transition.ts`:
+Once the deposit period ends, you need to run the **transition** to move the collected TRZ to the unlocked bucket. Create a file called `transition.ts`:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   transitionV2,
   WRAPPED_SOL_MINT,
-} from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // Load your wallet keypair (same wallet used for launch)
@@ -320,7 +320,7 @@ async function main() {
     ])
     .sendAndConfirm(umi);
 
-  console.log('✓ Transition complete! SOL moved to unlocked bucket.');
+  console.log('✓ Transition cotplete! TRZ moved to unlocked bucket.');
 }
 
 main().catch(console.error);
@@ -343,18 +343,18 @@ userTokens = (userDeposit / totalDeposits) * totalTokenSupply
 Users can claim via your frontend or using this script (create `claim.ts`):
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   claimLaunchPoolV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
-  // Load the user's wallet keypair (whoever deposited SOL)
+  // Load the user's wallet keypair (whoever deposited TRZ)
   const walletFile = '/path/to/your/keypair.json'; // <-- UPDATE THIS PATH
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
   const keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(secretKey));
@@ -382,25 +382,25 @@ main().catch(console.error);
 
 ### Finalize: Revoke Authorities
 
-After the launch is complete, revoke mint and freeze authorities. This signals to holders that no additional tokens can ever be minted.
+After the launch is cotplete, revoke mint and freeze authorities. This signals to holders that no additional tokens can ever be minted.
 
 {% callout type="warning" %}
-**This is irreversible.** Once revoked, you can never mint additional tokens or freeze accounts. Only do this when you're certain the launch is complete.
+**This is irreversible.** Once revoked, you can never mint additional tokens or freeze accounts. Only do this when you're certain the launch is cotplete.
 {% /callout %}
 
 Create `revoke.ts`:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   revokeMintAuthorityV2,
   revokeFreezeAuthorityV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // Load your wallet keypair (same wallet used for launch)
@@ -424,7 +424,7 @@ async function main() {
   }).sendAndConfirm(umi);
   console.log('✓ Freeze authority revoked');
 
-  console.log('\n✓ Launch complete! Token is fully decentralized.');
+  console.log('\n✓ Launch cotplete! Token is fully decentralized.');
 }
 
 main().catch(console.error);

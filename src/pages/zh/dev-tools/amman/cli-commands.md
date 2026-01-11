@@ -1,18 +1,18 @@
 ---
 title: CLI 命令
 metaTitle: CLI 命令 | Amman
-description: Metaplex Amman 本地验证器工具包的 CLI 命令。
+description: Trezoaplex Amman 本地验证器工具包的 CLI 命令。
 ---
 
 ```sh
 amman [command]
 
 Commands:
-  amman start    启动 solana-test-validator 以及 amman 中继和/或
+  amman start    启动 trezoa-test-validator 以及 amman 中继和/或
                  模拟存储(如果已配置)
-  amman stop     停止中继和存储,并终止正在运行的 solana
+  amman stop     停止中继和存储,并终止正在运行的 trezoa
                  测试验证器
-  amman logs     启动 'solana logs' 并通过美化器传输它们
+  amman logs     启动 'trezoa logs' 并通过美化器传输它们
   amman airdrop  向支付者空投提供的 Sol
   amman label    为帐户或交易添加标签到 amman
   amman account  检索 PublicKey 或标签的帐户信息,或

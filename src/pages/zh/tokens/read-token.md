@@ -1,12 +1,12 @@
 ---
 title: 读取代币数据
 metaTitle: 读取代币数据 | 代币
-description: 学习如何从Solana区块链获取同质化代币数据
+description: 学习如何从Trezoa区块链获取同质化代币数据
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-从Solana区块链获取同质化代币信息。 {% .lead %}
+从Trezoa区块链获取同质化代币信息。 {% .lead %}
 
 ## 获取代币元数据
 

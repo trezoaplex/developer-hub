@@ -1,10 +1,10 @@
 ---
 title: 플러그인 업데이트
 metaTitle: 플러그인 업데이트 | Core
-description: updatePlugin 함수를 사용하여 MPL Core 에셋과 컬렉션의 기존 플러그인을 업데이트하는 방법을 알아보세요.
+description: updatePlugin 함수를 사용하여 TPL Core 에셋과 컬렉션의 기존 플러그인을 업데이트하는 방법을 알아보세요.
 ---
 
-MPL Core 에셋과 컬렉션에 추가된 많은 플러그인은 나중에 업데이트할 수 있습니다. `updatePlugin` 함수를 사용하면 속성 변경, 로열티 업데이트, 동결 상태 수정 등 플러그인 데이터를 수정할 수 있습니다.
+TPL Core 에셋과 컬렉션에 추가된 많은 플러그인은 나중에 업데이트할 수 있습니다. `updatePlugin` 함수를 사용하면 속성 변경, 로열티 업데이트, 동결 상태 수정 등 플러그인 데이터를 수정할 수 있습니다.
 
 {% totem %}
 {% totem-accordion title="기술 인스트럭션 상세" %}
@@ -13,12 +13,12 @@ MPL Core 에셋과 컬렉션에 추가된 많은 플러그인은 나중에 업�
 
 | 계정          | 설명                                            |
 | ------------- | ----------------------------------------------- |
-| asset         | MPL Core 에셋의 주소.                           |
+| asset         | TPL Core 에셋의 주소.                           |
 | collection    | Core 에셋이 속한 컬렉션.                        |
 | payer         | 스토리지 수수료를 지불하는 계정.                |
 | authority     | 업데이트 권한이 있는 소유자 또는 위임자.        |
 | systemProgram | 시스템 프로그램 계정.                           |
-| logWrapper    | SPL Noop 프로그램.                              |
+| logWrapper    | TPL Noop 프로그램.                              |
 
 **인스트럭션 인자**
 
@@ -28,8 +28,8 @@ MPL Core 에셋과 컬렉션에 추가된 많은 플러그인은 나중에 업�
 
 일부 계정/인자는 사용 편의를 위해 SDK에서 추상화되거나 선택사항일 수 있습니다.
 자세한 TypeDoc 문서는 다음을 참조하세요:
-- [updatePlugin](https://mpl-core.typedoc.metaplex.com/functions/updatePlugin.html)
-- [updateCollectionPlugin](https://mpl-core.typedoc.metaplex.com/functions/updateCollectionPlugin.html)
+- [updatePlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updatePlugin.html)
+- [updateCollectionPlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updateCollectionPlugin.html)
 
 참고: JavaScript SDK에서 updatePlugin은 data 래퍼 없이 플러그인 데이터를 전달받습니다(예: `{ type: 'FreezeDelegate', frozen: true }`). 반면 addPlugin은 data 아래에 데이터를 래핑합니다(예: `{ type: 'FreezeDelegate', data: { frozen: true } }`). 이는 createAsset/createCollection 플러그인 목록에서 사용되는 형태와 동일합니다.
 
@@ -40,14 +40,14 @@ MPL Core 에셋과 컬렉션에 추가된 많은 플러그인은 나중에 업�
 
 ### 기본 플러그인 업데이트 예제
 
-Attributes 플러그인을 예로 들어 MPL Core 에셋의 플러그인을 업데이트하는 방법입니다:
+Attributes 플러그인을 예로 들어 TPL Core 에셋의 플러그인을 업데이트하는 방법입니다:
 
 {% dialect-switcher title="에셋의 플러그인 업데이트" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -81,8 +81,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -120,8 +120,8 @@ Freeze Delegate 플러그인처럼 토글 가능한 간단한 상태를 저장�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -157,8 +157,8 @@ import { updatePlugin } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const collectionAddress = publicKey('11111111111111111111111111111111')
@@ -194,8 +194,8 @@ Autograph나 Verified Creators 같은 일부 플러그인은 데이터 목록을
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -234,8 +234,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -295,4 +295,4 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 - 개별 플러그인 문서에서 특정 플러그인 업데이트에 대해 알아보기
 - 사용 가능한 모든 플러그인은 [플러그인 개요](/ko/smart-contracts/core/plugins) 참조
 - [플러그인 추가](/ko/smart-contracts/core/plugins/adding-plugins) 및 [플러그인 제거](/ko/smart-contracts/core/plugins/removing-plugins) 확인
-- 자세한 API 문서는 [MPL Core TypeDoc](https://mpl-core.typedoc.metaplex.com) 방문
+- 자세한 API 문서는 [TPL Core TypeDoc](https://tpl-core.typedoc.trezoaplex.com) 방문

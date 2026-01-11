@@ -1,11 +1,11 @@
 ---
 title: 公钥和签名者
 metaTitle: 公钥和签名者 | Umi
-description: Metaplex Umi 中的公钥和签名者
+description: Trezoaplex Umi 中的公钥和签名者
 ---
 在本页中，我们将了解如何在 Umi 中管理公钥和签名者，这部分功能由 EdDSA 接口提供支持。
 
-[EdDSA 接口](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html)用于使用 EdDSA 算法创建密钥对、查找 PDA 和签署/验证消息。我们可以直接使用此接口和/或使用委托给此接口的辅助方法，以提供更好的开发者体验。
+[EdDSA 接口](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html)用于使用 EdDSA 算法创建密钥对、查找 PDA 和签署/验证消息。我们可以直接使用此接口和/或使用委托给此接口的辅助方法，以提供更好的开发者体验。
 
 让我们按用例来逐一了解。
 
@@ -87,8 +87,8 @@ const pda = umi.eddsa.findPda(programId, seeds);
 每个种子必须序列化为 `Uint8Array`。您可以在[序列化器页面](serializers)了解更多关于序列化器的信息，但这里有一个快速示例，展示如何查找给定铸币地址的元数据 PDA。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer, string } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer, string } from '@trezoaplex-foundation/umi/serializers';
 
 const tokenMetadataProgramId = publicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
@@ -98,10 +98,10 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-请注意，在大多数情况下，程序会提供辅助方法来查找特定的 PDA。例如，使用 [`@metaplex-foundation/mpl-token-metadata`](https://github.com/metaplex-foundation/mpl-token-metadata) [Kinobi](kinobi) 生成库的 `findMetadataPda` 方法，上面的代码片段可以简化为以下内容。
+请注意，在大多数情况下，程序会提供辅助方法来查找特定的 PDA。例如，使用 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 生成库的 `findMetadataPda` 方法，上面的代码片段可以简化为以下内容。
 
 ```ts
-import { findMetadataPda } from '@metaplex-foundation/mpl-token-metadata';
+import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';
 
 const metadata = findMetadataPda(umi, { mint })
 ```

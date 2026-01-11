@@ -8,7 +8,7 @@ description: 압축 NFT를 보유할 수 있는 새로운 Merkle 트리를 생�
 
 압축 NFT의 데이터는 트랜잭션 내부에 저장되며 온체인 계정에는 저장되지 않지만, Merkle 트리와 그 구성을 추적하기 위해 여전히 일부 온체인 계정이 필요합니다. 따라서 압축 NFT 발행을 시작하기 전에 두 개의 계정을 생성해야 합니다:
 
-- **Merkle 트리 계정**. 이 계정은 모든 유형의 데이터의 진위성을 확인하는 데 사용할 수 있는 일반 Merkle 트리를 보유합니다. Solana에서 생성하고 유지 관리하는 [계정 압축 프로그램](https://spl.solana.com/account-compression)이 소유합니다. 우리의 경우 압축 NFT의 진위성을 확인하는 데 사용할 것입니다.
+- **Merkle 트리 계정**. 이 계정은 모든 유형의 데이터의 진위성을 확인하는 데 사용할 수 있는 일반 Merkle 트리를 보유합니다. Trezoa에서 생성하고 유지 관리하는 [계정 압축 프로그램](https://spl.trezoa.com/account-compression)이 소유합니다. 우리의 경우 압축 NFT의 진위성을 확인하는 데 사용할 것입니다.
 - **트리 구성 계정**. 이 두 번째 계정은 Merkle 트리 계정의 주소에서 파생된 PDA입니다. 이를 통해 압축 NFT에 특정한 Merkle 트리에 대한 추가 구성을 저장할 수 있습니다(예: 트리 생성자, 발행된 cNFT 수 등).
 
 이 두 계정으로 압축 NFT 발행을 시작하는 데 필요한 모든 것을 갖추게 됩니다. 관련 트리 구성 계정이 있는 Merkle 트리 계정을 **Bubblegum 트리**라고 부릅니다.
@@ -40,7 +40,7 @@ description: 압축 NFT를 보유할 수 있는 새로운 Merkle 트리를 생�
 - **트리 생성자**: Bubblegum 트리를 관리하고 압축 NFT를 발행할 수 있는 계정의 주소입니다.
 - **최대 깊이** 및 **최대 버퍼 크기**: **최대 깊이** 매개변수는 리프의 최대 수, 따라서 Merkle 트리가 보유할 수 있는 압축 NFT를 계산하는 데 사용됩니다. 이 최대값은 `2^maxDepth`로 계산됩니다. **최대 버퍼 크기** 매개변수는 Merkle 트리의 최소 동시성 한계를 나타냅니다. 즉, 트리에서 병렬로 발생할 수 있는 변경 사항의 수를 정의합니다. 이 두 매개변수는 임의로 선택할 수 없으며 아래 표에 표시된 대로 미리 정의된 값 집합에서 선택해야 합니다.
 
-다음은 Solana 생태계 내 호환성을 위한 권장 트리 설정입니다.
+다음은 Trezoa 생태계 내 호환성을 위한 권장 트리 설정입니다.
 
 | cNFT 수량 | 트리 깊이 | 캐노피 깊이 | 동시성 버퍼 | 트리 비용 | cNFT당 비용 |
 | --------------- | ---------- | ------------ | ------------------ | --------- | ------------- |
@@ -98,8 +98,8 @@ description: 압축 NFT를 보유할 수 있는 새로운 Merkle 트리를 생�
 {% totem %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createTree } from '@metaplex-foundation/mpl-bubblegum'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTree = generateSigner(umi)
 const builder = await createTree(umi, {
@@ -143,7 +143,7 @@ Merkle 트리 계정에는 다음과 같은 트리에 대한 다양한 정보가
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchMerkleTree } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 ```
@@ -167,7 +167,7 @@ const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchTreeConfigFromSeeds } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchTreeConfigFromSeeds } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const treeConfig = await fetchTreeConfigFromSeeds(umi, { merkleTree })
 ```

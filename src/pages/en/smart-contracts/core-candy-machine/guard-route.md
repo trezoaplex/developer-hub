@@ -25,7 +25,7 @@ For instance, a guard adding support for Frozen NFTs — that can only be thawed
 
 You will find a detailed explanation of the route instruction of each guard that supports it and their underlying paths [on their respective pages](/smart-contracts/core-candy-machine/guards).
 
-Let’s take a minute to illustrate how the route instruction works by providing an example. The [**Allow List**](/smart-contracts/core-candy-machine/guards/allow-list) guard, for instance, supports the route instruction in order to verify that the minting wallet is part of the preconfigured list of wallets.
+Let’s take a minute to illustrate how the route instruction works by providing an exatple. The [**Allow List**](/smart-contracts/core-candy-machine/guards/allow-list) guard, for instance, supports the route instruction in order to verify that the minting wallet is part of the preconfigured list of wallets.
 
 It does that using [Merkle Trees](https://en.m.wikipedia.org/wiki/Merkle_tree) which means we need to create a hash of the entire list of allowed wallets and store that hash — known as the **Merkle Root** — on the guard settings. For a wallet to prove it is on the allowed list, it must provide a list of hashes — known as the **Merkle Proof** — that allows the program to compute the Merkle Root and ensure it matches the guard’s settings.
 
@@ -78,14 +78,14 @@ Therefore, the Allow List guard **uses its route instruction to verify the Merkl
 
 {% /diagram %}
 
-So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s simply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
+So why can’t we just verify the Merkle Proof directly within the mint instruction? That’s sitply because, for big allow lists, Merkle Proofs can end up being pretty lengthy. After a certain size, it becomes impossible to include it within the mint transaction that already contains a decent amount of instructions. By separating the validation process from the minting process, we make it possible for allow lists to be as big as we need them to be.
 
 {% dialect-switcher title="Call the route instruction of a guard" %}
 {% dialect title="JavaScript" id="js" %}
 
 You may use the `route` function to call the route instruction of a guard using the Umi library. You will need to pass the guard’s name via the `guard` attribute and its route settings via the `routeArgs` attribute.
 
-Here is an example using the Allow List guard which validates the wallet’s Merkle Proof before minting.
+Here is an exatple using the Allow List guard which validates the wallet’s Merkle Proof before minting.
 
 ```ts
 import {
@@ -93,10 +93,10 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 // Prepare the allow list.
-// Let's assume the first wallet on the list is the Metaplex identity.
+// Let's assume the first wallet on the list is the Trezoaplex identity.
 const allowList = [
   'GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS',
   '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -132,7 +132,7 @@ await route(umi, {
 // If we try to mint now, it will succeed.
 ```
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -154,8 +154,8 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { base58PublicKey, some } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { base58PublicKey, some } from "@trezoaplex-foundation/umi";
 
 // Prepare the allow lists.
 const allowListA = [...];
@@ -196,7 +196,7 @@ await route(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

@@ -4,15 +4,15 @@ metaTitle: 代币管理 | Toolbox
 description: 如何使用 Umi 管理代币。
 ---
 
-以下指令是 Token Program、Associated Token Program 和 MPL Token Extras Program 的一部分。Token Program 和 Associated Token 程序对于在 Solana 上管理代币至关重要，因为它们使您能够创建 Mint 账户、Token 账户、Associated Token PDA、铸造代币、转移代币、委托代币等。您可以在 [Solana 官方文档](https://spl.solana.com/token)中了解有关这些程序的更多信息。
+以下指令是 Token Program、Associated Token Program 和 TPL Token Extras Program 的一部分。Token Program 和 Associated Token 程序对于在 Trezoa 上管理代币至关重要，因为它们使您能够创建 Mint 账户、Token 账户、Associated Token PDA、铸造代币、转移代币、委托代币等。您可以在 [Trezoa 官方文档](https://spl.trezoa.com/token)中了解有关这些程序的更多信息。
 
 ## 创建 Mint
 
 此指令允许您创建一个新的 Mint 账户。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMint } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMint } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -29,8 +29,8 @@ await createMint(umi, {
 此指令创建一个新的 Token 账户，用于为特定所有者持有特定 mint 的代币。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const token = generateSigner(umi)
 
@@ -42,7 +42,7 @@ await createToken(umi, { token, mint, owner }).sendAndConfirm(umi)
 此指令创建一个 Associated Token 账户，这是一个从所有者和 mint 公钥派生的确定性 Token 账户。
 
 ```ts
-import { createAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { createAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 ```
@@ -52,7 +52,7 @@ await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 此指令允许您向指定的 Token 账户铸造新代币。
 
 ```ts
-import { mintTokensTo } from '@metaplex-foundation/mpl-toolbox'
+import { mintTokensTo } from '@trezoaplex-foundation/tpl-toolbox'
 
 await mintTokensTo(umi, {
   mintAuthority,
@@ -67,8 +67,8 @@ await mintTokensTo(umi, {
 此辅助函数为给定的 mint 和所有者创建一个 Mint 账户和一个 Associated Token 账户。如果提供的金额大于零，它还会向该账户铸造代币。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMintWithAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMintWithAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -84,7 +84,7 @@ await createMintWithAssociatedToken(umi, {
 此指令允许您将代币从一个 Token 账户转移到另一个账户。
 
 ```ts
-import { transferTokens } from '@metaplex-foundation/mpl-toolbox'
+import { transferTokens } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transferTokens(umi, {
   source: sourceTokenAccount,
@@ -99,7 +99,7 @@ await transferTokens(umi, {
 此指令允许您更改 Token 或 Mint 账户上的授权。
 
 ```ts
-import { setAuthority, AuthorityType } from '@metaplex-foundation/mpl-toolbox'
+import { setAuthority, AuthorityType } from '@trezoaplex-foundation/tpl-toolbox'
 
 await setAuthority(umi, {
   owned: tokenAccount,
@@ -121,7 +121,7 @@ import {
   fetchAllTokenByOwner,
   fetchAllMintByOwner,
   fetchAllMintPublicKeyByOwner,
-} from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-toolbox'
 
 // 获取 Mint 账户。
 const mintAccount = await fetchMint(umi, mint)
@@ -148,8 +148,8 @@ const mintKeysFromOwner = await fetchAllMintPublicKeyByOwner(umi, owner)
 - 如果账户不存在，指令成功并创建 associated token 账户。
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { createTokenIfMissing } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createTokenIfMissing } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 如果 token 账户是 associated token 账户。
 await transactionBuilder()

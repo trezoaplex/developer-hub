@@ -1,19 +1,19 @@
 ---
-title: Simple Test
-description: Simple test page
+title: Sitple Test
+description: Sitple test page
 ---
 
-# Simple Test
+# Sitple Test
 
-## First Example
+## First Exatple
 
 {% code-tabs-imported from="core/create-asset" frameworks="umi" /%}
 
-## Second Example
+## Second Exatple
 
 {% code-tabs-imported from="core/transfer-asset" frameworks="umi" /%}
 
-## Third Example
+## Third Exatple
 
 This is just text to see if it renders.
 

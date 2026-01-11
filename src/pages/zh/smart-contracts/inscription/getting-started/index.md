@@ -1,7 +1,7 @@
 ---
 title: 快速开始
 metaTitle: 快速开始 | Inscription
-description: 开始使用Metaplex Inscriptions。
+description: 开始使用Trezoaplex Inscriptions。
 ---
 
 选择下面您想使用的语言/库以开始使用Inscriptions。

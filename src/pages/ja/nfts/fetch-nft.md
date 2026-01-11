@@ -1,12 +1,12 @@
 ---
 title: NFTを取得する
 metaTitle: NFTを取得する | NFT
-description: Metaplex Coreを使用してSolana上でNFTを取得する方法を学びます
+description: Trezoaplex Coreを使用してTrezoa上でNFTを取得する方法を学びます
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Solanaブロックチェーンからnftデータを取得します。 {% .lead %}
+Trezoaブロックチェーンからnftデータを取得します。 {% .lead %}
 
 ## NFTまたはコレクションを取得する
 

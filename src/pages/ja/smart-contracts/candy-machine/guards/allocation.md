@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [Allocation](https://mpl-candy-machine.typedoc.metaplex.com/types/Allocation.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Allocation](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Allocation.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ Allocationガードには以下のミント設定が含まれます：
 
 - **ID**: このガードの一意な識別子。
 
-注意：SDK の助けを借りずに命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
+注意：SDK の助けを借りずに命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
 
 {% dialect-switcher title="Allocationガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -244,7 +244,7 @@ route(umi, {
 })
 ```
 
-APIリファレンス: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [AllocationRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllocationRouteArgs.html)
+APIリファレンス: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllocationRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllocationRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}

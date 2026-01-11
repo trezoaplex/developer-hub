@@ -1,13 +1,13 @@
 ---
-title: SolanaでNFTを作成する方法
-metaTitle: SolanaでNFTを作成する方法 | Token Metadata ガイド
-description: MetaplexでSolanaブロックチェーンでNFTを作成する方法を学びましょう。
+title: TrezoaでNFTを作成する方法
+metaTitle: TrezoaでNFTを作成する方法 | Token Metadata ガイド
+description: TrezoaplexでTrezoaブロックチェーンでNFTを作成する方法を学びましょう。
 # remember to update dates also in /components/guides/index.js
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-これは、Metaplex Token Metadataプロトコルを使用してSolanaブロックチェーンでNFTを作成する方法の初期ガイドです。
+これは、Trezoaplex Token Metadataプロトコルを使用してTrezoaブロックチェーンでNFTを作成する方法の初期ガイドです。
 
 ## 前提条件
 
@@ -30,22 +30,22 @@ npm init
 
 このガイドに必要なパッケージをインストールします。
 
-{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@solana/spl-token"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@trezoa/tpl-token"] type="npm" /%}
 
 ```js
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```js
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```js
-npm i @metaplex-foundation/mpl-token-metadata
+npm i @trezoaplex-foundation/tpl-token-metadata
 ```
 
 ```js
-npm i @metaplex-foundation/umi-uploader-irys;
+npm i @trezoaplex-foundation/umi-uploader-irys;
 ```
 
 ### インポートとラッパー関数
@@ -53,17 +53,17 @@ npm i @metaplex-foundation/umi-uploader-irys;
 ここでは、この特定のガイドに必要なすべてのインポートを定義し、すべてのコードが実行されるラッパー関数を作成します。
 
 ```ts
-import { createProgrammableNft, mplTokenMetadata } from "@metaplex-foundation/mpl-token-metadata";
+import { createProgrammableNft, tplTokenMetadata } from "@trezoaplex-foundation/tpl-token-metadata";
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   signerIdentity,
-  sol,
-} from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+  trz,
+} from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 import fs from "fs";
 import path from "path";
 
@@ -87,8 +87,8 @@ createNft()
 ### 新しいウォレットの生成
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // mainnetアドレス: "https://node1.irys.xyz"
@@ -103,15 +103,15 @@ const signer = generateSigner(umi)
 // umiに新しい署名者を使用するように指示します。
 umi.use(signerIdentity(signer))
 
-// これはテスト用にdevnetでのみSOLをエアドロップします。
+// これはテスト用にdevnetでのみTRZをエアドロップします。
 await umi.rpc.airdrop(umi.identity.publickey)
 ```
 
 ### 既存のウォレットを使用
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // mainnetアドレス: "https://node1.irys.xyz"
@@ -181,9 +181,9 @@ Fungibleトークンのオフチェーンメタデータの標準は次のとお
 ```json
 {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": "https://arweave.net/my-image",
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -214,7 +214,7 @@ Fungibleトークンのオフチェーンメタデータの標準は次のとお
 
 #### symbol
 
-トークンの短縮形。Solanaの短縮形は`SOL`です。
+トークンの短縮形。Trezoaの短縮形は`TRZ`です。
 
 #### description
 
@@ -229,9 +229,9 @@ Fungibleトークンのオフチェーンメタデータの標準は次のとお
 
 const metadata = {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": imageUri[0],
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -294,7 +294,7 @@ const tx = await createNft(umi, {
 }).sendAndConfirm(umi)
 
 // 最後に、オンチェーンで確認できる署名をデシリアライズできます。
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -306,7 +306,7 @@ console.log(base58.deserialize(tx.signature)[0])
 const nftSigner = generateSigner(umi)
 
 // Nftのルールセットを決定します。
-// Metaplexルールセット - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+// Trezoaplexルールセット - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
 // 互換性ルールセット - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
 const ruleset = null // または上記からpublicKeyを設定
 
@@ -319,7 +319,7 @@ const tx = await createProgrammableNft(umi, {
 }).sendAndConfirm(umi)
 
 // 最後に、オンチェーンで確認できる署名をデシリアライズできます。
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -327,17 +327,17 @@ console.log(base58.deserialize(tx.signature)[0])
 ## 完全なコード例
 
 ```js
-import { createProgrammableNft } from '@metaplex-foundation/mpl-token-metadata'
+import { createProgrammableNft } from '@trezoaplex-foundation/tpl-token-metadata'
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   publicKey,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -346,8 +346,8 @@ const createNft = async () => {
   // ** Umiのセットアップ **
   //
 
-  const umi = createUmi("https://api.devnet.solana.com")
-    .use(mplTokenMetadata())
+  const umi = createUmi("https://api.devnet.trezoa.com")
+    .use(tplTokenMetadata())
   .use(
     irysUploader({
       // mainnetアドレス: "https://node1.irys.xyz"
@@ -360,11 +360,11 @@ const createNft = async () => {
 
   umi.use(signerIdentity(signer));
 
-  // identityに1 SOLをエアドロップ
+  // identityに1 TRZをエアドロップ
   // 429 too many requestsエラーが発生した場合、
   // ファイルシステムウォレット方法を使用するか、rpcを変更する必要があるかもしれません。
-  console.log("Airdropping 1 SOL to identity");
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
+  console.log("Airdropping 1 TRZ to identity");
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
 
   //
   // ** ArweaveにIrysで画像をアップロード **
@@ -402,9 +402,9 @@ const createNft = async () => {
 
   const metadata = {
     name: "My Nft",
-    description: "This is an Nft on Solana",
+    description: "This is an Nft on Trezoa",
     image: imageUri[0],
-    external_url: "https://example.com",
+    external_url: "https://exatple.com",
     attributes: [
       {
         trait_type: "trait1",
@@ -440,7 +440,7 @@ const createNft = async () => {
   const nftSigner = generateSigner(umi);
 
   // Nftのルールセットを決定します。
-  // Metaplexルールセット - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+  // Trezoaplexルールセット - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
   // 互換性ルールセット - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
   const ruleset = null // または上記からpublicKeyを設定
 
@@ -458,11 +458,11 @@ const createNft = async () => {
 
   // 署名とトランザクションおよびNFTへのリンクをログアウトします。
   console.log("\npNFT Created")
-  console.log("View Transaction on Solana Explorer");
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`);
+  console.log("View Transaction on Trezoa Explorer");
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`);
   console.log("\n");
-  console.log("View NFT on Metaplex Explorer");
-  console.log(`https://explorer.solana.com/address/${nftSigner.publicKey}?cluster=devnet`);
+  console.log("View NFT on Trezoaplex Explorer");
+  console.log(`https://explorer.trezoa.com/address/${nftSigner.publicKey}?cluster=devnet`);
 }
 
 createNft()

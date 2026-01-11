@@ -8,7 +8,7 @@ description: キャンディマシン設定について詳細に説明します�
 
 ## 権限
 
-Solanaでアカウントを作成する際の最も重要な情報の1つは、それらを管理することが許可されたウォレットで、**権限**として知られています。したがって、新しいキャンディマシンを作成する際、後でそれを更新し、アイテムを挿入し、削除するなどができる権限のアドレスを提供する必要があります。
+Trezoaでアカウントを作成する際の最も重要な情報の1つは、それらを管理することが許可されたウォレットで、**権限**として知られています。したがって、新しいキャンディマシンを作成する際、後でそれを更新し、アイテムを挿入し、削除するなどができる権限のアドレスを提供する必要があります。
 
 ミントプロセス専用の追加権限があり、**ミント権限**と呼ばれます。キャンディマシンがキャンディガードなしで作成された場合、この権限はキャンディマシンからミントすることが許可された唯一のウォレットです。他の誰もミントできません。しかし、実際には、このミント権限は、**ガード**として知られる事前設定されたルールセットに基づいてミントプロセスを制御するキャンディガードのアドレスに設定されます。
 
@@ -20,7 +20,7 @@ SDKを使用する際、キャンディマシンは常にデフォルトで関�
 新しいキャンディマシンを作成する際、権限はデフォルトでUmiアイデンティティに設定されます。`authority`プロパティに有効な署名者を提供することで、この権限を明示的に設定できます。
 
 ```tsx
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const myCustomAuthority = generateSigner(umi)
 const candyMachineSettings = {
@@ -59,8 +59,8 @@ const candyMachineSettings = {
 以下のようにこれらの属性を明示的に提供できます。
 
 ```tsx
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const creatorA = generateSigner(umi).publicKey
 const creatorB = generateSigner(umi).publicKey
@@ -80,9 +80,9 @@ const candyMachineSettings = {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Metaplex認定コレクション
+## Trezoaplex認定コレクション
 
-各キャンディマシンは[Metaplex認定コレクション（MCC）](/ja/smart-contracts/token-metadata/collections)として知られる特別なNFTと関連付けられる必要があります。この**コレクションNFT**により、ミントされたNFTをグループ化し、その情報をオンチェーンで検証できます。
+各キャンディマシンは[Trezoaplex認定コレクション（MCC）](/ja/smart-contracts/token-metadata/collections)として知られる特別なNFTと関連付けられる必要があります。この**コレクションNFT**により、ミントされたNFTをグループ化し、その情報をオンチェーンで検証できます。
 
 他の誰もがあなたのコレクションNFTを自分のキャンディマシンで使用できないようにするため、キャンディマシンでコレクションを変更するトランザクションには**コレクションの更新権限**の署名が必要です。その結果、キャンディマシンはすべてのミントされたNFTのコレクションを自動的に安全に検証できます。
 
@@ -97,8 +97,8 @@ const candyMachineSettings = {
 以下は例です。
 
 ```tsx
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // コレクションNFTを作成します。
 const collectionUpdateAuthority = generateSigner(umi)
@@ -107,7 +107,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: collectionUpdateAuthority,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -211,7 +211,7 @@ Umiを使用する際、`some`と`none`ヘルパー関数を使用して、`conf
 以下は、Umiライブラリを使用して上記の例を設定する方法を示すコードスニペットです。
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   hiddenSettings: none(),
@@ -261,9 +261,9 @@ const candyMachineSettings = {
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -277,13 +277,13 @@ Umiを使用する際、`some`と`none`ヘルパー関数を使用して、`conf
 以下は、Umiライブラリを使用して上記の例を設定する方法を示すコードスニペットです。
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
     name: 'My NFT Project #$ID+1$',
-    uri: 'https://example.com/path/to/teaser.json',
+    uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),
 }

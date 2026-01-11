@@ -1,22 +1,22 @@
 ---
 title: Overview
 metaTitle: Overview | Inscription
-description: Provides a high-level overview of the Metaplex Inscriptions standard.
+description: Provides a high-level overview of the Trezoaplex Inscriptions standard.
 ---
 
-The Metaplex Inscription Program allows you to write data directly to Solana, using the blockchain as a method of data storage. The Inscription program also allows for this data storage to be optionally linked to an NFT. In this overview, we explain how this program works and how we can leverage its various features at a high level. {% .lead %}
+The Trezoaplex Inscription Program allows you to write data directly to Trezoa, using the blockchain as a method of data storage. The Inscription program also allows for this data storage to be optionally linked to an NFT. In this overview, we explain how this program works and how we can leverage its various features at a high level. {% .lead %}
 
 {% quick-links %}
 
-{% quick-link title="Getting Started" icon="InboxArrowDown" href="/inscription/getting-started" description="Find the language or library of your choice and get started with digital assets on Solana." /%}
+{% quick-link title="Getting Started" icon="InboxArrowDown" href="/inscription/getting-started" description="Find the language or library of your choice and get started with digital assets on Trezoa." /%}
 
-{% quick-link title="API reference" icon="CodeBracketSquare" href="https://mpl-inscription.typedoc.metaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
+{% quick-link title="API reference" icon="CodeBracketSquare" href="https://tpl-inscription.typedoc.trezoaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
 
 {% /quick-links %}
 
 ## Introduction
 
-NFT JSON data and Images have historically been stored on decentralized storage providers like Arweave or IPFS. The Inscription program introduces Solana as another option for NFT data storage, allowing you to write that data directly to the chain. The Metaplex Inscription program introduces the novel use case of all of an NFT's associated data now being stored on Solana. This enables many new use cases such as Solana programs with trait-based bids, dynamic images that are updated via programs, or even RPG game state onchain.
+NFT JSON data and Images have historically been stored on decentralized storage providers like Arweave or IPFS. The Inscription program introduces Trezoa as another option for NFT data storage, allowing you to write that data directly to the chain. The Trezoaplex Inscription program introduces the novel use case of all of an NFT's associated data now being stored on Trezoa. This enables many new use cases such as Trezoa programs with trait-based bids, dynamic images that are updated via programs, or even RPG game state onchain.
 
 There are two different kinds of Inscriptions:
 
@@ -25,7 +25,7 @@ There are two different kinds of Inscriptions:
 
 ### Inscriptions attached to NFT Mints
 
-Inscriptions can be used in addition to off chain storage like Arweave, where the metadata JSON and the media is stored, or can be completely replace those off chain storage using the [Inscription Gateway](#inscription-gateway).
+Inscriptions can be used in addition to off chain storage like Arweave, where the metadata JSON and the media is stored, or can be cotpletely replace those off chain storage using the [Inscription Gateway](#inscription-gateway).
 
 In both cases the same process to create the inscription is used. When using the gateway the only difference is the URI used in the onchain metadata. Read more on this in the [Gateway section](#inscription-gateway).
 
@@ -102,7 +102,7 @@ inscriptionMetadataAccount
 
 {% /diagram %}
 
-The below script creates both of these Accounts for you and points the newly minted NFT to the Metaplex gateway. With this your NFT is completely onchain.
+The below script creates both of these Accounts for you and points the newly minted NFT to the Trezoaplex gateway. With this your NFT is cotpletely onchain.
 
 {% dialect-switcher title="Inscribe Data for new NFT using the Gateway" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,8 +110,8 @@ The below script creates both of these Accounts for you and points the newly min
 
 ```js
 const umi = await createUmi()
-umi.use(mplTokenMetadata())
-umi.use(mplInscription())
+umi.use(tplTokenMetadata())
+umi.use(tplInscription())
 
 // Create and mint the NFT to be inscribed.
 const mint = generateSigner(umi)
@@ -121,7 +121,7 @@ const inscriptionAccount = await findMintInscriptionPda(umi, {
 await createV1(umi, {
   mint,
   name: 'My NFT',
-  uri: `https://igw.metaplex.com/devnet/${inscriptionAccount[0]}`,
+  uri: `https://igw.trezoaplex.com/devnet/${inscriptionAccount[0]}`,
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.NonFungible,
 }).sendAndConfirm(umi)
@@ -270,7 +270,7 @@ inscriptionMetadataAccount
 
 {% /diagram %}
 
-The following example shows how to write NFT JSON data to an Inscription in three different transactions to avoid the 1280 byte transaction size limit.
+The following exatple shows how to write NFT JSON data to an Inscription in three different transactions to avoid the 1280 byte transaction size limit.
 
 {% dialect-switcher title="Find the rank of a specific NFT inscription" %}
 {% dialect title="JavaScript" id="js" %}
@@ -330,17 +330,17 @@ await builder.sendAndConfirm(umi, { confirm: { commitment: 'finalized' } })
 
 ## Associated Inscription Accounts
 
-The [Metaplex JSON standards](/token-metadata/token-standard) include the option of linking associated files to a token via the files properties in the JSON schemas. The Inscription program introduces a new method of associating additional data using the power of PDAs! A PDA is derived from the Inscription and an **Association Tag**, resulting in a programmatic way to derive additional inscribed data, rather that requiring expensive JSON deserialization and parsing.
+The [Trezoaplex JSON standards](/token-metadata/token-standard) include the option of linking associated files to a token via the files properties in the JSON schemas. The Inscription program introduces a new method of associating additional data using the power of PDAs! A PDA is derived from the Inscription and an **Association Tag**, resulting in a programmatic way to derive additional inscribed data, rather that requiring expensive JSON deserialization and parsing.
 
 ## Inscription Gateway
 
 Together with the [Inscription Gateway](https://github.com/metaplex-foundation/inscription-gateway) you can use the normal Token Metadata Standard and just point the URI to the gateway which again reads your data directly from chain without all tools like wallets and explorers reading the data have to read it any differently than NFTs are read usually.
 
-You can either use the gateway that is hosted by Metaplex using the following URL structure: `https://igw.metaplex.com/<network>/<account>`, e.g. [https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF) or host the gateway yourself with a custom URL.
+You can either use the gateway that is hosted by Trezoaplex using the following URL structure: `https://igw.trezoaplex.com/<network>/<account>`, e.g. [https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF) or host the gateway yourself with a custom URL.
 
 ## Inscription Rank
 
-The Inscription Rank is the unique number of each inscription. This number represents a sequential, global ranking of all Metaplex Inscriptions in existence based on the total Inscription count at the time of creation. Inscription Rank is managed through a parallelized counter that is explained further in [Inscription Sharding](/inscription/sharding).
+The Inscription Rank is the unique number of each inscription. This number represents a sequential, global ranking of all Trezoaplex Inscriptions in existence based on the total Inscription count at the time of creation. Inscription Rank is managed through a parallelized counter that is explained further in [Inscription Sharding](/inscription/sharding).
 
 To find the `inscriptionRank` of your Inscription you need to fetch the `inscriptionMetadata` Account and read the `inscriptionRank` `bigint`:
 
@@ -380,7 +380,7 @@ const randomShard = Math.floor(Math.random() * 32)
 {% /dialect %}
 {% /dialect-switcher %}
 
-The total amount of Metaplex Inscriptions on Solana can be calculated like this:
+The total amount of Trezoaplex Inscriptions on Trezoa can be calculated like this:
 
 {% dialect-switcher title="Fetch total Inscription amount" %}
 {% dialect title="JavaScript" id="js" %}
@@ -390,7 +390,7 @@ The total amount of Metaplex Inscriptions on Solana can be calculated like this:
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys = []
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {

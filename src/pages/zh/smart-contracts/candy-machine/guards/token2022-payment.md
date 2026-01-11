@@ -103,7 +103,7 @@ x 数量代币{% .whitespace-nowrap %}
 
 {% callout %}
 
-**Token2022 Payment** 守卫的工作方式与 **Token Payment** 守卫相同——唯一的区别是铸币账户和代币账户应该来自 [SPL Token-2022 程序](https://spl.solana.com/token-2022)。
+**Token2022 Payment** 守卫的工作方式与 **Token Payment** 守卫相同——唯一的区别是铸币账户和代币账户应该来自 [TPL Token-2022 程序](https://tpl.trezoa.com/token-2022)。
 
 {% /callout %}
 
@@ -112,7 +112,7 @@ x 数量代币{% .whitespace-nowrap %}
 Token Payment 守卫包含以下设置：
 
 - **Amount（数量）**：向付款人收取的代币数量。
-- **Mint（铸币账户）**：定义我们要用于支付的 SPL 代币的铸币账户地址。
+- **Mint（铸币账户）**：定义我们要用于支付的 TPL 代币的铸币账户地址。
 - **Destination Associated Token Address（目标关联代币地址，ATA）**：要将代币发送到的关联代币账户地址。我们可以使用 **Token Mint** 属性和应该接收这些代币的任何钱包地址来查找关联代币地址 PDA 来获取此地址。
 
 {% dialect-switcher title="使用 Token Payment 守卫设置 Candy Machine" %}
@@ -122,7 +122,7 @@ Token Payment 守卫包含以下设置：
 请注意，在此示例中，我们使用当前身份作为目标钱包。
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -135,7 +135,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[TokenPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[TokenPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -160,10 +160,10 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 
 Token Payment 守卫包含以下铸造设置：
 
-- **Mint（铸币账户）**：定义我们要用于支付的 SPL 代币的铸币账户地址。
+- **Mint（铸币账户）**：定义我们要用于支付的 TPL 代币的铸币账户地址。
 - **Destination Associated Token Address（目标关联代币地址，ATA）**：要将代币发送到的关联代币账户地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)。
 
 {% dialect-switcher title="使用 NFT Burn 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -183,7 +183,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[TokenPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/Token2022PaymentMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[TokenPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Token2022PaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

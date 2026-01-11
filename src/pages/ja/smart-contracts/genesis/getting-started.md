@@ -1,7 +1,7 @@
 ---
 title: はじめに
 metaTitle: Genesis - はじめに
-description: Genesisを使用してSolanaでトークンをローンチする基本を学びます。
+description: Genesisを使用してTrezoaでトークンをローンチする基本を学びます。
 ---
 
 このガイドでは、Genesisでトークンをローンチするためのコアコンセプトとワークフローを紹介します。Genesisアカウントの初期化、バケットシステムの理解、ローンチ構成の確定方法を学びます。
@@ -10,7 +10,7 @@ description: Genesisを使用してSolanaでトークンをローンチする基
 
 開始する前に、以下を準備してください：
 - Node.js 16+がインストール済み
-- トランザクション手数料用のSOLを持つSolanaウォレット
+- トランザクション手数料用のTRZを持つTrezoaウォレット
 - Genesis SDKのインストールと設定完了（[JavaScript SDK](/ja/smart-contracts/genesis/sdk/javascript)を参照）
 
 ## Genesisローンチフロー
@@ -37,7 +37,7 @@ description: Genesisを使用してSolanaでトークンをローンチする基
 ## ステップ1：Genesisアカウントの初期化
 
 Genesisアカウントはトークンローンチの基盤です。初期化時に以下が作成されます：
-- メタデータ付きの新しいSPLトークン
+- メタデータ付きの新しいTPLトークン
 - すべての配布バケットを調整するマスターアカウント
 - エスクローに保持された総トークン供給量
 
@@ -45,14 +45,14 @@ Genesisアカウントはトークンローンチの基盤です。初期化時�
 import {
   findGenesisAccountV2Pda,
   initializeV2,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi';
 
 // トークン用の新しいミントキーペアを生成
 const baseMint = generateSigner(umi);
 
-// wSOLが標準のクォートトークン
-const WSOL_MINT = publicKey('So11111111111111111111111111111111111111112');
+// wTRZが標準のクォートトークン
+const WTRZ_MINT = publicKey('So11111111111111111111111111111111111111112');
 
 // GenesisアカウントPDAを導出
 const [genesisAccount] = findGenesisAccountV2Pda(umi, {
@@ -63,12 +63,12 @@ const [genesisAccount] = findGenesisAccountV2Pda(umi, {
 // Genesisアカウントを初期化
 await initializeV2(umi, {
   baseMint,
-  quoteMint: WSOL_MINT,
+  quoteMint: WTRZ_MINT,
   fundingMode: 0,
   totalSupplyBaseToken: 1_000_000_000_000_000n,  // 100万トークン（9デシマル）
   name: 'My Token',
   symbol: 'MTK',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi);
 
 console.log('Genesisアカウント作成:', genesisAccount);
@@ -77,7 +77,7 @@ console.log('トークンミント:', baseMint.publicKey);
 
 ### トークン供給量の理解
 
-`totalSupplyBaseToken`を指定する際は、デシマルを考慮してください。SPLトークンは通常9デシマルを使用します：
+`totalSupplyBaseToken`を指定する際は、デシマルを考慮してください。TPLトークンは通常9デシマルを使用します：
 
 ```typescript
 const ONE_TOKEN = 1_000_000_000n;           // 1トークン
@@ -94,7 +94,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000トークン
 バケットはローンチ中のトークンフローを定義するモジュラーコンポーネントです。2つのカテゴリがあります：
 
 ### インフローバケット
-ユーザーからクォートトークン（SOL）を収集します：
+ユーザーからクォートトークン（TRZ）を収集します：
 
 | バケットタイプ | ユースケース |
 |-------------|----------|
@@ -115,7 +115,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000トークン
 {% /callout %}
 
 {% callout type="note" %}
-**[Presale](/ja/smart-contracts/genesis/presale)** - 固定価格トークン販売。ユーザーがSOLを預金し、事前に決められたレートでトークンを受け取ります。
+**[Presale](/ja/smart-contracts/genesis/presale)** - 固定価格トークン販売。ユーザーがTRZを預金し、事前に決められたレートでトークンを受け取ります。
 {% /callout %}
 
 ## ステップ3：確定
@@ -123,7 +123,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000トークン
 すべてのバケットが設定されたら、Genesisアカウントを確定して構成をロックします：
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,

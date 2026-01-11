@@ -1,12 +1,12 @@
 ---
 title: コンピュートユニット（CU）と優先料金を使用した最適なトランザクション実行
 metaTitle: Umi - コンピュートユニット（CU）と優先料金を使用した最適なトランザクション実行
-description: 適切なコンピュートユニット（CU）と優先料金を計算・設定して、Solanaトランザクションを最適化する方法を学びます。
+description: 適切なコンピュートユニット（CU）と優先料金を計算・設定して、Trezoaトランザクションを最適化する方法を学びます。
 created: '12-02-2024'
 updated: '12-02-2024'
 ---
 
-Solanaでトランザクションを送信する際、2つの重要なパラメータを最適化することで、トランザクションの成功率とコスト効率を大幅に向上させることができます：
+Trezoaでトランザクションを送信する際、2つの重要なパラメータを最適化することで、トランザクションの成功率とコスト効率を大幅に向上させることができます：
 
 ## 優先料金
 
@@ -57,7 +57,7 @@ Umiはまだこれらのメソッドを実装していないため、コード�
 import {
   TransactionBuilder,
   Umi,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 export const getPriorityFee = async (
   umi: Umi,
@@ -182,32 +182,32 @@ export const getRequiredCU = async (
 上記のコードに従い、Umiインスタンスを作成するためのボイラープレートを導入すると、Sol転送トランザクションを作成する以下のようなスクリプトが作成できます：
 
 {% totem %}
-{% totem-accordion title="Full Code Example" %}
+{% totem-accordion title="Full Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
-  sol,
+  trz,
   publicKey,
   Transaction,
   Umi,
   generateSigner,
   keypairIdentity,
   TransactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   transferSol,
   setComputeUnitLimit,
   setComputeUnitPrice,
-  mplToolbox,
-} from "@metaplex-foundation/mpl-toolbox";
-import { base58, base64 } from "@metaplex-foundation/umi/serializers";
+  tplToolbox,
+} from "@trezoaplex-foundation/tpl-toolbox";
+import { base58, base64 } from "@trezoaplex-foundation/umi/serializers";
 
 /**
  * 最近のトランザクションに基づいて最適な優先料金を計算
  * 適切な料金を提供することで、トランザクションが迅速に処理されることを確保する
  * @param umi - Umiインスタンス
  * @param transaction - 料金を計算するトランザクション
- * @returns マイクロラムポートでの平均優先料金（1ラムポート = 0.000000001 SOL）
+ * @returns マイクロラムポートでの平均優先料金（1ラムポート = 0.000000001 TRZ）
  */
 export const getPriorityFee = async (
   umi: Umi,
@@ -306,12 +306,12 @@ export const getRequiredCU = async (
 };
 
 /**
- * 使用例：最適化されたコンピュートユニットと優先料金でSOLを送信する方法のデモンストレーション
- * この例では、Solanaトランザクションの作成と最適化の完全なフローを示します
+ * 使用例：最適化されたコンピュートユニットと優先料金でTRZを送信する方法のデモンストレーション
+ * この例では、Trezoaトランザクションの作成と最適化の完全なフローを示します
  */
-const example = async () => {
+const exatple = async () => {
   // ステップ1：RPCエンドポイントでUmiを初期化
-  const umi = createUmi("YOUR-ENDPOINT").use(mplToolbox());
+  const umi = createUmi("YOUR-ENDPOINT").use(tplToolbox());
   
   // ステップ2：テストウォレットのセットアップ
   const signer = generateSigner(umi);
@@ -319,12 +319,12 @@ const example = async () => {
   
   // ステップ3：ウォレットに資金を供給（devnetのみ）
   console.log("Requesting airdrop for testing...");
-  await umi.rpc.airdrop(signer.publicKey, sol(0.001));
+  await umi.rpc.airdrop(signer.publicKey, trz(0.001));
   await new Promise(resolve => setTimeout(resolve, 15000)); // エアドロップ確認を待機
   
   // ステップ4：基本的な転送パラメータのセットアップ
   const destination = publicKey("BeeryDvghgcKPTUw3N3bdFDFFWhTWdWHnsLuVebgsGSD");
-  const transferAmount = sol(0.00001); // 0.00001 SOL
+  const transferAmount = trz(0.00001); // 0.00001 TRZ
   
   // ステップ5：基本トランザクションの作成
   console.log("Creating base transfer transaction...");
@@ -364,7 +364,7 @@ const example = async () => {
 };
 
 // 例を実行
-example().catch(console.error);
+exatple().catch(console.error);
 
 ```
 {% /totem-accordion  %}

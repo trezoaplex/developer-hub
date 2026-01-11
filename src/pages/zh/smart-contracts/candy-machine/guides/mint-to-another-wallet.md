@@ -9,16 +9,16 @@ description: 开发者指南，介绍如何将 NFT 从 Candy Machine 铸造到�
 
 ## 前提条件
 以下二选一
-- 基本了解 Solana 和 NFT
+- 基本了解 Trezoa 和 NFT
 - 有资金用于支付交易费用的钱包
 
 - Sugar CLI（v2.0.0 或更高版本）
 或
 - Node.js 16.0 或更高版本
-- @metaplex-foundation/mpl-token-metadata
-- @metaplex-foundation/mpl-toolbox
-- @metaplex-foundation/umi-bundle-defaults
-- @metaplex-foundation/mpl-candy-machine
+- @trezoaplex-foundation/tpl-token-metadata
+- @trezoaplex-foundation/tpl-toolbox
+- @trezoaplex-foundation/umi-bundle-defaults
+- @trezoaplex-foundation/tpl-candy-machine
 
 将 NFT 铸造到其他钱包对于空投、赠品或向多个接收者分发 NFT 特别有用。本指南将引导您完成将 NFT 从 Candy Machine 铸造到不同钱包地址的过程。需要注意的是，发起铸造过程的人将承担铸造成本。因此，让接收者自己领取 NFT 通常更具成本效益。
 
@@ -29,7 +29,7 @@ description: 开发者指南，介绍如何将 NFT 从 Candy Machine 铸造到�
 
 本指南描述了两种方法：
 1. 使用 [sugar CLI](#使用-sugar-cli) 铸造
-2. 使用 [Javascript](#使用-typescript-和-mpl-candy-machine) 铸造
+2. 使用 [Javascript](#使用-typescript-和-tpl-candy-machine) 铸造
 
 ## 使用 Sugar CLI
 Sugar CLI 提供了两个主要命令用于将 NFT 铸造到其他钱包：
@@ -69,7 +69,7 @@ sugar mint --receiver Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV -n 3 --candy-m
 sugar airdrop --candy-machine 11111111111111111111111111111111
 ```
 
-## 使用 Typescript 和 `mpl-candy-machine`
+## 使用 Typescript 和 `tpl-candy-machine`
 
 本节展示了 Javascript 中铸造函数的代码片段。两个示例都包含完整的代码片段，其中创建了 candy machine，然后铸造单个 NFT。要实现完整的空投脚本，需要围绕铸造函数实现循环和错误处理。
 
@@ -117,27 +117,27 @@ import {
   createCandyMachineV2,
   fetchCandyMachine,
   mintFromCandyMachineV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * 此脚本演示如何创建没有守卫的基本 Candy Machine
@@ -146,21 +146,21 @@ import {
 
 // 配置
 const RECIPIENT_ADDRESS = "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV";
-const RPC_ENDPOINT = "https://api.devnet.solana.com";
+const RPC_ENDPOINT = "https://api.devnet.trezoa.com";
 
 (async () => {
   try {
     // --- 设置 ---
 
-    // 初始化与 Solana 的连接
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // 初始化与 Trezoa 的连接
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // 创建并为测试钱包充值
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("正在用 devnet SOL 为测试钱包充值...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("正在用 devnet TRZ 为测试钱包充值...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 
@@ -174,7 +174,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -209,7 +209,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -220,8 +220,8 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )
@@ -303,28 +303,28 @@ import {
   create,
   fetchCandyMachine,
   mintV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   findAssociatedTokenPda,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * 此脚本演示如何创建带有铸造限制守卫的 Candy Machine
@@ -339,15 +339,15 @@ const RPC_ENDPOINT = "ENDPOINT";
   try {
     // --- 设置 ---
 
-    // 初始化与 Solana 的连接
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // 初始化与 Trezoa 的连接
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // 创建并为测试钱包充值
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("正在用 devnet SOL 为测试钱包充值...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("正在用 devnet TRZ 为测试钱包充值...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 
@@ -361,7 +361,7 @@ const RPC_ENDPOINT = "ENDPOINT";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -402,7 +402,7 @@ const RPC_ENDPOINT = "ENDPOINT";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -413,8 +413,8 @@ const RPC_ENDPOINT = "ENDPOINT";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )

@@ -4,7 +4,7 @@ metaTitle: アセットのミント | Token Metadata
 description: Token MetadataでNFT、SFT、プログラマブルNFT（別名アセット）をミントする方法を学びます
 ---
 
-[Token Metadata概要](/ja/smart-contracts/token-metadata)で説明したように、Solanaのデジタルアセットはいくつかのオンチェーンアカウントとトークンを説明するオフチェーンデータで構成されています。このページでは、これらのアセットをミントするプロセスについて説明します。 {% .lead %}
+[Token Metadata概要](/ja/smart-contracts/token-metadata)で説明したように、Trezoaのデジタルアセットはいくつかのオンチェーンアカウントとトークンを説明するオフチェーンデータで構成されています。このページでは、これらのアセットをミントするプロセスについて説明します。 {% .lead %}
 
 ## ミントプロセス
 
@@ -41,7 +41,7 @@ Umiを使用してお好みのアップローダーを選択するには、ア�
 例えば、Arweaveネットワークとやり取りするためのirysUploaderプラグインをインストールする方法は次のとおりです：
 
 ```ts
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 
 umi.use(irysUploader())
 ```
@@ -142,18 +142,18 @@ umi.use(irysUploader())
 - **Token Standard**: アセットのトークン標準。
 
 {% callout %}
-`createV1`は、Mintアカウントを初期化し、Metadataアカウントを作成できるヘルパー関数です。mintが既に存在する場合は、metadataアカウントのみを作成します。[`createMetadataAccountV3`](https://mpl-token-metadata-js-docs.vercel.app/functions/createMetadataAccountV3.html)の使用方法をお探しの場合は、代わりにこの関数を使用してください。
+`createV1`は、Mintアカウントを初期化し、Metadataアカウントを作成できるヘルパー関数です。mintが既に存在する場合は、metadataアカウントのみを作成します。[`createMetadataAccountV3`](https://tpl-token-metadata-js-docs.vercel.app/functions/createMetadataAccountV3.html)の使用方法をお探しの場合は、代わりにこの関数を使用してください。
 {% /callout %}
 
 {% dialect-switcher title="オンチェーンアカウントの作成" %}
 {% dialect title="JavaScript - Umi" id="js-umi" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createV1(umi, {
@@ -172,12 +172,12 @@ await createV1(umi, {
 {% totem %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::CreateV1Builder,
     types::{PrintSupply, TokenStandard},
 };
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -221,10 +221,10 @@ client.send_and_confirm_transaction(&tx)?;
 
 {% /dialect %}
 
-{% dialect title="Rust MPL SDK - CPI" id="rust-cpi" %}
+{% dialect title="Rust TPL SDK - CPI" id="rust-cpi" %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::Metadata,
     instructions::CreateV1CpiBuilder,
     types::{PrintSupply, TokenStandard},
@@ -241,7 +241,7 @@ let create_cpi = CreateV1CpiBuilder::new(token_metadata_program_info)
     .master_edition(Some(master_edition_info))
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .token_standard(TokenStandard::NonFungible)
     .name(String::from("My NFT"))
     .uri(uri)
@@ -271,7 +271,7 @@ create_cpi.invoke();
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV1, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+import { mintV1, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await mintV1(umi, {
   mint: mint.publicKey,
@@ -288,9 +288,9 @@ await mintV1(umi, {
 {% totem %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1Builder;
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use tpl_token_metadata::instructions::MintV1Builder;
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -333,7 +333,7 @@ client.send_and_confirm_transaction(&tx)?;
 {% dialect title="Rust (CPI)" id="rust-cpi" %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1CpiBuilder;
+use tpl_token_metadata::instructions::MintV1CpiBuilder;
 
 // 1. すべてのアカウントはAccountInfoへの参照で指定される
 
@@ -347,7 +347,7 @@ let mint_cpi = MintV1CpiBuilder::new(token_metadata_program_info)
     .authority(update_authority_info)
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .spl_ata_program(spl_ata_program_info)
     .amount(1);
 
@@ -367,14 +367,14 @@ mint_cpi.invoke();
 {% totem-accordion title="NonFungibleの作成" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createNft(umi, {
   mint,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   // コレクションに直接追加したい場合のオプション。後で検証が必要。
   // collection: some({ key: collectionMint.publicKey, verified: false }),
@@ -386,14 +386,14 @@ await createNft(umi, {
 {% totem-accordion title="Fungibleの作成" %}
 
 ```ts
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { createFungible } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { createFungible } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createFungible(umi, {
   mint,
   name: 'My Fungible',
-  uri: 'https://example.com/my-fungible.json',
+  uri: 'https://exatple.com/my-fungible.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   decimals: some(7), // 小数点以下0桁の場合はsome(0)を使用
 }).sendAndConfirm(umi)
@@ -404,14 +404,14 @@ await createFungible(umi, {
 {% totem-accordion title="FungibleAssetの作成" %}
 
 ```ts
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { createFungibleAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { createFungibleAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createFungibleAsset(umi, {
   mint,
   name: 'My Fungible Asset',
-  uri: 'https://example.com/my-fungible-asset.json',
+  uri: 'https://exatple.com/my-fungible-asset.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   decimals: some(7) // 小数点以下0桁の場合はsome(0)を使用
 }).sendAndConfirm(umi)
@@ -422,14 +422,14 @@ await createFungibleAsset(umi, {
 {% totem-accordion title="ProgrammableNonFungibleの作成" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createProgrammableNft } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createProgrammableNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createProgrammableNft(umi, {
   mint,
   name: 'My Programmable NFT',
-  uri: 'https://example.com/my-programmable-nft.json',
+  uri: 'https://exatple.com/my-programmable-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   // コレクションに直接追加したい場合のオプション。後で検証が必要。
   // collection: some({ key: collectionMint.publicKey, verified: false }),

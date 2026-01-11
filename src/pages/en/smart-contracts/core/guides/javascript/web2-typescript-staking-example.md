@@ -10,9 +10,9 @@ This developer guide demonstrates how to create a staking program for your colle
 
 This program operates with a standard TypeScript backend and uses the asset keypair authority in the secret to sign attribute changes.
 
-**To implement this example, you will need the following components:**
+**To itplement this exatple, you will need the following components:**
 - **An Asset**
-- **A Collection** (optional, but relevant for this example)
+- **A Collection** (optional, but relevant for this exatple)
 - **The FreezeDelegate Plugin**
 - **The Attribute Plugin**
 
@@ -30,7 +30,7 @@ _Learn more about it [here](/smart-contracts/core/plugins/freeze-delegate)_
 
 The **Attribute Plugin** is an **authority managed plugin**, that means that it requires the authority's signature to be applied to the asset. For an asset included in a collection, the collection authority serves as the authority since the asset's authority field is occupied by the collection address.
 
-This plugin allows for **data storage directly on the assets, functioning as onchain attributes or traits**. These traits can be accessed directly by onchain programs since they aren’t stored off-chain as it was for the mpl-program.
+This plugin allows for **data storage directly on the assets, functioning as onchain attributes or traits**. These traits can be accessed directly by onchain programs since they aren’t stored off-chain as it was for the tpl-program.
 
 **This plugin accepts an AttributeList field**, which consists of an array of key and value pairs, both of which are strings.
 
@@ -38,7 +38,7 @@ _Learn more about it [here](/smart-contracts/core/plugins/attribute)_
 
 ### The program Logic
 
-For simplicity, this example includes only two instructions: the **stake** and **unstake** functions since are essential for a staking program to work as intended. While additional instructions, such as a **spendPoint** instruction, could be added to utilize accumulated points, this is left to the reader to implement. 
+For sitplicity, this exatple includes only two instructions: the **stake** and **unstake** functions since are essential for a staking program to work as intended. While additional instructions, such as a **spendPoint** instruction, could be added to utilize accumulated points, this is left to the reader to itplement. 
 
 _Both the Stake and Unstake functions utilize, differently, the plugins introduced previously_.
 
@@ -56,13 +56,13 @@ Now that we understand the logic behind our program, **it’s time to dive into 
 
 Before writing our program, let's look at what package we need and what function from them to make sure our program works! 
 
-Let's look at the different packages used for this example:
+Let's look at the different packages used for this exatple:
 
 ```json
 "dependencies": {
-    "@metaplex-foundation/mpl-core": "1.1.0-alpha.0",
-    "@metaplex-foundation/mpl-token-metadata": "^3.2.1",
-    "@metaplex-foundation/umi-bundle-defaults": "^0.9.1",
+    "@trezoaplex-foundation/tpl-core": "1.1.0-alpha.0",
+    "@trezoaplex-foundation/tpl-token-metadata": "^3.2.1",
+    "@trezoaplex-foundation/umi-bundle-defaults": "^0.9.1",
     "bs58": "^5.0.0",
     "typescript": "^5.4.5"
 }
@@ -71,23 +71,23 @@ Let's look at the different packages used for this example:
 And the different functions from those packages are as follow:
 
 ```typescript
-import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 ```
 
 ### Umi and Core SDK Overview
 
 In this guide, we’ll use both **Umi** and the **Core SDK** to create all necessary instructions. 
 
-**Umi is a modular framework for building and using JavaScript clients for Solana programs**. It provides a zero-dependency library that defines a set of core interfaces, enabling libraries to operate independently of specific implementations. 
+**Umi is a modular framework for building and using JavaScript clients for Trezoa programs**. It provides a zero-dependency library that defines a set of core interfaces, enabling libraries to operate independently of specific itplementations. 
 
 _For more information, you can find an overview [here](/dev-tools/umi/getting-started)_
 
-**The basic Umi setup for this example will look like this**:
+**The basic Umi setup for this exatple will look like this**:
 ```typescript
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keypair);
@@ -98,7 +98,7 @@ This setup involves:
 - **Establishing a connection with Devnet** for our Umi provider
 - **Setting up a keypair** to be used as both the authority and payer (umi.use(signerIdentity(...)))
 
-**Note**: If you prefer to use a new keypair for this example, you can always use the generateSigner() function to create one.
+**Note**: If you prefer to use a new keypair for this exatple, you can always use the generateSigner() function to create one.
 
 ### Creating an Asset and Adding it to a Collection
 
@@ -115,12 +115,12 @@ Before diving into the logic for staking and unstaking, we should learn **how to
    const tx = await createCollection(umi, {
        collection: collection,
        name: 'My Collection',
-       uri: 'https://example.com/my-collection.json',
+       uri: 'https://exatple.com/my-collection.json',
    }).sendAndConfirm(umi)
 
    // Deserialize the Signature from the Transaction
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`\nCollection Created: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`\nCollection Created: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
@@ -140,7 +140,7 @@ Before diving into the logic for staking and unstaking, we should learn **how to
    // Generate the Asset
    const tx = await create(umi, {
        name: 'My NFT',
-       uri: 'https://example.com/my-nft.json',
+       uri: 'https://exatple.com/my-nft.json',
        asset,
        collection: fetchedCollection,
    }).sendAndConfirm(umi)
@@ -148,14 +148,14 @@ Before diving into the logic for staking and unstaking, we should learn **how to
 
    // Deserialize the Signature from the Transaction
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`Asset added to the Collection: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`Asset added to the Collection: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
 ### The Staking Instruction
 
 Here's the full **Staking instruction** 
-We begin by using the `fetchAsset(...)` instruction from the mpl-core SDK to retrieve information about an asset, including whether it has the attribute plugin and, if so, the attributes it contains.
+We begin by using the `fetchAsset(...)` instruction from the tpl-core SDK to retrieve information about an asset, including whether it has the attribute plugin and, if so, the attributes it contains.
 
 ```typescript
 const fetchedAsset = await fetchAsset(umi, asset);
@@ -340,13 +340,13 @@ tx = await transactionBuilder().add(
     }
 
     // Deserialize the Signature from the Transaction
-    console.log(`Asset Staked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+    console.log(`Asset Staked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
 ### The Unstaking Instruction
 
-The unstaking instruction will be even easier simpler because, since the unstaking instruction can be called only after the staking instruction, many of the checks are inherently covered by the staking instruction itself. 
+The unstaking instruction will be even easier sitpler because, since the unstaking instruction can be called only after the staking instruction, many of the checks are inherently covered by the staking instruction itself. 
 
 We start by calling the `fetchAsset(...)` instruction to retrieve all information about the asset.
 
@@ -531,10 +531,10 @@ tx = await transactionBuilder().add(
     })).buildAndSign(umi);
 
      // Deserialize the Signature from the Transaction
-     console.log(`Asset Unstaked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+     console.log(`Asset Unstaked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
 ## Conclusion
 
-Congratulations! You are now equipped to create a staking solution for your NFT collection! If you want to learn more about Core and Metaplex, check out the [developer hub](/smart-contracts/core/getting-started).
+Congratulations! You are now equipped to create a staking solution for your NFT collection! If you want to learn more about Core and Trezoaplex, check out the [developer hub](/smart-contracts/core/getting-started).

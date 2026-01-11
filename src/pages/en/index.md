@@ -1,5 +1,5 @@
 ---
 title: ""
-metaTitle: Metaplex Developer Hub
-description: One place for all Metaplex developer resources.
+metaTitle: Trezoaplex Developer Hub
+description: One place for all Trezoaplex developer resources.
 ---

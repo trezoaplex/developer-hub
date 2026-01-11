@@ -21,7 +21,7 @@ Bubblegum 트리에서 새로운 위임 권한을 승인하려면 제작자가 *
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,
@@ -43,7 +43,7 @@ await setTreeDelegate(umi, {
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,

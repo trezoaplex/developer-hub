@@ -1,12 +1,12 @@
 ---
 title: 대체 가능 토큰 발행하기
-metaTitle: Solana에서 추가 대체 가능 토큰을 발행하는 방법 | 토큰
-description: JavaScript와 Umi를 사용하여 Solana에서 지갑에 추가 대체 가능 SPL 토큰을 발행하는 방법을 알아보세요
+metaTitle: Trezoa에서 추가 대체 가능 토큰을 발행하는 방법 | 토큰
+description: JavaScript와 Umi를 사용하여 Trezoa에서 지갑에 추가 대체 가능 TPL 토큰을 발행하는 방법을 알아보세요
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-추가 대체 가능 토큰을 발행하여 Solana에서 토큰의 유통 공급량을 증가시킵니다. {% .lead %}
+추가 대체 가능 토큰을 발행하여 Trezoa에서 토큰의 유통 공급량을 증가시킵니다. {% .lead %}
 
 ## 토큰 발행하기
 

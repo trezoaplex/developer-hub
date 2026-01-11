@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [ThirdPartySigner](https://mpl-core-candy-machine.typedoc.metaplex.com/types/ThirdPartySigner.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [ThirdPartySigner](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/ThirdPartySigner.html)
 
 {% /totem %}
 {% /dialect %}
@@ -115,7 +115,7 @@ The Third Party Signer guard contains the following Mint Settings:
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-When minting via the Umi library, simply provide the third-party signer via the `signer` attribute like so.
+When minting via the Umi library, sitply provide the third-party signer via the `signer` attribute like so.
 
 ```ts
 create(umi, {

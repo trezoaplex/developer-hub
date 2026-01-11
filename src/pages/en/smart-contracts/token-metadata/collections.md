@@ -27,7 +27,7 @@ Collection NFTs and Regular NFTs are **linked together using a "Belong To" relat
 
 As such, the `Collection` field contains two nested fields:
 
-- `Key`: This field points to the Collection NFT the NFT belongs to. More precisely, it points to **the public key of the Mint Account** of the Collection NFT. This Mint Account must be owned by the SPL Token program.
+- `Key`: This field points to the Collection NFT the NFT belongs to. More precisely, it points to **the public key of the Mint Account** of the Collection NFT. This Mint Account must be owned by the TPL Token program.
 - `Verified`: This boolean is very important as it is used to verify that the NFT is truly part of the collection it points to. More on that below.
 
 {% diagram %}
@@ -109,7 +109,7 @@ The `Collection` field alone allows us to link NFTs and Collections together but
 
 The `CollectionDetails` is an optional enum that currently contains only one option `V1`. This option is a struct that contains the following field:
 
-- `Size`: The size of the collection, i.e. the number of NFTs that are directly linked to this Collection NFT. This number is automatically computed by the Token Metadata program but can also be set manually to facilitate the migration process. Note that there currently is [a MIP in place to deprecate this `Size` attribute](https://github.com/metaplex-foundation/mip/blob/main/mip-3.md).
+- `Size`: The size of the collection, i.e. the number of NFTs that are directly linked to this Collection NFT. This number is automatically computed by the Token Metadata program but can also be set manually to facilitate the migration process. Note that there currently is [a MIP in place to deprecate this `Size` attribute](https://github.com/trezoaplex-foundation/mip/blob/main/mip-3.md).
 
 {% diagram %}
 
@@ -197,14 +197,14 @@ Creating a Collection NFT is very similar to creating a Regular NFT. The only di
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -423,8 +423,8 @@ Here is how you can use our SDKs to verify a Collection NFT on Token Metadata.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { verifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { verifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // first find the metadata PDA to use later
 const metadata = findMetadataPda(umi, { 
@@ -449,8 +449,8 @@ Reciprocally, the authority of a Collection NFT can unverify any NFTs that are p
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { unverifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { unverifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // first find the metadata PDA to use later
 const metadata = findMetadataPda(umi, { 

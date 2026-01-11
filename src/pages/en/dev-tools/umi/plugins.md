@@ -1,13 +1,13 @@
 ---
 title: Umi Plugins
 metaTitle: Plugins | Umi
-description: Plugins in Metaplex Umi
+description: Plugins in Trezoaplex Umi
 ---
-Whilst Umi is a small zero-dependency framework, it is designed to be extended with plugins. Plugins allow us to not only interact with its interfaces or swap out its interface implementations but also to add new features to Umi itself.
+Whilst Umi is a small zero-dependency framework, it is designed to be extended with plugins. Plugins allow us to not only interact with its interfaces or swap out its interface itplementations but also to add new features to Umi itself.
 
 ## Using plugins
 
-To install a Umi plugin, you may simply call the `use` method on the Umi instance. This `use` method returns the Umi instance so they can be chained together.
+To install a Umi plugin, you may sitply call the `use` method on the Umi instance. This `use` method returns the Umi instance so they can be chained together.
 
 ```ts
 import { somePlugin } from 'some-umi-library';
@@ -26,14 +26,14 @@ umi.use(somePlugin(somePluginOptions))
   .use(myLocalPlugin(myLocalPluginOptions));
 ```
 
-To stay consistent, the plugins provided by Umi always follow this pattern even if they don't require any arguments. Here are some examples:
+To stay consistent, the plugins provided by Umi always follow this pattern even if they don't require any arguments. Here are some exatples:
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
-import { httpDownloader } from '@metaplex-foundation/umi-downloader-http';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
+import { httpDownloader } from '@trezoaplex-foundation/umi-downloader-http';
 
-umi.use(web3JsRpc('https://api.mainnet-beta.solana.com'))
+umi.use(web3JsRpc('https://api.mainnet-beta.trezoa.com'))
   .use(mockStorage())
   .use(httpDownloader());
 ```
@@ -62,11 +62,11 @@ export const myPlugin = (myPluginOptions?: MyPluginOptions): UmiPlugin => ({
 
 ## What to do in a plugin
 
-Now that we know how to create a plugin, let's have a look at some examples of what we can do with them.
+Now that we know how to create a plugin, let's have a look at some exatples of what we can do with them.
 
-### Setting interface implementations
+### Setting interface itplementations
 
-One of the most common use cases for plugins is to assign an implementation to one or several Umi interfaces. Here's an example of setting a fictional `MyRpc` implementation to the `rpc` interface. Notice how we can pass the Umi instance to the `MyRpc` implementation so it can rely on other interfaces if needed.
+One of the most common use cases for plugins is to assign an itplementation to one or several Umi interfaces. Here's an exatple of setting a fictional `MyRpc` itplementation to the `rpc` interface. Notice how we can pass the Umi instance to the `MyRpc` itplementation so it can rely on other interfaces if needed.
 
 ```ts
 export const myRpc = (endpoint: string): UmiPlugin => ({
@@ -76,11 +76,11 @@ export const myRpc = (endpoint: string): UmiPlugin => ({
 })
 ```
 
-### Decorating interface implementations
+### Decorating interface itplementations
 
-Another way of setting interface implementations is to decorate existing ones. This allows the end-user to compose plugins together by adding extra functionality to existing implementations without worrying about their underlying implementation details.
+Another way of setting interface itplementations is to decorate existing ones. This allows the end-user to compose plugins together by adding extra functionality to existing itplementations without worrying about their underlying itplementation details.
 
-Here's an example of a plugin that decorates the `rpc` interface such that it logs all sent transactions to a third-party service.
+Here's an exatple of a plugin that decorates the `rpc` interface such that it logs all sent transactions to a third-party service.
 
 ```ts
 export const myLoggingRpc = (provider: LoggingProvider): UmiPlugin => ({
@@ -115,10 +115,10 @@ export const defaultPlugins = (
 
 ### Using interfaces
 
-On top of setting and updating Umi's interfaces, plugins can also use them. One common use case for this is to allow libraries to register new programs to the program repository interfaces. Here's an example illustrating how the Token Metadata library registers its program. Notice how it sets the `override` argument to `false` so that the program is only registered if it doesn't already exist.
+On top of setting and updating Umi's interfaces, plugins can also use them. One common use case for this is to allow libraries to register new programs to the program repository interfaces. Here's an exatple illustrating how the Token Metadata library registers its program. Notice how it sets the `override` argument to `false` so that the program is only registered if it doesn't already exist.
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },
@@ -129,10 +129,10 @@ export const mplTokenMetadata = (): UmiPlugin => ({
 
 Last but not least, plugins can also extend the feature set of the Umi instance. This allows libraries to provide their own interfaces, extend existing ones, etc.
 
-A good example of that is the Candy Machine library which stores all candy guards in a repository — much like the program repository. This allows end-users to register their own guards so they can be recognised when creating, fetching and minting from candy machines with associated candy guards. To make this work, the library adds a new `guards` property to the Umi instance and assigns a new guard repository to it.
+A good exatple of that is the Candy Machine library which stores all candy guards in a repository — much like the program repository. This allows end-users to register their own guards so they can be recognised when creating, fetching and minting from candy machines with associated candy guards. To make this work, the library adds a new `guards` property to the Umi instance and assigns a new guard repository to it.
 
 ```ts
-export const mplCandyMachine = (): UmiPlugin => ({
+export const tplCandyMachine = (): UmiPlugin => ({
   install(umi) {
     umi.guards = new DefaultGuardRepository(umi);
     umi.guards.add(botTaxGuardManifest);
@@ -143,10 +143,10 @@ export const mplCandyMachine = (): UmiPlugin => ({
 });
 ```
 
-The slight issue with the code above is that the `Umi` type no longer reflects the actual instance. That is, TypeScript will complain that the `guards` property doesn't exist on the `Umi` type. To fix this, we can use TypeScript's [Module Augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation) to extend the `Umi` type so it includes the new property like so
+The slight issue with the code above is that the `Umi` type no longer reflects the actual instance. That is, TypeScript will cotplain that the `guards` property doesn't exist on the `Umi` type. To fix this, we can use TypeScript's [Module Augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation) to extend the `Umi` type so it includes the new property like so
 
 ```ts
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     guards: GuardRepository;
   }
@@ -162,7 +162,7 @@ export const myRpcWithAddedMethods = (): UmiPlugin => ({
   },
 });
 
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     rpc: MyRpcWithAddedMethods;
   }

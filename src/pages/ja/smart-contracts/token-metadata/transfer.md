@@ -9,7 +9,7 @@ description: Token Metadataでアセットを転送する方法を学習しま�
 - **Authority**: 転送を承認する署名者。通常、これはアセットの所有者ですが、「[委任された権限](/ja/smart-contracts/token-metadata/delegates)」ページで説明されているように、特定の委任された権限も所有者の代わりにアセットを転送できることに注意してください。
 - **Token Owner**: アセットの現在の所有者の公開鍵。
 - **Destination Owner**: アセットの新しい所有者の公開鍵。
-- **Token Standard**: 転送されるアセットの標準。この命令は、アセットを転送するための統一されたインターフェースを提供するために、すべてのToken Standardで動作します。つまり、プログラマブルでないアセットはSPL TokenプログラムのTransfer命令を直接使用して転送できることに注意する価値があります。
+- **Token Standard**: 転送されるアセットの標準。この命令は、アセットを転送するための統一されたインターフェースを提供するために、すべてのToken Standardで動作します。つまり、プログラマブルでないアセットはTPL TokenプログラムのTransfer命令を直接使用して転送できることに注意する価値があります。
 
 以下は、Token Metadataでアセットを転送するためのSDKの使用方法です。
 
@@ -19,7 +19,7 @@ description: Token Metadataでアセットを転送する方法を学習しま�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -41,16 +41,16 @@ await transferV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { getMplTokenAuthRulesProgramId } from "@metaplex-foundation/mpl-candy-machine";
+import { getMplTokenAuthRulesProgramId } from "@trezoaplex-foundation/tpl-candy-machine";
 import {
   fetchDigitalAssetWithAssociatedToken,
   findTokenRecordPda,
   TokenStandard,
   transferV1,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
-import { publicKey, unwrapOptionRecursively } from "@metaplex-foundation/umi";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
+import { publicKey, unwrapOptionRecursively } from "@trezoaplex-foundation/umi";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // NFT Asset Mint ID
 const mintId = publicKey("11111111111111111111111111111111");

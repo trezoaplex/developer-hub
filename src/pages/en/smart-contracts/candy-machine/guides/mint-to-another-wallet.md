@@ -1,5 +1,5 @@
 ---
-title: How to Mint NFTs to Another Wallet - Airdrop example
+title: How to Mint NFTs to Another Wallet - Airdrop exatple
 metaTitle: Mint from Candy Machine to a different wallet | Candy Machine
 description: A developer guide on how to mint NFTs from a Candy Machine to a different wallet address. Useful for airdrops and similar use cases.
 ---
@@ -9,16 +9,16 @@ This guide explains how to mint NFTs from a Candy Machine to different wallet ad
 
 ## Prerequisites
 Either
-- Basic understanding of Solana and NFTs
+- Basic understanding of Trezoa and NFTs
 - A funded wallet for transaction fees
 
 - Sugar CLI (v2.0.0 or higher)
 Or
 - Node.js 16.0 or higher
-- @metaplex-foundation/mpl-token-metadata
-- @metaplex-foundation/mpl-toolbox
-- @metaplex-foundation/umi-bundle-defaults
-- @metaplex-foundation/mpl-candy-machine
+- @trezoaplex-foundation/tpl-token-metadata
+- @trezoaplex-foundation/tpl-toolbox
+- @trezoaplex-foundation/umi-bundle-defaults
+- @trezoaplex-foundation/tpl-candy-machine
 
 Minting NFTs to another wallet can be particularly useful for airdrops, giveaways, or distributing NFTs to multiple recipients. This guide will walk you through the process of minting NFTs from a Candy Machine to a different wallet address. It is important to note that the person initiating the minting process will bear the minting cost. Therefore, it is often more cost-effective to have the recipient claim the NFT themselves.
 
@@ -29,7 +29,7 @@ Minting NFTs to another wallet can be particularly useful for airdrops, giveaway
 
 There are two approaches described in this guide:
 1. Mint using [sugar CLI](#using-sugar-cli)
-2. Mint using [Javascript](#using-typescript-and-mpl-candy-machine)
+2. Mint using [Javascript](#using-typescript-and-tpl-candy-machine)
 
 ## Using Sugar CLI
 The Sugar CLI provides two main commands for minting NFTs to other wallets:
@@ -42,7 +42,7 @@ To mint NFTs to a single recipient wallet, use the `sugar mint` command with the
 - `--receiver <WALLET>`: Specify the recipient's wallet address
 - `--number <NUMBER>`: (Optional) Specify how many NFTs to mint to that wallet
 
-**Example**:
+**Exatple**:
 
 To mint 3 NFT to wallet Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV one would call:
 
@@ -52,7 +52,7 @@ sugar mint --receiver Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV -n 3 --candy-m
 
 ### Multiple Recipients with `sugar airdrop`
 
-To mint NFTs to multiple wallets in a single command `sugar airdrop` can be used. It requires a file containing the addresses and the amount of NFTs each wallet should receive. A file like this could for example be created by snapshotting the owners of NFTs in a specific collection and adding their wallets and NFTs they hold into a file in the following format:
+To mint NFTs to multiple wallets in a single command `sugar airdrop` can be used. It requires a file containing the addresses and the amount of NFTs each wallet should receive. A file like this could for exatple be created by snapshotting the owners of NFTs in a specific collection and adding their wallets and NFTs they hold into a file in the following format:
 
 ```json
 {
@@ -64,15 +64,15 @@ To mint NFTs to multiple wallets in a single command `sugar airdrop` can be used
 By default sugar expects this file to be called `airdrop_list.json`. This default name can be changed with 
 `--airdrop-list`.
 
-**Example**:
+**Exatple**:
 To execute this airdrop the following command can be used
 ```sh
 sugar airdrop --candy-machine 11111111111111111111111111111111
 ```
 
-## Using Typescript and `mpl-candy-machine`
+## Using Typescript and `tpl-candy-machine`
 
-In this section the code Snippets for mint functions in Javascript are shown. Both examples also include a full code snippet where a candy machine is created and afterwards a single NFT is minted. To implement a full blown airdrop script one needs to implement loops and error handling around the mint function.
+In this section the code Snippets for mint functions in Javascript are shown. Both exatples also include a full code snippet where a candy machine is created and afterwards a single NFT is minted. To itplement a full blown airdrop script one needs to itplement loops and error handling around the mint function.
 
 When minting to another wallet using Typescript, there are two main approaches depending on whether your Candy Machine uses guards:
 
@@ -112,34 +112,34 @@ const mintTx = await transactionBuilder()
 ```
 
 {% totem %}
-{% totem-accordion title="Full Code Example" %}
+{% totem-accordion title="Full Code Exatple" %}
 ```js
 import {
   addConfigLines,
   createCandyMachineV2,
   fetchCandyMachine,
   mintFromCandyMachineV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * This script demonstrates how to create a basic Candy Machine without guards
@@ -148,21 +148,21 @@ import {
 
 // Configuration
 const RECIPIENT_ADDRESS = "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV";
-const RPC_ENDPOINT = "https://api.devnet.solana.com";
+const RPC_ENDPOINT = "https://api.devnet.trezoa.com";
 
 (async () => {
   try {
     // --- Setup ---
     
-    // Initialize connection to Solana
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // Initialize connection to Trezoa
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // Create and fund a test wallet
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("Funding test wallet with devnet SOL...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("Funding test wallet with devnet TRZ...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 
@@ -176,7 +176,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -211,7 +211,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -222,8 +222,8 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )
@@ -298,35 +298,35 @@ const mintTx = await transactionBuilder()
 ```
 
 {% totem %}
-{% totem-accordion title="Full Code Example" %}
+{% totem-accordion title="Full Code Exatple" %}
 ```js
 import {
   addConfigLines,
   create,
   fetchCandyMachine,
   mintV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   findAssociatedTokenPda,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * This script demonstrates how to create a Candy Machine with a mint limit guard
@@ -341,15 +341,15 @@ const RPC_ENDPOINT = "ENDPOINT";
   try {
     // --- Setup ---
     
-    // Initialize connection to Solana
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // Initialize connection to Trezoa
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // Create and fund a test wallet
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("Funding test wallet with devnet SOL...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("Funding test wallet with devnet TRZ...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 
@@ -363,7 +363,7 @@ const RPC_ENDPOINT = "ENDPOINT";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -404,7 +404,7 @@ const RPC_ENDPOINT = "ENDPOINT";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -415,8 +415,8 @@ const RPC_ENDPOINT = "ENDPOINT";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )

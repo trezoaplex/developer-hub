@@ -1,14 +1,14 @@
 ---
 title: 대체 가능 토큰
-metaTitle: 대체 가능 토큰 | Metaplex
-description: Metaplex SDK를 사용하여 Solana에서 대체 가능 토큰을 생성하고 관리하는 방법을 알아보세요.
+metaTitle: 대체 가능 토큰 | Trezoaplex
+description: Trezoaplex SDK를 사용하여 Trezoa에서 대체 가능 토큰을 생성하고 관리하는 방법을 알아보세요.
 ---
 
-Metaplex SDK를 사용하여 Solana에서 대체 가능 토큰(SPL 토큰)을 생성하고 관리합니다. {% .lead %}
+Trezoaplex SDK를 사용하여 Trezoa에서 대체 가능 토큰(TPL 토큰)을 생성하고 관리합니다. {% .lead %}
 
 ## 개요
 
-대체 가능 토큰은 각 단위가 다른 단위와 동일한 교환 가능한 디지털 자산입니다. 일반적인 예로는 암호화폐, 로열티 포인트, 게임 내 화폐 등이 있습니다. Solana에서 대체 가능 토큰은 SPL Token 프로그램을 사용하여 생성되며, 메타데이터는 Token Metadata 프로그램에서 관리됩니다.
+대체 가능 토큰은 각 단위가 다른 단위와 동일한 교환 가능한 디지털 자산입니다. 일반적인 예로는 암호화폐, 로열티 포인트, 게임 내 화폐 등이 있습니다. Trezoa에서 대체 가능 토큰은 TPL Token 프로그램을 사용하여 생성되며, 메타데이터는 Token Metadata 프로그램에서 관리됩니다.
 
 ## 할 수 있는 것
 
@@ -27,23 +27,23 @@ Metaplex SDK를 사용하여 Solana에서 대체 가능 토큰(SPL 토큰)을 �
 시작하기 전에 다음을 확인하세요:
 
 - Node.js 16 이상 설치
-- 트랜잭션 수수료를 위한 SOL이 있는 Solana 지갑
+- 트랜잭션 수수료를 위한 TRZ이 있는 Trezoa 지갑
 - JavaScript/TypeScript 기본 지식
 
 ## 빠른 시작
 
 ### CLI 사용하기 (빠른 작업에 권장)
 
-Metaplex CLI를 설치하여 토큰을 빠르게 생성하고 관리합니다:
+Trezoaplex CLI를 설치하여 토큰을 빠르게 생성하고 관리합니다:
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 첫 번째 토큰을 생성합니다:
 
 ```bash
-mplx toolbox tm create --wizard --keypair <지갑 파일 경로> --rpc-url <RPC URL>
+tplx toolbox tm create --wizard --keypair <지갑 파일 경로> --rpc-url <RPC URL>
 ```
 
 자세한 내용은 [CLI 문서](/ko/dev-tools/cli)를 참조하세요.
@@ -53,7 +53,7 @@ mplx toolbox tm create --wizard --keypair <지갑 파일 경로> --rpc-url <RPC 
 필요한 패키지를 설치합니다:
 
 ```bash
-npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-toolbox @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/tpl-toolbox @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 그런 다음 [토큰 생성하기](/ko/tokens/create-a-token) 가이드를 따라 첫 번째 대체 가능 토큰을 생성하세요.
@@ -62,6 +62,6 @@ npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-too
 
 더 고급 토큰 기능에 대해서는 다음을 확인하세요:
 
-- [Metaplex CLI](/ko/dev-tools/cli) - 토큰 작업을 위한 커맨드라인 도구
+- [Trezoaplex CLI](/ko/dev-tools/cli) - 토큰 작업을 위한 커맨드라인 도구
 - [Token Metadata 프로그램](/token-metadata) - Token Metadata 프로그램 전체 문서
-- [MPL Toolbox](https://github.com/metaplex-foundation/mpl-toolbox) - 저수준 토큰 작업
+- [TPL Toolbox](https://github.com/trezoaplex-foundation/tpl-toolbox) - 저수준 토큰 작업

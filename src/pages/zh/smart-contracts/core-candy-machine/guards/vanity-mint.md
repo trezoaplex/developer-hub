@@ -80,16 +80,16 @@ description: "Core Candy Machine '自定义铸币' 守卫要求铸造者提供�
 
 自定义铸币守卫包含以下设置：
 
-- **正则表达式**：铸币地址必须匹配的正则表达式。例如，如果您希望所有铸币以字符串 `mplx` 开头，可以将其用作 `regex` 参数。
+- **正则表达式**：铸币地址必须匹配的正则表达式。例如，如果您希望所有铸币以字符串 `tplx` 开头，可以将其用作 `regex` 参数。
 
 可用于正则表达式的示例：
-- 以特定模式开头：`^mplx`
-- 以特定模式结尾：`mplx$`
-- 以特定模式开头和结尾：`^mplx*mplx$`
-- 完全匹配特定模式：`^mplx1111111111111111111111111111111111111mplx$`
-字符串 `mplx` 需要替换为预期的字符。
+- 以特定模式开头：`^tplx`
+- 以特定模式结尾：`tplx$`
+- 以特定模式开头和结尾：`^tplx*tplx$`
+- 完全匹配特定模式：`^tplx1111111111111111111111111111111111111tplx$`
+字符串 `tplx` 需要替换为预期的字符。
 
-{% dialect-switcher title="设置 Candy Machine 使用自定义铸币守卫，铸币以 `mplx` 开头和结尾" %}
+{% dialect-switcher title="设置 Candy Machine 使用自定义铸币守卫，铸币以 `tplx` 开头和结尾" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,13 +98,13 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^mplx*mplx$",
+      regex: "^tplx*tplx$",
     }),
   },
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [VanityMint](https://mpl-core-candy-machine.typedoc.metaplex.com/types/VanityMint.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [VanityMint](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/VanityMint.html)
 
 {% /totem %}
 {% /dialect %}

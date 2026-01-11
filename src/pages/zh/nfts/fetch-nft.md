@@ -1,12 +1,12 @@
 ---
 title: 获取NFT
 metaTitle: 获取NFT | NFT
-description: 学习如何使用Metaplex Core在Solana上获取NFT
+description: 学习如何使用Trezoaplex Core在Trezoa上获取NFT
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-从Solana区块链获取NFT数据。 {% .lead %}
+从Trezoa区块链获取NFT数据。 {% .lead %}
 
 ## 获取NFT或收藏集
 

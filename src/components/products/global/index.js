@@ -2,9 +2,9 @@ import { Hero } from './Hero';
 import { Logo } from './Logo';
 
 export const global = {
-  name: 'Metaplex',
+  name: 'Trezoaplex',
   headline: 'Developer Hub',
-  description: 'One place for all Metaplex developer resources.',
+  description: 'One place for all Trezoaplex developer resources.',
   path: '',
   isFallbackProduct: true,
   icon: <Logo />,
@@ -15,15 +15,15 @@ export const global = {
   localizedNavigation: {
     en: {
       headline: 'Developer Hub',
-      description: 'One place for all Metaplex developer resources.',
+      description: 'One place for all Trezoaplex developer resources.',
     },
     ja: {
       headline: 'デベロッパーハブ',
-      description: 'Metaplexの全開発者リソースを一箇所にまとめたハブ。',
+      description: 'Trezoaplexの全開発者リソースを一箇所にまとめたハブ。',
     },
     ko: {
       headline: '개발자 허브',
-      description: '모든 Metaplex 개발자 리소스를 한 곳에 모은 허브입니다.',
+      description: '모든 Trezoaplex 개발자 리소스를 한 곳에 모은 허브입니다.',
       sections: {
         'Getting Started': '시작하기',
         'Resources': '리소스',
@@ -39,7 +39,7 @@ export const global = {
     },
     zh: {
       headline: '开发者中心',
-      description: '所有Metaplex开发者资源的集中地。',
+      description: '所有Trezoaplex开发者资源的集中地。',
       sections: {
         'Getting Started': '快速入门',
         'Resources': '资源',

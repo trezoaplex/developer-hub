@@ -7,20 +7,20 @@ description: Learn how to use the Bubblegum Plugin to create Collections that ca
 The `Bubblegum` Plugin is a `Authority Managed` plugin that allows you to create Collections that can be used for compressed NFTs.
 
 
-This plugin can only be used on `MPL Core Collections`.
+This plugin can only be used on `TPL Core Collections`.
 
 ## Works With
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
 The `Bubblegum` Plugin requires no arguments.
 
-## Create a Collection with the Bubblegum Plugin code example
+## Create a Collection with the Bubblegum Plugin code exatple
 
 {% dialect-switcher title="Create a Collection with the Bubblegum Plugin" %}
 {% dialect title="JavaScript" id="js" %}
@@ -28,17 +28,17 @@ The `Bubblegum` Plugin requires no arguments.
 ```ts
 import {
   createCollection,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   generateSigner,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const collectionSigner = generateSigner(umi);
 
 await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-nft.json",
+    uri: "https://exatple.com/my-nft.json",
     plugins: [
       {
         type: "BubblegumV2",
@@ -51,7 +51,7 @@ await createCollection(umi, {
 {% /dialect-switcher %}
 
 
-## Adding the Bubblegum Plugin to a Collection code example
+## Adding the Bubblegum Plugin to a Collection code exatple
 
 {% dialect-switcher title="Add Bubblegum Plugin to Collection" %}
 {% dialect title="JavaScript" id="js" %}
@@ -59,7 +59,7 @@ await createCollection(umi, {
 ```ts
 import {
   addCollectionPlugin,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

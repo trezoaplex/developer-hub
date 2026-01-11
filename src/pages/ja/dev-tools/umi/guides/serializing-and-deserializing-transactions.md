@@ -1,7 +1,7 @@
 ---
 title: トランザクションのシリアル化、デシリアル化、送信
 metaTitle: Umi - トランザクションのシリアル化、デシリアル化、送信
-description: Metaplex Umiクライアントを使用して、異なる環境間でトランザクションを移動するためのシリアル化とデシリアル化の方法を学びます。
+description: Trezoaplex Umiクライアントを使用して、異なる環境間でトランザクションを移動するためのシリアル化とデシリアル化の方法を学びます。
 created: '08-15-2024'
 updated: '08-15-2024'
 ---
@@ -33,24 +33,24 @@ updated: '08-15-2024'
 インストールするには、以下のコマンドを使用してください：
 
 ```
-npm i @metaplex-foundation/umi 
+npm i @trezoaplex-foundation/umi 
 ```
 
 ```
-npm i @metaplex-foundation/umi-bundle-defaults 
+npm i @trezoaplex-foundation/umi-bundle-defaults 
 ```
 
 ```
-npm i @metaplex-foundation/mpl-core
+npm i @trezoaplex-foundation/tpl-core
 ```
 
 このガイドで使用するすべてのインポートは以下の通りです。
 
 ```ts
-import { generateSigner, signerIdentity, createNoopSigner } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { fetchCollection, create, mplCore } from '@metaplex-foundation/mpl-core'
-import { base64 } from '@metaplex-foundation/umi/serializers';
+import { generateSigner, signerIdentity, createNoopSigner } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { fetchCollection, create, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { base64 } from '@trezoaplex-foundation/umi/serializers';
 ```
 
 ## Umiのセットアップ
@@ -62,8 +62,8 @@ Umiをセットアップする際、さまざまなソースからキーペア/�
 {% totem-accordion title="新しいウォレットを使用" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // 新しいキーペア署名者を生成。
 const signer = generateSigner(umi)
@@ -80,8 +80,8 @@ umi.use(signerIdentity(signer))
 import * as fs from "fs";
 import * as path from "path";
 
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // fsを使用してファイルシステムをナビゲートし、
 // 相対パスで使用したいウォレットに到達。
@@ -106,13 +106,13 @@ umi.use(signerIdentity(walletFile))
 {% totem-accordion title="Wallet Adapterを使用" %}
 
 ```ts
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters'
-import { useWallet } from '@solana/wallet-adapter-react'
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters'
+import { useWallet } from '@trezoa/wallet-adapter-react'
 
 const wallet = useWallet()
 
-const umi = createUmi('https://api.devnet.solana.com')
-.use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+.use(tplCore())
 // Wallet AdapterをUmiに登録
 .use(walletAdapterIdentity(wallet))
 ```
@@ -152,9 +152,9 @@ createNoopSigner(publickey('11111111111111111111111111111111'))
 - Base64などの形式は広く認識され、データの破損や誤解釈のリスクなしにHTTP経由で安全に転送できます。
 - 文字列の使用は、Web通信の標準的な慣行と一致します。ほとんどのAPIとWebサービスは、JSONまたはその他の文字列ベース形式でデータを期待します
 
-方法は、`@metaplex-foundation/umi/serializers`パッケージに存在する`base64`関数を使用することです。
+方法は、`@trezoaplex-foundation/umi/serializers`パッケージに存在する`base64`関数を使用することです。
 
-**注意**: `@metaplex-foundation/umi`パッケージに含まれているため、パッケージをインストールする必要はありません
+**注意**: `@trezoaplex-foundation/umi`パッケージに含まれているため、パッケージをインストールする必要はありません
 
 ```ts 
 // base64.deserializeを使用してserializedTxを渡す
@@ -189,7 +189,7 @@ const createAssetTx = await create(umi, {
   payer: frontEndSigner,
   owner: frontendPubkey,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
 })
   .useV0()
   .setBlockhash(await umi.rpc.getLatestBlockhash())
@@ -235,12 +235,12 @@ await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx)
 すべてが同じでなくても心配ありません。バックエンドとフロントエンドの部分は一貫しています。
 
 ```ts
-import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers';
-import { createCollection, create, fetchCollection } from '@metaplex-foundation/mpl-core'
+import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
+import { createCollection, create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 const collectionAuthority = generateSigner(umi);
 umi.use(signerIdentity(collectionAuthority));
@@ -261,11 +261,11 @@ const frontEndSigner = generateSigner(umi);
   let createCollectionTx = await createCollection(umi, {
     collection: collectionAddress,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
   }).sendAndConfirm(umi)
 
   const createCollectionSignature = base58.deserialize(createCollectionTx.signature)[0]
-  console.log(`\nCollection Created: https://solana.fm/tx/${createCollectionSignature}?cluster=devnet-alpha`);
+  console.log(`\nCollection Created: https://trezoa.fm/tx/${createCollectionSignature}?cluster=devnet-alpha`);
 
   // シリアル化
   
@@ -281,7 +281,7 @@ const frontEndSigner = generateSigner(umi);
     payer: createNoopSigner(frontEndSigner.publicKey),
     owner: frontEndSigner.publicKey,
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
   })
     .useV0()
     .setBlockhash(await umi.rpc.getLatestBlockhash())
@@ -298,6 +298,6 @@ const frontEndSigner = generateSigner(umi);
   const signedDeserializedCreateAssetTx = await frontEndSigner.signTransaction(deserializedCreateAssetTx)
 
   const createAssetSignature = base58.deserialize(await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx))[0]
-  console.log(`\nAsset Created: https://solana.fm/tx/${createAssetSignature}}?cluster=devnet-alpha`);
+  console.log(`\nAsset Created: https://trezoa.fm/tx/${createAssetSignature}}?cluster=devnet-alpha`);
 })();
 ```

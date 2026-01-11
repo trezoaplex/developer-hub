@@ -29,15 +29,15 @@ Mint V1 명령의 주요 매개변수는 다음과 같습니다:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintV1(umi, {
   leafOwner,
   merkleTree,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [
@@ -66,7 +66,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintV1(umi, {
   leafOwner,
@@ -84,9 +84,9 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 
 ## 컬렉션에 발행
 
-압축 NFT가 발행된 _후_ 컬렉션을 설정하고 검증할 수 있지만, Bubblegum 프로그램은 압축 NFT를 주어진 컬렉션에 직접 발행하는 편리한 명령을 제공합니다. Bubblegum은 Metaplex Token Metadata 컬렉션 NFT를 사용하여 압축 NFT를 그룹화합니다. 이 명령은 **MintToCollectionV1**이라고 하며, 다음 매개변수를 추가로 사용하여 **MintV1** 명령과 동일한 매개변수를 사용합니다:
+압축 NFT가 발행된 _후_ 컬렉션을 설정하고 검증할 수 있지만, Bubblegum 프로그램은 압축 NFT를 주어진 컬렉션에 직접 발행하는 편리한 명령을 제공합니다. Bubblegum은 Trezoaplex Token Metadata 컬렉션 NFT를 사용하여 압축 NFT를 그룹화합니다. 이 명령은 **MintToCollectionV1**이라고 하며, 다음 매개변수를 추가로 사용하여 **MintV1** 명령과 동일한 매개변수를 사용합니다:
 
-- **컬렉션 민트**: 압축 NFT가 속할 [Token Metadata 컬렉션 NFT](https://developers.metaplex.com/token-metadata/collections#creating-collection-nfts)의 민트 주소입니다.
+- **컬렉션 민트**: 압축 NFT가 속할 [Token Metadata 컬렉션 NFT](https://developers.trezoaplex.com/token-metadata/collections#creating-collection-nfts)의 민트 주소입니다.
 - **컬렉션 권한**: 주어진 컬렉션 NFT를 관리할 수 있는 권한입니다. 컬렉션 NFT의 업데이트 권한 또는 위임된 컬렉션 권한이 될 수 있습니다. Bubblegum 트리가 공개인지 여부에 관계없이 이 권한은 트랜잭션에 서명해야 합니다.
 - **컬렉션 권한 레코드 PDA**: 위임된 컬렉션 권한을 사용할 때 권한이 컬렉션 NFT를 관리할 수 있는지 확인하기 위해 위임자 레코드 PDA를 제공해야 합니다. 새로운 "메타데이터 위임자" PDA 또는 레거시 "컬렉션 권한 레코드" PDA를 사용할 수 있습니다.
 
@@ -102,8 +102,8 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 {% totem %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintToCollectionV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintToCollectionV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintToCollectionV1(umi, {
   leafOwner,
@@ -111,7 +111,7 @@ await mintToCollectionV1(umi, {
   collectionMint,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: { key: collectionMint, verified: false },
     creators: [
@@ -133,23 +133,23 @@ await mintToCollectionV1(umi, {
 
 {% totem-accordion title="컬렉션 NFT 생성" %}
 
-아직 컬렉션 NFT가 없는 경우 `@metaplex-foundation/mpl-token-metadata` 라이브러리를 사용하여 생성할 수 있습니다.
+아직 컬렉션 NFT가 없는 경우 `@trezoaplex-foundation/tpl-token-metadata` 라이브러리를 사용하여 생성할 수 있습니다.
 
 ```shell
-npm install @metaplex-foundation/mpl-token-metadata
+npm install @trezoaplex-foundation/tpl-token-metadata
 ```
 
 다음과 같이 컬렉션 NFT를 생성합니다:
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -177,7 +177,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintToCollectionV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintToCollectionV1(umi, {
   leafOwner,

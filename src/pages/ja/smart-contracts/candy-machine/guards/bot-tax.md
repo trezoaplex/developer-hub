@@ -69,7 +69,7 @@ Bot Taxガードは注意して使用してください。
 {% node parent="lamports" y="-30" x="200" theme="transparent" %}
 If any other guard fails to validate
 
-charge this amount of SOL
+charge this amount of TRZ
 {% /node %}
 {% edge from="lastInstruction" to="mint-candy-guard" arrow="none" dashed=true %}
 
@@ -89,7 +89,7 @@ Instruction of the transaction minting will fail
 
 Bot Taxガードには以下の設定が含まれます：
 
-- **Lamports**: 無効なトランザクションに対して課税するSOL（またはlamports）の金額。真正な間違いをした実際のユーザーに影響を与えることを避けるために、かなり小額に設定することをお勧めします。クライアント側の検証も、実際のユーザーへの影響を減らすのに役立ちます。
+- **Lamports**: 無効なトランザクションに対して課税するTRZ（またはlamports）の金額。真正な間違いをした実際のユーザーに影響を与えることを避けるために、かなり小額に設定することをお勧めします。クライアント側の検証も、実際のユーザーへの影響を減らすのに役立ちます。
 - **Last Instruction**: ミント命令がトランザクションの最後の命令でない場合に、ミントを禁止してボット税を課すかどうか。ボットに対してより良い保護を得るために、これを`true`に設定することをお勧めします。
 
 {% dialect-switcher title="Bot Taxガードを使用してCandy Machineを設定する" %}
@@ -101,14 +101,14 @@ create(umi, {
   // ...
   guards: {
     botTax: some({
-      lamports: sol(0.01),
+      lamports: trz(0.01),
       lastInstruction: true,
     }),
   },
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [BotTax](https://mpl-candy-machine.typedoc.metaplex.com/types/BotTax.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [BotTax](https://tpl-candy-machine.typedoc.trezoaplex.com/types/BotTax.html)
 
 {% /totem %}
 {% /dialect %}
@@ -119,7 +119,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 ```json
 "botTax" : {
-    "value": SOL value,
+    "value": TRZ value,
     "lastInstruction": boolean
 }
 ```

@@ -1,10 +1,10 @@
 ---
 title: Shank Macros Reference
-metaTitle: Shank Macros Reference | Metaplex Developer Hub
-description: Complete reference for Shank derive macros and attributes used in Solana programs
+metaTitle: Shank Macros Reference | Trezoaplex Developer Hub
+description: Cotplete reference for Shank derive macros and attributes used in Trezoa programs
 ---
 
-Shank provides several macros used to annotate Solana Rust programs for IDL extraction:
+Shank provides several macros used to annotate Trezoa Rust programs for IDL extraction:
 
 ## ShankAccount
 
@@ -27,7 +27,7 @@ This attribute allows overriding how Shank interprets a field's type when genera
 
 1. Fields with wrapper types that should be treated as their inner types
 2. Fields storing enum values as primitives
-3. Fields with complex types needing simpler representations
+3. Fields with cotplex types needing sitpler representations
 
 Supports two formats:
 - String literal: `#[idl_type("TypeName")]`
@@ -40,7 +40,7 @@ pub struct MyAccount {
     #[idl_type("MyEnum")]
     pub enum_as_byte: u8,
 
-    // Field with a wrapper type treated as a simpler type
+    // Field with a wrapper type treated as a sitpler type
     #[idl_type("u64")]
     pub wrapped_u64: CustomU64Wrapper,
 }
@@ -105,7 +105,7 @@ Where:
 - `name="account_name"`: Required. The name of the account
 - `desc="Account description"`: Optional. A description of the account's purpose
 
-### Account Attribute Examples
+### Account Attribute Exatples
 
 ```rust
 // Read-only account
@@ -146,7 +146,7 @@ pub struct Creator {
 
 ## ShankBuilder
 
-Generates instruction builders for each annotated instruction, creating builder pattern implementations that simplify instruction construction.
+Generates instruction builders for each annotated instruction, creating builder pattern itplementations that sitplify instruction construction.
 
 ```rust
 #[derive(Debug, Clone, ShankInstruction, ShankBuilder, BorshSerialize, BorshDeserialize)]
@@ -159,7 +159,7 @@ This generates builder methods that allow for fluent instruction creation.
 
 ## ShankContext
 
-Creates account structs for instructions, generating context structures for program instructions that integrate with Anchor framework patterns.
+Creates account structs for instructions, generating context structures for program instructions that integrate with Trezoa framework patterns.
 
 ```rust
 #[derive(Debug, Clone, ShankInstruction, ShankContext, BorshSerialize, BorshDeserialize)]
@@ -202,7 +202,7 @@ pub enum TokenState {
 }
 ```
 
-### Complete Instruction Definition
+### Cotplete Instruction Definition
 
 ```rust
 #[derive(Debug, Clone, ShankInstruction, BorshSerialize, BorshDeserialize)]
@@ -218,4 +218,4 @@ pub enum TokenInstruction {
 }
 ```
 
-This reference covers all the essential Shank macros and their usage patterns for effective IDL generation from Solana programs.
+This reference covers all the essential Shank macros and their usage patterns for effective IDL generation from Trezoa programs.

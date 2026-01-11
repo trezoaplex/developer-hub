@@ -1,10 +1,10 @@
 ---
 title: 主版本插件
 metaTitle: 主版本插件 | Core
-description: 了解 MPL Core 主版本插件。
+description: 了解 TPL Core 主版本插件。
 ---
 
-主版本插件是一个`权限管理`插件，与 Core 集合一起使用来分组[版本](/zh/smart-contracts/core/plugins/edition)、提供来源证明并存储最大版本供应量。与版本插件一起，这些版本可以与 [Metaplex Token Metadata 中的版本概念](/zh/smart-contracts/token-metadata/print)相比较。
+主版本插件是一个`权限管理`插件，与 Core 集合一起使用来分组[版本](/zh/smart-contracts/core/plugins/edition)、提供来源证明并存储最大版本供应量。与版本插件一起，这些版本可以与 [Trezoaplex Token Metadata 中的版本概念](/zh/smart-contracts/token-metadata/print)相比较。
 
 主版本插件适用于以下领域：
 
@@ -24,8 +24,8 @@ description: 了解 MPL Core 主版本插件。
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ❌  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ❌  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -39,25 +39,25 @@ description: 了解 MPL Core 主版本插件。
 
 ## 使用主版本插件创建集合
 
-{% dialect-switcher title="使用主版本插件创建 MPL Core 集合" %}
+{% dialect-switcher title="使用主版本插件创建 TPL Core 集合" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'MasterEdition',
       maxSupply: 100,
       name: 'My Master Edition',
-      uri: 'https://example.com/my-master-edition.json',
+      uri: 'https://exatple.com/my-master-edition.json',
     },
   ],
 }).sendAndConfirm(umi)
@@ -68,16 +68,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -86,12 +86,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition"
-                uri: "https://example.com/my-master-edition.json",
+                uri: "https://exatple.com/my-master-edition.json",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -129,8 +129,8 @@ pub async fn create_collection_with_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePluginV1, createPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePluginV1, createPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -140,7 +140,7 @@ await updatePlugin(umi, {
     type: 'MasterEdition',
     maxSupply: 110,
     name: 'My Master Edition',
-    uri: 'https://example.com/my-master-edition',
+    uri: 'https://exatple.com/my-master-edition',
   },
 }).sendAndConfirm(umi)
 ```

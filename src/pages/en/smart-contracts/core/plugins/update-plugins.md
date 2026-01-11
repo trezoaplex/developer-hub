@@ -1,10 +1,10 @@
 ---
 title: Updating Plugins
 metaTitle: Updating Plugins | Core
-description: Learn how to update existing plugins on MPL Core Assets and Collections using the updatePlugin function.
+description: Learn how to update existing plugins on TPL Core Assets and Collections using the updatePlugin function.
 ---
 
-Many plugins on MPL Core Assets and Collections can be updated after they've been added. The `updatePlugin` function allows you to modify plugin data, such as changing attributes, updating royalties, or modifying freeze states.
+Many plugins on TPL Core Assets and Collections can be updated after they've been added. The `updatePlugin` function allows you to modify plugin data, such as changing attributes, updating royalties, or modifying freeze states.
 
 {% totem %}
 {% totem-accordion title="Technical Instruction Details" %}
@@ -13,12 +13,12 @@ Many plugins on MPL Core Assets and Collections can be updated after they've bee
 
 | Account       | Description                                     |
 | ------------- | ----------------------------------------------- |
-| asset         | The address of the MPL Core Asset.              |
+| asset         | The address of the TPL Core Asset.              |
 | collection    | The collection to which the Core Asset belongs. |
 | payer         | The account paying for the storage fees.        |
 | authority     | The owner or delegate with update permissions.  |
 | systemProgram | The System Program account.                     |
-| logWrapper    | The SPL Noop Program.                           |
+| logWrapper    | The TPL Noop Program.                           |
 
 **Instruction Arguments**
 
@@ -28,8 +28,8 @@ Many plugins on MPL Core Assets and Collections can be updated after they've bee
 
 Some of the accounts/args may be abstracted out and/or optional in our SDKs for ease of use.
 For detailed TypeDoc documentation, see:
-- [updatePlugin](https://mpl-core.typedoc.metaplex.com/functions/updatePlugin.html)
-- [updateCollectionPlugin](https://mpl-core.typedoc.metaplex.com/functions/updateCollectionPlugin.html)
+- [updatePlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updatePlugin.html)
+- [updateCollectionPlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updateCollectionPlugin.html)
 
 Note: In the JavaScript SDK, updatePlugin expects the plugin data without a data wrapper (e.g., `{ type: 'FreezeDelegate', frozen: true }`). By contrast, addPlugin wraps data under `data` (e.g., `{ type: 'FreezeDelegate', data: { frozen: true } }`). This mirrors the shape used in createAsset/createCollection plugin lists.
 
@@ -38,16 +38,16 @@ Note: In the JavaScript SDK, updatePlugin expects the plugin data without a data
 
 ## Updating Plugins on Assets
 
-### Basic Plugin Update Example
+### Basic Plugin Update Exatple
 
-Here's how to update a plugin on an MPL Core Asset using the Attributes plugin as an example:
+Here's how to update a plugin on an TPL Core Asset using the Attributes plugin as an exatple:
 
 {% dialect-switcher title="Update Plugin on Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -81,8 +81,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -114,14 +114,14 @@ import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
 
 ### Updating State-Based Plugins
 
-Some plugins store simple state that can be toggled, like the Freeze Delegate plugin:
+Some plugins store sitple state that can be toggled, like the Freeze Delegate plugin:
 
 {% dialect-switcher title="Update Freeze State" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -157,8 +157,8 @@ Collection plugins work similarly to asset plugins, but use the `updateCollectio
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const collectionAddress = publicKey('11111111111111111111111111111111')
@@ -184,18 +184,18 @@ import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Working with Complex Plugin Data
+## Working with Cotplex Plugin Data
 
 ### Managing Lists in Plugins
 
-Some plugins like Autograph and Verified Creators maintain lists of data. When updating these plugins, you need to pass the complete list you want to maintain:
+Some plugins like Autograph and Verified Creators maintain lists of data. When updating these plugins, you need to pass the cotplete list you want to maintain:
 
 {% dialect-switcher title="Update List-Based Plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -218,7 +218,7 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
     asset: assetAddress,
     plugin: {
       type: 'Autograph',
-      signatures: updatedAutographs, // Complete list including new addition
+      signatures: updatedAutographs, // Cotplete list including new addition
     },
     authority: umi.identity,
   }).sendAndConfirm(umi)
@@ -234,8 +234,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -295,4 +295,4 @@ Common errors when updating plugins:
 - Learn about specific plugin updates in individual plugin documentation
 - Explore [Plugin Overview](/smart-contracts/core/plugins) for all available plugins
 - Check out [Adding Plugins](/smart-contracts/core/plugins/adding-plugins) and [Removing Plugins](/smart-contracts/core/plugins/removing-plugins)
-- Visit the [MPL Core TypeDoc](https://mpl-core.typedoc.metaplex.com) for detailed API documentation.
+- Visit the [TPL Core TypeDoc](https://tpl-core.typedoc.trezoaplex.com) for detailed API documentation.

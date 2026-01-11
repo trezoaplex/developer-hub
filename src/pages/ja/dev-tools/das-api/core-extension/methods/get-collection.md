@@ -1,20 +1,20 @@
 ---
 title: Core コレクションを取得
 metaTitle: コレクションを取得 | DAS API Core 拡張機能
-description: MPL Core コレクションの情報を返します
+description: TPL Core コレクションの情報を返します
 ---
 
-メタデータ、オーナー、および解析されたプラグインデータを含む、MPL Core コレクションの情報を返します。
+メタデータ、オーナー、および解析されたプラグインデータを含む、TPL Core コレクションの情報を返します。
 
 ## コード例
 
-`<ENDPOINT>`を個人のRPCに、`<PublicKey>`値を取得したいMPL Core コレクションの公開鍵に置き換えてください。
+`<ENDPOINT>`を個人のRPCに、`<PublicKey>`値を取得したいTPL Core コレクションの公開鍵に置き換えてください。
 
 ```js
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const collectionId = publicKey('<PublicKey>');
@@ -32,7 +32,7 @@ console.log(collection);
   uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
   name: 'Number Collection',
   content: {
-    '$schema': 'https://schema.metaplex.com/nft1.0.json',
+    '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
     json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     files: [ [Object] ],
     metadata: {
@@ -48,7 +48,7 @@ console.log(collection);
   header: {
     executable: false,
     owner: 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d',
-    lamports: { basisPoints: 2268960n, identifier: 'SOL', decimals: 9 },
+    lamports: { basisPoints: 2268960n, identifier: 'TRZ', decimals: 9 },
     rentEpoch: 18446744073709551616n,
     exists: true
   },

@@ -1,12 +1,12 @@
 ---
 title: NFT 가져오기
 metaTitle: NFT 가져오기 | NFT
-description: Metaplex Core를 사용하여 Solana에서 NFT를 가져오는 방법을 알아보세요
+description: Trezoaplex Core를 사용하여 Trezoa에서 NFT를 가져오는 방법을 알아보세요
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Solana 블록체인에서 NFT 데이터를 가져옵니다. {% .lead %}
+Trezoa 블록체인에서 NFT 데이터를 가져옵니다. {% .lead %}
 
 ## NFT 또는 컬렉션 가져오기
 

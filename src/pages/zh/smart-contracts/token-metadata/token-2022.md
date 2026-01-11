@@ -1,12 +1,12 @@
 ---
-title: Token Metadata 上的 SPL Token-2022
-metaTitle: SPL Token-2022 | Token Metadata
-description: 了解 SPL Token-2022 如何与 Token Metadata 集成
+title: Token Metadata 上的 TPL Token-2022
+metaTitle: TPL Token-2022 | Token Metadata
+description: 了解 TPL Token-2022 如何与 Token Metadata 集成
 ---
 
-SPL Token-2022 是 Solana 区块链上最新的代币程序，可用于创建同质化和非同质化代币。它支持与 SPL Token 程序相同的功能和结构，但还包括一组扩展以添加新功能。
+TPL Token-2022 是 Trezoa 区块链上最新的代币程序，可用于创建同质化和非同质化代币。它支持与 TPL Token 程序相同的功能和结构，但还包括一组扩展以添加新功能。
 
-为了支持向 Token-2022 mint 账户添加元数据信息，一组 Token Metadata 指令已更新以允许指定所需的代币程序。例如，Token Metadata 可以初始化 Token-2022 mint，使用 `Create` 和 `Mint` 指令创建元数据并铸造代币，同时指定 SPL Token-2022 作为要使用的代币程序。
+为了支持向 Token-2022 mint 账户添加元数据信息，一组 Token Metadata 指令已更新以允许指定所需的代币程序。例如，Token Metadata 可以初始化 Token-2022 mint，使用 `Create` 和 `Mint` 指令创建元数据并铸造代币，同时指定 TPL Token-2022 作为要使用的代币程序。
 
 {% totem %}
 
@@ -21,11 +21,11 @@ import {
   percentAmount,
   publicKey,
   PublicKey,
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -48,8 +48,8 @@ await createV1(umi, {
 {% totem-accordion title="铸造代币" %}
 
 ```ts
-import { mintV1, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+import { mintV1, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -81,12 +81,12 @@ await mintV1(umi, {
 {% totem-accordion title="创建 Metadata" %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::CreateV1Builder,
     types::{PrintSupply, TokenStandard},
 };
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -103,7 +103,7 @@ let create_ix = CreateV1Builder::new()
     .authority(payer.pubkey())
     .payer(payer.pubkey())
     .update_authority(payer.pubkey(), false)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .name(String::from("My NFT"))
     .uri(uri)
     .seller_fee_basis_points(550)
@@ -126,9 +126,9 @@ client.send_and_confirm_transaction(&tx)?;
 {% totem-accordion title="铸造代币" %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1Builder;
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use tpl_token_metadata::instructions::MintV1Builder;
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -146,7 +146,7 @@ let mint_ix = MintV1Builder::new()
     .mint(mint)
     .authority(update_authority)
     .payer(payer)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .amount(1)
     .instruction();
 
@@ -173,10 +173,10 @@ client.send_and_confirm_transaction(&tx)?;
 
 {% /totem %}
 
-类似的方法可用于其他指令，例如 `Burn`、`Delegate`、`Lock`、`Print`、`Revoke`、`Transfer`、`Unlock`、`Unverify`、`Update` 和 `Verify`。这些指令可以验证来自 SPL Token-2022 的 mint 和 token 账户。在任何需要代币程序的指令（例如 `Delegate`）中必须使用相应的代币程序：如果 mint 和 token 账户来自 Token-2022，那么 `Delegate` 指令将验证是否指定了正确的代币程序。
+类似的方法可用于其他指令，例如 `Burn`、`Delegate`、`Lock`、`Print`、`Revoke`、`Transfer`、`Unlock`、`Unverify`、`Update` 和 `Verify`。这些指令可以验证来自 TPL Token-2022 的 mint 和 token 账户。在任何需要代币程序的指令（例如 `Delegate`）中必须使用相应的代币程序：如果 mint 和 token 账户来自 Token-2022，那么 `Delegate` 指令将验证是否指定了正确的代币程序。
 
 {% callout %}
-默认情况下，如果 mint 和 token 账户不存在，`Create` 和 `Mint` 将创建 SPL Token mint 和 token 账户。要使用 Token-2022 账户，您需要指定 SPL Token-2022 作为要使用的代币程序。
+默认情况下，如果 mint 和 token 账户不存在，`Create` 和 `Mint` 将创建 TPL Token mint 和 token 账户。要使用 Token-2022 账户，您需要指定 TPL Token-2022 作为要使用的代币程序。
 {% /callout %}
 
 ## 支持的扩展
@@ -187,7 +187,7 @@ Token Metadata 根据 `Token Standard` 对 mint 和 token 账户上可以存在�
 
 ### Mint 账户扩展
 
-这些是可以在 SPL Token-2022 的 mint 账户上启用的扩展。
+这些是可以在 TPL Token-2022 的 mint 账户上启用的扩展。
 
 - `confidential transfers`：在转移期间隐藏金额。
 
@@ -272,7 +272,7 @@ Token Metadata 根据 `Token Standard` 对 mint 和 token 账户上可以存在�
 
 ### Token 账户扩展
 
-这些是可以在 SPL Token-2022 的 token 账户上启用的扩展。
+这些是可以在 TPL Token-2022 的 token 账户上启用的扩展。
 
 - `memo required`：转移时需要备注。
 
@@ -311,11 +311,11 @@ Token Metadata 根据 `Token Standard` 对 mint 和 token 账户上可以存在�
 ---
 
 {% callout %}
-每个扩展的全面概述可以在 SPL Token-2022 程序[文档](https://spl.solana.com/token-2022)中找到。
+每个扩展的全面概述可以在 TPL Token-2022 程序[文档](https://tpl.trezoa.com/token-2022)中找到。
 {% /callout %}
 
 ### 默认扩展
 
-当 mint 账户不存在时，`Create` 指令将初始化一个。如果使用的代币程序是 SPL Token-2022，mint 将使用 `closing mint` 和 `metadata pointer` 扩展进行初始化。
+当 mint 账户不存在时，`Create` 指令将初始化一个。如果使用的代币程序是 TPL Token-2022，mint 将使用 `closing mint` 和 `metadata pointer` 扩展进行初始化。
 
 关联代币账户 (ATAs) 默认始终使用 `immutable ownership` 扩展进行初始化。

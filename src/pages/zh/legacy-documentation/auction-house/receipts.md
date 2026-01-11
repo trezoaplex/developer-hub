@@ -17,7 +17,7 @@ description: 解释如何生成拍卖行收据。
 
 此外,在取消列表和出价的情况下,应调用 `CancelListingReceipt` 和 `CancelBidReceipt` 指令。调用这两个指令将填充 `ListingReceipt` 和 `BidReceipt` 账户的 `canceled_at` 字段。
 
-> 虽然可以使用标准的 getProgramAccounts 数据流检索收据,但官方建议是使用 Solana 的 AccountsDB 插件来索引和跟踪生成的收据。
+> 虽然可以使用标准的 getProgramAccounts 数据流检索收据,但官方建议是使用 Trezoa 的 AccountsDB 插件来索引和跟踪生成的收据。
 
 可以向上述每个函数引入两个字段以打印相应的收据:
 

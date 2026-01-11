@@ -6,7 +6,7 @@ description: DAS APIを使用して圧縮NFTを発見し操作する方法を学
 
 # 圧縮NFTを見つける
 
-このガイドでは、DAS APIを使用して圧縮NFTを見つけて操作する方法を説明します。圧縮NFTは、BubblegumまたはBubblegum V2を使用してSolana上でNFTデータを保存する効率的な方法であり、DAS APIはそれらを処理するための特別なメソッドを提供します。
+このガイドでは、DAS APIを使用して圧縮NFTを見つけて操作する方法を説明します。圧縮NFTは、BubblegumまたはBubblegum V2を使用してTrezoa上でNFTデータを保存する効率的な方法であり、DAS APIはそれらを処理するための特別なメソッドを提供します。
 
 ## 方法1：オーナー別に圧縮NFTを見つける
 
@@ -16,9 +16,9 @@ description: DAS APIを使用して圧縮NFTを発見し操作する方法を学
 {% totem-accordion title="UMI例" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());
@@ -98,8 +98,8 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
 {% totem-accordion title="UMI例" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -192,9 +192,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem-accordion title="UMI例" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());

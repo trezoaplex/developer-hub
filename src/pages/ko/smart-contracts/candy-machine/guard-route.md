@@ -93,10 +93,10 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 // 허용 목록을 준비합니다.
-// 목록의 첫 번째 지갑이 Metaplex identity라고 가정해봅시다.
+// 목록의 첫 번째 지갑이 Trezoaplex identity라고 가정해봅시다.
 const allowList = [
   'GjwcWFQYzemBtpUoN5fMAP2FZviTtMRWCmrppGuTthJS',
   '2vjCrmEFiN9CLLhiqy8u1JPh48av8Zpzp3kNkdTtirYG',
@@ -131,7 +131,7 @@ await route(umi, {
 // 이제 민팅을 시도하면 성공합니다.
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -153,8 +153,8 @@ import {
   route,
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { base58PublicKey, some } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { base58PublicKey, some } from "@trezoaplex-foundation/umi";
 
 // 허용 목록들을 준비합니다.
 const allowListA = [...];
@@ -195,7 +195,7 @@ await route(umi, {
 }).sendAndConfirm(umi);
 ```
 
-API 참조: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetRouteArgs.html)
+API 참조: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [DefaultGuardSetRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetRouteArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

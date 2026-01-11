@@ -1,7 +1,7 @@
 ---
 title: 代币销毁守卫
 metaTitle: 代币销毁守卫 | Core Candy Machine
-description: "Core Candy Machine '代币销毁' 守卫通过将铸造货币设置为 SPL 代币地址和值来允许铸造。"
+description: "Core Candy Machine '代币销毁' 守卫通过将铸造货币设置为 TPL 代币地址和值来允许铸造。"
 ---
 
 ## 概述
@@ -81,7 +81,7 @@ description: "Core Candy Machine '代币销毁' 守卫通过将铸造货币设�
 代币销毁守卫包含以下设置：
 
 - **数量**：要销毁的代币数量。
-- **铸币**：定义我们要销毁的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要销毁的 TPL 代币的铸币账户地址。
 
 {% dialect-switcher title="使用 NFT 销毁守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenBurn](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenBurnArgs.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenBurn](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenBurnArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,9 +109,9 @@ API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functi
 
 代币销毁守卫包含以下铸造设置：
 
-- **铸币**：定义我们要销毁的 SPL 代币的铸币账户地址。
+- **铸币**：定义我们要销毁的 TPL 代币的铸币账户地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokenburn)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenburn)。
 
 {% dialect-switcher title="使用 NFT 销毁守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -128,7 +128,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenBurnMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenBurnMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenBurnMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

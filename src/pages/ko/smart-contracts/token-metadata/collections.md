@@ -27,7 +27,7 @@ NFT나 다른 토큰들을 함께 그룹화하기 위해서는 먼저 해당 컬
 
 따라서 `Collection` 필드는 두 개의 중첩된 필드를 포함합니다:
 
-- `Key`: 이 필드는 NFT가 속한 컬렉션 NFT를 가리킵니다. 더 정확히 말하면, **컬렉션 NFT의 Mint 계정의 공개 키**를 가리킵니다. 이 Mint 계정은 SPL Token 프로그램이 소유해야 합니다.
+- `Key`: 이 필드는 NFT가 속한 컬렉션 NFT를 가리킵니다. 더 정확히 말하면, **컬렉션 NFT의 Mint 계정의 공개 키**를 가리킵니다. 이 Mint 계정은 TPL Token 프로그램이 소유해야 합니다.
 - `Verified`: 이 부울값은 NFT가 가리키는 컬렉션의 진정한 일부인지 확인하는 데 사용되므로 매우 중요합니다. 자세한 내용은 아래를 참조하세요.
 
 {% diagram %}
@@ -109,7 +109,7 @@ Collection
 
 `CollectionDetails`는 현재 `V1` 옵션만 포함하는 선택적 열거형입니다. 이 옵션은 다음 필드를 포함하는 구조체입니다:
 
-- `Size`: 컬렉션의 크기, 즉 이 컬렉션 NFT에 직접 연결된 NFT의 수입니다. 이 숫자는 Token Metadata 프로그램에 의해 자동으로 계산되지만 마이그레이션 프로세스를 용이하게 하기 위해 수동으로 설정할 수도 있습니다. 현재 [이 `Size` 속성을 폐기하는 MIP가 진행 중](https://github.com/metaplex-foundation/mip/blob/main/mip-3.md)이라는 점에 주목하세요.
+- `Size`: 컬렉션의 크기, 즉 이 컬렉션 NFT에 직접 연결된 NFT의 수입니다. 이 숫자는 Token Metadata 프로그램에 의해 자동으로 계산되지만 마이그레이션 프로세스를 용이하게 하기 위해 수동으로 설정할 수도 있습니다. 현재 [이 `Size` 속성을 폐기하는 MIP가 진행 중](https://github.com/trezoaplex-foundation/mip/blob/main/mip-3.md)이라는 점에 주목하세요.
 
 {% diagram %}
 
@@ -197,14 +197,14 @@ Collection
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -423,8 +423,8 @@ NFT에 `Collection` 속성이 설정되면, 컬렉션 NFT의 권한은 Token Met
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { verifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { verifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 먼저 나중에 사용할 메타데이터 PDA 찾기
 const metadata = findMetadataPda(umi, {
@@ -449,8 +449,8 @@ await verifyCollectionV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { unverifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { unverifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 먼저 나중에 사용할 메타데이터 PDA 찾기
 const metadata = findMetadataPda(umi, {

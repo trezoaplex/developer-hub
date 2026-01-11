@@ -12,7 +12,7 @@
 2. [Design Goals](#design-goals)
 3. [Proposed Features](#proposed-features)
 4. [Component Specifications](#component-specifications)
-5. [Implementation Details](#implementation-details)
+5. [Itplementation Details](#itplementation-details)
 6. [Content Migration](#content-migration)
 7. [Success Metrics](#success-metrics)
 
@@ -22,7 +22,7 @@
 
 ### Current Issues
 
-From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-examples-lack-context):
+From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-exatples-lack-context):
 
 1. **Limited Multi-Language Support**
    - Each code block shows single language
@@ -66,7 +66,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-examples-lack-context):
 
 **Principles:**
 - Code blocks are visually prominent
-- Working examples, not fragments
+- Working exatples, not fragments
 - Multiple formats (tabs, playground, diagrams)
 - Progressive enhancement (basic → advanced)
 
@@ -76,7 +76,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-examples-lack-context):
 **Principles:**
 - Multi-language tabs by default
 - Persistent language preference
-- Consistent examples across languages
+- Consistent exatples across languages
 - Easy to add new languages
 
 ### 3. Copy-Ready Code
@@ -85,7 +85,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-examples-lack-context):
 **Principles:**
 - Include all necessary imports
 - Setup code provided
-- Full working examples
+- Full working exatples
 - Dependencies listed
 
 ### 4. Learn by Doing
@@ -121,27 +121,27 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#2-code-examples-lack-context):
 
 ````markdown
 ```js tab:JavaScript
-import { create } from '@metaplex-foundation/mpl-core'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 ```
 
 ```rust tab:Rust
-use mpl_core::instructions::CreateV1;
+use tpl_core::instructions::CreateV1;
 
 let asset = CreateV1 {
     name: "My NFT".to_string(),
-    uri: "https://example.com/metadata.json".to_string()
+    uri: "https://exatple.com/metadata.json".to_string()
 }.instruction();
 ```
 
 ```kotlin tab:Kotlin
 val asset = create(umi) {
     name = "My NFT"
-    uri = "https://example.com/metadata.json"
+    uri = "https://exatple.com/metadata.json"
 }.sendAndConfirm(umi)
 ```
 ````
@@ -153,17 +153,17 @@ val asset = create(umi) {
 │ [JavaScript] [Rust] [Kotlin]      📋    │ ← Tabs + Copy button
 ├─────────────────────────────────────────┤
 │                                         │
-│  import { create } from '@metaplex...'  │
+│  import { create } from '@trezoaplex...'  │
 │                                         │
 │  const asset = await create(umi, {      │
 │    name: 'My NFT',                      │
-│    uri: 'https://example.com/...'       │
+│    uri: 'https://exatple.com/...'       │
 │  }).sendAndConfirm(umi)                 │
 │                                         │
 └─────────────────────────────────────────┘
 ```
 
-### Implementation
+### Itplementation
 
 **Component:** `CodeTabs.jsx`
 
@@ -252,7 +252,7 @@ let asset = CreateV1 { ... };
 {% /code-tabs %}
 ```
 
-Option 2: Fence metadata (simpler)
+Option 2: Fence metadata (sitpler)
 ````markdown
 ```js tab:JavaScript
 const asset = await create(umi, { ... })
@@ -305,29 +305,29 @@ const asset = await create(umi, {
 
 ### Solution
 
-**Enhanced Copy** includes full working example:
+**Enhanced Copy** includes full working exatple:
 
 ```javascript
 // ✅ Full context copied:
 
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 
 // Initialize UMI
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // Your code
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Asset created:', asset)
 ```
 
-### Implementation
+### Itplementation
 
 **Component:** `CopyWithContext.jsx`
 
@@ -388,14 +388,14 @@ export function CopyWithContext({ code, context, showToggle = true }) {
 ```markdown
 {% code-with-context
    language="javascript"
-   imports="import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'\nimport { create } from '@metaplex-foundation/mpl-core'"
-   setup="const umi = createUmi('https://api.devnet.solana.com').use(mplCore())"
+   imports="import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'\nimport { create } from '@trezoaplex-foundation/tpl-core'"
+   setup="const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())"
    output="console.log('Asset created:', asset)"
 %}
 ```javascript
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 ```
 {% /code-with-context %}
@@ -405,19 +405,19 @@ const asset = await create(umi, {
 
 ````markdown
 ```js context:imports hidden
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 ```
 
 ```js context:setup hidden
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 ```
 
 ```js
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 ```
 
@@ -432,13 +432,13 @@ console.log('Asset created:', asset)
 
 ### Purpose
 
-Show what code does at a high level before diving into implementation.
+Show what code does at a high level before diving into itplementation.
 
-### Example
+### Exatple
 
 **Code:**
 ```javascript
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 const asset = await create(umi, { name: 'My NFT' }).sendAndConfirm(umi)
 ```
 
@@ -451,7 +451,7 @@ const asset = await create(umi, { name: 'My NFT' }).sendAndConfirm(umi)
        │ Connects to
        ▼
 ┌─────────────┐
-│ Solana RPC  │
+│ Trezoa RPC  │
 │ (Devnet)    │
 └──────┬──────┘
        │ Build transaction
@@ -468,7 +468,7 @@ const asset = await create(umi, { name: 'My NFT' }).sendAndConfirm(umi)
 └─────────────┘
 ```
 
-### Implementation
+### Itplementation
 
 **Component:** `CodeFlow.jsx`
 
@@ -509,7 +509,7 @@ export function CodeFlow({ steps }) {
 ```markdown
 {% code-flow %}
 
-{% flow-step code="const umi = createUmi(...)" description="Initialize UMI client" result="Connects to Solana RPC" /%}
+{% flow-step code="const umi = createUmi(...)" description="Initialize UMI client" result="Connects to Trezoa RPC" /%}
 
 {% flow-step code="create(umi, { ... })" description="Build create instruction" result="Transaction prepared" /%}
 
@@ -559,7 +559,7 @@ export function CodeFlow({ steps }) {
 - ✅ Terminal output mode
 - ✅ Diff mode
 
-### Implementation
+### Itplementation
 
 **Enhanced Fence.jsx:**
 
@@ -657,11 +657,11 @@ function parseHighlight(highlight) {
 
 ````markdown
 ```js title:src/create-nft.js lineNumbers:true highlight:3,5-7
-import { create } from '@metaplex-foundation/mpl-core'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Created:', asset.publicKey)
@@ -672,7 +672,7 @@ console.log('Created:', asset.publicKey)
 
 ````markdown
 ```bash terminal
-$ pnpm create @metaplex-foundation/core-app
+$ pnpm create @trezoaplex-foundation/core-app
 ✓ Project created successfully!
 ✓ Dependencies installed
 ✓ Ready to code!
@@ -685,13 +685,13 @@ $ pnpm create @metaplex-foundation/core-app
 
 ### Overview
 
-Interactive code editor that runs Metaplex code in the browser.
+Interactive code editor that runs Trezoaplex code in the browser.
 
 ### Technical Approach
 
 **Option A: Embedded Sandbox (Recommended)**
 - Use Sandpack (from CodeSandbox)
-- Pre-configured with Metaplex dependencies
+- Pre-configured with Trezoaplex dependencies
 - Runs in isolated iframe
 - Full TypeScript support
 
@@ -721,14 +721,14 @@ export function LiveCode({
   height = 400,
 }) {
   const defaultDependencies = {
-    '@metaplex-foundation/umi': 'latest',
-    '@metaplex-foundation/umi-bundle-defaults': 'latest',
-    '@metaplex-foundation/mpl-core': 'latest',
+    '@trezoaplex-foundation/umi': 'latest',
+    '@trezoaplex-foundation/umi-bundle-defaults': 'latest',
+    '@trezoaplex-foundation/tpl-core': 'latest',
   }
 
   return (
     <Sandpack
-      template="vanilla"
+      tetplate="vanilla"
       theme="auto"
       options={{
         showNavigator: false,
@@ -759,15 +759,15 @@ export function LiveCode({
 ````markdown
 {% live-code autorun:false %}
 ```javascript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Asset created:', asset.publicKey)
@@ -778,7 +778,7 @@ console.log('Asset created:', asset.publicKey)
 ### Features
 
 - ✅ Syntax highlighting
-- ✅ Auto-completion
+- ✅ Auto-cotpletion
 - ✅ Error highlighting
 - ✅ Console output
 - ✅ Dependencies pre-installed
@@ -790,14 +790,14 @@ console.log('Asset created:', asset.publicKey)
 - ⚠️ Requires wallet connection for real transactions
 - ⚠️ Limited to browser-compatible code (no Node.js fs, etc.)
 - ⚠️ Large bundle size (~300KB)
-- ⚠️ Network requests to Solana RPC
+- ⚠️ Network requests to Trezoa RPC
 
 ### Phase 4 Enhancement Ideas
 
 - Save playground sessions
 - Fork and share
 - Connect wallet (Phantom, Solflare)
-- Pre-loaded examples library
+- Pre-loaded exatples library
 - Challenge/quiz mode
 
 ---
@@ -887,21 +887,21 @@ interface LiveCodeProps {
 
 ---
 
-## Implementation Plan
+## Itplementation Plan
 
 ### Phase 1A: Multi-Language Tabs (Week 1-2)
 
 **Tasks:**
 1. Create `CodeTabs` and `CodeTab` components
 2. Add Markdoc tag configuration
-3. Implement language preference storage
+3. Itplement language preference storage
 4. Add language icons
 5. Update 10 high-traffic pages
 
 **Deliverables:**
 - Working component library
 - Documentation for content authors
-- Sample pages with tabs
+- Satple pages with tabs
 - Analytics tracking
 
 ### Phase 1B: Copy with Context (Week 2-3)
@@ -909,12 +909,12 @@ interface LiveCodeProps {
 **Tasks:**
 1. Enhance `CopyToClipboardButton` → `CopyWithContext`
 2. Add context metadata to Markdoc
-3. Create templates for common contexts (UMI setup, etc.)
+3. Create tetplates for common contexts (UMI setup, etc.)
 4. Update 20 high-traffic pages
 
 **Deliverables:**
 - Enhanced copy functionality
-- Context templates
+- Context tetplates
 - Migration guide
 - Analytics tracking
 
@@ -922,7 +922,7 @@ interface LiveCodeProps {
 
 **Tasks:**
 1. Add line numbers to Fence
-2. Implement line highlighting
+2. Itplement line highlighting
 3. Add file name headers
 4. Create terminal output mode
 5. Build CodeFlow component
@@ -930,7 +930,7 @@ interface LiveCodeProps {
 **Deliverables:**
 - Enhanced Fence component
 - CodeFlow component
-- Usage examples
+- Usage exatples
 - Style guide
 
 ### Phase 4: Live Playground (Week TBD)
@@ -940,12 +940,12 @@ interface LiveCodeProps {
 2. Set up dependencies and build config
 3. Create LiveCode component
 4. Add to high-value tutorial pages
-5. Implement wallet connection
+5. Itplement wallet connection
 
 **Deliverables:**
 - Working playground
 - Integration guide
-- Example playgrounds
+- Exatple playgrounds
 - Performance testing
 
 ---
@@ -1018,9 +1018,9 @@ let asset = CreateV1 { ... };
 {% /code-tabs %}
 ````
 
-**Templates:**
+**Tetplates:**
 
-Create reusable context templates:
+Create reusable context tetplates:
 
 ```markdown
 {% import "@/includes/umi-setup.md" %}
@@ -1035,12 +1035,12 @@ const asset = await create(umi, {
 Where `umi-setup.md` contains:
 ```markdown
 ```javascript context:imports hidden
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 ```
 
 ```javascript context:setup hidden
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 ```
 ```
 
@@ -1099,7 +1099,7 @@ analytics.track('live_code_run', {
 **Variants:**
 - A: Context always included (no toggle)
 - B: Toggle visible (user choice)
-- C: Context hidden, "Show full example" link
+- C: Context hidden, "Show full exatple" link
 
 **Metrics:**
 - Copy rate
@@ -1119,10 +1119,10 @@ analytics.track('live_code_run', {
 - ✅ Allow text resizing (no fixed px font sizes)
 - ✅ Provide text alternatives for visual elements
 
-### Example ARIA
+### Exatple ARIA
 
 ```jsx
-<div role="tablist" aria-label="Code examples">
+<div role="tablist" aria-label="Code exatples">
   <button
     role="tab"
     aria-selected={active}
@@ -1151,7 +1151,7 @@ analytics.track('live_code_run', {
 - [Redesign Overview](./REDESIGN_OVERVIEW.md)
 - [Current Analysis](./CURRENT_ANALYSIS.md)
 - [Component Library](./COMPONENT_LIBRARY.md)
-- [Implementation Roadmap](./IMPLEMENTATION_ROADMAP.md)
+- [Itplementation Roadmap](./ITPLEMENTATION_ROADMAP.md)
 
 ---
 
@@ -1160,6 +1160,6 @@ analytics.track('live_code_run', {
 2. Create proof-of-concept components
 3. User test with 5-10 developers
 4. Build component library
-5. Begin Phase 1A implementation
+5. Begin Phase 1A itplementation
 
 **Last Updated:** 2025-10-27

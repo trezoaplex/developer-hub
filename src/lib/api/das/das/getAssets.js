@@ -43,7 +43,7 @@ const getAssets = {
       },
     },
   ],
-  exampleResponse: {
+  exatpleResponse: {
     "jsonrpc": "2.0",
     "result": [
       {
@@ -130,7 +130,7 @@ const getAssets = {
         "executable": false,
         "rent_epoch": 18446744073709552000,
         "plugins": {},
-        "mpl_core_info": {
+        "tpl_core_info": {
           "plugins_json_version": 1
         },
         "external_plugins": []

@@ -1,10 +1,10 @@
 ---
 title: Edition 플러그인
 metaTitle: Edition 플러그인 | Core
-description: MPL Core Edition 플러그인에 대해 알아보세요.
+description: TPL Core Edition 플러그인에 대해 알아보세요.
 ---
 
-Edition 플러그인은 애셋 내에 Edition 번호를 저장하는 `권한 관리` 플러그인입니다. 곧 추가될 Master Edition 플러그인과 함께 이러한 Edition은 [Metaplex Token Metadata의 Edition 개념](/token-metadata/print)과 비교할 수 있습니다.
+Edition 플러그인은 애셋 내에 Edition 번호를 저장하는 `권한 관리` 플러그인입니다. 곧 추가될 Master Edition 플러그인과 함께 이러한 Edition은 [Trezoaplex Token Metadata의 Edition 개념](/token-metadata/print)과 비교할 수 있습니다.
 
 Edition 플러그인은 다음과 같은 영역에서 작동합니다:
 
@@ -23,8 +23,8 @@ Edition 플러그인은 다음과 같은 영역에서 작동합니다:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## 인수
 
@@ -40,19 +40,19 @@ Editions 플러그인은 애셋 생성 시에 추가되어야 합니다. 변경 
 
 ### 변경 가능한 플러그인으로 생성하기
 
-{% dialect-switcher title="Edition 플러그인으로 MPL Core 애셋 생성하기" %}
+{% dialect-switcher title="Edition 플러그인으로 TPL Core 애셋 생성하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 
 const result = create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Edition',
@@ -68,15 +68,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -88,7 +88,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -125,21 +125,21 @@ pub async fn create_asset_with_plugin() {
 
 불변 Edition 플러그인으로 애셋을 생성하려면 다음 코드를 사용할 수 있습니다:
 
-{% dialect-switcher title="MPL Core 애셋에 Editions 플러그인 추가하기" %}
+{% dialect-switcher title="TPL Core 애셋에 Editions 플러그인 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 editions 플러그인을 불변으로 만들려면 권한을 다음과 같이 `nonePluginAuthority()`로 설정해야 합니다:
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   plugins: [
     {
       type: 'Edition',
@@ -156,15 +156,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -176,7 +176,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -218,8 +218,8 @@ Editions 플러그인이 변경 가능한 경우 다른 플러그인과 유사�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 

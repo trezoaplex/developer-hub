@@ -1,10 +1,10 @@
 ---
 title: API References
 metaTitle: API References | Token Auth Rules
-description: References and code snippets for Metaplex's Token Auth Rules product.
+description: References and code snippets for Trezoaplex's Token Auth Rules product.
 ---
 
 - 📦 JavaScript:
-    * [Token Auth Rules](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+    * [Token Auth Rules](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)
 - 🦀 Rust programs:
-    * [Token Auth Rules](https://docs.rs/mpl-token-auth-rules/latest/mpl_token_auth_rules/)
+    * [Token Auth Rules](https://docs.rs/tpl-token-auth-rules/latest/tpl_token_auth_rules/)

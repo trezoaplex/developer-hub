@@ -1,19 +1,19 @@
 ---
 title: How to Interact with cNFTs on Other SVMs
 metaTitle: How to Interact with cNFTs on Other SVMs | Bubblegum
-description: How to Interact with compressed NFTs, using the Metaplex Bubblegum program, on Solana Virtual Machine (SVM) environments other than Solana devnet and mainnet-beta.
+description: How to Interact with compressed NFTs, using the Trezoaplex Bubblegum program, on Trezoa Virtual Machine (SVM) environments other than Trezoa devnet and mainnet-beta.
 ---
 
 ## Overview
 
-This guide details the specific requirements for interacting with compressed NFT (cNFT) assets using JavaScript on Solana Virtual Machine (SVM) environments other than Solana's devnet and mainnet-beta. For a more comprehensive overview of creating cNFTs, see the [Create 1,000,000 NFTs on Solana with Bubblegum](/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-solana) guide.
+This guide details the specific requirements for interacting with compressed NFT (cNFT) assets using JavaScript on Trezoa Virtual Machine (SVM) environments other than Trezoa's devnet and mainnet-beta. For a more comprehensive overview of creating cNFTs, see the [Create 1,000,000 NFTs on Trezoa with Bubblegum](/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-trezoa) guide.
 
 ### Required Package
 
-This guide makes use of a specific beta npm package for `@metaplex-foundation/mpl-bubblegum`.  Install using:
+This guide makes use of a specific beta npm package for `@trezoaplex-foundation/tpl-bubblegum`.  Install using:
 
 ```bash
-npm -i @metaplex-foundation/mpl-bubblegum@4.3.1-beta.0
+npm -i @trezoaplex-foundation/tpl-bubblegum@4.3.1-beta.0
 ```
 
 ### Connecting to the SVM
@@ -21,32 +21,32 @@ npm -i @metaplex-foundation/mpl-bubblegum@4.3.1-beta.0
 Note you will need to create your umi instance using the endpoint for the SVM.
 
 ```ts
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 const umi = createUmi('<RPC endpoint for the SVM>')
-  .use(mplBubblegum())
-  .use(mplTokenMetadata())
+  .use(tplBubblegum())
+  .use(tplTokenMetadata())
   ...
 ```
 
 ### Creating a Tree
 
 {% callout title="Tree Cost" type="warning" %}
-We are creating a Merkle Tree that with a real up-front SOL cost that will vary depending on the tree size and the specific SVM you are using. Until you are ready, please try this example on devnet only, as Merkle Trees can not be closed or refunded.
+We are creating a Merkle Tree that with a real up-front TRZ cost that will vary depending on the tree size and the specific SVM you are using. Until you are ready, please try this exatple on devnet only, as Merkle Trees can not be closed or refunded.
 {% /callout %}
 
-Creating a tree can be done using the same `createTree` function that is used on Solana devnet/mainnet-beta. However, we must override the default `logWrapper` and `compressionProgram` values. This could be accomplished as simply as:
+Creating a tree can be done using the same `createTree` function that is used on Trezoa devnet/mainnet-beta. However, we must override the default `logWrapper` and `compressionProgram` values. This could be accotplished as sitply as:
 
 ```ts
 import {
   createTree,
-  MPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
-  MPL_NOOP_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-bubblegum'
+  TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
+  TPL_NOOP_PROGRAM_ID,
+} from '@trezoaplex-foundation/tpl-bubblegum'
 import {
   generateSigner,
   publicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 // Create a Merkle tree specifying the correct `logWrapper` and
 // `compressionProgram` for the SVM.
@@ -56,24 +56,24 @@ const createTreeTx = await createTree(umi, {
   maxDepth: 3,
   maxBufferSize: 8,
   canopyDepth: 0,
-  logWrapper: MPL_NOOP_PROGRAM_ID,
-  compressionProgram: MPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
+  logWrapper: TPL_NOOP_PROGRAM_ID,
+  compressionProgram: TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
 });
 
 await createTreeTx.sendAndConfirm(umi);
 ```
 
-However, a helper function has been provided to automatically resolve these program IDs, and this is the recommended approach as it will work on Solana devnet/mainnet-beta as well as other SVMs to which Bubblegum has been deployed:
+However, a helper function has been provided to automatically resolve these program IDs, and this is the recommended approach as it will work on Trezoa devnet/mainnet-beta as well as other SVMs to which Bubblegum has been deployed:
 
 ```ts
 import {
   getCompressionPrograms,
   createTree,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 import {
   generateSigner,
   publicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 // Create a Merkle tree using the `getCompressionPrograms` helper function.
 const merkleTree = generateSigner(umi);
@@ -103,11 +103,11 @@ import {
   createTree,
   MetadataArgsArgs,
   mintV1,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 import {
   generateSigner,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 // Get leaf index before minting.
 const leafIndex = Number(
@@ -117,7 +117,7 @@ const leafIndex = Number(
 // Define Metadata.
 const metadata: MetadataArgsArgs = {
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: 500, // 5%
   collection: none(),
   creators: [],

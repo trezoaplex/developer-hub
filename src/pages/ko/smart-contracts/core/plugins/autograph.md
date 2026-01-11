@@ -23,8 +23,8 @@ autograph 플러그인이 소유자에 의해 추가되면 누구나 서명을 �
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 애셋은 컬렉션으로부터 Autograph를 상속받습니다.
 
@@ -39,13 +39,13 @@ autograph 플러그인이 소유자에 의해 추가되면 누구나 서명을 �
 
 ## 애셋에 autograph 플러그인 추가하기 코드 예제
 
-{% dialect-switcher title="소유자로서 MPL Core 애셋에 autograph 플러그인 추가하기" %}
+{% dialect-switcher title="소유자로서 TPL Core 애셋에 autograph 플러그인 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -65,11 +65,11 @@ await addPlugin(umi, {
 
 ## 애셋에 Autograph 추가하기 코드 예제
 
-{% dialect-switcher title="MPL Core 애셋에 Autograph 추가하기" %}
+{% dialect-switcher title="TPL Core 애셋에 Autograph 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -100,12 +100,12 @@ await updatePlugin(umi, {
 
 ## 애셋에서 Autograph 제거하기 코드 예제
 
-{% dialect-switcher title="MPL Core 애셋에서 Autograph 제거하기" %}
+{% dialect-switcher title="TPL Core 애셋에서 Autograph 제거하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -138,7 +138,7 @@ await updatePlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

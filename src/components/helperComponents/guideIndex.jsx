@@ -5,7 +5,7 @@ const GuideTags = {
   js: 'javascript',
   // ts: 'typescript', // TODO: add typescript guides
   rust: 'rust',
-  anchor: 'anchor',
+  trezoa: 'trezoa',
   // shank: 'shank', // TODO: add shank guides
   tokens: 'tokens',
   nfts: 'nfts',
@@ -21,11 +21,11 @@ const bubblegumV1Guides = {
   guides: [
     {
       name: {
-        en: 'How to create 1000000 NFTs on Solana',
-        jp: 'Solanaで100万NFTを作成する方法',
-        kr: 'Solana에서 100만 NFT 만들기'
+        en: 'How to create 1000000 NFTs on Trezoa',
+        jp: 'Trezoaで100万NFTを作成する方法',
+        kr: 'Trezoa에서 100만 NFT 만들기'
       },
-      path: '/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-solana',
+      path: '/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-trezoa',
       tags: [GuideTags.js, GuideTags.nfts],
     },
     {
@@ -67,11 +67,11 @@ const candyMachineGuides = {
     },
     {
       name: {
-        en: 'Create an NFT Collection on Solana with Candy Machine',
-        jp: 'キャンディマシンでSolanaにNFTコレクションを作成',
-        kr: '캔디 머신으로 Solana에서 NFT 컬렉션 만들기'
+        en: 'Create an NFT Collection on Trezoa with Candy Machine',
+        jp: 'キャンディマシンでTrezoaにNFTコレクションを作成',
+        kr: '캔디 머신으로 Trezoa에서 NFT 컬렉션 만들기'
       },
-      path: '/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine',
+      path: '/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine',
       tags: [GuideTags.nfts],
     },
   ],
@@ -167,30 +167,30 @@ const coreGuides = {
     },
     {
       name: {
-        en: 'How to create a Core NFT Asset with Anchor',
-        jp: 'AnchorでCore NFTアセットを作成する方法',
-        kr: 'Anchor로 Core NFT 자산 생성하는 방법'
+        en: 'How to create a Core NFT Asset with Trezoa',
+        jp: 'TrezoaでCore NFTアセットを作成する方法',
+        kr: 'Trezoa로 Core NFT 자산 생성하는 방법'
       },
-      path: '/smart-contracts/core/guides/anchor/how-to-create-a-core-nft-asset-with-anchor',
-      tags: [GuideTags.nfts, GuideTags.anchor, GuideTags.rust],
+      path: '/smart-contracts/core/guides/trezoa/how-to-create-a-core-nft-asset-with-trezoa',
+      tags: [GuideTags.nfts, GuideTags.trezoa, GuideTags.rust],
     },
     {
       name: {
-        en: 'How to create a Core Collection with Anchor',
-        jp: 'AnchorでCoreコレクションを作成する方法',
-        kr: 'Anchor로 Core 컬렉션 생성하는 방법'
+        en: 'How to create a Core Collection with Trezoa',
+        jp: 'TrezoaでCoreコレクションを作成する方法',
+        kr: 'Trezoa로 Core 컬렉션 생성하는 방법'
       },
-      path: '/smart-contracts/core/guides/anchor/how-to-create-a-core-collection-with-anchor',
-      tags: [GuideTags.nfts, GuideTags.anchor, GuideTags.rust],
+      path: '/smart-contracts/core/guides/trezoa/how-to-create-a-core-collection-with-trezoa',
+      tags: [GuideTags.nfts, GuideTags.trezoa, GuideTags.rust],
     },
     {
       name: {
-        en: 'Anchor Staking Example',
-        jp: 'Anchorステーキングの例',
-        kr: 'Anchor 스테이킹 예제'
+        en: 'Trezoa Staking Example',
+        jp: 'Trezoaステーキングの例',
+        kr: 'Trezoa 스테이킹 예제'
       },
-      path: '/smart-contracts/core/guides/anchor/anchor-staking-example',
-      tags: [GuideTags.nfts, GuideTags.anchor, GuideTags.rust],
+      path: '/smart-contracts/core/guides/trezoa/trezoa-staking-example',
+      tags: [GuideTags.nfts, GuideTags.trezoa, GuideTags.rust],
     },
   ],
 }
@@ -291,11 +291,11 @@ const tokenMetadataGuides = {
     },
     {
       name: {
-        en: 'Spl Token Claim Airdrop Using Gumdrop',
-        jp: 'Gumdropを使用したSPLトークンクレームエアドロップ',
-        kr: 'Gumdrop을 사용한 SPL 토큰 클레임 에어드롭'
+        en: 'Tpl Token Claim Airdrop Using Gumdrop',
+        jp: 'Gumdropを使用したTPLトークンクレームエアドロップ',
+        kr: 'Gumdrop을 사용한 TPL 토큰 클레임 에어드롭'
       },
-      path: '/guides/general/spl-token-claim-airdrop-using-gumdrop',
+      path: '/guides/general/tpl-token-claim-airdrop-using-gumdrop',
       tags: [GuideTags.nfts, GuideTags.airdrop, GuideTags.tokens],
     },
     {
@@ -304,8 +304,8 @@ const tokenMetadataGuides = {
         jp: 'トークンクレーマースマートコントラクト',
         kr: '토큰 클레이머 스마트 컨트렉트'
       },
-      path: '/smart-contracts/token-metadata/guides/anchor/token-claimer-smart-contract',
-      tags: [GuideTags.tokens, GuideTags.anchor, GuideTags.rust],
+      path: '/smart-contracts/token-metadata/guides/trezoa/token-claimer-smart-contract',
+      tags: [GuideTags.tokens, GuideTags.trezoa, GuideTags.rust],
     },
     {
       name: {

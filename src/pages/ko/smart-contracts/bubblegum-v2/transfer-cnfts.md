@@ -6,7 +6,7 @@ description: Bubblegum에서 압축된 NFT를 전송하는 방법을 알아보�
 
 **transferV2** 명령어는 압축된 NFT를 한 소유자에서 다른 소유자로 전송하는 데 사용할 수 있습니다. 전송을 승인하려면 현재 소유자나 위임 권한(있는 경우) 중 하나가 트랜잭션에 서명해야 합니다. 위임된 권한은 리프 위임자나 컬렉션의 `permanentTransferDelegate`일 수 있습니다.
 
-이 명령어는 압축된 NFT를 업데이트하므로 Bubblegum 트리의 리프를 교체합니다. 이는 압축된 NFT의 무결성을 확인하기 위해 추가 매개변수를 제공해야 함을 의미합니다. 이러한 매개변수는 리프를 변경하는 모든 명령어에 공통이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히 Metaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 도우미 메서드를 사용할 수 있습니다.
+이 명령어는 압축된 NFT를 업데이트하므로 Bubblegum 트리의 리프를 교체합니다. 이는 압축된 NFT의 무결성을 확인하기 위해 추가 매개변수를 제공해야 함을 의미합니다. 이러한 매개변수는 리프를 변경하는 모든 명령어에 공통이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히 Trezoaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 도우미 메서드를 사용할 수 있습니다.
 
 {% callout title="트랜잭션 크기" type="note" %}
 트랜잭션 크기 오류가 발생하면 `getAssetWithProof`와 함께 `{ truncateCanopy: true }`를 사용하는 것을 고려하세요. 자세한 내용은 [FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)를 참조하세요.
@@ -35,7 +35,7 @@ JavaScript를 사용할 때 먼저 `getAssetWithProof` 함수를 사용하여 �
 {% totem %}
 
 ```ts
-import { getAssetWithProof, transferV2 } from '@metaplex-foundation/mpl-bubblegum';
+import { getAssetWithProof, transferV2 } from '@trezoaplex-foundation/tpl-bubblegum';
 const assetWithProof = await getAssetWithProof(umi, assetId, {
   truncateCanopy: true,
 })
@@ -55,7 +55,7 @@ await transferV2(umi, {
 {% totem-accordion title="위임자 사용" %}
 
 ```ts
-import { getAssetWithProof, transferV2 } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, transferV2 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {
   truncateCanopy: true,
@@ -75,7 +75,7 @@ await transferV2(umi, {
 {% totem-accordion title="영구 전송 위임자 사용" %}
 
 ```ts
-import { getAssetWithProof, transferV2 } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, transferV2 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {
   truncateCanopy: true,
@@ -99,7 +99,7 @@ await transferV2(umi, {
 `canTransfer` 함수는 압축된 NFT를 전송할 수 있는지 확인하는 데 사용할 수 있습니다. NFT를 전송할 수 있으면 `true`를 반환하고 그렇지 않으면 `false`를 반환합니다. 동결된 cNFT와 `NonTransferable` cNFT는 전송할 수 없습니다.
 
 ```ts
-import { canTransfer } from '@metaplex-foundation/mpl-bubblegum'
+import { canTransfer } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {
   truncateCanopy: true,

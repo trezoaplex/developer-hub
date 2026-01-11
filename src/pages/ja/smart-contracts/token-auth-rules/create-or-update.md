@@ -23,7 +23,7 @@ import {
   createOrUpdateV1,
   findRuleSetPda,
   programOwnedV2,
-} from '@metaplex-foundation/mpl-token-auth-rules';
+} from '@trezoaplex-foundation/tpl-token-auth-rules';
 
 const owner = umi.identity;
 const program = generateSigner(umi).publicKey;
@@ -48,5 +48,5 @@ await createOrUpdateWithBufferV1(umi, {
 
 ## リソース
 
-- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [JSクライアントのTypeScriptリファレンス](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [JSクライアントのTypeScriptリファレンス](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

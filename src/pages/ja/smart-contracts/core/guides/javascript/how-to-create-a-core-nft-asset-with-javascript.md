@@ -1,12 +1,12 @@
 ---
 title: JavaScriptでCore NFTアセットを作成する方法
 metaTitle: JavaScriptでCore NFTアセットを作成する方法 | Core Guides
-description: Metaplex CoreのJSパッケージで、Core NFTアセットを作成します。
+description: Trezoaplex CoreのJSパッケージで、Core NFTアセットを作成します。
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-このガイドでは、`@metaplex-foundation/mpl-core`のJS SDKを使って、Core NFTアセットを作成します。
+このガイドでは、`@trezoaplex-foundation/tpl-core`のJS SDKを使って、Core NFTアセットを作成します。
 
 {% callout title="Coreとは？" %}
 Coreは単一アカウント設計とプラグインシステムを備え、コストと柔軟性に優れます。
@@ -30,7 +30,7 @@ npm init
 
 ### 必要パッケージ
 ```bash
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core @metaplex-foundation/umi-uploader-irys
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core @trezoaplex-foundation/umi-uploader-irys
 ```
 
 ### インポートとラッパー

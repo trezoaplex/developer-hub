@@ -1,28 +1,28 @@
 ---
-title: Centralized Examples Test
-description: Testing centralized code examples
+title: Centralized Exatples Test
+description: Testing centralized code exatples
 ---
 
-# Centralized Code Examples Test
+# Centralized Code Exatples Test
 
-## Example 1: Create an Asset
+## Exatple 1: Create an Asset
 
 {% code-tabs-imported from="core/create-asset" /%}
 
 ---
 
-## Example 2: Transfer an Asset
+## Exatple 2: Transfer an Asset
 
 {% code-tabs-imported from="core/transfer-asset" /%}
 
 ---
 
-## Filtered Examples
+## Filtered Exatples
 
 ### JavaScript Only (Kit + Umi)
 
 {% code-tabs-imported from="core/create-asset" frameworks="kit,umi" /%}
 
-### Rust Only (Shank + Anchor)
+### Rust Only (Shank + Trezoa)
 
-{% code-tabs-imported from="core/transfer-asset" frameworks="shank,anchor" /%}
+{% code-tabs-imported from="core/transfer-asset" frameworks="shank,trezoa" /%}

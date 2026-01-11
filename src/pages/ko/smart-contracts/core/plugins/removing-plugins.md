@@ -1,19 +1,19 @@
 ---
 title: 플러그인 제거하기
 metaTitle: 플러그인 제거하기 | Core
-description: MPL Core 애셋 및 컬렉션에서 플러그인을 제거하는 방법을 알아보세요.
+description: TPL Core 애셋 및 컬렉션에서 플러그인을 제거하는 방법을 알아보세요.
 ---
 
-플러그인은 MPL Core 애셋과 MPL Core 컬렉션에서도 제거할 수 있습니다.
+플러그인은 TPL Core 애셋과 TPL Core 컬렉션에서도 제거할 수 있습니다.
 
-## MPL Core 애셋에서 플러그인 제거하기
+## TPL Core 애셋에서 플러그인 제거하기
 
-{% dialect-switcher title="MPL Core 애셋에서 플러그인 제거하기" %}
+{% dialect-switcher title="TPL Core 애셋에서 플러그인 제거하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { removePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { removePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -28,13 +28,13 @@ await removePlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{instructions::RemovePluginV1Builder, types::PluginType};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::RemovePluginV1Builder, types::PluginType};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn remove_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -70,15 +70,15 @@ pub async fn remove_plugin() {
 
 ## 컬렉션에서 플러그인 제거하기
 
-{% dialect-switcher title="MPL Core 컬렉션에서 플러그인 제거하기" %}
+{% dialect-switcher title="TPL Core 컬렉션에서 플러그인 제거하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   removeCollectionPluginV1,
   PluginType,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('11111111111111111111111111111111')
 
@@ -93,13 +93,13 @@ await removeCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{instructions::RemoveCollectionPluginV1Builder, types::PluginType};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::RemoveCollectionPluginV1Builder, types::PluginType};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn remove_collection_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

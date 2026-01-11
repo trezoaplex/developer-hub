@@ -7,12 +7,12 @@ import { Hero } from './Hero'
 
 export const inscription = {
   name: 'Inscription',
-  headline: 'NFT inscribed on Solana',
-  description: 'Inscribe Data to Solana state.',
+  headline: 'NFT inscribed on Trezoa',
+  description: 'Inscribe Data to Trezoa state.',
   path: 'smart-contracts/inscription',
   icon: <PencilSquareIcon />,
   navigationMenuCatergory: 'Smart Contracts',
-  github: 'https://github.com/metaplex-foundation/mpl-inscription',
+  github: 'https://github.com/metaplex-foundation/tpl-inscription',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/inscription', component: Hero }],
   sections: [
@@ -62,14 +62,14 @@ export const inscription = {
     },
     {
       ...referencesSection('smart-contracts/inscription'),
-      href: `https://mpl-inscription.typedoc.metaplex.com/`,
+      href: `https://tpl-inscription.typedoc.metaplex.com/`,
       target: '_blank',
     },
   ],
   localizedNavigation: {
     en: {
-      headline: 'NFT inscribed on Solana',
-      description: 'Inscribe Data to Solana state.',
+      headline: 'NFT inscribed on Trezoa',
+      description: 'Inscribe Data to Trezoa state.',
       sections: {
         'Introduction': 'Introduction',
         'Features': 'Features',
@@ -89,8 +89,8 @@ export const inscription = {
       }
     },
     ja: {
-      headline: 'Solanaに刻印されたNFT',
-      description: 'Solanaステートにデータを刻印。',
+      headline: 'Trezoaに刻印されたNFT',
+      description: 'Trezoaステートにデータを刻印。',
       sections: {
         'Introduction': '紹介',
         'Features': '機能',
@@ -110,8 +110,8 @@ export const inscription = {
       }
     },
     ko: {
-      headline: 'Solana에 새겨진 NFT',
-      description: 'Solana 상태에 데이터를 새기세요.',
+      headline: 'Trezoa에 새겨진 NFT',
+      description: 'Trezoa 상태에 데이터를 새기세요.',
       sections: {
         'Introduction': '소개',
         'Features': '기능',
@@ -131,8 +131,8 @@ export const inscription = {
       }
     },
     zh: {
-      headline: '铭刻在Solana上的NFT',
-      description: '将数据铭刻到Solana状态。',
+      headline: '铭刻在Trezoa上的NFT',
+      description: '将数据铭刻到Trezoa状态。',
       sections: {
         'Introduction': '简介',
         'Features': '功能',

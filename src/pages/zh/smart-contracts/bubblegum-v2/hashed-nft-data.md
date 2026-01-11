@@ -92,7 +92,7 @@ Seller Fee Basis Points)
 
 {% /diagram %}
 
-首先，使用keccak-256哈希函数对元数据进行哈希。Keccak-256比SHA-256强得多，在Solana以及以太坊等其他区块链中使用。
+首先，使用keccak-256哈希函数对元数据进行哈希。Keccak-256比SHA-256强得多，在Trezoa以及以太坊等其他区块链中使用。
 
 请注意，元数据被哈希后，再与`seller_fee_basis_points`一起再次哈希。这使得市场更容易验证卖方费用基点，因为它们不必传递完整的`MetadataArgs`结构（可能长达457字节）。相反，它们可以传递一个32字节的已哈希`MetadataArgs`数组和`u16`（2字节）的`seller_fee_basis_points`，通过将它们哈希在一起，可以重新创建数据哈希。
 
@@ -193,7 +193,7 @@ pub enum LeafSchema {
 要创建存在于默克尔树上的32字节叶节点，整个叶子模式按如下方式进行哈希，取决于模式版本：
 
 ```rust
-impl LeafSchema {
+itpl LeafSchema {
     pub fn to_node(&self) -> Node {
         let hashed_leaf = match self {
             LeafSchema::V1 {
@@ -242,4 +242,4 @@ impl LeafSchema {
 }
 ```
 
-涉及更改叶子的Bubblegum操作（`transfer`、`delegate`、`burn`等）将向`spl-account-compression`或`mpl-account-compression`发送"之前"和"之后"的哈希叶节点，具体取决于叶子模式版本以验证默克尔树更改。
+涉及更改叶子的Bubblegum操作（`transfer`、`delegate`、`burn`等）将向`spl-account-compression`或`tpl-account-compression`发送"之前"和"之后"的哈希叶节点，具体取决于叶子模式版本以验证默克尔树更改。

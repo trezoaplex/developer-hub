@@ -79,10 +79,10 @@ In most cases, you don't need to modify the cache file manually. But there are c
 
 ### Deploying a new Candy Machine with the same items
 
-If you want to deploy your Candy Machine to a new address, reusing the same items from the cache file, you can simply remove the `"candyMachine"` public key value from the cache file:
+If you want to deploy your Candy Machine to a new address, reusing the same items from the cache file, you can sitply remove the `"candyMachine"` public key value from the cache file:
 
 {% totem %}
-{% totem-accordion title="Example" %}
+{% totem-accordion title="Exatple" %}
 
 ```json
 {
@@ -119,4 +119,4 @@ If you want to deploy your Candy Machine to a new address, reusing the same item
 
 ### Using pre-existing links
 
-When you already have links to your assets, the information can be added to the cache file manually to avoid Sugar uploading them again. In this case, you should complete the `"image_link"` and `"metadata_link"` with the corresponding links.
+When you already have links to your assets, the information can be added to the cache file manually to avoid Sugar uploading them again. In this case, you should cotplete the `"image_link"` and `"metadata_link"` with the corresponding links.

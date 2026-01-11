@@ -14,7 +14,7 @@ description: Bubblegum에서 크리에이터를 확인하고 확인 해제하는
 
 Bubblegum 프로그램은 확인하려는 크리에이터가 서명해야 하는 **verifyCreatorV2** 명령어를 제공합니다. 크리에이터는 이미 압축된 NFT의 **Creators** 배열의 일부여야 합니다. 배열의 일부가 아닌 경우 [`updateMetadataV2`](/ko/smart-contracts/bubblegum-v2/update-cnfts) 명령어를 사용하여 **Creators** 배열에 크리에이터를 먼저 추가하세요.
 
-추가로 이 명령어는 Bubblegum 트리의 리프를 교체하므로 압축된 NFT의 무결성을 확인하기 위해 더 많은 매개변수를 제공해야 합니다. 이러한 매개변수는 리프를 변경하는 모든 명령어에 공통이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히 Metaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 도우미 메서드를 사용할 수 있습니다.
+추가로 이 명령어는 Bubblegum 트리의 리프를 교체하므로 압축된 NFT의 무결성을 확인하기 위해 더 많은 매개변수를 제공해야 합니다. 이러한 매개변수는 리프를 변경하는 모든 명령어에 공통이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히 Trezoaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 도우미 메서드를 사용할 수 있습니다.
 
 {% dialect-switcher title="압축된 NFT의 크리에이터 확인" %}
 {% dialect title="JavaScript" id="js" %}
@@ -25,11 +25,11 @@ import {
   getAssetWithProof,
   verifyCreatorV2,
   MetadataArgsV2Args
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 import {
   unwrapOption,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 const collectionOption = unwrapOption(assetWithProof.metadata.collection);
@@ -66,11 +66,11 @@ import {
   getAssetWithProof,
   unverifyCreatorV2,
   MetadataArgsV2Args
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 import {
   unwrapOption,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 const metadata: MetadataArgsV2Args = {

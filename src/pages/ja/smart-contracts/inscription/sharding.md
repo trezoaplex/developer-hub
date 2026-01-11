@@ -4,7 +4,7 @@ metaTitle: シャーディング | Inscription
 description: Inscriptionミンティング時の書き込みロック競合を防ぐために使用される方法を説明します。
 ---
 
-## Solana書き込みロック
+## Trezoa書き込みロック
 
 ## シャーディングされたカウンター
 

@@ -156,7 +156,7 @@ function getCandidatePath(candidate, data) {
 }
 
 /**
- * Returns the anchor point on the border of a node
+ * Returns the trezoa point on the border of a node
  * such that it belongs to the line that goes from the center of the node
  * to the center of another target node.
  * @see https://math.stackexchange.com/questions/1724792/an-algorithm-for-finding-the-intersection-point-between-a-center-of-vision-and-a
@@ -206,14 +206,14 @@ function getAnchorFromPosition(node, position) {
 
 /**
  * Returns the position (top, right, bottom or right)
- * of a point on the border of a node, i.e. an anchor point.
+ * of a point on the border of a node, i.e. an trezoa point.
  */
-function getPositionFromAnchor(node, anchor) {
+function getPositionFromAnchor(node, trezoa) {
   const n = { ...node.positionAbsolute, ...node }
   const nx = Math.round(n.x)
   const ny = Math.round(n.y)
-  const ax = Math.round(anchor.x)
-  const ay = Math.round(anchor.y)
+  const ax = Math.round(trezoa.x)
+  const ay = Math.round(trezoa.y)
 
   if (ax <= nx + 1) return Position.Left
   if (ax >= nx + n.width - 1) return Position.Right

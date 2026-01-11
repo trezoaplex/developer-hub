@@ -4,7 +4,7 @@ metaTitle: 将标准 DAS 转换为 Core 类型 | DAS API Core 扩展
 description: 将 DAS Assets 转换为 Core Asset 或 Collection
 ---
 
-如果您不仅使用 Core 资产，还使用其他资产如 Token Metadata，在使用 `@metaplex-foundation/digital-asset-standard-api` 获取数据时，直接访问转换助手以及其他 DAS 资产类型可能会很有用。
+如果您不仅使用 Core 资产，还使用其他资产如 Token Metadata，在使用 `@trezoaplex-foundation/digital-asset-standard-api` 获取数据时，直接访问转换助手以及其他 DAS 资产类型可能会很有用。
 
 ## 转换为 Asset 示例
 
@@ -14,7 +14,7 @@ description: 将 DAS Assets 转换为 Core Asset 或 Collection
 3. 将所有标准 Assets 转换为 Core Assets
 
 ```js
-// ... @metaplex-foundation/digital-asset-standard-api 的标准设置
+// ... @trezoaplex-foundation/digital-asset-standard-api 的标准设置
 
 const dasAssets = await umi.rpc.getAssetsByOwner({ owner: publicKey('<pubkey>') });
 
@@ -33,7 +33,7 @@ const coreAssets = await das.dasAssetsToCoreAssets(umi, dasCoreAssets)
 3. 将所有标准 Assets 转换为 Core Assets
 
 ```js
-// ... @metaplex-foundation/digital-asset-standard-api 的标准设置
+// ... @trezoaplex-foundation/digital-asset-standard-api 的标准设置
 
 const dasAssets = await umi.rpc.getAssetsByOwner({ owner: publicKey('<pubkey>') });
 

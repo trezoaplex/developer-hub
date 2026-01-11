@@ -1,16 +1,16 @@
 ---
 title: 탐색기 구성
-metaTitle: 탐색기 구성 | Metaplex CLI
+metaTitle: 탐색기 구성 | Trezoaplex CLI
 description: 선호하는 블록체인 탐색기 설정
 ---
 
-`mplx config explorer` 명령어를 사용하여 거래와 계정을 조회할 때 사용할 선호 블록체인 탐색기를 설정할 수 있습니다.
+`tplx config explorer` 명령어를 사용하여 거래와 계정을 조회할 때 사용할 선호 블록체인 탐색기를 설정할 수 있습니다.
 
 ## 기본 사용법
 
 ### 탐색기 설정
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## 명령어
@@ -20,7 +20,7 @@ mplx config explorer set
 
 #### 예시
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 #### 참고사항
@@ -28,17 +28,17 @@ mplx config explorer set
 - 구성에서 활성 탐색기를 업데이트합니다
 - 선택한 탐색기가 거래와 계정 조회에 사용됩니다
 - 사용 가능한 탐색기:
-  - Solana Explorer (https://explorer.solana.com)
+  - Trezoa Explorer (https://explorer.trezoa.com)
   - Solscan (https://solscan.io)
-  - Solana FM (https://solana.fm)
+  - Trezoa FM (https://trezoa.fm)
 
 ## 구성 파일
 
-탐색기 구성은 구성 파일(기본값: `~/.mplx/config.json`)에 저장됩니다. 구조는 다음과 같습니다:
+탐색기 구성은 구성 파일(기본값: `~/.tplx/config.json`)에 저장됩니다. 구조는 다음과 같습니다:
 
 ```json
 {
-  "explorer": "https://explorer.solana.com"
+  "explorer": "https://explorer.trezoa.com"
 }
 ```
 

@@ -6,10 +6,10 @@ description: Inscriptions CLI를 사용해서 시작하기
 
 ## 작업 공간 설정
 
-[mpl-inscription 저장소](https://github.com/metaplex-foundation/mpl-inscription/)를 클론합니다.
+[tpl-inscription 저장소](https://github.com/trezoaplex-foundation/tpl-inscription/)를 클론합니다.
 
 ```bash
-git clone https://github.com/metaplex-foundation/mpl-inscription.git
+git clone https://github.com/trezoaplex-foundation/tpl-inscription.git
 ```
 
 CLI는 저장소의 `clients/cli` 하위 디렉토리에 위치합니다. 실행하기 전에 종속성을 먼저 설치해야 합니다.
@@ -40,7 +40,7 @@ pnpm cli download hashlist -r <RPC_URL> -k <KEYPAIR_FILE> -h <HASHLIST_FILE>
 
 ## 비용 예측 (선택사항)
 
-이 명령을 사용하여 NFT inscription의 총 비용을 확인할 수 있습니다. 계정 오버헤드와 캐시 디렉토리의 파일 크기를 기반으로 NFT inscription의 SOL 임대료 비용을 계산합니다.
+이 명령을 사용하여 NFT inscription의 총 비용을 확인할 수 있습니다. 계정 오버헤드와 캐시 디렉토리의 파일 크기를 기반으로 NFT inscription의 TRZ 임대료 비용을 계산합니다.
 
 {% dialect-switcher title="총 NFT Inscription 비용을 예측하세요." %}
 {% dialect title="Bash (Hashlist)" id="bash" %}

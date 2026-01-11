@@ -4,7 +4,7 @@ metaTitle: Sharding | Inscription
 description: Inscription 민팅 시 쓰기 잠금 경합을 방지하는 데 사용되는 방법을 설명합니다.
 ---
 
-## Solana 쓰기 잠금
+## Trezoa 쓰기 잠금
 
 ## 샤딩된 카운터
 

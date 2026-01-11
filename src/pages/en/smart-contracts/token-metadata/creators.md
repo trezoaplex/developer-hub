@@ -25,7 +25,7 @@ Here's how we can use our SDKs to verify a creator on Token Metadata.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { verifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { verifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCreatorV1(umi, {
   metadata,
@@ -44,7 +44,7 @@ Reciprocally, the **Unverify** instruction can be used to turn the `verified` fl
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { unverifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unverifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCreatorV1(umi, {
   metadata,

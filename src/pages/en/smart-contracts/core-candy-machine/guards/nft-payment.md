@@ -120,7 +120,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [NftPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftPayment.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [NftPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -136,7 +136,7 @@ The NFT Payment guard contains the following Mint Settings:
 - **Token Account** (optional): You may optionally provide the token account linking the NFT with its owner explicitly. By default, the associated token account of the payer will be used.
 - **Rule Set** (optional): The Rule Set of the NFT used to pay, if we are paying using a Programmable NFT with a Rule Set.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment) for more details.
 
 {% dialect-switcher title="Set up a Candy Machine using the NFT Payment Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ Note that, if you’re planning on constructing instructions without the help of
 You may pass the Mint Settings of the NFT Payment guard using the `mintArgs` argument like so.
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV1(umi, {
   // ...
@@ -159,7 +159,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [NftPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [NftPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

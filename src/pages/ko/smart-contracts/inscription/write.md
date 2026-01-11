@@ -11,7 +11,7 @@ inscription 계정을 [초기화](initialize)한 후 데이터를 작성할 수 
 {% totem %}
 
 ```js
-import { writeData } from '@metaplex-foundation/mpl-inscription';
+import { writeData } from '@trezoaplex-foundation/tpl-inscription';
 
 await writeData(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -36,7 +36,7 @@ await writeData(umi, {
 {% totem %}
 
 ```js
-import { allocate } from '@metaplex-foundation/mpl-inscription';
+import { allocate } from '@trezoaplex-foundation/tpl-inscription';
 const fs = require('fs');
 
 // 이미지 파일을 열어 원본 바이트를 가져옵니다.

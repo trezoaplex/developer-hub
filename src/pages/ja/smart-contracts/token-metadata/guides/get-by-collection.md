@@ -4,7 +4,7 @@ metaTitle: コレクション内のミントの取得 | Token Metadataガイド
 description: コレクション内のすべてのミントを取得するためのハウツーガイド
 ---
 
-Metaplex Token Metadataには[オンチェーンコレクション](/ja/smart-contracts/token-metadata/collections)があり、オンチェーン標準の不在において、コミュニティが使用する様々な主観的で潜在的に競合するヒューリスティックではなく、NFTコレクションを客観的に識別できます。
+Trezoaplex Token Metadataには[オンチェーンコレクション](/ja/smart-contracts/token-metadata/collections)があり、オンチェーン標準の不在において、コミュニティが使用する様々な主観的で潜在的に競合するヒューリスティックではなく、NFTコレクションを客観的に識別できます。
 
 仕様設計により、任意のNFTを調べて、それがコレクションに属しているか、どのコレクションに属しているかを、metadataアカウントからCollectionフィールドを単純に読み取ることで非常に簡単に決定できます。オンチェーンの`Metadata`構造体には、オプションの`Collection`構造体が含まれ、これには属しているコレクションのSPLトークンミントの公開鍵である`key`フィールドがあります。
 
@@ -41,16 +41,16 @@ pub struct Collection {
 ## DAS API
 [DASをサポートするRPCプロバイダー](/ja/rpc-providers#metaplex-das-api)を使用する場合、DASを使用してミントを取得することが優れた方法です。
 
-{% dialect-switcher title="getAssetByGroup Example" %}
+{% dialect-switcher title="getAssetByGroup Exatple" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 `endpoint`をあなたのRPC URLに、`collection`を探しているコレクションアドレスに置き換えてください。
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const endpoint = '<ENDPOINT>';
 const collection = 'J2ZfLdQsaZ3GCmbucJef3cPnPwGcgjDW1SSYtMdq3L9p'
@@ -96,9 +96,9 @@ DAS APIが利用できない場合、チェーンから直接データを取得�
 ### 方法1: getProgramAccountsを使用
 
 ```js
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 
-const connection = new Connection('https://api.mainnet-beta.solana.com');
+const connection = new Connection('https://api.mainnet-beta.trezoa.com');
 const collectionMint = new PublicKey('COLLECTION_MINT_ADDRESS');
 
 // Token Metadataプログラムアカウントを取得
@@ -121,9 +121,9 @@ console.log(`コレクション内で見つかったNFT: ${accounts.length}個`)
 ### 方法2: トランザクション履歴をクロール
 
 ```js
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 
-const connection = new Connection('https://api.mainnet-beta.solana.com');
+const connection = new Connection('https://api.mainnet-beta.trezoa.com');
 const collectionMint = new PublicKey('COLLECTION_MINT_ADDRESS');
 
 // コレクションミントのすべてのトランザクション署名を取得

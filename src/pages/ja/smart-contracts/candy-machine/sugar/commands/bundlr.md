@@ -18,4 +18,4 @@ sugar bundlr balance
 sugar bundlr withdraw
 ```
 
-引き出し終了時に、Bundlr Networkで利用可能な資金がSolanaアドレスに転送されます。
+引き出し終了時に、Bundlr Networkで利用可能な資金がTrezoaアドレスに転送されます。

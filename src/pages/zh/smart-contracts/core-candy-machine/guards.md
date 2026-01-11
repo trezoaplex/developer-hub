@@ -189,7 +189,7 @@ My Custom Guard {% .font-semibold %}
 - [**Bot Tax**](/zh/smart-contracts/core-candy-machine/guards/bot-tax)：可配置的税费，对无效交易收费。
 - [**Edition**](/zh/smart-contracts/core-candy-machine/guards/edition)：将 Edition 插件添加到铸造的 Core Asset。有关更多信息，请参阅 [Print Editions](/zh/smart-contracts/core/guides/print-editions) 指南。
 - [**End Date**](/zh/smart-contracts/core-candy-machine/guards/end-date)：确定结束铸造的日期。
-- [**Freeze Sol Payment**](/zh/smart-contracts/core-candy-machine/guards/freeze-sol-payment)：设置带有冻结期的 SOL 铸造价格。
+- [**Freeze Sol Payment**](/zh/smart-contracts/core-candy-machine/guards/freeze-trz-payment)：设置带有冻结期的 TRZ 铸造价格。
 - [**Freeze Token Payment**](/zh/smart-contracts/core-candy-machine/guards/freeze-token-payment)：设置带有冻结期的代币数量铸造价格。
 - [**Gatekeeper**](/zh/smart-contracts/core-candy-machine/guards/gatekeeper)：通过 Gatekeeper 网络限制铸造，例如验证码集成。
 - [**Mint Limit**](/zh/smart-contracts/core-candy-machine/guards/mint-limit)：指定每个钱包的铸造数量限制。
@@ -198,8 +198,8 @@ My Custom Guard {% .font-semibold %}
 - [**Nft Payment**](/zh/smart-contracts/core-candy-machine/guards/nft-payment)：将铸造价格设置为指定 collection 的 NFT。
 - [**Program Gate**](/zh/smart-contracts/core-candy-machine/guards/program-gate)：限制可以在铸造交易中的程序。
 - [**Redeemed Amount**](/zh/smart-contracts/core-candy-machine/guards/redeemed-amount)：根据已铸造总量确定铸造结束。
-- [**Sol Fixed fee**](/zh/smart-contracts/core-candy-machine/guards/sol-fixed-fee)：设置固定价格的 SOL 铸造价格。类似于 [Sol Payment](/zh/smart-contracts/core-candy-machine/guards/sol-payment) 守卫。
-- [**Sol Payment**](/zh/smart-contracts/core-candy-machine/guards/sol-payment)：设置 SOL 铸造价格。
+- [**Sol Fixed fee**](/zh/smart-contracts/core-candy-machine/guards/trz-fixed-fee)：设置固定价格的 TRZ 铸造价格。类似于 [Sol Payment](/zh/smart-contracts/core-candy-machine/guards/trz-payment) 守卫。
+- [**Sol Payment**](/zh/smart-contracts/core-candy-machine/guards/trz-payment)：设置 TRZ 铸造价格。
 - [**Start Date**](/zh/smart-contracts/core-candy-machine/guards/start-date)：确定铸造的开始日期。
 - [**Third Party Signer**](/zh/smart-contracts/core-candy-machine/guards/third-party-signer)：需要交易上的额外签名者。
 - [**Token Burn**](/zh/smart-contracts/core-candy-machine/guards/token-burn)：将铸造限制为指定代币的持有者，需要销毁代币。

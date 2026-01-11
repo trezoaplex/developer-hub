@@ -8,7 +8,7 @@ description: Token Metadata의 프로그래머블 NFT(일명 pNFT)에 대해 자
 
 ## Token Metadata 우회 방지
 
-Token Metadata 프로그램은 SPL Token 프로그램 위에 구축되어 있기 때문에, 모든 소유자나 spl-token 위임자는 SPL Token 프로그램과 직접 상호작용하여 전송 및 소각과 같은 중요한 작업에서 Token Metadata 프로그램을 우회할 수 있습니다. 이는 프로그램 간의 훌륭한 구성 가능성 패턴을 만들지만, Token Metadata 프로그램이 크리에이터를 대신하여 규칙을 시행할 수 없다는 의미이기도 합니다.
+Token Metadata 프로그램은 TPL Token 프로그램 위에 구축되어 있기 때문에, 모든 소유자나 tpl-token 위임자는 TPL Token 프로그램과 직접 상호작용하여 전송 및 소각과 같은 중요한 작업에서 Token Metadata 프로그램을 우회할 수 있습니다. 이는 프로그램 간의 훌륭한 구성 가능성 패턴을 만들지만, Token Metadata 프로그램이 크리에이터를 대신하여 규칙을 시행할 수 없다는 의미이기도 합니다.
 
 이것이 문제가 될 수 있는 좋은 예는 Token Metadata가 2차 판매 로열티를 강제할 수 없다는 것입니다. 로열티 비율이 **Metadata** 계정에 저장되어 있더라도, 전송을 수행하는 사용자나 프로그램이 이를 존중할지 여부를 결정하는 것은 그들의 몫입니다. 이에 대해 자세히 설명하고 pNFT가 이 문제를 해결하는 방법은 [아래 섹션](#use-case-royalty-enforcement)에서 다룹니다.
 
@@ -16,9 +16,9 @@ Token Metadata 프로그램은 SPL Token 프로그램 위에 구축되어 있기
 
 프로그래머블 NFT는 다음과 같이 작동합니다:
 
-- **pNFT의 Token 계정은 SPL Token 프로그램에서 항상 동결됩니다.** pNFT가 위임되었는지 여부에 관계없이 말입니다. 이는 아무도 SPL Token 프로그램과 직접 상호작용하여 Token Metadata 프로그램을 우회할 수 없도록 보장합니다.
-- pNFT의 Token 계정에서 작업이 수행될 때마다, Token Metadata 프로그램은 **계정을 해동하고, 작업을 수행한 다음, 계정을 다시 동결합니다**. 이 모든 것이 동일한 명령어에서 **원자적으로** 발생합니다. 이렇게 하면 SPL Token 프로그램에서 수행할 수 있는 모든 작업이 pNFT에서도 여전히 사용 가능하지만, 항상 Token Metadata 프로그램을 통해 수행됩니다.
-- pNFT에 [Token Delegate](/ko/smart-contracts/token-metadata/delegates#token-delegates)가 설정되면, 정보는 **Token Record** 계정에 저장됩니다. pNFT는 SPL Token 프로그램에서 항상 동결되어 있기 때문에, pNFT가 실제로 잠겨있는지 여부를 추적하는 것은 Token Record 계정의 책임입니다.
+- **pNFT의 Token 계정은 TPL Token 프로그램에서 항상 동결됩니다.** pNFT가 위임되었는지 여부에 관계없이 말입니다. 이는 아무도 TPL Token 프로그램과 직접 상호작용하여 Token Metadata 프로그램을 우회할 수 없도록 보장합니다.
+- pNFT의 Token 계정에서 작업이 수행될 때마다, Token Metadata 프로그램은 **계정을 해동하고, 작업을 수행한 다음, 계정을 다시 동결합니다**. 이 모든 것이 동일한 명령어에서 **원자적으로** 발생합니다. 이렇게 하면 TPL Token 프로그램에서 수행할 수 있는 모든 작업이 pNFT에서도 여전히 사용 가능하지만, 항상 Token Metadata 프로그램을 통해 수행됩니다.
+- pNFT에 [Token Delegate](/ko/smart-contracts/token-metadata/delegates#token-delegates)가 설정되면, 정보는 **Token Record** 계정에 저장됩니다. pNFT는 TPL Token 프로그램에서 항상 동결되어 있기 때문에, pNFT가 실제로 잠겨있는지 여부를 추적하는 것은 Token Record 계정의 책임입니다.
 - pNFT에 영향을 미치는 모든 단일 작업이 Token Metadata 프로그램을 거쳐야 하므로, 우리는 이러한 작업에 대한 인증 규칙을 시행할 수 있는 병목 지점을 만들었습니다. 이러한 규칙은 **Token Auth Rules** 프로그램이 관리하는 **Rule Set** 계정에 정의됩니다.
 
 본질적으로, 이는 pNFT에 다음과 같은 능력을 제공합니다:
@@ -30,7 +30,7 @@ Token Metadata 프로그램은 SPL Token 프로그램 위에 구축되어 있기
 
 ## 더 세분화된 위임자
 
-모든 pNFT 작업이 Token Metadata 프로그램을 거쳐야 하므로, spl-token 위임자 위에 새로운 위임자 시스템을 만들 수 있습니다. 더 세분화되고 pNFT 소유자가 서드파티에 위임하고자 하는 작업을 선택할 수 있도록 하는 시스템입니다.
+모든 pNFT 작업이 Token Metadata 프로그램을 거쳐야 하므로, tpl-token 위임자 위에 새로운 위임자 시스템을 만들 수 있습니다. 더 세분화되고 pNFT 소유자가 서드파티에 위임하고자 하는 작업을 선택할 수 있도록 하는 시스템입니다.
 
 이 새로운 위임자 시스템에 대한 정보는 pNFT의 Mint 계정과 Token 계정 모두에서 파생된 특별한 **Token Record** PDA에 저장됩니다. 새로운 위임자 권한이 pNFT에 할당되면, Token Metadata 프로그램은 Token 계정과 Token Record 계정 모두에서 해당 정보를 동기화합니다.
 
@@ -122,9 +122,9 @@ const ruleSet = unwrapOptionRecursively(assetWithToken.metadata.programmableConf
 
 ### Authorization Rules Program
 
-pNFT 자산에 `ruleSet`이 설정되어 있는 경우, `ruleSet`을 검증할 수 있도록 **Authorization Rules Program ID**를 전달해야 합니다. 이 ID를 얻는 방법은 두 가지가 있습니다. `mpl-token-auth-rules` npm 패키지에서 가져오거나 ID를 수동으로 붙여넣는 것입니다.
+pNFT 자산에 `ruleSet`이 설정되어 있는 경우, `ruleSet`을 검증할 수 있도록 **Authorization Rules Program ID**를 전달해야 합니다. 이 ID를 얻는 방법은 두 가지가 있습니다. `tpl-token-auth-rules` npm 패키지에서 가져오거나 ID를 수동으로 붙여넣는 것입니다.
 
-#### mpl-token-auth-rules
+#### tpl-token-auth-rules
 
 ```ts
 const authorizationRulesProgram = getMplTokenAuthRulesProgramId(umi)
@@ -146,7 +146,7 @@ const = authorizationData: { payload: ... },
 
 ## 모든 작업에 대한 규칙 시행
 
-프로그래머블 NFT의 가장 중요한 기능 중 하나는 자산에 영향을 미치는 모든 작업에 대해 규칙 세트를 시행할 수 있는 능력입니다. 전체 인증 레이어는 [Token Auth Rules](/token-auth-rules)라고 불리는 또 다른 Metaplex 프로그램에서 제공됩니다. 그 프로그램이 pNFT를 프로그래머블하게 만드는 데 사용되지만, 모든 사용 사례에 대한 인증 규칙을 생성하고 검증하는 데 사용할 수 있는 일반적인 프로그램입니다.
+프로그래머블 NFT의 가장 중요한 기능 중 하나는 자산에 영향을 미치는 모든 작업에 대해 규칙 세트를 시행할 수 있는 능력입니다. 전체 인증 레이어는 [Token Auth Rules](/token-auth-rules)라고 불리는 또 다른 Trezoaplex 프로그램에서 제공됩니다. 그 프로그램이 pNFT를 프로그래머블하게 만드는 데 사용되지만, 모든 사용 사례에 대한 인증 규칙을 생성하고 검증하는 데 사용할 수 있는 일반적인 프로그램입니다.
 
 pNFT의 경우, 다음 작업들이 지원됩니다:
 
@@ -228,7 +228,7 @@ pNFT의 경우, 다음 작업들이 지원됩니다:
 
 이제 pNFT를 조금 더 잘 이해했으니, pNFT로 해결할 수 있는 구체적인 사용 사례를 살펴보겠습니다: 로열티 시행.
 
-위에서 언급했듯이, pNFT 없이는 누구든지 SPL Token 프로그램과 직접 상호작용하여 **Metadata** 계정에 저장된 로열티 비율을 우회할 수 있습니다. 이는 크리에이터가 자신의 자산과 상호작용하는 사용자와 프로그램의 선의에 의존해야 함을 의미합니다.
+위에서 언급했듯이, pNFT 없이는 누구든지 TPL Token 프로그램과 직접 상호작용하여 **Metadata** 계정에 저장된 로열티 비율을 우회할 수 있습니다. 이는 크리에이터가 자신의 자산과 상호작용하는 사용자와 프로그램의 선의에 의존해야 함을 의미합니다.
 
 그러나 pNFT를 사용하면, 크리에이터는 **로열티를 시행하지 않는 프로그램이 자신의 자산에 대한 전송을 수행하는 것을 금지하도록** 보장하는 **Rule Set**을 설계할 수 있습니다. 그들은 규칙의 조합을 사용하여 필요에 따라 허용 목록이나 거부 목록을 만들 수 있습니다.
 

@@ -1,4 +1,4 @@
-// Simple helper to get translated product names
+// Sitple helper to get translated product names
 export const getProductTranslation = (productKey, locale = 'en') => {
   const translations = {
     en: {
@@ -8,7 +8,7 @@ export const getProductTranslation = (productKey, locale = 'en') => {
       tokenMetadata: 'Token Metadata',
       bubblegum: 'Bubblegum',
       bubblegumV2: 'Bubblegum V2',
-      mplHybrid: 'MPL Hybrid',
+      tplHybrid: 'TPL Hybrid',
       tokenAuthRules: 'Token Auth Rules',
       fusion: 'Fusion',
       hydra: 'Hydra',
@@ -29,7 +29,7 @@ export const getProductTranslation = (productKey, locale = 'en') => {
       tokenMetadata: 'Token Metadata',
       bubblegum: 'Bubblegum',
       bubblegumV2: 'Bubblegum V2',
-      mplHybrid: 'MPL Hybrid',
+      tplHybrid: 'TPL Hybrid',
       tokenAuthRules: 'Token Auth Rules',
       fusion: 'Fusion',
       hydra: 'Hydra',
@@ -50,7 +50,7 @@ export const getProductTranslation = (productKey, locale = 'en') => {
       tokenMetadata: 'Token Metadata',
       bubblegum: 'Bubblegum',
       bubblegumV2: 'Bubblegum V2',
-      mplHybrid: 'MPL Hybrid',
+      tplHybrid: 'TPL Hybrid',
       tokenAuthRules: 'Token Auth Rules',
       fusion: 'Fusion',
       hydra: 'Hydra',

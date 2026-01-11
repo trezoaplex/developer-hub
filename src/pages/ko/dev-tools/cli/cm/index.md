@@ -1,17 +1,17 @@
 ---
 title: "캔디 머신 명령어"
-metaTitle: "MPLX CLI - 캔디 머신 명령어"
-description: "MPLX CLI를 사용하여 MPL Core 캔디 머신을 생성하고 관리합니다. 대화형 마법사, 자산 업로드, 완전한 캔디 머신 라이프사이클 관리."
+metaTitle: "TPLX CLI - 캔디 머신 명령어"
+description: "TPLX CLI를 사용하여 TPL Core 캔디 머신을 생성하고 관리합니다. 대화형 마법사, 자산 업로드, 완전한 캔디 머신 라이프사이클 관리."
 ---
 
-MPLX CLI는 Solana에서 **MPL Core 캔디 머신**을 생성하고 관리하기 위한 포괄적인 지원을 제공합니다. 이러한 명령을 사용하면 구성 가능한 민팅 규칙을 가진 NFT 컬렉션을 생성하고, 자산을 업로드하며, 직관적인 명령줄 인터페이스를 통해 전체 캔디 머신 라이프사이클을 관리할 수 있습니다.
+TPLX CLI는 Trezoa에서 **TPL Core 캔디 머신**을 생성하고 관리하기 위한 포괄적인 지원을 제공합니다. 이러한 명령을 사용하면 구성 가능한 민팅 규칙을 가진 NFT 컬렉션을 생성하고, 자산을 업로드하며, 직관적인 명령줄 인터페이스를 통해 전체 캔디 머신 라이프사이클을 관리할 수 있습니다.
 
 ## 빠른 시작
 
 대화형 마법사로 빠르게 시작하세요:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 이 단일 명령으로 캔디 머신을 생성하는 모든 것을 처리합니다: 자산 검증, 업로드, 가드 구성을 포함한 캔디 머신 생성, 진행 상황 추적을 통한 아이템 삽입.
@@ -75,7 +75,7 @@ my-candy-machine/
 초보자와 대부분의 사용 사례에 완벽:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 **수행 작업:**
@@ -96,16 +96,16 @@ mkdir my-candy-machine && cd my-candy-machine
 # (assets/ 디렉토리를 생성하고 자산 추가)
 
 # 2. 자산 업로드
-mplx cm upload
+tplx cm upload
 
 # 3. 캔디 머신 생성
-mplx cm create
+tplx cm create
 
 # 4. 아이템 삽입
-mplx cm insert
+tplx cm insert
 
 # 5. 검증 (선택사항)
-mplx cm validate
+tplx cm validate
 ```
 
 ## 가드 구성
@@ -213,9 +213,9 @@ CLI는 모든 Core Candy Machine 가드를 지원합니다:
 
 ## 관련 문서
 
-- [Core Candy Machine 개요](/ko/smart-contracts/core-candy-machine) - MPL Core 캔디 머신 이해
+- [Core Candy Machine 개요](/ko/smart-contracts/core-candy-machine) - TPL Core 캔디 머신 이해
 - [Core Candy Machine 가드](/ko/smart-contracts/core-candy-machine/guards) - 완전한 가드 참조
-- [CLI 설치](/ko/dev-tools/cli/installation) - MPLX CLI 설정
+- [CLI 설치](/ko/dev-tools/cli/installation) - TPLX CLI 설정
 - [CLI 구성](/ko/dev-tools/cli/config/wallets) - 지갑 및 RPC 설정
 
 ## 다음 단계

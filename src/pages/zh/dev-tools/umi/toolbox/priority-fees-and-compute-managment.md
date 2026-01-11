@@ -4,15 +4,15 @@ metaTitle: 优先费和计算管理 | Toolbox
 description: 如何在 Umi 中使用优先费和 Compute Budget 程序。
 ---
 
-Compute Budget 程序允许我们设置自定义的计算单元限制和价格。您可以在 [Solana 官方文档](https://docs.solana.com/developing/programming-model/runtime#compute-budget)中阅读有关此程序的更多信息。
+Compute Budget 程序允许我们设置自定义的计算单元限制和价格。您可以在 [Trezoa 官方文档](https://docs.trezoa.com/developing/programming-model/runtime#compute-budget)中阅读有关此程序的更多信息。
 
 ## 设置计算单元限制
 
 此指令允许您为交易设置自定义的计算单元限制。
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitLimit(umi, { units: 600_000 })) // 设置计算单元限制。
@@ -25,8 +25,8 @@ await transactionBuilder()
 此指令允许您为交易设置每个计算单元的自定义价格
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitPrice(umi, { microLamports: 1 })) // 以 micro-lamports 为单位设置每个计算单元的价格。

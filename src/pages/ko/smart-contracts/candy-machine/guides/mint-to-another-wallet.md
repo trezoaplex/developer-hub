@@ -9,16 +9,16 @@ description: Candy Machine에서 다른 지갑 주소로 NFT를 민팅하는 방
 
 ## 사전 준비사항
 둘 중 하나
-- Solana와 NFT에 대한 기본적인 이해
+- Trezoa와 NFT에 대한 기본적인 이해
 - 거래 수수료를 위한 자금이 있는 지갑
 
 - Sugar CLI (v2.0.0 이상)
 또는
 - Node.js 16.0 이상
-- @metaplex-foundation/mpl-token-metadata
-- @metaplex-foundation/mpl-toolbox
-- @metaplex-foundation/umi-bundle-defaults
-- @metaplex-foundation/mpl-candy-machine
+- @trezoaplex-foundation/tpl-token-metadata
+- @trezoaplex-foundation/tpl-toolbox
+- @trezoaplex-foundation/umi-bundle-defaults
+- @trezoaplex-foundation/tpl-candy-machine
 
 다른 지갑으로 NFT를 민팅하는 것은 에어드롭, 경품 또는 여러 수신자에게 NFT를 배포하는 데 특히 유용할 수 있습니다. 이 가이드는 Candy Machine에서 다른 지갑 주소로 NFT를 민팅하는 과정을 안내합니다. 민팅 프로세스를 시작하는 사람이 민팅 비용을 부담한다는 점에 유의해야 합니다. 따라서 수신자가 직접 NFT를 클레임하도록 하는 것이 종종 더 비용 효율적입니다.
 
@@ -29,7 +29,7 @@ description: Candy Machine에서 다른 지갑 주소로 NFT를 민팅하는 방
 
 이 가이드에는 두 가지 접근 방식이 설명되어 있습니다:
 1. [sugar CLI](#using-sugar-cli)를 사용한 민팅
-2. [Javascript](#using-typescript-and-mpl-candy-machine)를 사용한 민팅
+2. [Javascript](#using-typescript-and-tpl-candy-machine)를 사용한 민팅
 
 ## Sugar CLI 사용
 Sugar CLI는 다른 지갑으로 NFT를 민팅하기 위한 두 가지 주요 명령을 제공합니다:
@@ -69,7 +69,7 @@ sugar mint --receiver Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV -n 3 --candy-m
 sugar airdrop --candy-machine 11111111111111111111111111111111
 ```
 
-## Typescript와 `mpl-candy-machine` 사용
+## Typescript와 `tpl-candy-machine` 사용
 
 이 섹션에서는 Javascript에서 민트 함수에 대한 코드 스니펫을 보여줍니다. 두 예제 모두 candy machine이 생성되고 이후 단일 NFT가 민팅되는 전체 코드 스니펫을 포함합니다. 완전한 에어드롭 스크립트를 구현하려면 민트 함수 주위에 루프와 오류 처리를 구현해야 합니다.
 
@@ -118,9 +118,9 @@ import {
   createCandyMachineV2,
   fetchCandyMachine,
   mintFromCandyMachineV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
@@ -129,16 +129,16 @@ import {
   sol,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * 이 스크립트는 가드 없이 기본 Candy Machine을 생성하고
@@ -147,14 +147,14 @@ import {
 
 // 구성
 const RECIPIENT_ADDRESS = "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV";
-const RPC_ENDPOINT = "https://api.devnet.solana.com";
+const RPC_ENDPOINT = "https://api.devnet.trezoa.com";
 
 (async () => {
   try {
     // --- 설정 ---
     
-    // Solana에 연결 초기화
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // Trezoa에 연결 초기화
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // 테스트 지갑 생성 및 자금 조달
@@ -175,7 +175,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -210,7 +210,7 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -221,8 +221,8 @@ const RPC_ENDPOINT = "https://api.devnet.solana.com";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )
@@ -304,9 +304,9 @@ import {
   create,
   fetchCandyMachine,
   mintV2,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
   generateSigner,
   keypairIdentity,
@@ -315,17 +315,17 @@ import {
   sol,
   some,
   transactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   createNft,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { base58 } from "@metaplex-foundation/umi-serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { base58 } from "@trezoaplex-foundation/umi-serializers";
 import {
   createMintWithAssociatedToken,
   findAssociatedTokenPda,
   setComputeUnitLimit,
-} from "@metaplex-foundation/mpl-toolbox";
+} from "@trezoaplex-foundation/tpl-toolbox";
 
 /**
  * 이 스크립트는 민트 제한 가드가 있는 Candy Machine을 생성하고
@@ -340,8 +340,8 @@ const RPC_ENDPOINT = "ENDPOINT";
   try {
     // --- 설정 ---
     
-    // Solana에 연결 초기화
-    const umi = createUmi(RPC_ENDPOINT).use(mplCandyMachine());
+    // Trezoa에 연결 초기화
+    const umi = createUmi(RPC_ENDPOINT).use(tplCandyMachine());
     const recipient = publicKey(RECIPIENT_ADDRESS);
 
     // 테스트 지갑 생성 및 자금 조달
@@ -362,7 +362,7 @@ const RPC_ENDPOINT = "ENDPOINT";
       mint: collectionMint,
       authority: umi.identity,
       name: "My Collection NFT",
-      uri: "https://example.com/path/to/some/json/metadata.json",
+      uri: "https://exatple.com/path/to/some/json/metadata.json",
       sellerFeeBasisPoints: percentAmount(9.99, 2),
       isCollection: true,
       collectionDetails: {
@@ -403,7 +403,7 @@ const RPC_ENDPOINT = "ENDPOINT";
         configLineSettings: some({
           prefixName: "My NFT #",
           nameLength: 3,
-          prefixUri: "https://example.com/",
+          prefixUri: "https://exatple.com/",
           uriLength: 29,
           isSequential: false,
         }),
@@ -414,8 +414,8 @@ const RPC_ENDPOINT = "ENDPOINT";
           candyMachine: candyMachine.publicKey,
           index: 0,
           configLines: [
-            { name: "1", uri: "https://example.com/nft1.json" },
-            { name: "2", uri: "https://example.com/nft2.json" },
+            { name: "1", uri: "https://exatple.com/nft1.json" },
+            { name: "2", uri: "https://exatple.com/nft2.json" },
           ],
         })
       )

@@ -1,10 +1,10 @@
 ---
 title: アセットのバーン
 metaTitle: アセットのバーン | Core
-description: Metaplex CoreパッケージでCore NFTアセットをバーンする方法を学びます。
+description: Trezoaplex CoreパッケージでCore NFTアセットをバーンする方法を学びます。
 ---
 
-アセットは`burn`インストラクションを使用してバーンできます。これにより、レント免除手数料が所有者に返されます。アカウントが再開されることを防ぐために、非常に少量のSOL（0.00089784）がアカウントに残ります。
+アセットは`burn`インストラクションを使用してバーンできます。これにより、レント免除手数料が所有者に返されます。アカウントが再開されることを防ぐために、非常に少量のTRZ（0.00089784）がアカウントに残ります。
 
 {% totem %}
 {% totem-accordion title="技術的インストラクション詳細" %}
@@ -12,15 +12,15 @@ description: Metaplex CoreパッケージでCore NFTアセットをバーンす�
 
 | アカウント      | 説明                                          |
 | ------------- | -------------------------------------------- |
-| asset         | MPL Core Assetのアドレス                      |
+| asset         | TPL Core Assetのアドレス                      |
 | collection    | Core Assetが属するコレクション                  |
 | payer         | ストレージ手数料を支払うアカウント                |
 | authority     | アセットの所有者または委任者                     |
 | systemProgram | システムプログラムアカウント                     |
-| logWrapper    | SPL Noopプログラム                           |
+| logWrapper    | TPL Noopプログラム                           |
 
 一部のアカウントは、使いやすさのためにSDKで抽象化されるか、オプションである場合があります。
-オンチェーンインストラクションの詳細な説明は[Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L123)で見ることができます。
+オンチェーンインストラクションの詳細な説明は[Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L123)で見ることができます。
 {% /totem-accordion %}
 {% /totem %}
 
@@ -32,13 +32,13 @@ description: Metaplex CoreパッケージでCore NFTアセットをバーンす�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -52,13 +52,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -99,16 +99,16 @@ pub async fn burn_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { burnV1, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { burnV1, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -131,13 +131,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

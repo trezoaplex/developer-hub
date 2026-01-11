@@ -1,12 +1,12 @@
 ---
 title: インストール
-metaTitle: インストール | Metaplex CLI
-description: Metaplex CLIのインストールとセットアップ
+metaTitle: インストール | Trezoaplex CLI
+description: Trezoaplex CLIのインストールとセットアップ
 ---
 
 # インストールガイド
 
-このガイドは、システムにMetaplex CLIをインストールしセットアップするのに役立ちます。
+このガイドは、システムにTrezoaplex CLIをインストールしセットアップするのに役立ちます。
 
 ## 前提条件
 
@@ -14,7 +14,7 @@ CLIをインストールする前に、以下があることを確認してく�
 
 - Node.js 16.x以上
 - npm 7.x以上
-- Solanaウォレット（オプション、ただし推奨）
+- Trezoaウォレット（オプション、ただし推奨）
 - Git（オプション、開発用）
 
 ## インストール方法
@@ -22,19 +22,19 @@ CLIをインストールする前に、以下があることを確認してく�
 ### npmを使用（推奨）
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 ### yarnを使用
 
 ```bash
-yarn global add @metaplex-foundation/cli
+yarn global add @trezoaplex-foundation/cli
 ```
 
 ### pnpmを使用
 
 ```bash
-pnpm add -g @metaplex-foundation/cli
+pnpm add -g @trezoaplex-foundation/cli
 ```
 
 ## インストールの確認
@@ -42,7 +42,7 @@ pnpm add -g @metaplex-foundation/cli
 インストール後、CLIが正しくインストールされていることを確認します：
 
 ```bash
-mplx --version
+tplx --version
 ```
 
 CLIの現在のバージョンが表示されるはずです。
@@ -51,7 +51,7 @@ CLIの現在のバージョンが表示されるはずです。
 
 ### 1. 設定ディレクトリの作成
 
-CLIは、最初に設定を行う際に`~/.config/mplx`に設定ファイルを自動的に作成します。この設定には以下が保存されます：
+CLIは、最初に設定を行う際に`~/.config/tplx`に設定ファイルを自動的に作成します。この設定には以下が保存されます：
 - ウォレット設定
 - RPCエンドポイント設定
 - エクスプローラー設定
@@ -62,26 +62,26 @@ CLIは、最初に設定を行う際に`~/.config/mplx`に設定ファイルを�
 #### ウォレットの設定
 ```bash
 # 新しいウォレットを作成
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 
 # または既存のウォレットを追加
-mplx config wallets add <name> <path>
-mplx config wallets add dev1 /path/to/keypair.json
+tplx config wallets add <name> <path>
+tplx config wallets add dev1 /path/to/keypair.json
 
 # ウォレットを追加した後、それを設定する必要があります
-mplx config wallets set
+tplx config wallets set
 ```
 
 詳細については以下を参照してください
 
 #### RPCエンドポイントの設定
 ```bash
-mplx config set rpcUrl  https://api.mainnet-beta.solana.com
+tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 推奨エクスプローラーの設定
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## 開発用インストール
@@ -129,7 +129,7 @@ npm link
 
 問題が発生した場合：
 
-1. [ドキュメント](https://developers.metaplex.com)を確認
+1. [ドキュメント](https://developers.trezoaplex.com)を確認
 2. [GitHubの課題](https://github.com/metaplex-foundation/cli/issues)を検索
 3. [Discordコミュニティ](https://discord.gg/metaplex)に参加
 
@@ -146,13 +146,13 @@ CLIがインストールされたので、以下のことができます：
 CLIを最新バージョンに更新するには：
 
 ```bash
-npm update -g @metaplex-foundation/cli
+npm update -g @trezoaplex-foundation/cli
 ```
 
 またはyarnでインストールした場合：
 
 ```bash
-yarn global upgrade @metaplex-foundation/cli
+yarn global upgrade @trezoaplex-foundation/cli
 ```
 
 ## アンインストール
@@ -160,11 +160,11 @@ yarn global upgrade @metaplex-foundation/cli
 CLIを削除するには：
 
 ```bash
-npm uninstall -g @metaplex-foundation/cli
+npm uninstall -g @trezoaplex-foundation/cli
 ```
 
 またはyarnでインストールした場合：
 
 ```bash
-yarn global remove @metaplex-foundation/cli
+yarn global remove @trezoaplex-foundation/cli
 ```

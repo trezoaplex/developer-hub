@@ -1,40 +1,40 @@
 ---
 title: Differences between Core and Token Metadata
 metaTitle: Differences between Core and Token Metadata | Core
-description: Differences between Core and Token Metadata NFT protocols on the Solana blockchain.
+description: Differences between Core and Token Metadata NFT protocols on the Trezoa blockchain.
 ---
 
 This page first explores Core's general improvements compared with TM and later provides more technical information on how the equivalents of TM functions can be used in Core.
 
 ## Difference Overview
 
-- **Unprecedented Cost Efficiency**: Metaplex Core offers the lowest minting costs compared to available alternatives. For instance, an NFT that would cost .022 SOL with Token Metadata can be minted with Core for .0037 SOL.
-- **Improved Developer Experience**: While most digital assets inherit the data needed to maintain an entire fungible token program, Core is optimized for NFTs, allowing all key data to be stored in a single Solana account. This dramatically reduces complexity for developers, while also helping improve network performance for Solana more broadly.
-- **Enhanced Collection Management**: With first-class support for collections, developers and creators can easily manage collection-level configurations such as royalties and plugins, which can be uniquely overridden for individual NFTs. This can be done in a single transaction, reducing collection management costs and Solana transaction fees.
-- **Advanced Plugin Support**: From built-in staking to asset-based point systems, the plugin architecture of Metaplex Core opens a vast landscape of utility and customization. Plugins allow developers to hook into any asset life cycle event like create, transfer and burn to add custom behaviors.
-- **Compatibility and Support**: Fully supported by the Metaplex Developer Platform, Core is set to integrate seamlessly with a suite of SDKs and upcoming programs, enriching the Metaplex ecosystem.
-- **Out of the Box Indexing**: Expanding on the Metaplex Digital Asset Standard API (DAS API), Core assets will be automatically indexed and available for application developers through a common interface that is used for all Solana NFTs. However, a unique improvement is that with the Core attribute plugin, developers will be able to add on chain data that is now also automatically indexed.
+- **Unprecedented Cost Efficiency**: Trezoaplex Core offers the lowest minting costs compared to available alternatives. For instance, an NFT that would cost .022 TRZ with Token Metadata can be minted with Core for .0037 TRZ.
+- **Improved Developer Experience**: While most digital assets inherit the data needed to maintain an entire fungible token program, Core is optimized for NFTs, allowing all key data to be stored in a single Trezoa account. This dramatically reduces cotplexity for developers, while also helping improve network performance for Trezoa more broadly.
+- **Enhanced Collection Management**: With first-class support for collections, developers and creators can easily manage collection-level configurations such as royalties and plugins, which can be uniquely overridden for individual NFTs. This can be done in a single transaction, reducing collection management costs and Trezoa transaction fees.
+- **Advanced Plugin Support**: From built-in staking to asset-based point systems, the plugin architecture of Trezoaplex Core opens a vast landscape of utility and customization. Plugins allow developers to hook into any asset life cycle event like create, transfer and burn to add custom behaviors.
+- **Compatibility and Support**: Fully supported by the Trezoaplex Developer Platform, Core is set to integrate seamlessly with a suite of SDKs and upcoming programs, enriching the Trezoaplex ecosystem.
+- **Out of the Box Indexing**: Expanding on the Trezoaplex Digital Asset Standard API (DAS API), Core assets will be automatically indexed and available for application developers through a common interface that is used for all Trezoa NFTs. However, a unique improvement is that with the Core attribute plugin, developers will be able to add on chain data that is now also automatically indexed.
 
 ## Technical overview
 
 ### Create
 
-To create a Core Asset, only a single create instruction is required. There is no need to mint and attach metadata later as was required by Token Metadata. This reduces the complexity and transaction size.
+To create a Core Asset, only a single create instruction is required. There is no need to mint and attach metadata later as was required by Token Metadata. This reduces the cotplexity and transaction size.
 
 {% totem %}
 {% totem-accordion title="Create" %}
 The following snippet assumes that you have already uploaded your asset data.
 
 ```js
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = generateSigner(umi)
 
 const result = createV1(umi, {
   asset: assetAddress,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
 }).sendAndConfirm(umi)
 ```
 
@@ -45,9 +45,9 @@ const result = createV1(umi, {
 
 Core Collections include multiple new features. Collections are now their own account type and differentiate themselves from regular Assets. This is a welcome addition from Token Metadatas approach of using the same accounts and state to represent both NFT's and Collections making the two difficult to tell apart.
 
-With Core, Collections are **first class assets** that allow additional functionalities. For example, Core provides for collection-level royalty adjustments by adding the Royalties Plugin to the collection. Developers and creators can now update all assets in a collection at once rather than being forced to update each asset individually. But what if some assets in the collection should have different royalty settings? No problem – just add the same plugin to the asset and the collection-level royalty plugin will be overwritten
+With Core, Collections are **first class assets** that allow additional functionalities. For exatple, Core provides for collection-level royalty adjustments by adding the Royalties Plugin to the collection. Developers and creators can now update all assets in a collection at once rather than being forced to update each asset individually. But what if some assets in the collection should have different royalty settings? No problem – just add the same plugin to the asset and the collection-level royalty plugin will be overwritten
 
-Collection features that were not possible with TM are for example collection level royalties - no more having updating each asset when changing the royalties or creators but define it in the collection. This can be done by adding the [Royalties Plugin](/smart-contracts/core/plugins/royalties) to your collection. Some assets should have different royalty settings? Just add the same plugin to the asset and the collection level royalty plugin would be overwritten.
+Collection features that were not possible with TM are for exatple collection level royalties - no more having updating each asset when changing the royalties or creators but define it in the collection. This can be done by adding the [Royalties Plugin](/smart-contracts/core/plugins/royalties) to your collection. Some assets should have different royalty settings? Just add the same plugin to the asset and the collection level royalty plugin would be overwritten.
 
 Freezing is also possible on the collection level.
 
@@ -77,7 +77,7 @@ Delegation is also easier with Core as we do away with Delegete Record accounts 
 
 To have the owner assign the freeze authority to a different Account, when the asset does not have a freeze plugin yet they would need to add the plugin with that authority and freeze it.
 
-Here's a quick example of adding the `Freeze Delegate` plugin to an Asset while also assigning it to a delegated authority.
+Here's a quick exatple of adding the `Freeze Delegate` plugin to an Asset while also assigning it to a delegated authority.
 
 {% totem %}
 {% totem-accordion title="Add Freeze Plugin, assign Authority and freeze" %}
@@ -93,13 +93,13 @@ await addPlugin(umi, {
 {% /totem-accordion %}
 {% /totem %}
 
-Additionally in Core freezing can be done on the **collection level**. A complete collection can be frozen or thawed in just one transaction.
+Additionally in Core freezing can be done on the **collection level**. A cotplete collection can be frozen or thawed in just one transaction.
 
 ### Asset status
 
 In TM you often have to check multiple Accounts to find the current status of an Asset and if it has been frozen, locked, or even in a transferable state. With Core this status is stored in the Asset account but can be also be affected by the Collection account.
 
-To make things easier we have introduced lifecycle helpers such as `canBurn`, `canTransfer`, `canUpdate` which come included in the `@metaplex-foundation/mpl-core` package. These helpers return a `boolean` value letting you know if the passed in address has permission to execute these lifecycle events.
+To make things easier we have introduced lifecycle helpers such as `canBurn`, `canTransfer`, `canUpdate` which come included in the `@trezoaplex-foundation/tpl-core` package. These helpers return a `boolean` value letting you know if the passed in address has permission to execute these lifecycle events.
 
 ```js
 const burningAllowed = canBurn(authority, asset, collection)

@@ -1,7 +1,7 @@
 ---
 title: Assets 업데이트하기
 metaTitle: Assets 업데이트하기 | Core
-description: Metaplex 패키지를 사용하여 Core NFT Assets을 업데이트하는 방법을 알아보세요.
+description: Trezoaplex 패키지를 사용하여 Core NFT Assets을 업데이트하는 방법을 알아보세요.
 ---
 
 Core Asset의 업데이트 권한자 또는 위임자는 Asset의 일부 데이터를 변경할 수 있는 능력을 가집니다.
@@ -13,13 +13,13 @@ Core Asset의 업데이트 권한자 또는 위임자는 Asset의 일부 데이�
 
 | 계정               | 설명                                          |
 | ------------------ | --------------------------------------------- |
-| asset              | MPL Core Asset의 주소.                        |
+| asset              | TPL Core Asset의 주소.                        |
 | collection         | Core Asset이 속한 컬렉션.                      |
 | payer              | 저장 수수료를 지불하는 계정.                   |
 | authority          | 자산의 소유자 또는 위임자.                     |
 | newUpdateAuthority | 자산의 새로운 업데이트 권한자.                 |
 | systemProgram      | System Program 계정.                          |
-| logWrapper         | SPL Noop Program.                             |
+| logWrapper         | TPL Noop Program.                             |
 
 **명령어 인수**
 
@@ -29,21 +29,21 @@ Core Asset의 업데이트 권한자 또는 위임자는 Asset의 일부 데이�
 | newUri  | 새 오프체인 메타데이터 URI.     |
 
 일부 계정/인수는 사용 편의성을 위해 SDK에서 추상화되거나 선택적일 수 있습니다.
-온체인 명령어에 대한 자세한 내용은 여기에서 확인할 수 있습니다. [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/clients/rust/src/generated/instructions/update_v1.rs#L126)
+온체인 명령어에 대한 자세한 내용은 여기에서 확인할 수 있습니다. [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/clients/rust/src/generated/instructions/update_v1.rs#L126)
 
 {% /totem-accordion %}
 {% /totem %}
 
 ## Core Asset 업데이트하기
 
-다음은 SDK를 사용하여 MPL Core Asset을 업데이트하는 방법입니다.
+다음은 SDK를 사용하여 TPL Core Asset을 업데이트하는 방법입니다.
 
 {% dialect-switcher title="Asset 업데이트하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { update, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { update, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -57,7 +57,7 @@ await update(umi, {
   // 선택사항: Asset이 컬렉션의 일부인 경우에만 Collection이 필요
   collection,
   name: 'New Nft Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -65,13 +65,13 @@ await update(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::instructions::UpdateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::UpdateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -85,7 +85,7 @@ pub async fn update_asset() {
         .collection(collection)
         .payer(authority.pubkey())
         .new_name("My asset".into())
-        .new_uri("https://example.com/my-asset.json".into())
+        .new_uri("https://exatple.com/my-asset.json".into())
         .instruction();
 
     let signers = vec![&authority];
@@ -119,14 +119,14 @@ pub async fn update_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
+import { publicKey } from "@trezoaplex-foundation/umi";
 import {
   update,
   fetchAsset,
   fetchCollection,
   collectionAddress,
   updateAuthority
-} from "@metaplex-foundation/mpl-core";
+} from "@trezoaplex-foundation/tpl-core";
 
 const assetId = publicKey("11111111111111111111111111111111");
 
@@ -170,8 +170,8 @@ const updateTx = await update(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { update, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { update, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, asset)
@@ -187,13 +187,13 @@ await update(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{instructions::UpdateV1Builder, types::UpdateAuthority};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::UpdateV1Builder, types::UpdateAuthority};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_asset_data_to_immutable() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

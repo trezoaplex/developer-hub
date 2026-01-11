@@ -12,7 +12,7 @@ import getTokenAccounts from './das/getTokenAccounts'
 import searchAssets from './das/searchAssest'
 
 
-import testApiMethod from './template'
+import testApiMethod from './tetplate'
 
 const apiMethods = {
   testApiMethod: testApiMethod,

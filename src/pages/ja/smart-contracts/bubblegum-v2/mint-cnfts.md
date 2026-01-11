@@ -19,22 +19,22 @@ Bubblegumプログラムは、Bubblegumツリーから圧縮NFTをミントす�
 - **リーフ所有者**: ミントされる圧縮NFTの所有者。デフォルトではトランザクションの支払者です。
 - **リーフデリゲート**: ミント済みcNFTの管理を許可されたデリゲート権限（存在する場合）。そうでなければ、リーフ所有者に設定されます。
 - **コレクション権限**: 与えられたコレクションの管理を許可された権限。
-- **Coreコレクション**: 圧縮NFTが追加されるMPL-CoreコレクションNFT。
+- **Coreコレクション**: 圧縮NFTが追加されるTPL-CoreコレクションNFT。
 - **メタデータ**: ミントされる圧縮NFTのメタデータ。NFTの**名前**、**URI**、**コレクション**、**作成者**などの情報が含まれます。Bubblegum V2では、メタデータは`uses`やコレクションの`verified`フラグなど、不要なフィールドを除外した`MetadataArgsV2`を使用しています。
 
 {% dialect-switcher title="コレクションなしで圧縮NFTをミント" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi';
-import { mintV2 } from '@metaplex-foundation/mpl-bubblegum';
+import { none } from '@trezoaplex-foundation/umi';
+import { mintV2 } from '@trezoaplex-foundation/tpl-bubblegum';
 
 await mintV2(umi, {
   leafOwner: umi.identity.publicKey,
   merkleTree: merkleTree.publicKey,
   metadata: {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, 
     collection: none(),
     creators: [],

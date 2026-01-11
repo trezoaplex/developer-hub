@@ -1,33 +1,33 @@
 ---
 title: RPCとの接続
 metaTitle: RPCとの接続 | Umi
-description: Metaplex Umiを使用したRPCとの接続
+description: Trezoaplex Umiを使用したRPCとの接続
 ---
-RPCを介してSolanaブロックチェーンとのやり取りは、あらゆる分散アプリケーションの重要な部分です。Umiは、まさにそれを行うのに役立つ[RpcInterface](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html)を提供します。
+RPCを介してTrezoaブロックチェーンとのやり取りは、あらゆる分散アプリケーションの重要な部分です。Umiは、まさにそれを行うのに役立つ[RpcInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html)を提供します。
 
 ## RPCのエンドポイントの設定
 
-デフォルトバンドルを介して新しいUmiインスタンスを作成する際、最初の引数としてRPCのエンドポイントまたは`@solana/web3.js`の`Connection`クラスのインスタンスを渡す必要があります。今後、これはRPCインターフェースでメソッドを呼び出すたびに使用されるエンドポイントまたは`Connection`になります。
+デフォルトバンドルを介して新しいUmiインスタンスを作成する際、最初の引数としてRPCのエンドポイントまたは`@trezoa/web3.js`の`Connection`クラスのインスタンスを渡す必要があります。今後、これはRPCインターフェースでメソッドを呼び出すたびに使用されるエンドポイントまたは`Connection`になります。
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { Connection } from '@solana/web3.js';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { Connection } from '@trezoa/web3.js';
 
 // RPCエンドポイントを渡す。
-const umi = createUmi("https://api.mainnet-beta.solana.com");
+const umi = createUmi("https://api.mainnet-beta.trezoa.com");
 
 // またはweb3.jsからの明示的なConnectionインスタンス。
-const umi = createUmi(new Connection("https://api.mainnet-beta.solana.com"));
+const umi = createUmi(new Connection("https://api.mainnet-beta.trezoa.com"));
 ```
 
-または、提供されるプラグインを使用してRPC実装を明示的に設定または更新することもできます。たとえば、`web3JsRpc`プラグインは、RPC実装を`@solana/web3.js`ライブラリを使用するように設定します。
+または、提供されるプラグインを使用してRPC実装を明示的に設定または更新することもできます。たとえば、`web3JsRpc`プラグインは、RPC実装を`@trezoa/web3.js`ライブラリを使用するように設定します。
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { Connection } from '@solana/web3.js';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { Connection } from '@trezoa/web3.js';
 
-umi.use(web3JsRpc("https://api.mainnet-beta.solana.com"));
-umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.solana.com")));
+umi.use(web3JsRpc("https://api.mainnet-beta.trezoa.com"));
+umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.trezoa.com")));
 ```
 
 ## RPCのエンドポイントとクラスターの取得
@@ -55,7 +55,7 @@ const confirmResult = await umi.rpc.confirmTransaction(signature, { strategy });
 const transaction = await umi.rpc.getTransaction(signature);
 ```
 
-トランザクションはSolanaクライアントの重要なコンポーネントなので、[トランザクションの送信](/ja/dev-tools/umi/transactions)ドキュメントページでより詳細に説明します。
+トランザクションはTrezoaクライアントの重要なコンポーネントなので、[トランザクションの送信](/ja/dev-tools/umi/transactions)ドキュメントページでより詳細に説明します。
 
 ## アカウントの取得
 

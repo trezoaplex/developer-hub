@@ -1,7 +1,7 @@
 ---
-title: Metaplexプログラムへのファイバ方法
-metaTitle: Metaplexプログラムへの乙方法 | ガイド
-description: 各MetaplexプログラムへのCPIを実行する際にMetaplexが一貫性のある体験を提供する方法の概要。
+title: Trezoaplexプログラムへのファイバ方法
+metaTitle: Trezoaplexプログラムへの乙方法 | ガイド
+description: 各TrezoaplexプログラムへのCPIを実行する際にTrezoaplexが一貫性のある体験を提供する方法の概要。
 ---
 
 ## はじめに
@@ -12,13 +12,13 @@ CPI（Cross Program Invocation、クロスプログラム呼び出し）は、�
 
 例として、私がプログラムを作成し、このトランザクション中にNFTやアセットを転送する必要があるとします。私のプログラムは、すべての正しい詳細を提供すれば、Token MetadataまたはCoreプログラムにCPI呼び出しをして、転送命令を実行するよう依頼できます。
 
-## Metaplex Rust トランザクション CPI ビルダーの使用
+## Trezoaplex Rust トランザクション CPI ビルダーの使用
 
-Metaplex Rustクレートから来る各命令には、現在インポートできるその命令の`CpiBuilder`バージョンも付属しています。これにより大量のコードが抽象化され、`CpiBuilder`自体から直接呼び出すことができます。
+Trezoaplex Rustクレートから来る各命令には、現在インポートできるその命令の`CpiBuilder`バージョンも付属しています。これにより大量のコードが抽象化され、`CpiBuilder`自体から直接呼び出すことができます。
 
-ここではCoreの`Transfer`命令を例に取りましょう（これは、このクレートおよびすべての他のMetaplexクレートからのすべての他の命令にも適用されます）。
+ここではCoreの`Transfer`命令を例に取りましょう（これは、このクレートおよびすべての他のTrezoaplexクレートからのすべての他の命令にも適用されます）。
 
-[MPL Coreクレートタイプドキュメント](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
+[TPL Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
 
 ```
 TransferV1
@@ -35,7 +35,7 @@ TransferV1InstructionData
 ビルダーを初期化するために、`CpiBuilder`で`new`を呼び出し、CPI呼び出しが行われるプログラムアドレスのプログラム`AccountInfo`を渡すことができます。
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 この時点から、`CpiBuilder::`から生成された`new`関数に`ctrl + click`（PC）または`cmd + click`（Mac）することができ、この特定のCPI呼び出しに必要なすべてのCPI引数（アカウントとデータ）が表示されます。
@@ -43,7 +43,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //TransferV1CpiBuilderのnew()関数
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -67,7 +67,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //CreateV1CpiBuilderのnew()関数
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

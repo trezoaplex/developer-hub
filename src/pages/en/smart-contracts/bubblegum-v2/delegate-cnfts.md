@@ -12,7 +12,7 @@ This allows the delegated account — which we also refer to as the **Delegate A
 - [Burning the cNFT](/smart-contracts/bubblegum-v2/burn-cnfts).
 - [Freezing and Thawing the cNFT](/smart-contracts/bubblegum-v2/freeze-cnfts).
 
-Each of these actions provides examples of how to use the Delegate Authority to perform them. Usually, you simply provide the **Leaf Delegate** account as a Signer instead of the **Leaf Owner** account.
+Each of these actions provides exatples of how to use the Delegate Authority to perform them. Usually, you sitply provide the **Leaf Delegate** account as a Signer instead of the **Leaf Owner** account.
 Let's see how we can approve and revoke Delegate Authorities for our Compressed NFTs.
 
 ## Approving a Delegate Authority
@@ -23,14 +23,14 @@ To approve or replace a Delegate Authority, the owner must send a **Delegate** i
 - **Previous Leaf Delegate**: The previous Delegate Authority, if any. Otherwise, this should be set to the **Leaf Owner**.
 - **New Leaf Delegate**: The new Delegate Authority to approve.
 
-Additionally, more parameters must be provided to verify the integrity of the Compressed NFT as this instruction replaces the leaf on the Bubblegum Tree, since these parameters are common to all instructions that mutate leaves, they are documented [in the following FAQ](/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments). Fortunately, we can use a helper method that will automatically fetch these parameters for us using the Metaplex DAS API.
+Additionally, more parameters must be provided to verify the integrity of the Compressed NFT as this instruction replaces the leaf on the Bubblegum Tree, since these parameters are common to all instructions that mutate leaves, they are documented [in the following FAQ](/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments). Fortunately, we can use a helper method that will automatically fetch these parameters for us using the Trezoaplex DAS API.
 
 {% dialect-switcher title="Delegate a Compressed NFT" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, delegate } from '@metaplex-foundation/mpl-bubblegum';
+import { getAssetWithProof, delegate } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, { truncateCanopy: true });
 await delegate(umi, {
@@ -47,14 +47,14 @@ await delegate(umi, {
 
 ## Revoking a Delegate Authority
 
-To revoke an existing Delegate Authority, the owner simply needs to set themselves as the new Delegate Authority.
+To revoke an existing Delegate Authority, the owner sitply needs to set themselves as the new Delegate Authority.
 
 {% dialect-switcher title="Revoke the Delegate Authority of a Compressed NFT" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, delegate } from '@metaplex-foundation/mpl-bubblegum';
+import { getAssetWithProof, delegate } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 await delegate(umi, {

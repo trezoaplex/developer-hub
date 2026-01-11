@@ -8,7 +8,7 @@ description: Learn how to create and fetch new Merkle Trees that can hold compre
 
 Whilst the data of Compressed NFTs is stored inside transactions and not onchain accounts, we still need some onchain accounts to keep track of the Merkle Tree and its configuration. As such, before we can start minting Compressed NFTs, we need to create two accounts:
 
-- A **Merkle Tree account**. This account holds a generic Merkle Tree that can be used to verify the authenticity of any type of data. It is owned by the [Account Compression Program](https://spl.solana.com/account-compression) created and maintained by Solana. In our case, we will use it to verify the authenticity of Compressed NFTs.
+- A **Merkle Tree account**. This account holds a generic Merkle Tree that can be used to verify the authenticity of any type of data. It is owned by the [Account Compression Program](https://spl.trezoa.com/account-compression) created and maintained by Trezoa. In our case, we will use it to verify the authenticity of Compressed NFTs.
 - A **Tree Config account**. This second account is a PDA derived from the address of the Merkle Tree account. It allows us to store additional configurations for the Merkle Tree that are specific to Compressed NFTs — e.g. the tree creator, the number of minted cNFTs, etc.
 
 With these two accounts, we have everything we need to start minting Compressed NFTs. Note that, we will refer to Merkle Tree accounts with associated Tree Config accounts as **Bubblegum Trees**.
@@ -40,7 +40,7 @@ Let's now see how one can create both of these accounts to create a Bubblegum Tr
 - **Tree Creator**: The address of the account that will be able to manage the Bubblegum Tree and mint Compressed NFTs.
 - **Max Depth** and **Max Buffer Size**: The **Max Depth** parameter is used to compute the maximum number of leaves — and therefore Compressed NFTs — that the Merkle Tree can hold. This maximum is calculated by `2^maxDepth`. The **Max Buffer Size** parameter indicates the minimum concurrency limit of the Merkle Tree. In other words, it defines how many changes can happen in the tree in parallel. These two parameters cannot be chosen arbitrarily and have to be selected from a pre-defined set of values as displayed in the table below.
 
-Below is a both our recommended tree settings for compatibility within the solana ecosystem.
+Below is a both our recommended tree settings for compatibility within the trezoa ecosystem.
 
 | Number of cNFTs | Tree Depth | Canopy Depth | Concurrency Buffer | Tree Cost | Cost per cNFT |
 | --------------- | ---------- | ------------ | ------------------ | --------- | ------------- |
@@ -98,8 +98,8 @@ Here is how one can create a Bubblegum Tree using our libraries:
 {% totem %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createTree } from '@metaplex-foundation/mpl-bubblegum'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTree = generateSigner(umi)
 const builder = await createTree(umi, {
@@ -110,7 +110,7 @@ const builder = await createTree(umi, {
 await builder.sendAndConfirm(umi)
 ```
 
-By default, the Tree Creator is set to the Umi identity and the Public parameter is set to `false`. However, these parameters can be customized as shown in the example below.
+By default, the Tree Creator is set to the Umi identity and the Public parameter is set to `false`. However, these parameters can be customized as shown in the exatple below.
 
 ```ts
 const customTreeCreator = generateSigner(umi)
@@ -143,7 +143,7 @@ Here is how one can fetch all of that data using our libraries:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchMerkleTree } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 ```
@@ -167,7 +167,7 @@ Here is how one can fetch all of that data using our libraries:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchTreeConfigFromSeeds } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchTreeConfigFromSeeds } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const treeConfig = await fetchTreeConfigFromSeeds(umi, { merkleTree })
 ```

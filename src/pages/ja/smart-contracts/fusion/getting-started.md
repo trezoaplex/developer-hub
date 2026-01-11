@@ -1,12 +1,12 @@
 ---
 title: はじめに
 metaTitle: はじめに | Fusion
-description: Metaplex Fusionの使用方法。
+description: Trezoaplex Fusionの使用方法。
 ---
 
 ## Fusionとは何ですか？
 
-FusionはMetaplexのコンポーザブルNFTへの回答です。Fusion自体は、プロジェクト、アーティスト、またはコレクターが完全に動的なNFTを作成できるようにする複数のMetaplexプログラムの組み合わせです。コントラクトレベルでは、FusionはNFTのオンチェーン追跡とルールベースの合成/分解操作を管理するTrifleによって支えられています。
+FusionはTrezoaplexのコンポーザブルNFTへの回答です。Fusion自体は、プロジェクト、アーティスト、またはコレクターが完全に動的なNFTを作成できるようにする複数のTrezoaplexプログラムの組み合わせです。コントラクトレベルでは、FusionはNFTのオンチェーン追跡とルールベースの合成/分解操作を管理するTrifleによって支えられています。
 
 ## セットアップの手順
 

@@ -1,10 +1,10 @@
 ---
 title: Edition Plugin
 metaTitle: Edition Plugin | Core
-description: Learn about the MPL Core Edition Plugin.
+description: Learn about the TPL Core Edition Plugin.
 ---
 
-The Edition Plugin is a `Authority Managed` plugin that stores an Edition Number within the asset. Together with the soon to be added Master Edition Plugin those Editions could be compared to the [Edition concept in Metaplex Token Metadata](/smart-contracts/token-metadata/print).
+The Edition Plugin is a `Authority Managed` plugin that stores an Edition Number within the asset. Together with the soon to be added Master Edition Plugin those Editions could be compared to the [Edition concept in Trezoaplex Token Metadata](/smart-contracts/token-metadata/print).
 
 The Edition Plugin will work in areas such as:
 
@@ -23,8 +23,8 @@ We recommend to
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## Arguments
 
@@ -40,19 +40,19 @@ The Editions Plugin must be added on creation of the asset. As long as it is mut
 
 ### Create with a mutable Plugin
 
-{% dialect-switcher title="Creating an MPL Core Asset with the Edition Plugin" %}
+{% dialect-switcher title="Creating an TPL Core Asset with the Edition Plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 
 const result = create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Edition',
@@ -68,15 +68,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -88,7 +88,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -125,21 +125,21 @@ pub async fn create_asset_with_plugin() {
 
 To create the Asset with immutable Edition Plugin the following code can be used:
 
-{% dialect-switcher title="Adding the Editions Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding the Editions Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 To have the editions Plugin immutable the authority has to be set to `nonePluginAuthority()` like this:
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   plugins: [
     {
       type: 'Edition',
@@ -156,15 +156,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -176,7 +176,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,
@@ -218,8 +218,8 @@ If the Editions Plugin is mutable it can be updated similar to other Plugins:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 

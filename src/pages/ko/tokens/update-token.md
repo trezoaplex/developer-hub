@@ -1,7 +1,7 @@
 ---
 title: 토큰 메타데이터 업데이트하기
-metaTitle: Solana에서 대체 가능 토큰 메타데이터를 업데이트하는 방법 | 토큰
-description: JavaScript와 Umi를 사용하여 Solana에서 대체 가능 토큰 메타데이터를 업데이트하는 방법을 알아보세요
+metaTitle: Trezoa에서 대체 가능 토큰 메타데이터를 업데이트하는 방법 | 토큰
+description: JavaScript와 Umi를 사용하여 Trezoa에서 대체 가능 토큰 메타데이터를 업데이트하는 방법을 알아보세요
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

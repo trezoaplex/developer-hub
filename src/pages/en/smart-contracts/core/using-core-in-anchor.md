@@ -1,31 +1,31 @@
 ---
-title: Using Metaplex Core in Anchor
-metaTitle: Using Metaplex Core in Anchor | Core
-description: Learn how to utilize the Metaplex Core crate inside your Anchor programs.
+title: Using Trezoaplex Core in Trezoa
+metaTitle: Using Trezoaplex Core in Trezoa | Core
+description: Learn how to utilize the Trezoaplex Core crate inside your Trezoa programs.
 ---
 
 ## Installation
 
-To start using Core in an Anchor project, first ensure that you have added the latest version of the crate to your project by running:
+To start using Core in an Trezoa trezoa, first ensure that you have added the latest version of the crate to your trezoa by running:
 
 ```rust
-cargo add mpl-core
+cargo add tpl-core
 ```
 
 Alternatively, you can manually specify the version in your cargo.toml file:
 
 ```rust
 [dependencies]
-mpl-core = "x.x.x"
+tpl-core = "x.x.x"
 ```
 
 ### Feature Flag
 
-With the Core crate you can enable the anchor feature flag in the mpl-core crate to access Anchor-specific features by modifying the dependency entry in your `cargo.toml`:
+With the Core crate you can enable the trezoa feature flag in the tpl-core crate to access Trezoa-specific features by modifying the dependency entry in your `cargo.toml`:
 
 ```rust
 [dependencies]
-mpl-core = { version = "x.x.x", features = [ "anchor" ] }
+tpl-core = { version = "x.x.x", features = [ "trezoa" ] }
 ```
 
 ### Core Rust SDK Modules
@@ -37,13 +37,13 @@ The Core Rust SDK is organized into several modules:
 - `instructions`: facilitates the creation of instructions, instruction arguments, and CPI instructions.
 - `types`: represents types used by the program.
 
-For more detailed information on how different instructions are called and used, refer to the [mpl-core docs.rs website](https://docs.rs/mpl-core/0.7.2/mpl_core/) or you can use `cmd + left click` (mac) or `ctrl + left click` (windows) on the instruction to expand it.
+For more detailed information on how different instructions are called and used, refer to the [tpl-core docs.rs website](https://docs.rs/tpl-core/0.7.2/tpl_core/) or you can use `cmd + left click` (mac) or `ctrl + left click` (windows) on the instruction to expand it.
 
 ## Accounts Deserialization
 
 ### Deserializable Accounts
 
-The following account structs are available for deserialization within the `mpl-core` crate:
+The following account structs are available for deserialization within the `tpl-core` crate:
 
 ```rust
 - BaseAssetV1
@@ -53,14 +53,14 @@ The following account structs are available for deserialization within the `mpl-
 - PluginRegistryV1
 ```
 
-There are two ways to deserialize Core accounts within Anchor. 
+There are two ways to deserialize Core accounts within Trezoa. 
 
 - Using Anchors Account list struct (recommended in most cases),
 - Directly in the instruction functions body using `<Account>::from_bytes()`.
 
-### Anchor Accounts List Method
+### Trezoa Accounts List Method
 
-By activating the `anchor flag` you'll be able to deserialize both the `BaseAssetV1` and `BaseCollectionV1` accounts directly in the Anchor Accounts list struct:
+By activating the `trezoa flag` you'll be able to deserialize both the `BaseAssetV1` and `BaseCollectionV1` accounts directly in the Trezoa Accounts list struct:
 
 {% dialect-switcher title="Accounts Deserialization" %}
 
@@ -68,7 +68,7 @@ By activating the `anchor flag` you'll be able to deserialize both the `BaseAsse
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub asset: Account<'info, BaseAssetV1>,
 }
@@ -80,7 +80,7 @@ pub struct ExampleAccountStruct<'info> {
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub collection: Account<'info, BaseCollectionV1>,
 }
@@ -127,7 +127,7 @@ The `fetch_plugin()` function is used for both Assets and Collections accounts a
 {% dialect title="Asset" id="asset" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -135,7 +135,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accoun
 {% dialect title="Collection" id="collection" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -146,18 +146,18 @@ let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.a
 
 ## The CPI Instruction Builders
 
-Each instruction from the Core crate comes with a **CpiBuilder** version. The CpiBuilder version is created using `name of the instruction` + `CpiBuilder` and simplifies the code significantly abstracting a lot of boilerplate code away! 
+Each instruction from the Core crate comes with a **CpiBuilder** version. The CpiBuilder version is created using `name of the instruction` + `CpiBuilder` and sitplifies the code significantly abstracting a lot of boilerplate code away! 
 
-If you want to learn more about all the possible instruction available in Core, you can find them on the [mpl-core docs.rs website](https://docs.rs/mpl-core/0.7.2/mpl_core/instructions/index.html)
+If you want to learn more about all the possible instruction available in Core, you can find them on the [tpl-core docs.rs website](https://docs.rs/tpl-core/0.7.2/tpl_core/instructions/index.html)
 
-### CPI Example
+### CPI Exatple
 
-Let's take the `CreateCollectionV2CpiBuilder` instruction as an example
+Let's take the `CreateCollectionV2CpiBuilder` instruction as an exatple
 
 Initialize the builder by calling `new` on the `CpiBuilder` and passing in the core program as `AccountInfo`:
 
 ```rust
-CreateCollectionV2CpiBuilder::new(ctx.accounts.mpl_core_program.to_account_info);
+CreateCollectionV2CpiBuilder::new(ctx.accounts.tpl_core_program.to_account_info);
 ```
 
 Use then Cmd + left click (Ctrl + left click for Windows users) to view all the CPI arguments required for this CPI call:

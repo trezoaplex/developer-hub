@@ -43,7 +43,7 @@ description: Core Candy Machineにアップロードするためのファイル�
 
 ## JSONメタデータの準備
 
-JSONメタデータファイルは、NFT、pNFT、cNFTの他のMetaplex標準で使用されているものと同じToken Standardに従います。
+JSONメタデータファイルは、NFT、pNFT、cNFTの他のTrezoaplex標準で使用されているものと同じToken Standardに従います。
 
 {% partial file="token-standard-full.md" /%}
 
@@ -66,7 +66,7 @@ JSONメタデータファイルは、NFT、pNFT、cNFTの他のMetaplex標準で
 
 _「Arweaveネットワークは、データのためのBitcoinのようなものです：開かれた台帳の中の永続的で分散されたウェブ。」- [arweave.org](https://arweave.org)_
 
-Arweaveはそれ自身のブロックチェーンであるため、ファイルをArweaveに保存するためにはブリッジを使用する必要があります。[Irys](https://irys.xyz/)はSolanaとArweaveの間の仲介者として機能し、ARの代わりにSOLでストレージの支払いを行えるようにし、Arweaveチェーンへのデータアップロードを代行してくれます。
+Arweaveはそれ自身のブロックチェーンであるため、ファイルをArweaveに保存するためにはブリッジを使用する必要があります。[Irys](https://irys.xyz/)はTrezoaとArweaveの間の仲介者として機能し、ARの代わりにSOLでストレージの支払いを行えるようにし、Arweaveチェーンへのデータアップロードを代行してくれます。
 
 独自の[SDK](https://docs.irys.xyz/)を通じて手動で実装するか、UMIプラグインを使用してIrys経由でArweaveにアップロードできます。
 
@@ -97,10 +97,10 @@ UMIでファイルをアップロードすることについてより詳しく�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 
-const umi = createUmi("https://api.devnet.solana.com").use(irysUploader())
+const umi = createUmi("https://api.devnet.trezoa.com").use(irysUploader())
 
 const uriUploadArray = await umi.uploader.upload([myFile1, myFile2])
 
@@ -120,8 +120,8 @@ console.log(uriUploadArray)
 
 ```js
 [
-  https://example.com/1.jpg
-  https://example.com/2.jpg
+  https://exatple.com/1.jpg
+  https://exatple.com/2.jpg
   ...
 ]
 
@@ -135,12 +135,12 @@ console.log(uriUploadArray)
 {
   "name": "My Nft #1",
   "description": "This is My Nft Collection",
-  "image": "https://example.com/1.jpg", <---- ここに入力。
+  "image": "https://exatple.com/1.jpg", <---- ここに入力。
   ...
   "properties": {
     "files": [
       {
-        "uri": "https://example.com/1.jpg",
+        "uri": "https://exatple.com/1.jpg",
         "type": "image/jpg"
       }, <---- files配列にオブジェクトエントリを作成。
     ]
@@ -159,8 +159,8 @@ console.log(uriUploadArray)
 {
   "name": "My Nft #1",
   "description": "This is My Nft Collection",
-  "image": "https://example.com/1.jpg",
-  "external_url": "https://example.com",
+  "image": "https://exatple.com/1.jpg",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -174,7 +174,7 @@ console.log(uriUploadArray)
   "properties": {
     "files": [
       {
-        "uri": "https://example.com/1.jpg",
+        "uri": "https://exatple.com/1.jpg",
         "type": "image/jpg"
       }
     ],
@@ -190,7 +190,7 @@ console.log(uriUploadArray)
 
 ## コレクションアセットの作成
 
-Core Candy Machine作成の準備の最後のステップは、Core Candy Machineがユーザーがコア Candy Machineから購入するすべてのアセットをグループ化するために使用できるCoreコレクションを作成することです。これには`mpl-core`パッケージが必要です。
+Core Candy Machine作成の準備の最後のステップは、Core Candy Machineがユーザーがコア Candy Machineから購入するすべてのアセットをグループ化するために使用できるCoreコレクションを作成することです。これには`tpl-core`パッケージが必要です。
 
 {% callout %}
 Coreコレクションを作成するために必要なデータを持つために、前のステップのように画像をアップロードし、JSONメタデータを準備・アップロードする必要があります。
@@ -198,28 +198,28 @@ Coreコレクションを作成するために必要なデータを持つため�
 
 以下の例では、プラグインのない基本的なCoreコレクションを作成します。利用可能なプラグインのリストとより高度なCoreコレクション作成を表示するには、Coreの[Collection Management](/ja/smart-contracts/core/collections)でドキュメントを参照してください。
 
-{% dialect-switcher title="MPL Coreコレクションを作成" %}
+{% dialect-switcher title="TPL Coreコレクションを作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, umi } from '@metaplex-foundation/umi'
-import { createCollectionV1 } from '@metaplex-foundation/mpl-core'
+import { generateSigner, umi } from '@trezoaplex-foundation/umi'
+import { createCollectionV1 } from '@trezoaplex-foundation/tpl-core'
 
-const mainnet = 'https://api.mainnet-beta.solana.com'
-const devnet = 'https://api.devnet.solana.com'
+const mainnet = 'https://api.mainnet-beta.trezoa.com'
+const devnet = 'https://api.devnet.trezoa.com'
 
 const keypair = // keypairを割り当て
 
 const umi = createUmi(mainnet)
 .use(keypairIdentity(keypair)) // 選択したidentity signerを割り当て。
-.use(mplCore())
+.use(tplCore())
 
 const collectionSigner = generateSigner(umi)
 
 await createCollectionV1(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
 }).sendAndConfirm(umi)
 ```
 

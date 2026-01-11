@@ -6,34 +6,34 @@ description: Bubblegum에서 압축된 NFT를 가져오는 방법을 알아보�
 
 [개요](/ko/smart-contracts/bubblegum#read-api) 페이지에서 언급했듯이 압축된 NFT는 일반 NFT처럼 온체인 계정 내에 저장되지 않고 대신 이를 생성하고 업데이트한 트랜잭션에 기록됩니다. {% .lead %}
 
-따라서 압축된 NFT의 검색을 용이하게 하기 위해 특별한 인덱서가 생성되었습니다. 이 인덱스된 데이터는 **Metaplex DAS API**라고 하는 Solana RPC 메서드의 확장을 통해 사용할 수 있습니다. 실제로 DAS API를 통해 모든 **디지털 자산**을 가져올 수 있습니다. 이는 압축된 NFT, 일반 NFT, 또는 심지어 대체 가능한 자산일 수 있습니다.
+따라서 압축된 NFT의 검색을 용이하게 하기 위해 특별한 인덱서가 생성되었습니다. 이 인덱스된 데이터는 **Trezoaplex DAS API**라고 하는 Trezoa RPC 메서드의 확장을 통해 사용할 수 있습니다. 실제로 DAS API를 통해 모든 **디지털 자산**을 가져올 수 있습니다. 이는 압축된 NFT, 일반 NFT, 또는 심지어 대체 가능한 자산일 수 있습니다.
 
-모든 RPC가 DAS API를 지원하지 않기 때문에 압축된 NFT를 작업할 계획이라면 RPC 제공업체를 신중하게 선택해야 합니다. Metaplex DAS API를 지원하는 모든 RPC 목록을 [전용 페이지](/ko/rpc-providers)에서 유지 관리하고 있습니다.
+모든 RPC가 DAS API를 지원하지 않기 때문에 압축된 NFT를 작업할 계획이라면 RPC 제공업체를 신중하게 선택해야 합니다. Trezoaplex DAS API를 지원하는 모든 RPC 목록을 [전용 페이지](/ko/rpc-providers)에서 유지 관리하고 있습니다.
 
-이 페이지에서는 Metaplex DAS API를 사용하여 압축된 NFT를 가져오는 방법을 알아보겠습니다.
+이 페이지에서는 Trezoaplex DAS API를 사용하여 압축된 NFT를 가져오는 방법을 알아보겠습니다.
 
-## Metaplex DAS API SDK 설치
+## Trezoaplex DAS API SDK 설치
 
-Metaplex DAS API를 지원하는 RPC 제공업체를 선택했다면 압축된 NFT를 가져오기 위해 특별한 RPC 메서드를 보낼 수 있습니다. 하지만 우리 SDK는 도우미 메서드를 제공하여 DAS API를 시작하는 더 편리한 방법을 제공합니다. SDK를 사용하여 Metaplex DAS API를 시작하려면 아래 지침을 따르세요.
+Trezoaplex DAS API를 지원하는 RPC 제공업체를 선택했다면 압축된 NFT를 가져오기 위해 특별한 RPC 메서드를 보낼 수 있습니다. 하지만 우리 SDK는 도우미 메서드를 제공하여 DAS API를 시작하는 더 편리한 방법을 제공합니다. SDK를 사용하여 Trezoaplex DAS API를 시작하려면 아래 지침을 따르세요.
 
 {% totem %}
 
-{% dialect-switcher title="Metaplex DAS API 시작하기" %}
+{% dialect-switcher title="Trezoaplex DAS API 시작하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 {% totem-prose %}
-Umi를 사용할 때 Metaplex DAS API 플러그인이 `mplBubblegum` 플러그인 내에 자동으로 설치됩니다. 따라서 이미 준비가 되어 있습니다!
+Umi를 사용할 때 Trezoaplex DAS API 플러그인이 `tplBubblegum` 플러그인 내에 자동으로 설치됩니다. 따라서 이미 준비가 되어 있습니다!
 
-전체 `mplBubblegum` 플러그인을 가져오지 _않고_ DAS API 플러그인을 사용하려면 Metaplex DAS API 플러그인을 직접 설치하여 그렇게 할 수 있습니다:
+전체 `tplBubblegum` 플러그인을 가져오지 _않고_ DAS API 플러그인을 사용하려면 Trezoaplex DAS API 플러그인을 직접 설치하여 그렇게 할 수 있습니다:
 
 ```sh
-npm install @metaplex-foundation/digital-asset-standard-api
+npm install @trezoaplex-foundation/digital-asset-standard-api
 ```
 
 그 후 Umi 인스턴스에 라이브러리를 등록합니다:
 
 ```ts
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 umi.use(dasApi());
 ```
@@ -44,7 +44,7 @@ umi.use(dasApi());
 
 {% totem-prose %}
 
-Metaplex DAS API에서 사용할 수 있는 메서드에 대한 자세한 정보는 [저장소](https://github.com/metaplex-foundation/digital-asset-standard-api)에서 찾을 수 있습니다.
+Trezoaplex DAS API에서 사용할 수 있는 메서드에 대한 자세한 정보는 [저장소](https://github.com/metaplex-foundation/digital-asset-standard-api)에서 찾을 수 있습니다.
 
 {% /totem-prose %}
 {% /totem %}
@@ -62,7 +62,7 @@ DAS API 메서드가 대량으로 압축된 NFT를 가져올 때(예: 주어진 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { findLeafAssetIdPda } from '@metaplex-foundation/mpl-bubblegum'
+import { findLeafAssetIdPda } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const [assetId, bump] = await findLeafAssetIdPda(umi, {
   merkleTree,

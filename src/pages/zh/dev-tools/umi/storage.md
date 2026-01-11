@@ -1,9 +1,9 @@
 ---
 title: 上传和下载资产
 metaTitle: 上传和下载资产 | Umi
-description: 使用 Metaplex Umi 上传和下载资产
+description: 使用 Trezoaplex Umi 上传和下载资产
 ---
-Umi 使我们能够分别通过 [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html) 和 [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html) 接口上传和下载任何文件。
+Umi 使我们能够分别通过 [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html) 和 [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html) 接口上传和下载任何文件。
 
 ## 通用文件
 
@@ -94,13 +94,13 @@ Umi 提供了一个模拟存储辅助类，同时充当上传器和下载器。�
 模拟存储辅助函数作为[独立包](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)提供，必须单独安装。
 
 ```sh
-npm install @metaplex-foundation/umi-storage-mock
+npm install @trezoaplex-foundation/umi-storage-mock
 ```
 
 然后，我们可以将它提供的插件注册到我们的 Umi 实例并开始使用它。
 
 ```ts
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
 
 umi.use(mockStorage());
 const [myUri] = await umi.uploader.upload([myFile]);

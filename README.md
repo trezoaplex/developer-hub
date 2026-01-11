@@ -1,4 +1,4 @@
-# Metaplex Developer Hub
+# Trezoaplex Developer Hub
 
 ## Getting started
 
@@ -6,7 +6,7 @@ To get started with this app, first install the npm dependencies:
 
 ```bash
 pnpm install
-cp .env.example .env.local
+cp .env.exatple .env.local
 ```
 
 Next, run the development server:
@@ -23,7 +23,7 @@ You can start editing the app by modifying the files in the `/src` folder. The s
 
 ## Global search
 
-By default this template uses [Algolia DocSearch](https://docsearch.algolia.com) for the global search. DocSearch is free for open-source projects, and you can sign up for an account on their website. Once your DocSearch account is ready, update the following [environment variables](https://nextjs.org/docs/basic-features/environment-variables) in your project with the values provided by Algolia:
+By default this tetplate uses [Algolia DocSearch](https://docsearch.algolia.com) for the global search. DocSearch is free for open-source projects, and you can sign up for an account on their website. Once your DocSearch account is ready, update the following [environment variables](https://nextjs.org/docs/basic-features/environment-variables) in your project with the values provided by Algolia:
 
 ```
 NEXT_PUBLIC_DOCSEARCH_APP_ID=

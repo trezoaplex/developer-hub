@@ -1,7 +1,7 @@
 ---
 title: はじめに
 metaTitle: はじめに | Amman
-description: Metaplex Ammanローカルバリデータツールキットのインストールとセットアップ。
+description: Trezoaplex Ammanローカルバリデータツールキットのインストールとセットアップ。
 ---
 
 ## 前提条件
@@ -9,7 +9,7 @@ description: Metaplex Ammanローカルバリデータツールキットのイ�
 Ammanを実行する前に、システムにいくつかのものをインストールする必要があります。
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Solana CLI](https://docs.solanalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## インストール
@@ -17,7 +17,7 @@ Ammanを実行する前に、システムにいくつかのものをインスト
 新しいプロジェクトを開始したり、既存のプロジェクトを開いたら、パッケージマネージャーを介してAmmanをインストールできます。
 
 ```js
-npm i @metaplex-foundation/amman
+npm i @trezoaplex-foundation/amman
 ```
 
 ## スクリプトに追加（オプション）

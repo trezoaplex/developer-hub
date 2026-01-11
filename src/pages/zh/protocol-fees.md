@@ -1,10 +1,10 @@
 ---
 title: 协议费用
 metaTitle: 协议费用 | Developer Hub
-description: Metaplex产品链上费用详情。
+description: Trezoaplex产品链上费用详情。
 ---
 
-Metaplex协议目前包含以下费用：
+Trezoaplex协议目前包含以下费用：
 
 ## Genesis
 
@@ -36,11 +36,11 @@ Metaplex协议目前包含以下费用：
 
 {% protocol-fees program="bubblegum" showTitle=false /%}
 
-## MPL-Hybrid
+## TPL-Hybrid
 
 由交换代币和NFT的个人支付。
 
-{% protocol-fees program="mpl-hybrid" showTitle=false /%}
+{% protocol-fees program="tpl-hybrid" showTitle=false /%}
 
 ## Fusion（Trifle）
 
@@ -52,10 +52,10 @@ Metaplex协议目前包含以下费用：
 
 ### 费用金额会随时间变化吗？
 
-Metaplex基金会持续监控社区对费用的反馈，并可能随时间调整费用金额。我们的目标是保持费用最小化干扰，以促进协议的增长和使用。
+Trezoaplex基金会持续监控社区对费用的反馈，并可能随时间调整费用金额。我们的目标是保持费用最小化干扰，以促进协议的增长和使用。
 
-### Metaplex协议费用如何使用？
+### Trezoaplex协议费用如何使用？
 
-所有协议费用都用于推进Metaplex基金会的目标，这是一个非营利组织，旨在促进Metaplex生态系统的研究、开发和采用。这包括为Metaplex社区提供激励和支持，以持续开发、保护、治理和管理Metaplex协议和Metaplex DAO。
+所有协议费用都用于推进Trezoaplex基金会的目标，这是一个非营利组织，旨在促进Trezoaplex生态系统的研究、开发和采用。这包括为Trezoaplex社区提供激励和支持，以持续开发、保护、治理和管理Trezoaplex协议和Trezoaplex DAO。
 
-目前，协议费用的50%被转换为$MPLX并贡献给Metaplex DAO金库。剩余的50%由Metaplex基金会保留，以支持Metaplex生态系统的长期可持续发展。
+目前，协议费用的50%被转换为$TPLX并贡献给Trezoaplex DAO金库。剩余的50%由Trezoaplex基金会保留，以支持Trezoaplex生态系统的长期可持续发展。

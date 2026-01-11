@@ -1,10 +1,10 @@
 ---
 title: Core DAS API拡張機能
 metaTitle: メソッド | Core DAS API拡張機能
-description: MPL Core用のDigital Asset Standard API拡張機能
+description: TPL Core用のDigital Asset Standard API拡張機能
 ---
 
-一般的なDAS SDKに加えて、[MPL Core](/ja/smart-contracts/core)用の拡張機能が作成されており、MPL Core SDKでさらに使用するための正しいタイプを直接返します。また、コレクションから継承されたアセット内のプラグインを自動的に派生し、[DAS-to-Core型変換](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core)のための機能を提供します。
+一般的なDAS SDKに加えて、[TPL Core](/ja/smart-contracts/core)用の拡張機能が作成されており、TPL Core SDKでさらに使用するための正しいタイプを直接返します。また、コレクションから継承されたアセット内のプラグインを自動的に派生し、[DAS-to-Core型変換](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core)のための機能を提供します。
 
 ## 取得
 
@@ -20,8 +20,8 @@ Core DAS API拡張機能は以下のメソッドをサポートしています�
 
 ## 型変換
 さらに、通常のDAS AssetタイプをCore AssetsとCore Collectionsに変換する機能も提供します：
-- [`dasAssetsToCoreAssets`](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-example): DAS AssetをCore Assetタイプに変換
-- [`dasAssetsToCoreCollection`](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-example): DAS AssetをCore Collectionタイプに変換
+- [`dasAssetsToCoreAssets`](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-exatple): DAS AssetをCore Assetタイプに変換
+- [`dasAssetsToCoreCollection`](/ja/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-exatple): DAS AssetをCore Collectionタイプに変換
 
 ## プラグイン派生
 

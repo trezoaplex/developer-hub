@@ -42,11 +42,11 @@ const getAsset = {
       },
     },
   ],
-  examples: [
+  exatples: [
     {
       name: 'Galactic Geckos EP 1 #985 (Core Asset)',
       description: 'Get an asset by its ID',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           id: '5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa',
@@ -56,7 +56,7 @@ const getAsset = {
     {
       name: 'Saga Monkes #6233 (cNFT)',
       description: 'Get an asset by its ID',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           id: 'H6GDZujkpEcxbpDgEbSbNFxNtSi3RBJPJC5GZCvzagaP',
@@ -66,7 +66,7 @@ const getAsset = {
     {
       name: 'Madlad #4221 (pNFT)',
       description: 'Get an asset by its ID',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           id: 'G3nEdTzAvPvSuj2Z5oSSiMN42NayQDZvkC3usMrnGaTi',
@@ -77,7 +77,7 @@ const getAsset = {
     {
       name: 'THUG #2926 (NFT)',
       description: 'Get an asset by its ID',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           id: 'EvGJtxZAjxYGwYDtHprvApfLTx44PxsSCtWq3uVmfboy',
@@ -85,9 +85,9 @@ const getAsset = {
       },
     },
     {
-      name: 'Metaplex NFT',
+      name: 'Trezoaplex NFT',
       description: 'Get an asset by its ID',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           id: '5fkyv7J5Jf8SaTVnE94A9oVeGBbhcEh9W3nP4cXUCQb8',
@@ -95,9 +95,9 @@ const getAsset = {
       },
     },
     {
-      name: 'Metaplex pNFT',
+      name: 'Trezoaplex pNFT',
       description: 'Get an asset by its ID',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           id: 'D7n1eLnUJSaNfp5qmEwh2E98w3m7Eg9Hfq9n1JLggDVp',
@@ -105,9 +105,9 @@ const getAsset = {
       },
     },
     {
-      name: 'Metaplex cNFT V1',
+      name: 'Trezoaplex cNFT V1',
       description: 'Get an asset by its ID',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           id: 'E1hi4uEdfe9gai3Y1Vg5eSA8A2oxotVUWv5LtVJXxxpv',
@@ -115,9 +115,9 @@ const getAsset = {
       },
     },
     {
-      name: 'Metaplex Core Asset',
+      name: 'Trezoaplex Core Asset',
       description: 'Get an asset by its ID',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           id: 'G9pSgJrghwBMHuxYC4iHMkm3BnDuPvkLMtz9h3u7YzF5',
@@ -125,7 +125,7 @@ const getAsset = {
       },
     },
   ],
-  exampleResponse : {
+  exatpleResponse : {
     "jsonrpc": "2.0",
     "result": {
       "interface": "ProgrammableNFT",
@@ -139,7 +139,7 @@ const getAsset = {
             "mime": "image/png"
           },
           {
-            "uri": "https://cdn.solanamonkey.business/gen2/121.png",
+            "uri": "https://cdn.trezoamonkey.business/gen2/121.png",
             "mime": "image/png"
           }
         ],
@@ -174,14 +174,14 @@ const getAsset = {
               "value": "White Fedora 1"
             }
           ],
-          "description": "SMB is a collection of 5000 randomly generated 24x24 pixels NFTs on the Solana Blockchain. Each SolanaMonkey is unique and comes with different type and attributes varying in rarity.",
+          "description": "SMB is a collection of 5000 randomly generated 24x24 pixels NFTs on the Trezoa Blockchain. Each TrezoaMonkey is unique and comes with different type and attributes varying in rarity.",
           "name": "SMB #121",
           "symbol": "SMB",
           "token_standard": "ProgrammableNonFungible"
         },
         "links": {
           "image": "https://arweave.net/Ji5Lf4paxnY2kPCjnnQOfiBdtwGjIed7mDKyHjM14Fc",
-          "external_url": "https://solanamonkey.business/"
+          "external_url": "https://trezoamonkey.business/"
         }
       },
       "authorities": [

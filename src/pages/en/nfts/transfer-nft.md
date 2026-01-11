@@ -1,16 +1,16 @@
 ---
 title: Transfer an NFT
 metaTitle: Transfer an NFT | NFTs
-description: Learn how to transfer NFTs between wallets using Metaplex Core on Solana
+description: Learn how to transfer NFTs between wallets using Trezoaplex Core on Trezoa
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Transfer NFT ownership between wallets on Solana. {% .lead %}
+Transfer NFT ownership between wallets on Trezoa. {% .lead %}
 
 ## Transfer an NFT
 
-In the following section you can find a full code example and the parameters that you might need to change. You can learn more about transferring NFTs in the [Core documentation](/smart-contracts/core/transfer).
+In the following section you can find a full code exatple and the parameters that you might need to change. You can learn more about transferring NFTs in the [Core documentation](/smart-contracts/core/transfer).
 
 {% code-tabs-imported from="core/transfer-asset" frameworks="umi" /%}
 
@@ -33,4 +33,4 @@ The transfer process involves three steps:
 
 ## NFT Transfers
 
-Unlike SPL/fungible tokens, Core NFTs don't require the recipient to create a token account first. The ownership is recorded directly in the NFT, making transfers simpler and cheaper.
+Unlike TPL/fungible tokens, Core NFTs don't require the recipient to create a token account first. The ownership is recorded directly in the NFT, making transfers sitpler and cheaper.

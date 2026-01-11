@@ -14,9 +14,9 @@ description: 学习如何在 Javascript 和 Rust 中创建 Core Candy Machine �
 ## 创建 Candy Machine
 
 {% callout title="CLI 替代方案" type="note" %}
-您也可以使用带有交互式向导的 MPLX CLI 创建 Core Candy Machine：
+您也可以使用带有交互式向导的 TPLX CLI 创建 Core Candy Machine：
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 这提供了逐步指导、资产验证和自动部署。有关详细说明，请参阅 [CLI Candy Machine 文档](/zh/dev-tools/cli/cm)。
 {% /callout %}
@@ -26,8 +26,8 @@ mplx cm create --wizard
 
 ```ts
 // 创建 Candy Machine。
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachine = generateSigner(umi)
 
@@ -198,7 +198,7 @@ Config Line Settings 是一个可选字段，允许将资产数据添加到 Core
 
 通过将资产名称和 URI 前缀存储到 Core Candy Machine 中，所需存储的数据显著减少，因为您不会为每个资产存储相同的名称和 URI。
 
-例如，如果您所有的资产都有相同的命名结构，从 `Example Asset #1` 到 `Example Asset #1000`，这通常需要您存储字符串 `Example Asset #` 1000 次，占用 15,000 字节。
+例如，如果您所有的资产都有相同的命名结构，从 `Exatple Asset #1` 到 `Exatple Asset #1000`，这通常需要您存储字符串 `Exatple Asset #` 1000 次，占用 15,000 字节。
 
 通过将名称前缀存储在 Core Candy Machine 中并让 Core Candy Machine 将创建的索引号附加到字符串后，您可以节省这 15,000 字节的租金成本。
 
@@ -224,7 +224,7 @@ ConfigLineSettings = {
 
 这存储 NFT 的名称前缀，并在铸造时将铸造的索引附加到名称末尾。
 
-如果您的资产有 `Example Asset #1` 的命名结构，那么您的前缀将是 `Example Asset #`。铸造时，Core Candy Machine 将把索引附加到字符串末尾。
+如果您的资产有 `Exatple Asset #1` 的命名结构，那么您的前缀将是 `Exatple Asset #`。铸造时，Core Candy Machine 将把索引附加到字符串末尾。
 
 #### nameLength
 
@@ -232,7 +232,7 @@ ConfigLineSettings = {
 
 例如给定...
 - 一个包含 `1000` 个项目的 candy machine。
-- 每个项目的名称是 `Example Asset #X`，其中 X 是从 1 开始的项目索引。
+- 每个项目的名称是 `Exatple Asset #X`，其中 X 是从 1 开始的项目索引。
 
 ... 将导致需要存储 19 个字符。15 个字符用于 "My NFT Project #"，4 个字符用于最高数字 "1000"。使用 `prefixName` 时，`nameLength` 可以减少到 4。
 
@@ -240,7 +240,7 @@ ConfigLineSettings = {
 
 您的元数据的基础 URI，不包括变量标识 ID。
 
-如果您的资产将有 `https://example.com/metadata/0.json` 的元数据 URI，那么您的基础元数据 URI 将是 `https://example.com/metadata/`。
+如果您的资产将有 `https://exatple.com/metadata/0.json` 的元数据 URI，那么您的基础元数据 URI 将是 `https://exatple.com/metadata/`。
 
 #### uriLength
 
@@ -264,7 +264,7 @@ ConfigLineSettings = {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -276,9 +276,9 @@ const createIx = await create(umi, {
   collectionUpdateAuthority: umi.identity,
   itemsAvailable: 5000,
   configLineSettings: some({
-    prefixName: 'Example Asset #',
+    prefixName: 'Exatple Asset #',
     nameLength: 15,
-    prefixUri: 'https://example.com/metadata/',
+    prefixUri: 'https://exatple.com/metadata/',
     uriLength: 29,
     isSequential: false,
   }),
@@ -332,9 +332,9 @@ hiddenSettings = {
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -352,15 +352,15 @@ console.log(hash)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 import crypto from "crypto";
 
 const candyMachine = generateSigner(umi)
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -374,7 +374,7 @@ const createIx = await create(umi, {
   itemsAvailable: 5000,
   hiddenSettings: {
     name: "Hidden Asset",
-    uri: "https://example.com/hidden-asset.json",
+    uri: "https://exatple.com/hidden-asset.json",
     hash,
   }
 })
@@ -397,7 +397,7 @@ await createIx.sendAndConfirm(umi)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
@@ -412,7 +412,7 @@ const createIx = await create(umi, {
 await createIx.sendAndConfirm(umi)
 ```
 
-API 参考: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 参考: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

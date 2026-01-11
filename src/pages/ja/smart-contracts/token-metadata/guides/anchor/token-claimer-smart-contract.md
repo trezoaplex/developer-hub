@@ -1,13 +1,13 @@
 ---
 title: Merkle Treeを活用したToken Claimerスマートコントラクトの作り方
 metaTitle: Token Claimerスマートコントラクトの作り方 | Token Metadata ガイド
-description: Merkle TreeとAnchorを使用してSolana上でToken Claimerスマートコントラクトを作成する方法を学びましょう！
+description: Merkle TreeとTrezoaを使用してTrezoa上でToken Claimerスマートコントラクトを作成する方法を学びましょう！
 # remember to update dates also in /components/guides/index.js
 created: '01-13-2025'
 updated: '01-13-2025'
 ---
 
-このガイドでは、Merkle Treeと圧縮を活用してAnchorを使用したToken MetadataトークンのためのコストパフォーマンスのいいToken Claimerを作成します。
+このガイドでは、Merkle Treeと圧縮を活用してTrezoaを使用したToken MetadataトークンのためのコストパフォーマンスのいいToken Claimerを作成します。
 
 ## 前提条件
 
@@ -88,22 +88,22 @@ Merkle treeは、オンチェーン圧縮の基盤であり、効率的で安全
 
 - **主な利点**: コスト効率的なストレージ：Merkle root（32バイト）のみがオンチェーンに保存され、ストレージコストが大幅に削減されます。検証は、Merkle proofを入力として渡すことで実現されます。
 - **スケーラビリティ**: Proofのサイズはエントリ数に対して対数的に増加するため、この方法は大きなデータセットの管理に理想的です。
-- **プライバシーと効率性**: Merkle tree全体をオフチェーンで生成・管理でき、完全なデータセットを非公開に保つことができます。Compressed NFTのようなプログラムは、パフォーマンスを最適化しつつプライバシーを維持するために、Solanaのnoopプログラムとこのアプローチを使用しています。
+- **プライバシーと効率性**: Merkle tree全体をオフチェーンで生成・管理でき、完全なデータセットを非公開に保つことができます。Compressed NFTのようなプログラムは、パフォーマンスを最適化しつつプライバシーを維持するために、Trezoaのnoopプログラムとこのアプローチを使用しています。
 
 ### 並行Merkle Tree
 
-Solanaの状態圧縮では、ツリーの整合性と有効性を保持しながら、ツリーに複数の変更を可能にする独自のタイプのMerkle treeを採用しています。
+Trezoaの状態圧縮では、ツリーの整合性と有効性を保持しながら、ツリーに複数の変更を可能にする独自のタイプのMerkle treeを採用しています。
 
 この特別なツリーは並行Merkle treeと呼ばれ、オンチェーン変更ログを維持することで、proofを無効化することなく同じツリーへの複数の迅速な更新（例：全て同じブロック内）を可能にします。
 
-この機能はSolanaで必要不可欠です。Solanaでは、アカウントごとにブロックあたり1つのライターのみが許可されているためです。これにより、更新は1ブロックあたり1つの変更に制限されるため、ランタイムはアカウントのセキュリティを確保し、破損を防ぐことができます。すべてのアクションには書き込みが必要なため、並行Merkle treeは、同じブロック内で複数の更新をシームレスに管理するための効率的なソリューションを提供します。
+この機能はTrezoaで必要不可欠です。Trezoaでは、アカウントごとにブロックあたり1つのライターのみが許可されているためです。これにより、更新は1ブロックあたり1つの変更に制限されるため、ランタイムはアカウントのセキュリティを確保し、破損を防ぐことができます。すべてのアクションには書き込みが必要なため、並行Merkle treeは、同じブロック内で複数の更新をシームレスに管理するための効率的なソリューションを提供します。
 
 ## セットアップ
 
 - お好みのコードエディタ（**Visual Studio Code**と**Rust Analyzerプラグイン**を推奨）
-- Anchor **0.30.1**以上。
+- Trezoa **0.30.1**以上。
 
-さらに、このガイドでは、必要なマクロすべてが`lib.rs`ファイルにある**Anchor**へのmono-fileアプローチを活用します：
+さらに、このガイドでは、必要なマクロすべてが`lib.rs`ファイルにある**Trezoa**へのmono-fileアプローチを活用します：
 - `declare_id`: プログラムのオンチェーンアドレスを指定します。
 - `#[program]`: プログラムの命令ロジックを含むモジュールを指定します。
 - `#[derive(Accounts)]`: 命令に必要なアカウントのリストを示すために構造体に適用されます。
@@ -113,18 +113,18 @@ Solanaの状態圧縮では、ツリーの整合性と有効性を保持しな�
 
 ### プログラムの初期化
 
-`avm` (Anchor Version Manager)を使用して新しいプロジェクトを初期化することから始めます（オプション）。初期化するには、ターミナルで次のコマンドを実行します：
+`avm` (Trezoa Version Manager)を使用して新しいプロジェクトを初期化することから始めます（オプション）。初期化するには、ターミナルで次のコマンドを実行します：
 
 ```
-anchor init token-claimer-example
+trezoa init token-claimer-exatple
 ```
 
 ### 必要なCrate
 
-このガイドでは、SVM用のmerkle treeを作成および管理するための最適化されたバージョンである`svm_merkle_tree` crateを使用します。インストールするには、まず`token-claimer-example`ディレクトリに移動します：
+このガイドでは、SVM用のmerkle treeを作成および管理するための最適化されたバージョンである`svm_merkle_tree` crateを使用します。インストールするには、まず`token-claimer-exatple`ディレクトリに移動します：
 
 ```
-cd token-claimer-example
+cd token-claimer-exatple
 ```
 
 次に、以下のコマンドを実行してmerkle tree crateをインストールします：
@@ -133,10 +133,10 @@ cd token-claimer-example
 cargo add svm-merkle-tree --git https://github.com/deanmlittle/svm-merkle-tree
 ```
 
-そして、Token Programと相互作用するためにanchor-splをインストールする以下のコマンドを実行します：
+そして、Token Programと相互作用するためにtrezoa-tplをインストールする以下のコマンドを実行します：
 
 ```
-cargo add anchor-spl
+cargo add trezoa-tpl
 ```
 
 ## プログラム
@@ -145,7 +145,7 @@ cargo add anchor-spl
 
 この例は、プロダクション向けの完全な実装ではありません。プロダクション対応にするためには、いくつかの追加コンポーネントと考慮事項が必要です：
 
-- **イベントエミッション**: `event!()`マクロを使用して、成功したクレームやMerkle rootの更新などの重要なアクションに対してイベントを発行します。または、Solanaのnoopプログラムと統合して更新をログに記録し、オフチェーンアプリケーションのデータインデックス作成を促進できます。
+- **イベントエミッション**: `event!()`マクロを使用して、成功したクレームやMerkle rootの更新などの重要なアクションに対してイベントを発行します。または、Trezoaのnoopプログラムと統合して更新をログに記録し、オフチェーンアプリケーションのデータインデックス作成を促進できます。
 
 - **データベースホスティング**: 完全なMerkle treeデータセットをオフチェーンで保存およびホストし、リーフと内部ノード以外のハッシュを導出し、Merkle proofを動的に生成・提供し、クレームの入力整合性を検証する必要があります。
 
@@ -159,7 +159,7 @@ cargo add anchor-spl
 use anchor_lang::prelude::*;
 
 use anchor_spl::associated_token::AssociatedToken;
-use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}
+use anchor_spl::token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}
 
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
@@ -237,14 +237,14 @@ pub enum AirdropError {
 この例では、100個のランダムなアドレスと100個のランダムな金額を生成し、各エントリに対して`isClaimed`フラグを初期化し、それをfalseに設定します。これらの詳細はバイナリ形式でシリアル化され、Merkle treeを効率的に生成し、作成したデータをmerklizeしてルートを作成します。
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
 // Generate 100 random addresses and amount
 let merkleTreeData = Array.from({ length: 100 }, () => ({
-  address: Keypair.generate().publicKey,              // Example random address
-  amount: Math.floor(Math.random() * 1000),           // Example random amount
+  address: Keypair.generate().publicKey,              // Exatple random address
+  amount: Math.floor(Math.random() * 1000),           // Exatple random amount
   isClaimed: false,                                   // Default value for isClaimed
 }));
 
@@ -255,7 +255,7 @@ merkleTreeData.forEach((entry) => {
   // Serialize address, amount, and isClaimed in binary format
   const entryBytes = Buffer.concat([
     entry.address.toBuffer(),
-    Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+    Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
     Buffer.from([entry.isClaimed ? 1 : 0]),
   ]);
   merkleTree.add_leaf(entryBytes);
@@ -369,7 +369,7 @@ pub struct Initialize<'info> {
 ```typescript
 const newData = {
   address: Keypair.generate().publicKey,
-  amount: Math.floor(Math.random() * 1000),           // Example random amount
+  amount: Math.floor(Math.random() * 1000),           // Exatple random amount
   isClaimed: false,                                   // Default value for isClaimed
 };
 
@@ -377,7 +377,7 @@ merkleTreeData.push(newData);
     
 const entryBytes = Buffer.concat([
   newData.address.toBuffer(), // PublicKey as bytes
-  Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+  Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
   Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
 ]);
 
@@ -609,7 +609,7 @@ pub struct UserReceipt {
 
 ```rust
 use anchor_lang::prelude::*;
-use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, spl_token::instruction::AuthorityType}};
+use anchor_spl::{associated_token::AssociatedToken, token::{mint_to, set_authority, transfer, Mint, MintTo, SetAuthority, Token, TokenAccount, Transfer, tpl_token::instruction::AuthorityType}};
 use svm_merkle_tree::{HashingAlgorithm, MerkleProof};
 
 declare_id!("GTCPuHiGookQVSAgGc7CzBiFYPytjVAq6vdCV3NnZoHa");
@@ -856,23 +856,23 @@ pub enum AirdropError {
 {% totem-accordion title="Typescriptテストコード例" %}
 
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
-import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_SOL, Transaction } from "@solana/web3.js";
-import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
+import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/anchor/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {
-  const provider = anchor.AnchorProvider.env();
-  anchor.setProvider(provider);
-  const wallet = anchor.Wallet.local();
+  const provider = trezoa.AnchorProvider.env();
+  trezoa.setProvider(provider);
+  const wallet = trezoa.Wallet.local();
 
   Keypair.fromSecretKey
-  const program = anchor.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
+  const program = trezoa.workspace.MerkleTreeTokenClaimer as Program<MerkleTreeTokenClaimer>;
 
   let authority = wallet.payer;
   let mint = Keypair.generate();
@@ -893,13 +893,13 @@ describe("merkle-tree-token-claimer", () => {
     airdropState = PublicKey.findProgramAddressSync([Buffer.from("merkle_tree"), mint.publicKey.toBuffer()], program.programId)[0];
     vault = await getAssociatedTokenAddress(mint.publicKey, airdropState, true);
 
-    // Airdrop SOL to authority
+    // Airdrop TRZ to authority
     await provider.sendAndConfirm(
       new Transaction().add(
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: authority.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ), 
       []
@@ -908,7 +908,7 @@ describe("merkle-tree-token-claimer", () => {
     // Generate 100 random addresses and amount
     merkleTreeData = Array.from({ length: 100 }, () => ({
       address: Keypair.generate().publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     }));
     
@@ -918,7 +918,7 @@ describe("merkle-tree-token-claimer", () => {
       // Serialize address, amount, and isClaimed in binary format
       const entryBytes = Buffer.concat([
         entry.address.toBuffer(),
-        Buffer.from(new Uint8Array(new anchor.BN(entry.amount).toArray('le', 8))),
+        Buffer.from(new Uint8Array(new trezoa.BN(entry.amount).toArray('le', 8))),
         Buffer.from([entry.isClaimed ? 1 : 0]),
       ]);
       merkleTree.add_leaf(entryBytes);
@@ -931,7 +931,7 @@ describe("merkle-tree-token-claimer", () => {
     const merkleRoot = Array.from(merkleTree.get_merkle_root());
     const totalAirdropAmount = merkleTreeData.reduce((sum, entry) => sum + entry.amount, 0);
 
-    await program.methods.initializeAirdropData(merkleRoot, new anchor.BN(totalAirdropAmount))
+    await program.methods.initializeAirdropData(merkleRoot, new trezoa.BN(totalAirdropAmount))
       .accountsPartial({
         airdropState,
         mint: mint.publicKey,
@@ -952,13 +952,13 @@ describe("merkle-tree-token-claimer", () => {
   it("Update root", async () => {
     const newData = {
       address: Keypair.generate().publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     };
     merkleTreeData.push(newData); 
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey as bytes
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -982,13 +982,13 @@ describe("merkle-tree-token-claimer", () => {
     newAddress = Keypair.generate();
     newData = {
       address: newAddress.publicKey,
-      amount: Math.floor(Math.random() * 1000),           // Example random amount
+      amount: Math.floor(Math.random() * 1000),           // Exatple random amount
       isClaimed: false,                                   // Default value for isClaimed
     }
     merkleTreeData.push(newData); 
     const entryBytes = Buffer.concat([
       newData.address.toBuffer(), // PublicKey as bytes
-      Buffer.from(new Uint8Array(new anchor.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
+      Buffer.from(new Uint8Array(new trezoa.BN(newData.amount).toArray('le', 8))), // Amount as little-endian
       Buffer.from([newData.isClaimed ? 1 : 0]), // isClaimed as 1 byte
     ]);
     merkleTree.add_leaf(entryBytes);
@@ -1017,14 +1017,14 @@ describe("merkle-tree-token-claimer", () => {
         SystemProgram.transfer({
           fromPubkey: provider.publicKey,
           toPubkey: newAddress.publicKey,
-          lamports: 10 * LAMPORTS_PER_SOL,
+          lamports: 10 * LAMPORTS_PER_TRZ,
         })
       ), 
       []
     );
   
     try {
-      await program.methods.claimAirdrop(new anchor.BN(newData.amount), proofArray, new anchor.BN(index))
+      await program.methods.claimAirdrop(new trezoa.BN(newData.amount), proofArray, new trezoa.BN(index))
         .accountsPartial({
           airdropState,
           mint: mint.publicKey,

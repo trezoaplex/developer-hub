@@ -88,7 +88,7 @@ Alice만 \
 
 모든 것이 잘 진행되면 Candy Machine에 구성된 매개변수를 따라 NFT가 생성됩니다. 예를 들어, 주어진 Candy Machine이 **순차적**이 `false`로 설정된 **구성 라인 설정**을 사용하는 경우 다음 아이템을 무작위로 가져올 것입니다.
 
-Candy Guard 프로그램의 버전 `1.0`부터 민팅 명령어는 기존 `payer` 서명자와 다를 수 있는 추가 `minter` 서명자를 받아들입니다. 이를 통해 NFT를 민팅하는 지갑이 더 이상 SOL 수수료(저장 수수료 및 SOL 민팅 결제 등)를 지불할 필요가 없는 민팅 워크플로를 만들 수 있습니다. `payer` 서명자가 해당 수수료를 추상화하기 때문입니다. `minter` 서명자는 여전히 토큰 기반 수수료를 지불해야 하며 구성된 가드를 검증하는 데 사용됩니다.
+Candy Guard 프로그램의 버전 `1.0`부터 민팅 명령어는 기존 `payer` 서명자와 다를 수 있는 추가 `minter` 서명자를 받아들입니다. 이를 통해 NFT를 민팅하는 지갑이 더 이상 TRZ 수수료(저장 수수료 및 TRZ 민팅 결제 등)를 지불할 필요가 없는 민팅 워크플로를 만들 수 있습니다. `payer` 서명자가 해당 수수료를 추상화하기 때문입니다. `minter` 서명자는 여전히 토큰 기반 수수료를 지불해야 하며 구성된 가드를 검증하는 데 사용됩니다.
 
 최신 민팅 명령어는 상당한 양의 컴퓨팅 유닛을 사용하는 최신 토큰 메타데이터 명령어에 의존한다는 점에 주목하세요. 따라서 트랜잭션이 성공하도록 하기 위해 트랜잭션의 컴퓨팅 유닛 한도를 늘려야 할 수 있습니다. 우리의 SDK도 이를 도울 수 있습니다.
 
@@ -97,14 +97,14 @@ Candy Guard 프로그램의 버전 `1.0`부터 민팅 명령어는 기존 `payer
 
 구성된 Candy Guard 계정을 통해 Candy Machine에서 민팅하려면 `mintV2` 함수를 사용하고 민팅된 NFT가 속할 컬렉션 NFT의 민트 주소와 업데이트 권한을 제공할 수 있습니다. `minter` 서명자와 `payer` 서명자도 제공할 수 있지만 각각 Umi의 identity와 payer로 기본 설정됩니다.
 
-위에서 언급했듯이 `mintV2` 명령어가 성공하도록 하기 위해 트랜잭션의 컴퓨팅 유닛 한도를 늘려야 할 수 있습니다. 아래 코드 스니펫에서 설명한 대로 `mpl-toolbox` Umi 라이브러리의 `setComputeUnitLimit` 도우미 함수를 사용하여 이를 수행할 수 있습니다.
+위에서 언급했듯이 `mintV2` 명령어가 성공하도록 하기 위해 트랜잭션의 컴퓨팅 유닛 한도를 늘려야 할 수 있습니다. 아래 코드 스니펫에서 설명한 대로 `tpl-toolbox` Umi 라이브러리의 `setComputeUnitLimit` 도우미 함수를 사용하여 이를 수행할 수 있습니다.
 
-pNFT를 민팅하고 싶고(예: 로열티 강제를 위해) Candy Machine을 그에 맞게 설정한 경우 `tokenStandard` 필드를 추가해야 합니다. 기본적으로 `NonFungible`이 사용됩니다. 이전에 Candy Machine을 가져온 경우 `candyMachine.tokenStandard`를 사용할 수 있고, 그렇지 않으면 `@metaplex-foundation/mpl-token-metadata`에서 `tokenStandard: TokenStandard.ProgrammableNonFungible`을 사용하여 직접 할당해야 합니다.
+pNFT를 민팅하고 싶고(예: 로열티 강제를 위해) Candy Machine을 그에 맞게 설정한 경우 `tokenStandard` 필드를 추가해야 합니다. 기본적으로 `NonFungible`이 사용됩니다. 이전에 Candy Machine을 가져온 경우 `candyMachine.tokenStandard`를 사용할 수 있고, 그렇지 않으면 `@trezoaplex-foundation/tpl-token-metadata`에서 `tokenStandard: TokenStandard.ProgrammableNonFungible`을 사용하여 직접 할당해야 합니다.
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -121,15 +121,15 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-`mintV2` 명령어는 기본적으로 민트 및 토큰 계정을 생성하고 NFT 소유자를 `minter`로 설정합니다. 미리 이를 직접 생성하고 싶다면 서명자 대신 NFT 민트 주소를 공개 키로 제공하면 됩니다. 다음은 `mpl-toolbox` Umi 라이브러리의 `createMintWithAssociatedToken` 함수를 사용한 예시입니다:
+`mintV2` 명령어는 기본적으로 민트 및 토큰 계정을 생성하고 NFT 소유자를 `minter`로 설정합니다. 미리 이를 직접 생성하고 싶다면 서명자 대신 NFT 민트 주소를 공개 키로 제공하면 됩니다. 다음은 `tpl-toolbox` Umi 라이브러리의 `createMintWithAssociatedToken` 함수를 사용한 예시입니다:
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 import {
   createMintWithAssociatedToken,
   setComputeUnitLimit,
-} from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -150,9 +150,9 @@ await transactionBuilder()
 Candy Machine Core 프로그램에서 직접 민팅하고 싶은 드문 경우에는 대신 `mintFromCandyMachineV2` 함수를 사용할 수 있습니다. 이 함수는 Candy Machine의 민트 권한을 서명자로 제공해야 하며 명시적인 `nftOwner` 속성을 허용합니다.
 
 ```ts
-import { mintFromCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintFromCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 const nftOwner = generateSigner(umi).publicKey
@@ -171,7 +171,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintFromCandyMachineV2.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [mintFromCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintFromCandyMachineV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -253,9 +253,9 @@ import {
   some,
   generateSigner,
   transactionBuilder,
-} from '@metaplex-foundation/umi'
-import { create, mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/umi'
+import { create, mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 가드가 있는 Candy Machine 생성.
 const thirdPartySigner = generateSigner()
@@ -286,7 +286,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -344,7 +344,7 @@ API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mi
 {% node theme="mint" z=1 %}
 그룹 2: "public"
 {% /node %}
-{% node label="SOL Payment" /%}
+{% node label="TRZ Payment" /%}
 {% /node %}
 
 {% node parent="candy-machine-1" x=700 %}
@@ -400,7 +400,7 @@ const thirdPartySigner = generateSigner()
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     thirdPartySigner: some({ signer: thirdPartySigner.publicKey }),
     startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
   },
@@ -415,7 +415,7 @@ await create(umi, {
     {
       label: 'public',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: solTreasury }),
+        solPayment: some({ lamports: trz(1), destination: solTreasury }),
       },
     },
   ],
@@ -445,7 +445,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [DefaultGuardSetMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -565,7 +565,7 @@ API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mi
 
 ## 봇 세금과 함께 민팅
 
-Candy Machine에 포함하고 싶어할 가능성이 높은 가드 중 하나는 실패한 민팅에 구성 가능한 SOL 금액을 청구하여 봇으로부터 Candy Machine을 보호하는 Bot Tax 가드입니다. 이 금액은 일반적으로 실제 사용자의 진정한 실수에는 영향을 주지 않으면서 봇을 해치기 위해 작게 설정됩니다. 모든 봇 세금은 Candy Machine 계정으로 전송되므로 민팅이 끝나면 Candy Machine 계정을 삭제하여 이 자금에 액세스할 수 있습니다.
+Candy Machine에 포함하고 싶어할 가능성이 높은 가드 중 하나는 실패한 민팅에 구성 가능한 TRZ 금액을 청구하여 봇으로부터 Candy Machine을 보호하는 Bot Tax 가드입니다. 이 금액은 일반적으로 실제 사용자의 진정한 실수에는 영향을 주지 않으면서 봇을 해치기 위해 작게 설정됩니다. 모든 봇 세금은 Candy Machine 계정으로 전송되므로 민팅이 끝나면 Candy Machine 계정을 삭제하여 이 자금에 액세스할 수 있습니다.
 
 이 가드는 조금 특별하며 다른 모든 가드의 민팅 동작에 영향을 줍니다. Bot Tax가 활성화되고 다른 가드가 민팅 검증에 실패하면 **트랜잭션이 성공한 것처럼 가장합니다**. 즉, 프로그램에서 오류가 반환되지 않지만 NFT도 민팅되지 않습니다. 이는 자금이 봇에서 Candy Machine 계정으로 전송되려면 트랜잭션이 성공해야 하기 때문입니다. [Bot Tax 가드에 대한 자세한 내용은 전용 페이지를 참조하세요](/ko/smart-contracts/candy-machine/guards/bot-tax).
 
@@ -576,4 +576,4 @@ Candy Machine에 포함하고 싶어할 가능성이 높은 가드 중 하나는
 관심이 있을 수 있는 추가 읽기 자료는 다음과 같습니다:
 
 - [사용 가능한 모든 가드](/ko/smart-contracts/candy-machine/guards): 사용할 수 있는 모든 가드를 살펴보고 필요한 것을 선별하세요.
-- [첫 번째 Candy Machine 만들기](/ko/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine): 이 가이드는 자산을 업로드하고 "[Sugar](/ko/smart-contracts/candy-machine/sugar)"라는 CLI 도구를 사용하여 처음부터 새로운 Candy Machine을 만드는 데 도움을 줍니다.
+- [첫 번째 Candy Machine 만들기](/ko/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine): 이 가이드는 자산을 업로드하고 "[Sugar](/ko/smart-contracts/candy-machine/sugar)"라는 CLI 도구를 사용하여 처음부터 새로운 Candy Machine을 만드는 데 도움을 줍니다.

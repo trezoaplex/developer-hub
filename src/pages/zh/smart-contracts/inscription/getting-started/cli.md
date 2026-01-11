@@ -6,10 +6,10 @@ description: 使用Inscriptions CLI开始
 
 ## 设置您的工作空间
 
-克隆[mpl-inscription仓库](https://github.com/metaplex-foundation/mpl-inscription/)。
+克隆[tpl-inscription仓库](https://github.com/metaplex-foundation/tpl-inscription/)。
 
 ```bash
-git clone https://github.com/metaplex-foundation/mpl-inscription.git
+git clone https://github.com/metaplex-foundation/tpl-inscription.git
 ```
 
 CLI位于仓库的`clients/cli`子目录中。必须先安装依赖项才能运行。

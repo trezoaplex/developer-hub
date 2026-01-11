@@ -25,9 +25,9 @@ yarn add @glasseaters/hydra-sdk
 This is how you'd set up a Hydra with the Wallet [membership model](/smart-contracts/hydra#adding-members).
 
 ```ts
-import { Connection, Keypair, LAMPORTS_PER_SOL } from "@solana/web3.js";
-import { ASSOCIATED_TOKEN_PROGRAM_ID, Token, TOKEN_PROGRAM_ID } from "@solana/spl-token";
-import { airdrop } from "@metaplex-foundation/amman";
+import { Connection, Keypair, LAMPORTS_PER_TRZ } from "@trezoa/web3.js";
+import { ASSOCIATED_TOKEN_PROGRAM_ID, Token, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
+import { airdrop } from "@trezoaplex-foundation/amman";
 import {
   Fanout,
   FanoutClient,
@@ -41,7 +41,7 @@ import {
 const connection = new Connection("devnet", "confirmed");
 const authorityWallet = Keypair.generate();
 
-await airdrop(connection, authorityWallet.publicKey, LAMPORTS_PER_SOL * 2);
+await airdrop(connection, authorityWallet.publicKey, LAMPORTS_PER_TRZ * 2);
 
 const fanoutSdk = new FanoutClient(
   connection,
@@ -113,6 +113,6 @@ if (!!tx.RpcResponseAndContext.value.err) {
   console.log(txdetails, tx.RpcResponseAndContext.value.err);
 }
 
-// Member1 Should have 0.2 more sol in their wallet
+// Member1 Should have 0.2 more trz in their wallet
 
 ```

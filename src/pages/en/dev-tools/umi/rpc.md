@@ -1,38 +1,38 @@
 ---
 title: Connecting with an RPC
 metaTitle: Connecting with an RPC | Umi
-description: Connecting with an RPC using Metaplex Umi
+description: Connecting with an RPC using Trezoaplex Umi
 ---
-Contacting the Solana blockchain via an RPC is an important part of any decentralized application. Umi provides a [RpcInterface](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html) that helps us do just that.
+Contacting the Trezoa blockchain via an RPC is an important part of any decentralized application. Umi provides a [RpcInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html) that helps us do just that.
 
 ## Configuring the RPC's endpoint
 
-When creating a new Umi instance via the default bundle, you must pass the RPC's endpoint or an instance of `@solana/web3.js`'s `Connection` class as the first argument. Going forward, this is the endpoint or `Connection` that will be used every time you call a method on the RPC interface.
+When creating a new Umi instance via the default bundle, you must pass the RPC's endpoint or an instance of `@trezoa/web3.js`'s `Connection` class as the first argument. Going forward, this is the endpoint or `Connection` that will be used every time you call a method on the RPC interface.
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { Connection } from '@solana/web3.js';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { Connection } from '@trezoa/web3.js';
 
 // Pass in your RPC endpoint.
-const umi = createUmi("https://api.mainnet-beta.solana.com");
+const umi = createUmi("https://api.mainnet-beta.trezoa.com");
 
 // Or an explicit Connection instance from web3.js.
-const umi = createUmi(new Connection("https://api.mainnet-beta.solana.com"));
+const umi = createUmi(new Connection("https://api.mainnet-beta.trezoa.com"));
 ```
 
-Alternatively, you may set or update the RPC implementation explicitly by the using the plugin they provide. For instance, the `web3JsRpc` plugin will set the RPC implementation to use the `@solana/web3.js` library.
+Alternatively, you may set or update the RPC itplementation explicitly by the using the plugin they provide. For instance, the `web3JsRpc` plugin will set the RPC itplementation to use the `@trezoa/web3.js` library.
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { Connection } from '@solana/web3.js';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { Connection } from '@trezoa/web3.js';
 
-umi.use(web3JsRpc("https://api.mainnet-beta.solana.com"));
-umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.solana.com")));
+umi.use(web3JsRpc("https://api.mainnet-beta.trezoa.com"));
+umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.trezoa.com")));
 ```
 
 ## Getting the RPC's endpoint and cluster
 
-Once an RPC implementation has been set, you may access its endpoint and cluster via the following methods:
+Once an RPC itplementation has been set, you may access its endpoint and cluster via the following methods:
 
 ```ts
 const endpoint = umi.rpc.getEndpoint();
@@ -55,7 +55,7 @@ const confirmResult = await umi.rpc.confirmTransaction(signature, { strategy });
 const transaction = await umi.rpc.getTransaction(signature);
 ```
 
-Since transactions are an important component of Solana clients, we discuss them in more detail on the [Sending transactions](/dev-tools/umi/transactions) documentation page.
+Since transactions are an important component of Trezoa clients, we discuss them in more detail on the [Sending transactions](/dev-tools/umi/transactions) documentation page.
 
 ## Simulating transactions
 
@@ -85,18 +85,18 @@ const accounts = await umi.rpc.getProgramAccounts(myProgramId, { filters });
 
 Since fetching accounts is one of the most common operations, we discuss it in more detail on the [Fetching accounts](accounts) documentation page.
 
-## Airdropping SOL on supported clusters
+## Airdropping TRZ on supported clusters
 
-If the used cluster supports airdrops, you can use the following method to send SOL to an account and confirm the request.
+If the used cluster supports airdrops, you can use the following method to send TRZ to an account and confirm the request.
 
 ```ts
-// Send 1.5 SOL to "myPublicKey" and wait for the transaction to be confirmed.
-await umi.rpc.airdrop(myPublicKey, sol(1.5));
+// Send 1.5 TRZ to "myPublicKey" and wait for the transaction to be confirmed.
+await umi.rpc.airdrop(myPublicKey, trz(1.5));
 ```
 
 ## Getting the balance of an account
 
-You may use the following method to get the SOL balance of any account. This will return a `SolAmount` object [as documented here](helpers#amounts).
+You may use the following method to get the TRZ balance of any account. This will return a `SolAmount` object [as documented here](helpers#amounts).
 
 ```ts
 const balance = await umi.rpc.getBalance(myPublicKey);

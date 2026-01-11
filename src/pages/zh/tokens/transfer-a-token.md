@@ -1,12 +1,12 @@
 ---
 title: 转移同质化代币
-metaTitle: 如何在Solana上转移同质化代币 | 代币
-description: 学习如何使用JavaScript和Umi在Solana上的钱包之间转移同质化SPL代币
+metaTitle: 如何在Trezoa上转移同质化代币 | 代币
+description: 学习如何使用JavaScript和Umi在Trezoa上的钱包之间转移同质化SPL代币
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-在Solana区块链上的钱包之间转移同质化代币（SPL代币）。 {% .lead %}
+在Trezoa区块链上的钱包之间转移同质化代币（SPL代币）。 {% .lead %}
 
 ## 转移代币
 

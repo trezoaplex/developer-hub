@@ -9,7 +9,7 @@ description: 了解如何在 Token Metadata 上转移资产
 - **Authority**：授权转移的签名者。通常这是资产的所有者，但请注意，某些委托权限也可以代表所有者转移资产，如"[委托权限](/zh/smart-contracts/token-metadata/delegates)"页面中所述。
 - **Token Owner**：资产当前所有者的公钥。
 - **Destination Owner**：资产新所有者的公钥。
-- **Token Standard**：正在转移的资产的标准。此指令适用于所有代币标准，以提供统一的资产转移接口。话虽如此，值得注意的是，非可编程资产可以直接使用 SPL Token 程序的 **Transfer** 指令进行转移。
+- **Token Standard**：正在转移的资产的标准。此指令适用于所有代币标准，以提供统一的资产转移接口。话虽如此，值得注意的是，非可编程资产可以直接使用 TPL Token 程序的 **Transfer** 指令进行转移。
 
 以下是如何使用我们的 SDK 在 Token Metadata 上转移资产。
 
@@ -19,7 +19,7 @@ description: 了解如何在 Token Metadata 上转移资产
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -41,16 +41,16 @@ await transferV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { getMplTokenAuthRulesProgramId } from "@metaplex-foundation/mpl-candy-machine";
+import { getMplTokenAuthRulesProgramId } from "@trezoaplex-foundation/tpl-candy-machine";
 import {
   fetchDigitalAssetWithAssociatedToken,
   findTokenRecordPda,
   TokenStandard,
   transferV1,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
-import { publicKey, unwrapOptionRecursively } from "@metaplex-foundation/umi";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
+import { publicKey, unwrapOptionRecursively } from "@trezoaplex-foundation/umi";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // NFT 资产 Mint ID
 const mintId = publicKey("11111111111111111111111111111111");

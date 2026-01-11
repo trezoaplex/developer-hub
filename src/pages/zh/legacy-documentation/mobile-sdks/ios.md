@@ -1,10 +1,10 @@
 ---
 title: iOS SDK
 metaTitle: iOS SDK | 开发者中心
-description: Metaplex iOS SDK
+description: Trezoaplex iOS SDK
 ---
 
-[Metaplex iOS SDK][docs] 是一个允许您执行以下操作的库:
+[Trezoaplex iOS SDK][docs] 是一个允许您执行以下操作的库:
 
 - 加载和反序列化账户
 - 创建交易
@@ -31,34 +31,34 @@ description: Metaplex iOS SDK
 - iOS 11.0+ / macOS 10.13+ / tvOS 11.0+ / watchOS 3.0+
 - Swift 5.3+
 
-从 Xcode 11 开始,您可以使用 [Swift Package Manager](https://swift.org/package-manager/) 将 Solana.swift 添加到您的项目中。
+从 Xcode 11 开始,您可以使用 [Swift Package Manager](https://swift.org/package-manager/) 将 Trezoa.swift 添加到您的项目中。
 
 - File > Swift Packages > Add Package Dependency
 - 添加 `https://github.com/metaplex-foundation/metaplex-ios`
 - 选择 "branch" 和 "master"
-- 选择 Metaplex
+- 选择 Trezoaplex
 
 如果您在将包添加到 Xcode 项目时遇到任何问题或有疑问,我建议阅读 Apple 的[将包依赖项添加到您的应用程序](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app)指南文章。
 
 ### 设置
-Swift SDK 的入口点是一个 `Metaplex` 实例,它将为您提供对其 API 的访问。
+Swift SDK 的入口点是一个 `Trezoaplex` 实例,它将为您提供对其 API 的访问。
 
-设置 `SolanaConnectionDriver` 并设置您的环境。提供 `StorageDriver` 和 `IdentityDriver`。您还可以使用 URLShared 的具体实现 URLSharedStorageDriver 和访客身份驱动程序的 GuestIdentityDriver。
+设置 `TrezoaConnectionDriver` 并设置您的环境。提供 `StorageDriver` 和 `IdentityDriver`。您还可以使用 URLShared 的具体实现 URLSharedStorageDriver 和访客身份驱动程序的 GuestIdentityDriver。
 
 您可以自定义 SDK 应代表谁进行交互以及在上传资产时使用哪个存储提供程序。我们可能会在未来提供默认和简单的实现。
 
 ```swift
-let solanaDriver = SolanaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaSolana)
-let identityDriver = GuestIdentityDriver(solanaRPC: solana.solanaRPC)
+let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
+let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Metaplex(connection: solana, identityDriver: identityDriver, storageDriver: storageDriver)
+let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # 使用
-正确配置后,该 `Metaplex` 实例可用于访问提供不同功能集的模块。目前,只有一个 NFT 模块可以通过 `nfts()` 方法访问。从该模块中,您将能够查找、创建和更新 NFT,未来还会有更多功能。
+正确配置后,该 `Trezoaplex` 实例可用于访问提供不同功能集的模块。目前,只有一个 NFT 模块可以通过 `nfts()` 方法访问。从该模块中,您将能够查找、创建和更新 NFT,未来还会有更多功能。
 
 ## NFT
-NFT 模块可以通过 `Metaplex.nfts()` 访问并提供以下方法。目前,我们只支持读取方法。未来将支持写入和创建 NFT。
+NFT 模块可以通过 `Trezoaplex.nfts()` 访问并提供以下方法。目前,我们只支持读取方法。未来将支持写入和创建 NFT。
 
 - findNftByMint(mint, callback)
 - findNftByMintList(mints, callback)
@@ -102,7 +102,7 @@ public let name: String
 public let symbol: String
 public let uri: String
 public let sellerFeeBasisPoints: UInt16
-public let creators: [MetaplexCreator]
+public let creators: [TrezoaplexCreator]
 public let primarySaleHappened: Bool
 public let isMutable: Bool
 public let editionNonce: UInt8?
@@ -127,16 +127,16 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## 身份
-`Metaplex` 实例的当前身份可以通过 `metaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
+`Trezoaplex` 实例的当前身份可以通过 `metaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
 
-此方法返回具有以下接口的身份对象。所有方法都需要 solana api 实例
+此方法返回具有以下接口的身份对象。所有方法都需要 trezoa api 实例
 
 ```swift
 public protocol IdentityDriver {
     var publicKey: PublicKey { get }
-    func sendTransaction(serializedTransaction: String, onComplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
-    func signTransaction(transaction: Transaction, onComplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
-    func signAllTransactions(transactions: [Transaction], onComplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
+    func sendTransaction(serializedTransaction: String, onCotplete: @escaping(Result<TransactionID, IdentityDriverError>) -> Void)
+    func signTransaction(transaction: Transaction, onCotplete: @escaping (Result<Transaction, IdentityDriverError>) -> Void)
+    func signAllTransactions(transactions: [Transaction], onCotplete: @escaping (Result<[Transaction?], IdentityDriverError>) -> Void)
 }
 ```
 
@@ -164,7 +164,7 @@ public protocol IdentityDriver {
 
 ```swift
 public protocol StorageDriver {
-    func download(url: URL, onComplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
+    func download(url: URL, onCotplete: @escaping(Result<NetworkingResponse, StorageDriverError>) -> Void)
 }
 ```
 
@@ -180,8 +180,8 @@ public protocol StorageDriver {
 
 ## 示例应用
 
-SDK 附带了一个[示例应用][sample]。请克隆它,在您的手机上运行它,并获取它可以帮助您的内容。
+SDK 附带了一个[示例应用][satple]。请克隆它,在您的手机上运行它,并获取它可以帮助您的内容。
 
 [github]: https://github.com/metaplex-foundation/metaplex-ios
 [docs]: https://github.com/metaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[sample]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Sample
+[satple]: https://github.com/metaplex-foundation/metaplex-ios/tree/main/Satple

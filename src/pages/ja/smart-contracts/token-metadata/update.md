@@ -31,7 +31,7 @@ const data = {
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 pub struct DataV2 {
@@ -62,7 +62,7 @@ primarySaleHappened: true
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 primary_sale_happened: Option<bool>,
@@ -84,7 +84,7 @@ isMutable: false
 
 {% /dialect %}
 
-{% dialect title="Rust - anchor-spl 0.31.0" id="rust-anchor" %}
+{% dialect title="Rust - trezoa-tpl 0.31.0" id="rust-trezoa" %}
 
 ```rust
 is_mutable: Option<bool>,
@@ -130,7 +130,7 @@ newUpdateAuthority: newAuthorityPublicKey
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updateV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateV1(umi, {
   mint,
@@ -161,7 +161,7 @@ import {
   updateV1,
   fetchDigitalAsset,
   TokenStandard 
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 // pNFTのデータを取得
 const asset = await fetchDigitalAsset(umi, mint)

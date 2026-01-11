@@ -3,13 +3,13 @@ title: Kinobi를 통한 Umi 클라이언트 생성
 metaTitle: Kinobi를 통한 Umi 클라이언트 생성 | Umi
 description: Kinobi를 통한 Umi 클라이언트 생성
 ---
-Umi 프레임워크는 JavaScript에서 Solana 클라이언트를 구축하는 기반을 제공합니다. 프로그램이 Umi 호환 라이브러리를 제공할 때 훨씬 더 강력해집니다. 이를 통해 최종 사용자는 자신의 Umi 인스턴스를 제공하는 헬퍼 함수에 간단히 연결할 수 있습니다. Umi 호환 라이브러리 생성 프로세스를 단순화하고 자동화하기 위해 Umi는 Kinobi라는 강력한 코드 생성기를 제공합니다.
+Umi 프레임워크는 JavaScript에서 Trezoa 클라이언트를 구축하는 기반을 제공합니다. 프로그램이 Umi 호환 라이브러리를 제공할 때 훨씬 더 강력해집니다. 이를 통해 최종 사용자는 자신의 Umi 인스턴스를 제공하는 헬퍼 함수에 간단히 연결할 수 있습니다. Umi 호환 라이브러리 생성 프로세스를 단순화하고 자동화하기 위해 Umi는 Kinobi라는 강력한 코드 생성기를 제공합니다.
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi)는 하나 또는 여러 프로그램으로 구성될 수 있는 Solana 클라이언트의 언어에 구애받지 않는 표현을 도입합니다. 이는 `Visitor` 클래스가 방문할 수 있는 노드 트리를 사용하여 이를 수행합니다. 방문자는 트리의 모든 측면을 업데이트하는 데 사용할 수 있어 개발자가 자신의 요구에 맞게 클라이언트를 조정할 수 있습니다. 트리가 개발자의 취향에 맞으면 언어별 방문자를 사용하여 대상 언어나 프레임워크용 코드를 생성할 수 있습니다.
+[Kinobi](https://github.com/metaplex-foundation/kinobi)는 하나 또는 여러 프로그램으로 구성될 수 있는 Trezoa 클라이언트의 언어에 구애받지 않는 표현을 도입합니다. 이는 `Visitor` 클래스가 방문할 수 있는 노드 트리를 사용하여 이를 수행합니다. 방문자는 트리의 모든 측면을 업데이트하는 데 사용할 수 있어 개발자가 자신의 요구에 맞게 클라이언트를 조정할 수 있습니다. 트리가 개발자의 취향에 맞으면 언어별 방문자를 사용하여 대상 언어나 프레임워크용 코드를 생성할 수 있습니다.
 
 좋은 소식은 Kinobi가 우리를 위해 Umi 호환 라이브러리를 생성하는 `RenderJavaScriptVisitor`와 함께 제공된다는 것입니다.
 
-다음은 Kinobi와 Umi를 사용하여 Solana 프로그램용 JavaScript 클라이언트를 생성하는 방법에 대한 간단한 개요입니다. [이 다이어그램을 단계별로 설명하는 스레드](https://twitter.com/lorismatic/status/1637890024992833536)에 관심이 있을 수 있습니다.
+다음은 Kinobi와 Umi를 사용하여 Trezoa 프로그램용 JavaScript 클라이언트를 생성하는 방법에 대한 간단한 개요입니다. [이 다이어그램을 단계별로 설명하는 스레드](https://twitter.com/lorismatic/status/1637890024992833536)에 관심이 있을 수 있습니다.
 
 ![](https://pbs.twimg.com/media/Frr0StQaIAAc16a?format=jpg&name=4096x4096)
 
@@ -20,13 +20,13 @@ Umi 프레임워크는 JavaScript에서 Solana 클라이언트를 구축하는 �
 먼저 Kinobi를 설치해야 합니다:
 
 ```sh
-npm install @metaplex-foundation/kinobi
+npm install @trezoaplex-foundation/kinobi
 ```
 
 그런 다음 Kinobi 트리를 생성하고 렌더링하는 JavaScript 파일(예: `kinobi.js`)을 생성해야 합니다. 이는 `Kinobi` 인스턴스를 생성하고 IDL 파일 경로 배열을 전달하여 수행됩니다. IDL 파일을 생성하려면 [Shank JS 라이브러리](https://github.com/metaplex-foundation/shank-js)를 확인해보고 싶을 수 있습니다. 그런 다음 방문자를 사용하여 트리를 업데이트하고 `RenderJavaScriptVisitor`를 통해 Umi 호환 라이브러리로 렌더링할 수 있습니다. 다음은 예시입니다.
 
 ```ts
-import { createFromIdls, RenderJavaScriptVisitor } from "@metaplex-foundation/kinobi";
+import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";
 
 // Kinobi를 인스턴스화합니다.
 const kinobi = createFromIdls([
@@ -153,7 +153,7 @@ Kinobi는 또한 클라이언트에 정의된 각 프로그램에 대한 `Progra
 
 ```ts
 // 상수 변수로서의 프로그램 공개 키
-MPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
+TPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
 
 // 프로그램 저장소에 등록할 수 있는 프로그램 객체를 생성합니다.
 createMplTokenMetadataProgram(); // -> Program
@@ -168,7 +168,7 @@ getMplTokenMetadataProgramId(umi); // -> PublicKey
 Kinobi는 클라이언트에 대한 Umi 플러그인을 자동 생성하지 않으므로 원하는 대로 사용자 정의할 수 있습니다. 즉, 플러그인을 직접 생성해야 하며 최소한 클라이언트에서 정의한 프로그램을 등록해야 합니다. 다음은 `MplTokenMetadata` 프로그램을 사용한 예시입니다.
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },

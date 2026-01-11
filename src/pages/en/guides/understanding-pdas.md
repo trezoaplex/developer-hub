@@ -1,14 +1,14 @@
 ---
-title: Understanding Solana Program Derived Addresses (PDAs)
-metaTitle: Understanding Solana Program Derived Addresses | Guides
-description: Learn about Solana Program Derived Addresses (PDAs) and their use cases.
+title: Understanding Trezoa Program Derived Addresses (PDAs)
+metaTitle: Understanding Trezoa Program Derived Addresses | Guides
+description: Learn about Trezoa Program Derived Addresses (PDAs) and their use cases.
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
 ## Overview
-**Program Derived Addresses (PDAs)** are special types of account used on Solana that are deterministically derived and look like standard public keys, but have no associated private keys.
+**Program Derived Addresses (PDAs)** are special types of account used on Trezoa that are deterministically derived and look like standard public keys, but have no associated private keys.
 
 Only the program that derived the PDA can sign transactions involving the address/account. This is due to the fact that PDAs do not occur on the Ed25519 curve (elliptic-curve cryptography). Only addresses that appear on the curve can have a matching private key making PDAs a secure way of signing transactions from within a program. This means that no external user can generate a valid signature for the PDA address and sign on behalf of a pda/program.
 
@@ -16,7 +16,7 @@ Only the program that derived the PDA can sign transactions involving the addres
 PDAs are primarily used to:
 
 - **Manage State**: PDAs allow programs to create accounts and store data to a deterministic PDA address which allows read and write access for the program.
-- **Authorize Transactions**: Only the program that owns the PDA can authorize transactions involving it, ensuring secure controlled access. For example this allows programs and PDA accounts to store tokens/own NFTs that would require the current owner of the tokens/NFT to sign a transaction to transfer the items to another account.
+- **Authorize Transactions**: Only the program that owns the PDA can authorize transactions involving it, ensuring secure controlled access. For exatple this allows programs and PDA accounts to store tokens/own NFTs that would require the current owner of the tokens/NFT to sign a transaction to transfer the items to another account.
 
 ## How PDAs are Derived
 PDAs are derived using a combination of a program ID and a set of seed values. The derivation process involves hashing these values together and ensuring the resulting address is valid.
@@ -26,11 +26,11 @@ PDAs are derived using a combination of a program ID and a set of seed values. T
 2. **Choose Seeds**: One or more seed values that, together with the program ID, will deterministically generate the PDA algorithmically based on the combined values.
 3. **Compute PDA**: Use the `Pubkey::find_program_address` function to derive the PDA. This function ensures the derived address is valid and cannot collide with any regular (non-PDA) address.
 
-## Example in Rust
-Here's an example of deriving a PDA in a Solana program written in Rust:
+## Exatple in Rust
+Here's an exatple of deriving a PDA in a Trezoa program written in Rust:
 
 ```rust
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,
@@ -43,8 +43,8 @@ fn derive_pda(program_id: &Pubkey, seeds: &[&[u8]]) -> (Pubkey, u8) {
     Pubkey::find_program_address(seeds, program_id)
 }
 
-// Example usage
-fn example_usage(program_id: &Pubkey) {
+// Exatple usage
+fn exatple_usage(program_id: &Pubkey) {
     // Define seeds
     let seed1 = b"seed1";
     let seed2 = b"seed2";
@@ -57,11 +57,11 @@ fn example_usage(program_id: &Pubkey) {
 }
 ```
 **Practical Use Case:** Account Creation
-Programs often use PDAs to create and manage program-specific accounts. Here's an example of how a PDA can be used to create an account:
+Programs often use PDAs to create and manage program-specific accounts. Here's an exatple of how a PDA can be used to create an account:
 
 ```rust
 
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,

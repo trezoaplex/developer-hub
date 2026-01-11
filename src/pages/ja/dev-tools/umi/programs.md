@@ -1,9 +1,9 @@
 ---
 title: プログラムの登録
 metaTitle: プログラムの登録 | Umi
-description: Metaplex Umiへのプログラムの登録
+description: Trezoaplex Umiへのプログラムの登録
 ---
-Solanaプログラムとやり取りするクライアントを作成するためには、クラスター内でどのプログラムが利用可能で、どのアドレスにあるかを知ることが重要です。Umiは、クライアントのための大きなプログラムレジストリとして機能する`ProgramRepositoryInterface`を提供します。
+Trezoaプログラムとやり取りするクライアントを作成するためには、クラスター内でどのプログラムが利用可能で、どのアドレスにあるかを知ることが重要です。Umiは、クライアントのための大きなプログラムレジストリとして機能する`ProgramRepositoryInterface`を提供します。
 
 これにより、以下のことも可能になります：
 - 他のライブラリからプログラムを登録する。
@@ -13,7 +13,7 @@ Solanaプログラムとやり取りするクライアントを作成するた�
 
 ## プログラムの定義
 
-Umiは、Solanaプログラムを表す`Program`タイプを提供します。これには、プログラムの名前、公開キー、およびそのエラーを解決し、どのクラスターにデプロイされているかを判断するために使用できるいくつかの関数が含まれています。
+Umiは、Trezoaプログラムを表す`Program`タイプを提供します。これには、プログラムの名前、公開キー、およびそのエラーを解決し、どのクラスターにデプロイされているかを判断するために使用できるいくつかの関数が含まれています。
 
 ```ts
 export type Program = {
@@ -25,7 +25,7 @@ export type Program = {
 };
 ```
 
-[APIリファレンスを介して`Program`タイプの属性について詳しく学ぶ](https://umi.typedoc.metaplex.com/types/umi.Program.html)ことができますが、`name`属性は一意である必要があり、慣例により、camelCase形式を使用する必要があることに注意してください。他の組織との競合を避けるため、プログラム名に組織固有の名前空間を接頭辞として付けることが推奨されます。たとえば、Metaplexプログラムは`mplTokenMetadata`や`mplCandyMachine`のように`mpl`という接頭辞が付けられます。
+[APIリファレンスを介して`Program`タイプの属性について詳しく学ぶ](https://umi.typedoc.trezoaplex.com/types/umi.Program.html)ことができますが、`name`属性は一意である必要があり、慣例により、camelCase形式を使用する必要があることに注意してください。他の組織との競合を避けるため、プログラム名に組織固有の名前空間を接頭辞として付けることが推奨されます。たとえば、Trezoaplexプログラムは`tplTokenMetadata`や`tplCandyMachine`のように`tpl`という接頭辞が付けられます。
 
 ## プログラムの追加
 
@@ -53,9 +53,9 @@ const myProgram = umi.programs.get('myProgram');
 const myProgram = umi.programs.get(publicKey('...'));
 ```
 
-デフォルトでは、`get`メソッドは現在のクラスターにデプロイされているプログラムのみを返します（つまり、`isOnCluster`メソッドが現在のクラスターに対して`true`を返すプログラム）。[`ClusterFilter`](https://umi.typedoc.metaplex.com/types/umi.ClusterFilter.html)を受け入れる2番目の引数を介してのみ、異なるクラスターを指定することが可能です。
+デフォルトでは、`get`メソッドは現在のクラスターにデプロイされているプログラムのみを返します（つまり、`isOnCluster`メソッドが現在のクラスターに対して`true`を返すプログラム）。[`ClusterFilter`](https://umi.typedoc.trezoaplex.com/types/umi.ClusterFilter.html)を受け入れる2番目の引数を介してのみ、異なるクラスターを指定することが可能です。
 
-`ClusterFilter`は、明示的な[`Cluster`](https://umi.typedoc.metaplex.com/types/umi.Cluster.html)、現在のクラスターを選択する`"current"`、または任意のクラスターにデプロイされているプログラムを選択する`"all"`のいずれかにすることができます。
+`ClusterFilter`は、明示的な[`Cluster`](https://umi.typedoc.trezoaplex.com/types/umi.Cluster.html)、現在のクラスターを選択する`"current"`、または任意のクラスターにデプロイされているプログラムを選択する`"all"`のいずれかにすることができます。
 
 ```ts
 // 現在のクラスターでプログラムを取得。
@@ -73,7 +73,7 @@ umi.programs.get('myProgram', 'all');
 また、`get`メソッドはジェネリックであり、`Program`タイプのスーパーセットを返すことができることも注目に値します。たとえば、そのプログラムで`availableGuards`を格納するために`Program`タイプを拡張する`CandyGuardProgram`タイプがあるとします。その場合、取得しているプログラムがそのタイプであるべきであることがわかっている場合は、タイプパラメーターを`CandyGuardProgram`に設定して`get`メソッドに伝えることができます。
 
 ```ts
-umi.programs.get<CandyGuardProgram>('mplCandyGuard');
+umi.programs.get<CandyGuardProgram>('tplCandyGuard');
 ```
 
 さらに、`ProgramRepositoryInterface`は、プログラムがリポジトリに存在するかどうかをチェックするために使用できる`has`メソッドと、リポジトリ内のすべてのプログラムを取得する`all`メソッドを提供します。これらのメソッドは両方とも、`get`メソッドと同じ`ClusterFilter`引数を受け入れます。

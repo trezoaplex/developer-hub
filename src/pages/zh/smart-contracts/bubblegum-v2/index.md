@@ -4,7 +4,7 @@ metaTitle: 概述 | Bubblegum V2
 description: 提供Bubblegum V2和压缩NFT的高级概述。
 ---
 
-Bubblegum V2是Metaplex协议程序的最新迭代，用于在Solana上创建和交互压缩NFT（cNFT）。专为大规模操作而构建，Bubblegum V2保留了原始Bubblegum的所有优势，同时引入了强大的新功能。压缩NFT通过重新思考链上数据存储方式，使NFT的创建可以扩展到新的数量级。{% .lead %}
+Bubblegum V2是Trezoaplex协议程序的最新迭代，用于在Trezoa上创建和交互压缩NFT（cNFT）。专为大规模操作而构建，Bubblegum V2保留了原始Bubblegum的所有优势，同时引入了强大的新功能。压缩NFT通过重新思考链上数据存储方式，使NFT的创建可以扩展到新的数量级。{% .lead %}
 
 {% callout %}
 请注意，某些Bubblegum V2指令将需要协议费用。请查看[协议费用](/zh/protocol-fees)页面以获取最新信息。
@@ -14,7 +14,7 @@ Bubblegum V2是Metaplex协议程序的最新迭代，用于在Solana上创建和
 
 {% quick-link title="快速开始" icon="InboxArrowDown" href="/zh/smart-contracts/bubblegum-v2/sdk" description="找到您选择的语言或库，开始使用压缩NFT。" /%}
 
-{% quick-link title="API参考" icon="CodeBracketSquare" href="https://mpl-bubblegum.typedoc.metaplex.com/" target="_blank" description="寻找特定内容？查看我们的API参考并找到您的答案。" /%}
+{% quick-link title="API参考" icon="CodeBracketSquare" href="https://tpl-bubblegum.typedoc.trezoaplex.com/" target="_blank" description="寻找特定内容？查看我们的API参考并找到您的答案。" /%}
 
 {% /quick-links %}
 
@@ -23,12 +23,12 @@ Bubblegum V2是Metaplex协议程序的最新迭代，用于在Solana上创建和
 Bubblegum V2在原始Bubblegum程序的基础上构建，同时引入了几个强大的新功能：
 
 - **冻结和解冻功能**：提供两种类型的冻结/解冻：1）cNFT所有者可以将冻结权限委托给叶子委托人，用于资产级别的控制，为各种用例提供灵活性，如在特定事件期间阻止转账或实现锁定机制。2）如果在集合创建时启用了`PermanentFreezeDelegate`插件，项目创建者可以通过永久冻结委托人对cNFT进行集合级别的冻结和解冻控制
-- **MPL-Core集合集成**：Bubblegum V2 NFT现在可以添加到MPL-Core集合，而不仅限于代币元数据集合，允许更大的灵活性和与更广泛的Metaplex生态系统的集成。
-- **版税强制执行**：由于Bubblegum V2使用[MPL-Core](https://docs.metaplex.com/core/overview)集合，可以使用`ProgramDenyList`等方式对cNFT强制执行版税。
+- **TPL-Core集合集成**：Bubblegum V2 NFT现在可以添加到TPL-Core集合，而不仅限于代币元数据集合，允许更大的灵活性和与更广泛的Trezoaplex生态系统的集成。
+- **版税强制执行**：由于Bubblegum V2使用[TPL-Core](https://docs.trezoaplex.com/core/overview)集合，可以使用`ProgramDenyList`等方式对cNFT强制执行版税。
 - **灵魂绑定NFT**：cNFT现在可以设为灵魂绑定（不可转让），将其永久绑定到所有者的钱包。这非常适合凭证、出席证明、身份验证等。它需要在创建集合时启用`PermanentFreezeDelegate`插件。
 - **允许永久转账**：如果在集合上启用了`PermanentTransferDelegate`插件，永久转账委托人现在可以在没有叶子所有者交互的情况下将cNFT转移给新所有者。
 - **授权销毁**：如果集合启用了`PermanentBurnDelegate`插件，委托人可以在没有叶子所有者签名的情况下销毁NFT。
-- **属性**：可以使用MPL-Core的`attributes`插件在集合级别添加属性数据。
+- **属性**：可以使用TPL-Core的`attributes`插件在集合级别添加属性数据。
 
 为了使上述功能正常工作，Bubblegum V2引入了新的叶子模式（`LeafSchemaV2`）。要了解更多关于Bubblegum V2中使用的叶子，请查看以下部分。
 
@@ -36,7 +36,7 @@ Bubblegum V2在原始Bubblegum程序的基础上构建，同时引入了几个�
 
 Bubblegum V2引入了新的叶子模式（LeafSchemaV2），它支持额外的功能同时保持向后兼容。这个新模式允许：
 
-- 与MPL-Core集合集成，而不是传统的代币元数据
+- 与TPL-Core集合集成，而不是传统的代币元数据
 - 支持冻结/解冻功能
 - 启用灵魂绑定功能
 项目可以根据需求选择使用旧版Bubblegum的原始叶子Schema或使用Bubblegum V2的新v2模式。
@@ -102,7 +102,7 @@ Bubblegum V2引入了新的叶子模式（LeafSchemaV2），它支持额外的�
 
 这带来了一个重要的问题：NFT数据存储在哪里？
 
-## Metaplex DAS API
+## Trezoaplex DAS API
 
 当我们铸造新的压缩NFT时，其数据被哈希并作为新叶子添加到默克尔树中。但还有更多。此外，整个NFT数据存储在创建压缩NFT的交易中。类似地，当压缩NFT被更新时，其更新的数据再次作为更改日志保存在交易中。因此，虽然没有任何账户跟踪该数据，但可以查看分类账中的所有先前交易并找到该信息。
 
@@ -125,9 +125,9 @@ Bubblegum V2引入了新的叶子模式（LeafSchemaV2），它支持额外的�
 
 {% /diagram %}
 
-每次仅为获取一个NFT的数据就要爬取数百万个交易，这显然不是最佳用户体验。因此，压缩NFT依赖某些RPC实时索引该信息，以将此抽象化，不让最终用户感知。我们将这个能够获取压缩NFT的RPC API称为**Metaplex DAS API**。
+每次仅为获取一个NFT的数据就要爬取数百万个交易，这显然不是最佳用户体验。因此，压缩NFT依赖某些RPC实时索引该信息，以将此抽象化，不让最终用户感知。我们将这个能够获取压缩NFT的RPC API称为**Trezoaplex DAS API**。
 
-请注意，并非所有RPC都支持DAS API。因此，在应用程序中使用压缩NFT时，您可能对["Metaplex DAS API RPC"](/zh/rpc-providers)页面感兴趣，以选择适当的RPC。
+请注意，并非所有RPC都支持DAS API。因此，在应用程序中使用压缩NFT时，您可能对["Trezoaplex DAS API RPC"](/zh/rpc-providers)页面感兴趣，以选择适当的RPC。
 
 我们在高级["存储和索引NFT数据"](/zh/smart-contracts/bubblegum-v2/stored-nft-data)指南中更详细地讨论了这一点。
 

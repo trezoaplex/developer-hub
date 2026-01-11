@@ -125,7 +125,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetPaymentMulti](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPaymentMulti.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetPaymentMulti](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPaymentMulti.html)
 
 {% /totem %}
 {% /dialect %}
@@ -138,7 +138,7 @@ The Asset Payment guard contains the following Mint Settings:
 - **Collection Address**: The Address of the Collection that is used for payment.
 - **Destination**: The address of the wallet that will receive all Assets.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment) for more details.
 
 {% dialect-switcher title="Set up a Candy Machine using the Asset Payment Multi Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -161,7 +161,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetPaymentMultiMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPaymentMultiMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetPaymentMultiMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPaymentMultiMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

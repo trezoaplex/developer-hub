@@ -1,23 +1,23 @@
 ---
 title: トランザクションの送信
 metaTitle: トランザクションの送信 | Umi
-description: Metaplex UmiとTransaction Buildersを使用したトランザクションの送信
+description: Trezoaplex UmiとTransaction Buildersを使用したトランザクションの送信
 ---
-トランザクションの管理と送信は、どのSolanaクライアントでも重要な部分です。それらの管理を支援するため、Umiは多くのコンポーネントを提供します：
+トランザクションの管理と送信は、どのTrezoaクライアントでも重要な部分です。それらの管理を支援するため、Umiは多くのコンポーネントを提供します：
 
-- トランザクションの作成と（デ）シリアライゼーションに使用できる[TransactionFactoryInterface](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html)。
-- トランザクションを簡単に構築できる[TransactionBuilder](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html)。
-- トランザクションの送信、確認、取得に使用できる[RpcInterface](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html)。[RPCインターフェースについて詳しくはこちらをお読みください](rpc)。
+- トランザクションの作成と（デ）シリアライゼーションに使用できる[TransactionFactoryInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html)。
+- トランザクションを簡単に構築できる[TransactionBuilder](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html)。
+- トランザクションの送信、確認、取得に使用できる[RpcInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html)。[RPCインターフェースについて詳しくはこちらをお読みください](rpc)。
 
 ## トランザクションと命令
 
 Umiは、トランザクション、命令、およびその他すべての関連タイプに独自のインターフェースのセットを定義します。以下は、APIドキュメントへのリンクとともに最も重要なものの概要です：
 
-- [Transaction](https://umi.typedoc.metaplex.com/interfaces/umi.Transaction.html): トランザクションは、バージョン管理されたトランザクションメッセージ、必要な署名のリスト、および簡単に署名できるようにメッセージのシリアライズされたバージョンで構成されます。
-- [TransactionMessage](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionMessage.html): トランザクションメッセージは、すべての必要な公開キー、公開キーの代わりにインデックスを使用する1つまたは多くのコンパイルされた命令、最近のブロックハッシュ、およびそのバージョンなどの他の属性で構成されます。トランザクションメッセージは以下のバージョンのいずれかを持つことができます：
-  - バージョン: "legacy": トランザクションメッセージの最初のSolana反復。
+- [Transaction](https://umi.typedoc.trezoaplex.com/interfaces/umi.Transaction.html): トランザクションは、バージョン管理されたトランザクションメッセージ、必要な署名のリスト、および簡単に署名できるようにメッセージのシリアライズされたバージョンで構成されます。
+- [TransactionMessage](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionMessage.html): トランザクションメッセージは、すべての必要な公開キー、公開キーの代わりにインデックスを使用する1つまたは多くのコンパイルされた命令、最近のブロックハッシュ、およびそのバージョンなどの他の属性で構成されます。トランザクションメッセージは以下のバージョンのいずれかを持つことができます：
+  - バージョン: "legacy": トランザクションメッセージの最初のTrezoa反復。
   - バージョン: 0: トランザクションバージョニングを導入する最初のトランザクションメッセージバージョン。また、アドレスルックアップテーブルも導入します。
-- [Instruction](https://umi.typedoc.metaplex.com/types/umi.Instruction.html): 命令は、プログラムid、[AccountMeta](https://umi.typedoc.metaplex.com/types/umi.AccountMeta.html)のリスト、およびいくつかのシリアライズされたデータで構成されます。各アカウント`AccountMeta`は、公開キー、トランザクションに署名するかどうかを示すブール値、およびそれが書き込み可能かどうかを示す別のブール値で構成されます。
+- [Instruction](https://umi.typedoc.trezoaplex.com/types/umi.Instruction.html): 命令は、プログラムid、[AccountMeta](https://umi.typedoc.trezoaplex.com/types/umi.AccountMeta.html)のリスト、およびいくつかのシリアライズされたデータで構成されます。各アカウント`AccountMeta`は、公開キー、トランザクションに署名するかどうかを示すブール値、およびそれが書き込み可能かどうかを示す別のブール値で構成されます。
 
 新しいトランザクションを作成するには、`TransactionFactoryInterface`の`create`メソッドを使用できます。たとえば、以下は単一の命令でバージョン`0`のトランザクションを作成する方法です：
 
@@ -43,7 +43,7 @@ const myMessage = umi.transactions.deserializeMessage(mySerializedMessage)
 
 ## Transaction Builders
 
-トランザクションビルダーは、構築、署名、送信する準備ができるまでトランザクションを段階的に構築するために使用できる不変オブジェクトです。それらは[`WrappedInstruction`](https://umi.typedoc.metaplex.com/types/umi.WrappedInstruction.html)のリストと、構築されたトランザクションを設定するために使用できるさまざまなオプションで構成されます。`WrappedInstruction`は、`instruction`と他の属性の束を含む単純なオブジェクトです。具体的には：
+トランザクションビルダーは、構築、署名、送信する準備ができるまでトランザクションを段階的に構築するために使用できる不変オブジェクトです。それらは[`WrappedInstruction`](https://umi.typedoc.trezoaplex.com/types/umi.WrappedInstruction.html)のリストと、構築されたトランザクションを設定するために使用できるさまざまなオプションで構成されます。`WrappedInstruction`は、`instruction`と他の属性の束を含む単純なオブジェクトです。具体的には：
 
 - 命令が最終的にアカウントを作成する場合、それらがチェーン上で取る（アカウントヘッダーを含む）バイト数を教えてくれる`bytesCreatedOnChain`属性。
 - そして、トランザクション全体とは対照的に、この特定の命令にどの署名者が必要かを知るための`signers`配列。これにより、後で見るように、情報を失うことなくトランザクションビルダーを2つに分割できます。
@@ -67,8 +67,8 @@ builder = builder.prepend(myWrappedInstruction)
 これらのメソッドは、他のトランザクションビルダーも受け入れ、現在のものにマージすることに注意してください。実際には、これはプログラムライブラリが独自のヘルパーメソッドを書く（または[自動生成](kinobi)する）ことができ、エンドユーザーが一緒に構成できるトランザクションビルダーを返すことを意味します。
 
 ```ts
-import { transferSol, addMemo } from '@metaplex-foundation/mpl-toolbox';
-import { createNft } from '@metaplex-foundation/mpl-token-metadata';
+import { transferSol, addMemo } from '@trezoaplex-foundation/tpl-toolbox';
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata';
 
 let builder = transactionBuilder()
   .add(addMemo(umi, { ... }))
@@ -76,14 +76,14 @@ let builder = transactionBuilder()
   .add(transferSol(umi, { ... }))
 ```
 
-たとえば、元のビルダーから作成されるトランザクションがブロックチェーンに送信するには大きすぎる場合、トランザクションビルダーを2つに分割することもできます。これを行うには、[`splitByIndex`](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html#splitByIndex)メソッドまたはより危険な[`unsafeSplitByTransactionSize`](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html#unsafeSplitByTransactionSize)メソッドを使用できます。後者については、APIリファレンスのコメントを必ずお読みください。
+たとえば、元のビルダーから作成されるトランザクションがブロックチェーンに送信するには大きすぎる場合、トランザクションビルダーを2つに分割することもできます。これを行うには、[`splitByIndex`](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html#splitByIndex)メソッドまたはより危険な[`unsafeSplitByTransactionSize`](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html#unsafeSplitByTransactionSize)メソッドを使用できます。後者については、APIリファレンスのコメントを必ずお読みください。
 
 ```ts
 const [builderA, builderB] = builder.splitByIndex(2)
 const splitBuilders = builder.unsafeSplitByTransactionSize(umi)
 ```
 
-そして、トランザクションビルダーでできることはもっとたくさんあります。詳しく学ぶために[APIリファレンスを読む](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html)ことをお勧めしますが、トランザクションビルダーを設定できる他のメソッドの簡単な概要を以下に示します。
+そして、トランザクションビルダーでできることはもっとたくさんあります。詳しく学ぶために[APIリファレンスを読む](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html)ことをお勧めしますが、トランザクションビルダーを設定できる他のメソッドの簡単な概要を以下に示します。
 
 ```ts
 // セッター。
@@ -203,10 +203,10 @@ const myLut: AddressLookupTableInput = {
 builder = builder.setAddressLookupTables([myLut]);
 ```
 
-アドレスルックアップテーブルを作成するには、それらを作成するためのヘルパーを提供する`@metaplex-foundation/mpl-toolbox`パッケージに興味があるかもしれません。
+アドレスルックアップテーブルを作成するには、それらを作成するためのヘルパーを提供する`@trezoaplex-foundation/tpl-toolbox`パッケージに興味があるかもしれません。
 
 ```ts
-import { createLut } from '@metaplex-foundation/mpl-toolbox'
+import { createLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // ルックアップテーブルを作成。
 const [lutBuilder, lut] = createLut(umi, {
@@ -226,14 +226,14 @@ myBuilder = myBuilder.setAddressLookupTables([lut])
 トランザクション送信時に返される`signature`は`Uint8Array`型です。したがって、コピー可能で、たとえばエクスプローラーで開くことができる文字列を取得するには、まずそれをデシリアライズする必要があります：
 
 ```ts
-import { base58 } from "@metaplex-foundation/umi/serializers";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 // 送信されたトランザクション署名を受信する例
 const { signature } = await builder.send(umi)
 
 // デシリアライズ
 const serializedSignature = base58.deserialize(signature)[0];
 console.log(
-        `View Transaction on Explorer: https://explorer.solana.com/tx/${serializedSignature}`
+        `View Transaction on Explorer: https://explorer.trezoa.com/tx/${serializedSignature}`
       );
 ```
 
@@ -244,7 +244,7 @@ console.log(
 これは`base58.deserialize`メソッドを使用して実行できます。
 
 ```ts
-import { base58 } from "@metaplex-foundation/umi/serializers";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 const signature = "4NJhR8zm3G7hU1uhPZaBiTMBCERh4CWp2cF1x2Ly9yCvenrY6oS9hF2PAGfT26odWvb49BktkWkoBPGoXMYUVqkY";
 
@@ -261,7 +261,7 @@ const transaction: Uint8Array = base58.serialize(signature)
 const transaction = await umi.rpc.getTransaction(signature)
 ```
 
-これは[`TransactionWithMeta`](https://umi.typedoc.metaplex.com/types/umi.TransactionWithMeta.html)のインスタンスを返します。これは`Transaction`のスーパーセットであり、トランザクションに関する追加情報を提供する追加の`meta`プロパティが含まれます。たとえば、次のように送信されたトランザクションのログにアクセスできます。
+これは[`TransactionWithMeta`](https://umi.typedoc.trezoaplex.com/types/umi.TransactionWithMeta.html)のインスタンスを返します。これは`Transaction`のスーパーセットであり、トランザクションに関する追加情報を提供する追加の`meta`プロパティが含まれます。たとえば、次のように送信されたトランザクションのログにアクセスできます。
 
 ```ts
 const transaction = await umi.rpc.getTransaction(signature)

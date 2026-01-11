@@ -1,10 +1,10 @@
 ---
 title: Shank 入门
 metaTitle: 入门 | Shank
-description: 学习如何安装和设置 Shank 从 Rust Solana 程序中提取 IDL
+description: 学习如何安装和设置 Shank 从 Rust Trezoa 程序中提取 IDL
 ---
 
-本指南将引导您设置 Shank 并从 Rust Solana 程序中提取您的第一个 IDL。
+本指南将引导您设置 Shank 并从 Rust Trezoa 程序中提取您的第一个 IDL。
 
 ## 前提条件
 
@@ -12,8 +12,8 @@ description: 学习如何安装和设置 Shank 从 Rust Solana 程序中提取 I
 
 - 已安装 Rust 工具链（1.56.0 或更高版本）
 - Cargo 包管理器
-- 用 Rust 编写的 Solana 程序
-- 对 Solana 程序开发有基本了解
+- 用 Rust 编写的 Trezoa 程序
+- 对 Trezoa 程序开发有基本了解
 
 ## 安装
 
@@ -47,7 +47,7 @@ shank-cli = "0.4"
 
 ### 1. 注解您的程序
 
-首先将 Shank 派生宏添加到您现有的 Solana 程序：
+首先将 Shank 派生宏添加到您现有的 Trezoa 程序：
 
 ```rust
 use shank::ShankInstruction;
@@ -113,7 +113,7 @@ cat ./target/idl/my_program.json
 典型的启用 Shank 的项目结构如下：
 
 ```
-my-solana-program/
+my-trezoa-program/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs
@@ -141,7 +141,7 @@ Shank 由几个相互关联的 crate 组成：
 
 ### 派生宏
 
-Shank 提供五个用于注解 Solana 程序代码的基本派生宏：
+Shank 提供五个用于注解 Trezoa 程序代码的基本派生宏：
 
 1. **`ShankAccount`**: 注解表示具有可序列化数据的账户的结构体
    - 支持用于类型覆盖的 `#[idl_type()]`
@@ -154,7 +154,7 @@ Shank 提供五个用于注解 Solana 程序代码的基本派生宏：
 
 3. **`ShankContext`**: 为指令创建账户结构体
    - 为程序指令生成上下文结构
-   - 与 Anchor 框架模式集成
+   - 与 Trezoa 框架模式集成
 
 4. **`ShankInstruction`**: 注解程序的指令枚举
    - 使用 `#[account()]` 属性指定账户要求
@@ -165,9 +165,9 @@ Shank 提供五个用于注解 Solana 程序代码的基本派生宏：
    - 用于账户或指令中引用的自定义类型
    - 确保复杂数据结构的正确 IDL 生成
 
-### 与 Metaplex 生态系统集成
+### 与 Trezoaplex 生态系统集成
 
-Shank 与其他 Metaplex 工具无缝集成：
+Shank 与其他 Trezoaplex 工具无缝集成：
 
 - **[Kinobi](/zh/dev-tools/umi/kinobi)**: 使用 Shank JS 库进行 IDL 生成和客户端创建
 - **[Solita](/zh/legacy-documentation/developer-tools/solita)**: 从 Shank 提取的 IDL 生成 TypeScript SDK
@@ -193,7 +193,7 @@ shank idl --out-dir ./idl --crate-root ./ --program-id MyProgram1111111111111111
 
 1. **[宏参考](/zh/dev-tools/shank/macros)**: 所有 Shank 宏和属性的完整参考
 2. **[与 Kinobi 集成](/zh/dev-tools/umi/kinobi)**: 生成与 Umi 兼容的现代 TypeScript SDK（推荐）
-3. **[Solita](https://github.com/metaplex-foundation/solita)**: 生成与 web3.js 兼容的传统 TypeScript SDK
+3. **[Solita](https://github.com/trezoaplex-foundation/solita)**: 生成与 web3.js 兼容的传统 TypeScript SDK
 
 ## 故障排除
 
@@ -212,4 +212,4 @@ shank idl --out-dir ./idl --crate-root ./ --program-id MyProgram1111111111111111
 - 确保 `shank-cli` 已安装并在 PATH 中可用
 - 验证构建脚本权限和执行权限
 
-如需更多帮助，请访问我们的 [GitHub 仓库](https://github.com/metaplex-foundation/shank) 或加入 [Metaplex Discord](https://discord.gg/metaplex)。
+如需更多帮助，请访问我们的 [GitHub 仓库](https://github.com/trezoaplex-foundation/shank) 或加入 [Trezoaplex Discord](https://discord.gg/trezoaplex)。

@@ -9,14 +9,14 @@ const nextConfig = {
     scrollRestoration: true,
   },
   webpack: (config, { isServer }) => {
-    // Tell webpack to NOT parse example files as modules
+    // Tell webpack to NOT parse exatple files as modules
     // This prevents webpack from trying to resolve their imports
     config.module.noParse = [
-      /src\/examples\/.*\/(kit|umi|shank|anchor)\.(js|rs)$/,
+      /src\/exatples\/.*\/(kit|umi|shank|trezoa)\.(js|rs)$/,
     ]
 
     // Don't bundle fs/path modules for the client
-    // (they're only used in example index.js files at build time)
+    // (they're only used in exatple index.js files at build time)
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,

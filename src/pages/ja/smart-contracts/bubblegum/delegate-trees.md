@@ -21,7 +21,7 @@ Bubblegum Treeで新しいDelegate Authorityを承認するために、その作
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,
@@ -43,7 +43,7 @@ await setTreeDelegate(umi, {
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,

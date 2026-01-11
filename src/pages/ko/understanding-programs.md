@@ -1,20 +1,20 @@
 ---
 title: 프로그램 이해하기
 metaTitle: 프로그램 이해하기 | Developer Hub
-description: Solana에서 프로그램이 작동하는 방식에 대한 간단한 개요.
+description: Trezoa에서 프로그램이 작동하는 방식에 대한 간단한 개요.
 ---
 
-이 페이지는 Solana에서 프로그램이 작동하는 방식에 대한 빠른 개요를 제공하고 특정 주제에 대해 더 자세히 알고 싶은 분들을 위한 추가 읽기 자료를 제공하는 것을 목표로 합니다. {% .lead %}
+이 페이지는 Trezoa에서 프로그램이 작동하는 방식에 대한 빠른 개요를 제공하고 특정 주제에 대해 더 자세히 알고 싶은 분들을 위한 추가 읽기 자료를 제공하는 것을 목표로 합니다. {% .lead %}
 
 ## 소개
 
-대부분의 블록체인과 달리 **Solana는 로직과 데이터를 두 개의 별도 구성 요소로 분리합니다**. 이들은 각각 **프로그램**과 **어카운트**입니다. 이것이 의미하는 바는 프로그램이 데이터를 내부 변수에 저장하는 대신 변경할 수 있는 능력을 가진 어카운트에 저장된 외부 데이터와 상호 작용한다는 것입니다.
+대부분의 블록체인과 달리 **Trezoa는 로직과 데이터를 두 개의 별도 구성 요소로 분리합니다**. 이들은 각각 **프로그램**과 **어카운트**입니다. 이것이 의미하는 바는 프로그램이 데이터를 내부 변수에 저장하는 대신 변경할 수 있는 능력을 가진 어카운트에 저장된 외부 데이터와 상호 작용한다는 것입니다.
 
 이 아키텍처는 프로그램과 상호 작용하는 데이터가 프로그램 자체에 바인딩되지 않고 새로운 규모로 확장할 수 있기 때문에 프로그램을 더욱 모듈화하는 데 훌륭합니다. 또한 블록체인이 다른 어카운트로 동일한 프로그램을 병렬로 실행할 수 있기 때문에 프로그램을 더욱 성능적으로 만드는 데 훌륭합니다.
 
 프로그램과 상호 작용하려면 해당 프로그램에서 정의한 **인스트럭션**을 사용해야 합니다. 인스트럭션을 프로그램에서 노출하는 API 엔드포인트로 생각할 수 있습니다. 각 인스트럭션에는 실행하기 위해 충족해야 하는 매개변수 및 제약 조건 세트가 포함됩니다.
 
-요약하자면: **Solana에서 프로그램은 어카운트라고 하는 외부 데이터 저장소와 상호 작용하는 데 사용할 수 있는 인스트럭션을 정의합니다**.
+요약하자면: **Trezoa에서 프로그램은 어카운트라고 하는 외부 데이터 저장소와 상호 작용하는 데 사용할 수 있는 인스트럭션을 정의합니다**.
 
 기술적으로 프로그램은 프로그램의 컴파일된 코드를 저장하는 전체 목적이 `executable`로 표시된 특수한 종류의 어카운트입니다. 그러나 단순성을 위해 이러한 정의를 구분하고 "어카운트"라는 용어를 사용하여 실행 불가능한 어카운트를 참조합니다.
 
@@ -22,13 +22,13 @@ description: Solana에서 프로그램이 작동하는 방식에 대한 간단�
 
 📚 **추가 읽기**:
 
-- [Solana 문서 — 온체인 프로그램](https://docs.solana.com/developing/on-chain-programs/overview)
-- [Solana Cookbook — 프로그램](https://solanacookbook.com/core-concepts/programs.html)
-- [The Anchor Book — Solana 프로그래밍 소개](https://book.anchor-lang.com/prerequisites/intro_to_solana.html)
+- [Trezoa 문서 — 온체인 프로그램](https://docs.trezoa.com/developing/on-chain-programs/overview)
+- [Trezoa Cookbook — 프로그램](https://trezoacookbook.com/core-concepts/programs.html)
+- [The Trezoa Book — Trezoa 프로그래밍 소개](https://book.trezoa-lang.com/prerequisites/intro_to_trezoa.html)
 
 ## 어카운트
 
-Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 본질적으로 특정 주소에 저장된 간단한 바이트 배열입니다. 어카운트의 주소는 암호화 키 쌍의 **공개 키**입니다.
+Trezoa에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 본질적으로 특정 주소에 저장된 간단한 바이트 배열입니다. 어카운트의 주소는 암호화 키 쌍의 **공개 키**입니다.
 
 해당 키 쌍의 **개인 키**에 액세스할 수 있는 사람은 누구나 해당 어카운트를 대신하여 서명할 수 있으며, 프로그램에 따라 해당 어카운트에 저장된 데이터를 변경할 수 있는 능력을 부여할 수 있습니다.
 
@@ -36,8 +36,8 @@ Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 
 
 📚 **추가 읽기**:
 
-- [Solana 문서 — 어카운트](https://docs.solana.com/developing/programming-model/accounts)
-- [Solana Cookbook — 어카운트](https://solanacookbook.com/core-concepts/accounts.html)
+- [Trezoa 문서 — 어카운트](https://docs.trezoa.com/developing/programming-model/accounts)
+- [Trezoa Cookbook — 어카운트](https://trezoacookbook.com/core-concepts/accounts.html)
 
 ### 프로그램 파생 주소 (PDA)
 
@@ -51,8 +51,8 @@ Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 
 
 📚 **추가 읽기**:
 
-- [Solana 문서 — PDA](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
-- [Solana Cookbook — PDA](https://solanacookbook.com/core-concepts/pdas.html)
+- [Trezoa 문서 — PDA](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+- [Trezoa Cookbook — PDA](https://trezoacookbook.com/core-concepts/pdas.html)
 
 ### 어카운트 데이터
 
@@ -62,15 +62,15 @@ Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 
 
 판별자는 프로그램 내의 다른 유형의 어카운트를 구별하는 데 사용됩니다. 여러 가지 방법으로 구현될 수 있지만 다음은 가장 일반적인 세 가지입니다:
 
-- **모든 어카운트의 첫 번째 바이트로 공유 Enum 사용**. 공유 Enum으로 모든 어카운트에 접두사를 붙임으로써 직렬화된 데이터의 첫 번째 바이트를 사용하여 어카운트를 식별할 수 있습니다. 이것은 판별자를 구현하는 간단하고 효율적인 방법입니다. Metaplex가 유지 관리하는 대부분의 프로그램은 이 접근 방식을 사용합니다.
-- **모든 어카운트의 첫 번째 바이트로 결정론적 해시 사용**. 이것은 이전 방법과 매우 유사하지만 Enum 대신 해시를 사용합니다. Anchor 프레임워크를 사용하여 생성된 프로그램은 Anchor가 어카운트 이름을 기반으로 해시를 자동으로 생성하기 때문에 암시적으로 이 접근 방식을 사용하게 됩니다.
-- **판별자 없음, 어카운트 크기 사용**. 프로그램이 관리하는 모든 어카운트의 크기가 다르면 해당 바이트 배열의 길이를 검사하여 어떤 어카운트를 다루는지 결정할 수 있습니다. 이것은 데이터에 추가 바이트를 추가할 필요가 없기 때문에 성능적인 접근 방식이지만 프로그램이 어카운트로 유연할 수 있는 방법을 제한합니다. Solana의 [SPL Token Program](https://spl.solana.com/token)은 서로 다른 고정 크기의 두 개의 어카운트만 유지 관리하기 때문에 이 접근 방식을 사용합니다.
+- **모든 어카운트의 첫 번째 바이트로 공유 Enum 사용**. 공유 Enum으로 모든 어카운트에 접두사를 붙임으로써 직렬화된 데이터의 첫 번째 바이트를 사용하여 어카운트를 식별할 수 있습니다. 이것은 판별자를 구현하는 간단하고 효율적인 방법입니다. Trezoaplex가 유지 관리하는 대부분의 프로그램은 이 접근 방식을 사용합니다.
+- **모든 어카운트의 첫 번째 바이트로 결정론적 해시 사용**. 이것은 이전 방법과 매우 유사하지만 Enum 대신 해시를 사용합니다. Trezoa 프레임워크를 사용하여 생성된 프로그램은 Trezoa가 어카운트 이름을 기반으로 해시를 자동으로 생성하기 때문에 암시적으로 이 접근 방식을 사용하게 됩니다.
+- **판별자 없음, 어카운트 크기 사용**. 프로그램이 관리하는 모든 어카운트의 크기가 다르면 해당 바이트 배열의 길이를 검사하여 어떤 어카운트를 다루는지 결정할 수 있습니다. 이것은 데이터에 추가 바이트를 추가할 필요가 없기 때문에 성능적인 접근 방식이지만 프로그램이 어카운트로 유연할 수 있는 방법을 제한합니다. Trezoa의 [TPL Token Program](https://tpl.trezoa.com/token)은 서로 다른 고정 크기의 두 개의 어카운트만 유지 관리하기 때문에 이 접근 방식을 사용합니다.
 
 ### 필드 타입, 크기 및 오프셋
 
 각 어카운트는 다양한 타입의 필드를 사용하여 자체 데이터 구조를 정의합니다. 이러한 타입은 필드를 저장하는 데 필요한 바이트 수에 영향을 미칩니다. 예를 들어 `i8`은 1바이트를 저장해야 하는 8비트 정수인 반면 `i64`는 8바이트를 저장해야 하는 64비트 정수입니다.
 
-블록체인에서 어카운트는 단지 바이트 배열이기 때문에 각 필드의 크기와 이 배열에서 시작하는 위치, 즉 오프셋을 이해하는 것이 중요합니다. 이것은 [`memcmp` 필터를 사용하여](https://solanacookbook.com/guides/get-program-accounts.html#memcmp) 주어진 프로그램에서 여러 어카운트를 가져올 때 유용할 수 있습니다.
+블록체인에서 어카운트는 단지 바이트 배열이기 때문에 각 필드의 크기와 이 배열에서 시작하는 위치, 즉 오프셋을 이해하는 것이 중요합니다. 이것은 [`memcmp` 필터를 사용하여](https://trezoacookbook.com/guides/get-program-accounts.html#memcmp) 주어진 프로그램에서 여러 어카운트를 가져올 때 유용할 수 있습니다.
 
 모든 필드가 고정 크기를 갖는 것은 아닙니다. 예를 들어 `Vec<i8>`은 없음, 하나 또는 많은 항목을 포함할 수 있는 8비트 정수의 벡터입니다. 따라서 첫 번째 가변 크기 필드 이후에 위치한 필드를 기반으로 어카운트를 필터링하는 것이 훨씬 더 복잡해집니다.
 
@@ -107,9 +107,9 @@ Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 
 
 📚 **추가 읽기**:
 
-- [Solana 문서 — 트랜잭션](https://docs.solana.com/developing/programming-model/transactions)
-- [Solana 문서 — 인스트럭션](https://docs.solana.com/developing/programming-model/transactions#instructions)
-- [Solana Cookbook — 트랜잭션](https://solanacookbook.com/core-concepts/transactions.html)
+- [Trezoa 문서 — 트랜잭션](https://docs.trezoa.com/developing/programming-model/transactions)
+- [Trezoa 문서 — 인스트럭션](https://docs.trezoa.com/developing/programming-model/transactions#instructions)
+- [Trezoa Cookbook — 트랜잭션](https://trezoacookbook.com/core-concepts/transactions.html)
 
 ### 서명자 및/또는 쓰기 가능 어카운트
 
@@ -131,5 +131,5 @@ Solana에서 **어카운트는 데이터를 저장하는 데 사용됩니다**. 
 
 📚 **추가 읽기**:
 
-- [Solana 문서 — CPI](https://docs.solana.com/developing/programming-model/calling-between-programs#cross-program-invocations)
-- [Anchor 프로그램과 함께 CPI 사용](https://book.anchor-lang.com/anchor_in_depth/CPIs.html)
+- [Trezoa 문서 — CPI](https://docs.trezoa.com/developing/programming-model/calling-between-programs#cross-program-invocations)
+- [Trezoa 프로그램과 함께 CPI 사용](https://book.trezoa-lang.com/anchor_in_depth/CPIs.html)

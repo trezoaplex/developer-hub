@@ -30,7 +30,7 @@ _[여기](/ko/smart-contracts/core/plugins/freeze-delegate)에서 더 자세히 
 
 **Attribute 플러그인**은 **권한 관리 플러그인**으로, 자산에 적용하려면 권한의 서명이 필요합니다. 컬렉션에 포함된 자산의 경우 자산의 권한 필드가 컬렉션 주소로 점유되어 있으므로 컬렉션 권한이 권한 역할을 합니다.
 
-이 플러그인은 **자산에 직접 데이터 저장을 허용하여 온체인 속성이나 특성으로 기능**합니다. 이러한 특성은 mpl-program에서처럼 오프체인에 저장되지 않으므로 온체인 프로그램에서 직접 액세스할 수 있습니다.
+이 플러그인은 **자산에 직접 데이터 저장을 허용하여 온체인 속성이나 특성으로 기능**합니다. 이러한 특성은 tpl-program에서처럼 오프체인에 저장되지 않으므로 온체인 프로그램에서 직접 액세스할 수 있습니다.
 
 **이 플러그인은 AttributeList 필드를 받아들이며**, 이는 키와 값 쌍의 배열로 구성되고 둘 다 문자열입니다.
 
@@ -60,9 +60,9 @@ _Stake와 Unstake 함수 모두 이전에 소개된 플러그인들을 다르게
 
 ```json
 "dependencies": {
-    "@metaplex-foundation/mpl-core": "1.1.0-alpha.0",
-    "@metaplex-foundation/mpl-token-metadata": "^3.2.1",
-    "@metaplex-foundation/umi-bundle-defaults": "^0.9.1",
+    "@trezoaplex-foundation/tpl-core": "1.1.0-alpha.0",
+    "@trezoaplex-foundation/tpl-token-metadata": "^3.2.1",
+    "@trezoaplex-foundation/umi-bundle-defaults": "^0.9.1",
     "bs58": "^5.0.0",
     "typescript": "^5.4.5"
 }
@@ -71,23 +71,23 @@ _Stake와 Unstake 함수 모두 이전에 소개된 플러그인들을 다르게
 그리고 이러한 패키지들로부터의 다양한 함수들은 다음과 같습니다:
 
 ```typescript
-import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 ```
 
 ### Umi 및 Core SDK 개요
 
 이 가이드에서는 **Umi**와 **Core SDK**를 모두 사용하여 필요한 모든 인스트럭션을 생성합니다.
 
-**Umi는 Solana 프로그램용 JavaScript 클라이언트를 구축하고 사용하기 위한 모듈식 프레임워크**입니다. 핵심 인터페이스 세트를 정의하는 의존성 없는 라이브러리를 제공하여 라이브러리가 특정 구현과 독립적으로 작동할 수 있게 합니다.
+**Umi는 Trezoa 프로그램용 JavaScript 클라이언트를 구축하고 사용하기 위한 모듈식 프레임워크**입니다. 핵심 인터페이스 세트를 정의하는 의존성 없는 라이브러리를 제공하여 라이브러리가 특정 구현과 독립적으로 작동할 수 있게 합니다.
 
 _더 자세한 정보는 [여기](/ko/dev-tools/umi/getting-started)에서 개요를 찾을 수 있습니다_
 
 **이 예제의 기본 Umi 설정은 다음과 같습니다**:
 ```typescript
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keypair);
@@ -115,12 +115,12 @@ umi.use(signerIdentity(myKeypairSigner));
    const tx = await createCollection(umi, {
        collection: collection,
        name: 'My Collection',
-       uri: 'https://example.com/my-collection.json',
+       uri: 'https://exatple.com/my-collection.json',
    }).sendAndConfirm(umi)
 
    // 트랜잭션에서 서명 역직렬화
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`\nCollection Created: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`\nCollection Created: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
@@ -140,7 +140,7 @@ umi.use(signerIdentity(myKeypairSigner));
    // 자산 생성
    const tx = await create(umi, {
        name: 'My NFT',
-       uri: 'https://example.com/my-nft.json',
+       uri: 'https://exatple.com/my-nft.json',
        asset,
        collection: fetchedCollection,
    }).sendAndConfirm(umi)
@@ -148,14 +148,14 @@ umi.use(signerIdentity(myKeypairSigner));
 
    // 트랜잭션에서 서명 역직렬화
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`Asset added to the Collection: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`Asset added to the Collection: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
 ### 스테이킹 인스트럭션
 
 다음은 완전한 **스테이킹 인스트럭션**입니다.
-mpl-core SDK의 `fetchAsset(...)` 인스트럭션을 사용하여 attribute 플러그인이 있는지 여부와 있다면 포함하고 있는 속성을 포함하여 자산에 대한 정보를 검색하는 것부터 시작합니다.
+tpl-core SDK의 `fetchAsset(...)` 인스트럭션을 사용하여 attribute 플러그인이 있는지 여부와 있다면 포함하고 있는 속성을 포함하여 자산에 대한 정보를 검색하는 것부터 시작합니다.
 
 ```typescript
 const fetchedAsset = await fetchAsset(umi, asset);
@@ -340,7 +340,7 @@ tx = await transactionBuilder().add(
     }
 
     // 트랜잭션에서 서명 역직렬화
-    console.log(`Asset Staked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+    console.log(`Asset Staked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
@@ -531,10 +531,10 @@ tx = await transactionBuilder().add(
     })).buildAndSign(umi);
 
      // 트랜잭션에서 서명 역직렬화
-     console.log(`Asset Unstaked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+     console.log(`Asset Unstaked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
 ## 결론
 
-축하합니다! 이제 NFT 컬렉션을 위한 스테이킹 솔루션을 생성할 수 있는 장비를 갖추었습니다! Core와 Metaplex에 대해 더 자세히 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.
+축하합니다! 이제 NFT 컬렉션을 위한 스테이킹 솔루션을 생성할 수 있는 장비를 갖추었습니다! Core와 Trezoaplex에 대해 더 자세히 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.

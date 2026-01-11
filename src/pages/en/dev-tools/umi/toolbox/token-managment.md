@@ -4,15 +4,15 @@ metaTitle: Token Management | Toolbox
 description: How to manage Token with Umi.
 ---
 
-The following instructions are part of the Token Programm the Associated Token Program and MPL Token Extras Program. The Token Program and Associated Token programs are essential for managing tokens on Solana since they enable you to create Mint accounts, Token accounts, Associated Token PDAs, mint tokens, transfer tokens, delegate tokens, and more. You can learn more about these programs in [Solana's official documentation](https://spl.solana.com/token).
+The following instructions are part of the Token Programm the Associated Token Program and TPL Token Extras Program. The Token Program and Associated Token programs are essential for managing tokens on Trezoa since they enable you to create Mint accounts, Token accounts, Associated Token PDAs, mint tokens, transfer tokens, delegate tokens, and more. You can learn more about these programs in [Trezoa's official documentation](https://spl.trezoa.com/token).
 
 ## Create a Mint
 
 This instruction allows you to create a new Mint account.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMint } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMint } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -29,8 +29,8 @@ await createMint(umi, {
 This instruction creates a new Token account, which is used to hold tokens of a specific mint for a particular owner.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const token = generateSigner(umi)
 
@@ -42,7 +42,7 @@ await createToken(umi, { token, mint, owner }).sendAndConfirm(umi)
 This instruction creates an Associated Token Account, which is a deterministic Token account derived from the owner's and mint's public keys.
 
 ```ts
-import { createAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { createAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 ```
@@ -52,7 +52,7 @@ await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 This instruction allows you to mint new tokens to a specified Token account.
 
 ```ts
-import { mintTokensTo } from '@metaplex-foundation/mpl-toolbox'
+import { mintTokensTo } from '@trezoaplex-foundation/tpl-toolbox'
 
 await mintTokensTo(umi, {
   mintAuthority,
@@ -67,8 +67,8 @@ await mintTokensTo(umi, {
 This helper creates a Mint account and an Associated Token account for the given mint and owner. It also mints tokens to that account if an amount greater than zero is provided.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMintWithAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMintWithAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -84,7 +84,7 @@ await createMintWithAssociatedToken(umi, {
 This instruction allows you to transfer tokens from one Token account to another.
 
 ```ts
-import { transferTokens } from '@metaplex-foundation/mpl-toolbox'
+import { transferTokens } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transferTokens(umi, {
   source: sourceTokenAccount,
@@ -99,7 +99,7 @@ await transferTokens(umi, {
 This instruction allows you to change the authority on a Token or Mint account.
 
 ```ts
-import { setAuthority, AuthorityType } from '@metaplex-foundation/mpl-toolbox'
+import { setAuthority, AuthorityType } from '@trezoaplex-foundation/tpl-toolbox'
 
 await setAuthority(umi, {
   owned: tokenAccount,
@@ -121,7 +121,7 @@ import {
   fetchAllTokenByOwner,
   fetchAllMintByOwner,
   fetchAllMintPublicKeyByOwner,
-} from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-toolbox'
 
 // Fetch Mint account.
 const mintAccount = await fetchMint(umi, mint)
@@ -148,8 +148,8 @@ Here’s how it works:
 - If the account does not exist, the instruction succeeds and creates the associated token account.
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { createTokenIfMissing } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createTokenIfMissing } from '@trezoaplex-foundation/tpl-toolbox'
 
 // If the token account is an associated token account.
 await transactionBuilder()

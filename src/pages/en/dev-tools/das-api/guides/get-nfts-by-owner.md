@@ -13,12 +13,12 @@ This guide shows you how to retrieve all non-fungible tokens (NFTs) owned by a s
 The `getAssetsByOwner` method combined with interface filtering is the most efficient way to get NFTs owned by a specific wallet, it only returns the NFTs that apply to the interface filter, e.g. `MplCoreAsset` would not return compressed NFTs.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api";
 
 (async () => {
   const umi = createUmi(
@@ -54,7 +54,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -82,7 +82,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 ```bash
 curl -X POST <ENDPOINT> \
   -H "Content-Type: application/json" \
@@ -107,11 +107,11 @@ curl -X POST <ENDPOINT> \
 You can use `searchAssets` to get more specific results with additional filters like interface to get only `MplCoreAsset`s.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api";
 
 (async () => {
   const umi = createUmi(
@@ -134,7 +134,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 ```javascript
 (async () => {
   const response = await fetch("<ENDPOINT>", {
@@ -166,14 +166,14 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 
 ## Method 3 – Filter NFTs by Collection
 
-You can filter NFTs by specific collections in addition to the wallet address—for example when looking for NFTs from your own collection.
+You can filter NFTs by specific collections in addition to the wallet address—for exatple when looking for NFTs from your own collection.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api";
 
 (async () => {
   const umi = createUmi(
@@ -195,7 +195,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 ```javascript
 (async () => {
   const response = await fetch(
@@ -242,7 +242,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api";
 ## Tips and Best Practices
 
 1. **Use interface filtering** to get only NFTs (e.g. exclude fungible tokens)
-2. **Implement [pagination](/dev-tools/das-api/guides/pagination)** for wallets with many NFTs
+2. **Itplement [pagination](/dev-tools/das-api/guides/pagination)** for wallets with many NFTs
 3. **Cache results** to improve performance for frequent queries
 4. **Include [display options](/dev-tools/das-api/display-options)** to get additional metadata
 5. **Sort results** to present data in meaningful ways

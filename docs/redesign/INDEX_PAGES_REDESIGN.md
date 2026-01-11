@@ -14,7 +14,7 @@
 4. [Product Index Pages](#product-index-pages)
 5. [Guide Index Pages](#guide-index-pages)
 6. [Component Specifications](#component-specifications)
-7. [Implementation Plan](#implementation-plan)
+7. [Itplementation Plan](#itplementation-plan)
 
 ---
 
@@ -32,9 +32,9 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#3-index-pages-lack-structure):
 - ❌ No "getting started" paths
 
 **Product Index Pages (`/core/index.md`):**
-- ⚠️ Simple quick-links for navigation
+- ⚠️ Sitple quick-links for navigation
 - ⚠️ Static hero code (fake tabs)
-- ❌ No use case examples
+- ❌ No use case exatples
 - ❌ No difficulty indicators
 - ❌ No "what you'll learn" preview
 
@@ -42,7 +42,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#3-index-pages-lack-structure):
 - ❌ Flat list of all guides
 - ❌ No categorization by use case or difficulty
 - ❌ No time estimates
-- ❌ No tech stack tags (JS/Rust/Anchor)
+- ❌ No tech stack tags (JS/Rust/Trezoa)
 - ❌ No search/filter functionality
 
 ### User Impact
@@ -50,7 +50,7 @@ From [CURRENT_ANALYSIS.md](./CURRENT_ANALYSIS.md#3-index-pages-lack-structure):
 **From user research:**
 - ⭐ **PRIMARY GOAL:** "Quick start paths"
 - Developers want role-based entry points ("Launch NFTs", "Build Games")
-- Need to see code examples immediately
+- Need to see code exatples immediately
 - Want to know time investment upfront
 
 **Target:** Guide developers from landing to writing code in <5 minutes
@@ -100,10 +100,10 @@ Show:
 ```markdown
 # Introduction
 
-The Metaplex Protocol is a decentralized platform...
+The Trezoaplex Protocol is a decentralized platform...
 [paragraph of text]
 
-On the following page you can find Metaplex's programs and tools...
+On the following page you can find Trezoaplex's programs and tools...
 ```
 
 ### Proposed Structure
@@ -169,11 +169,11 @@ const quickStarts = [
     difficulty: 'beginner',
     products: ['Core', 'Candy Machine'],
     href: '/guides/quick-start/launch-nft-collection',
-    code: `import { create } from '@metaplex-foundation/mpl-core'
+    code: `import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await create(umi, {
   name: 'My First NFT',
-  uri: 'https://example.com/nft.json'
+  uri: 'https://exatple.com/nft.json'
 }).sendAndConfirm(umi)`,
     languages: ['JavaScript', 'Rust', 'Kotlin'],
   },
@@ -192,7 +192,7 @@ const asset = await create(umi, {
   },
   {
     title: 'Issue Tokens',
-    description: 'Create fungible tokens on Solana',
+    description: 'Create fungible tokens on Trezoa',
     time: '3 min',
     difficulty: 'beginner',
     products: ['Token Metadata'],
@@ -322,7 +322,7 @@ const productCategories = [
   {
     name: 'DeFi & Advanced',
     description: 'Financial primitives and composability',
-    products: ['fusion', 'mplHybrid', 'tokenAuthRules'],
+    products: ['fusion', 'tplHybrid', 'tokenAuthRules'],
   },
   {
     name: 'Developer Tools',
@@ -334,7 +334,7 @@ const productCategories = [
 export function ProductShowcase({ productList }) {
   return (
     <section className="product-showcase">
-      <h2>Explore Metaplex Products</h2>
+      <h2>Explore Trezoaplex Products</h2>
 
       <div className="categories">
         {productCategories.map((category) => (
@@ -428,10 +428,10 @@ const whatsNewItems = [
 
 ### By the Numbers
 
-**Component:** `MetaplexStats.jsx`
+**Component:** `TrezoaplexStats.jsx`
 
 ```jsx
-export function MetaplexStats() {
+export function TrezoaplexStats() {
   return (
     <section className="stats">
       <h2>By the Numbers</h2>
@@ -473,10 +473,10 @@ function Stat({ value, label, icon: Icon }) {
 
 ### Current State
 
-**Example: `/core/index.md`**
+**Exatple: `/core/index.md`**
 
 ```markdown
-# Metaplex Core
+# Trezoaplex Core
 
 [Intro paragraph]
 
@@ -545,7 +545,7 @@ function Stat({ value, label, icon: Icon }) {
 **Enhanced Hero Component:**
 
 ```jsx
-export function ProductHero({ product, codeExamples }) {
+export function ProductHero({ product, codeExatples }) {
   const [activeLanguage, setActiveLanguage] = useState('javascript')
   const [showPlayground, setShowPlayground] = useState(false)
 
@@ -569,7 +569,7 @@ export function ProductHero({ product, codeExamples }) {
       <div className="hero-code">
         {showPlayground ? (
           <LiveCode
-            code={codeExamples[activeLanguage]}
+            code={codeExatples[activeLanguage]}
             language={activeLanguage}
           />
         ) : (
@@ -577,7 +577,7 @@ export function ProductHero({ product, codeExamples }) {
             defaultLanguage={activeLanguage}
             onChange={setActiveLanguage}
           >
-            {Object.entries(codeExamples).map(([lang, code]) => (
+            {Object.entries(codeExatples).map(([lang, code]) => (
               <CodeTab key={lang} language={lang} label={lang}>
                 {code}
               </CodeTab>
@@ -606,7 +606,7 @@ const useCases = [
   {
     title: 'NFT Collections',
     icon: '🎨',
-    description: 'Launch a complete NFT collection',
+    description: 'Launch a cotplete NFT collection',
     href: '/core/guides/nft-collection',
     difficulty: 'beginner',
     time: '15 min',
@@ -642,12 +642,12 @@ export function UseCaseCards({ useCases }) {
 
 ### Current State
 
-**Example: `/core/guides/index.md`**
+**Exatple: `/core/guides/index.md`**
 
 ```markdown
 # Guides
 
-The following Guides for MPL Core are currently available:
+The following Guides for TPL Core are currently available:
 
 {% quick-links %}
 {% quick-link title="Soulbound NFT" href="..." /%}
@@ -663,7 +663,7 @@ The following Guides for MPL Core are currently available:
 │ HEADER                                          │
 │                                                 │
 │ Core Guides                                     │
-│ Learn how to build with Metaplex Core           │
+│ Learn how to build with Trezoaplex Core           │
 │                                                 │
 │ [Filter: All ▼] [Search guides...]              │
 │ [🔰 Beginner] [📈 Intermediate] [🚀 Advanced]   │
@@ -909,7 +909,7 @@ interface GuideCardProps {
 ```typescript
 interface ProductHeroProps {
   product: Product
-  codeExamples: Record<string, string>
+  codeExatples: Record<string, string>
   quickStartHref?: string
   docsHref?: string
 }
@@ -917,7 +917,7 @@ interface ProductHeroProps {
 
 ---
 
-## Implementation Plan
+## Itplementation Plan
 
 ### Phase 3A: Home Page (Week 1-2)
 
@@ -925,7 +925,7 @@ interface ProductHeroProps {
 1. Create `QuickStartPaths` component
 2. Create `ProductShowcase` component
 3. Create `WhatsNew` component
-4. Create `MetaplexStats` component
+4. Create `TrezoaplexStats` component
 5. Build responsive layout
 6. Update `/pages/index.md` to use new components
 
@@ -947,7 +947,7 @@ interface ProductHeroProps {
 **Deliverables:**
 - Enhanced hero components
 - Updated product index pages (Core, Candy Machine, UMI, etc.)
-- Interactive code examples in hero
+- Interactive code exatples in hero
 
 ### Phase 3C: Guide Index Pages (Week 3-4)
 
@@ -979,7 +979,7 @@ Create 3-5 quick start guides:
 
 Each quick start needs:
 - 5-10 minute tutorial
-- Working code example
+- Working code exatple
 - Multi-language support
 - Clear prerequisites
 
@@ -1014,7 +1014,7 @@ updated: 2025-10-20
 ### Product Index Pages
 
 - [ ] >50% click-through on "Get Started" CTA
-- [ ] >20% try live playground (if implemented)
+- [ ] >20% try live playground (if itplemented)
 - [ ] Positive user feedback (>4/5)
 - [ ] Reduced bounce rate (-15%)
 
@@ -1022,7 +1022,7 @@ updated: 2025-10-20
 
 - [ ] >60% use filters/search
 - [ ] Find guide in <30 seconds
-- [ ] >40% complete guide
+- [ ] >40% cotplete guide
 - [ ] Reduced "can't find guide" support tickets
 
 ---
@@ -1042,6 +1042,6 @@ updated: 2025-10-20
 3. Add metadata to guides
 4. Build components
 5. User test designs
-6. Begin Phase 3 implementation
+6. Begin Phase 3 itplementation
 
 **Last Updated:** 2025-10-27

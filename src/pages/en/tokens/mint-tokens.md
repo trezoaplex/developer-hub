@@ -1,16 +1,16 @@
 ---
 title: Mint Fungible Tokens
-metaTitle: How to Mint Additional Fungible Tokens on Solana | Tokens
-description: Learn how to mint additional fungible SPL tokens to a wallet on Solana using JavaScript and Umi
+metaTitle: How to Mint Additional Fungible Tokens on Trezoa | Tokens
+description: Learn how to mint additional fungible TPL tokens to a wallet on Trezoa using JavaScript and Umi
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-Mint additional fungible tokens to increase the circulating supply of your token on Solana. {% .lead %}
+Mint additional fungible tokens to increase the circulating supply of your token on Trezoa. {% .lead %}
 
 ## Mint Tokens
 
-In the following section you can find a full code example and the parameters that you might have to change. This assumes you already have a fungible token created and want to mint more tokens.
+In the following section you can find a full code exatple and the parameters that you might have to change. This assumes you already have a fungible token created and want to mint more tokens.
 
 {% code-tabs-imported from="token-metadata/fungibles/mint" frameworks="umi, cli" /%}
 

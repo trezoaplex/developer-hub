@@ -1,7 +1,7 @@
 ---
 title: AppData 플러그인
 metaTitle: AppData 플러그인 | Core
-description: Core Asset에 데이터 권한만이 쓸 수 있는 안전한 데이터 분할 영역을 제공하는 MPL Core AppData 플러그인에 대해 알아보세요.
+description: Core Asset에 데이터 권한만이 쓸 수 있는 안전한 데이터 분할 영역을 제공하는 TPL Core AppData 플러그인에 대해 알아보세요.
 ---
 
 ## AppData 플러그인이란?
@@ -16,10 +16,10 @@ description: Core Asset에 데이터 권한만이 쓸 수 있는 안전한 데�
 
 |                       |     |
 | --------------------- | --- |
-| MPL Core Asset        | ✅  |
-| MPL Core Collection\* | ✅  |
+| TPL Core Asset        | ✅  |
+| TPL Core Collection\* | ✅  |
 
-\* MPL Core Collection은 `LinkedAppData` 플러그인과도 함께 작동할 수 있습니다.
+\* TPL Core Collection은 `LinkedAppData` 플러그인과도 함께 작동할 수 있습니다.
 
 ## LinkedAppData 플러그인이란?
 
@@ -49,7 +49,7 @@ const dataAuthority = {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::{PluginAuthority}
+use tpl_core::types::{PluginAuthority}
 
 let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 ```
@@ -73,7 +73,7 @@ let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 // Binary, Json 또는 MsgPack 중에서 선택
 const schema = ExternalPluginAdapterSchema.Json
@@ -95,12 +95,12 @@ let schema = ExternalPluginAdapterSchema::Json
 
 ## Asset에 AppData 플러그인 추가하기
 
-{% dialect-switcher title="MPL Core Asset에 Attribute 플러그인 추가하기" %}
+{% dialect-switcher title="TPL Core Asset에 Attribute 플러그인 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi);
 const dataAuthority = publicKey('11111111111111111111111111111111')
@@ -108,7 +108,7 @@ const dataAuthority = publicKey('11111111111111111111111111111111')
 await create(umi, {
   asset: asset.publicKey,
   name: "My Asset",
-  uri: "https://example.com/my-assets.json"
+  uri: "https://exatple.com/my-assets.json"
   plugins: [
         {
             type: 'AppData',
@@ -135,18 +135,18 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddExternalPluginAdapterV1Builder,
     types::{Attribute, Attributes, Plugin,
     ExternalPluginAdapterInitInfo, AppDataInitInfo,
     PluginAuthority},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_app_data_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -300,7 +300,7 @@ let data = bincode::serialize(&data).unwrap();
 
 ### 데이터 쓰기
 
-{% dialect-switcher title="MPL Core Asset에 Attribute 플러그인 추가하기" %}
+{% dialect-switcher title="TPL Core Asset에 Attribute 플러그인 추가하기" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts

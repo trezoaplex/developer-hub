@@ -1,12 +1,12 @@
 ---
 title: Core JS SDK v1.0
 metaTitle: Core JS SDK v1.0 | Core
-description: Metaplex Core JS SDK v1.0の新機能は？
+description: Trezoaplex Core JS SDK v1.0の新機能は？
 ---
 
 ## V1マイルストーン！
 
-**Core JS SDK v1.0**のリリースにより、JSのmpl-coreパッケージを使う開発者やユーザー向けに、命名と機能の両面で改善が導入されました。
+**Core JS SDK v1.0**のリリースにより、JSのtpl-coreパッケージを使う開発者やユーザー向けに、命名と機能の両面で改善が導入されました。
 
 ## 主な変更点
 
@@ -20,7 +20,7 @@ description: Metaplex Core JS SDK v1.0の新機能は？
 await createV1(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       plugin: createPluginV2({
@@ -39,7 +39,7 @@ await createV1(umi, {
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     { type: 'Attributes', attributeList: [{ key: 'key', value: 'value' }] },
   ],
@@ -84,7 +84,7 @@ const asset = publicKey('11111111111111111111111111111111')
 await updateV1(umi, {
   asset, // publicKeyを渡す
   newName: 'New Asset Name',
-  newUri: 'https://example.com/new-uri',
+  newUri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -96,7 +96,7 @@ const asset = await fetchAssetV1(umi, asset)
 await update(umi, {
   asset, // アセットオブジェクト全体を渡す
   name: 'New Asset Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 

@@ -6,7 +6,7 @@ const codeProps = {
     { name: 'create-token.js', isActive: true },
   ],
   language: 'javascript',
-  code: `import { createAndMint, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+  code: `import { createAndMint, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await createAndMint(umi, {
   mint,

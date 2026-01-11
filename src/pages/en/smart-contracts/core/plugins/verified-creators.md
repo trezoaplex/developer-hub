@@ -4,9 +4,9 @@ metaTitle: Verified Creator Plugin | Core
 description: A plugin that stores data which is a list of creators who worked on the Assets/Collection. 
 ---
 
-The `Verified Creator` Plugin is a `Authority Managed` plugin that allows people to add verified creators to your Asset or Collection. It works similar to the verified Creator Array Metaplex Token Metadata used, different to that in MPL Core the Verified Creatores are not used to distribute royalties.
+The `Verified Creator` Plugin is a `Authority Managed` plugin that allows people to add verified creators to your Asset or Collection. It works similar to the verified Creator Array Trezoaplex Token Metadata used, different to that in TPL Core the Verified Creatores are not used to distribute royalties.
 
-Possible use cases for this plugins can be to publicly verify that a Creator was part of the asset creation process. For example the Designer, Developer and Founder could sign as proof as creatorship.
+Possible use cases for this plugins can be to publicly verify that a Creator was part of the asset creation process. For exatple the Designer, Developer and Founder could sign as proof as creatorship.
 
 The `update authority` can: 
 - Add the plugin.
@@ -20,8 +20,8 @@ To verify a creator the `updatePlugin` instruction has to be signed by the publi
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -34,9 +34,9 @@ The `verifiedCreator` Plugin requires the following arguments in a `VerifiedCrea
 
 Assets inherit the Creators array from the Collection.
 
-## Adding the autograph Plugin to an Asset code example
+## Adding the autograph Plugin to an Asset code exatple
 
-{% dialect-switcher title="Adding a verified Creators Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a verified Creators Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 This snippet assumes that the umi identity is the update authority of the asset.
@@ -44,7 +44,7 @@ This snippet assumes that the umi identity is the update authority of the asset.
 ```ts
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -62,16 +62,16 @@ await addPlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Adding a different Creator to an Asset code example
+## Adding a different Creator to an Asset code exatple
 
-{% dialect-switcher title="Adding a different Creator to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a different Creator to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 This snippet assumes that the umi identity is the update authority of the asset to add a unverified Creator.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
@@ -103,8 +103,8 @@ After adding the unverified Creator they can verify themselves using the `update
 This snippet assumes that the umi identity is the Creator.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
@@ -135,9 +135,9 @@ await updatePlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Removing a Creator from an Asset code example
+## Removing a Creator from an Asset code exatple
 
-{% dialect-switcher title="Removing a Creator from an MPL Core Asset" %}
+{% dialect-switcher title="Removing a Creator from an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 Only the update authority can remove creators. To remove the creator it has to be `verified:false` or the update authority itself. Therefore the update will be done in two steps. If you are able to sign with the update authority and the creator at the same time this could be done in one transaction combining both instructions.
@@ -146,8 +146,8 @@ Only the update authority can remove creators. To remove the creator it has to b
 This snippet assumes that `umi.identity` is the creator that you want to remove
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -176,8 +176,8 @@ await updatePlugin(umi, {
 This snippet assumes that `umi.identity` is the update authority
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -204,14 +204,14 @@ await updatePlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Adding the verified Creators Plugin to a Collection code example
+## Adding the verified Creators Plugin to a Collection code exatple
 
 {% dialect-switcher title="Add verified Creators Plugin to Collection" %}
 {% dialect title="JavaScript" id="js" %}
 This snippet assumes that the `umi.identity` is the update authority
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

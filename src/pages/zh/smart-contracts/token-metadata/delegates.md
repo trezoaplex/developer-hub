@@ -103,7 +103,7 @@ Token Metadata 提供的委托可以分为两类：**元数据委托**和**代�
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateAuthorityItemV1(umi, {
   mint,
@@ -118,7 +118,7 @@ await delegateAuthorityItemV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeAuthorityItemV1(umi, {
   mint,
@@ -133,7 +133,7 @@ await revokeAuthorityItemV1(umi, {
 {% totem-accordion title="委托更新" %}
 
 ```ts
-import { updateAsAuthorityItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsAuthorityItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsAuthorityItemDelegateV2(umi, {
   mint,
@@ -163,7 +163,7 @@ await updateAsAuthorityItemDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionV1(umi, {
   mint,
@@ -178,7 +178,7 @@ await delegateCollectionV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionV1(umi, {
   mint,
@@ -196,7 +196,7 @@ await revokeCollectionV1(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -215,7 +215,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -233,7 +233,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   verifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -250,7 +250,7 @@ await verifyCollectionV1(umi, {
 import {
   unverifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -277,7 +277,7 @@ await unverifyCollectionV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionItemV1(umi, {
   mint,
@@ -292,7 +292,7 @@ await delegateCollectionItemV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionItemV1(umi, {
   mint,
@@ -307,7 +307,7 @@ await revokeCollectionItemV1(umi, {
 {% totem-accordion title="委托更新" %}
 
 ```ts
-import { updateAsCollectionItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsCollectionItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionItemDelegateV2(umi, {
   mint,
@@ -337,7 +337,7 @@ await updateAsCollectionItemDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataV1(umi, {
   mint,
@@ -352,7 +352,7 @@ await delegateDataV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataV1(umi, {
   mint,
@@ -370,7 +370,7 @@ await revokeDataV1(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -388,7 +388,7 @@ await updateAsDataDelegateV2(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -418,7 +418,7 @@ await updateAsDataDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataItemV1(umi, {
   mint,
@@ -433,7 +433,7 @@ await delegateDataItemV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataItemV1(umi, {
   mint,
@@ -451,7 +451,7 @@ await revokeDataItemV1(umi, {
 import {
   updateAsDataItemDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataItemDelegateV2(umi, {
@@ -480,7 +480,7 @@ await updateAsDataItemDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigV1(umi, {
   mint,
@@ -495,7 +495,7 @@ await delegateProgrammableConfigV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigV1(umi, {
   mint,
@@ -513,8 +513,8 @@ await revokeProgrammableConfigV1(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -532,8 +532,8 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -563,7 +563,7 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigItemV1(umi, {
   mint,
@@ -578,7 +578,7 @@ await delegateProgrammableConfigItemV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigItemV1(umi, {
   mint,
@@ -596,8 +596,8 @@ await revokeProgrammableConfigItemV1(umi, {
 import {
   updateAsProgrammableConfigItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigItemDelegateV2(umi, {
   mint,
@@ -615,11 +615,11 @@ await updateAsProgrammableConfigItemDelegateV2(umi, {
 
 ## 代币委托
 
-代币委托是在代币级别操作的委托。这意味着它们是直接存储在 SPL Token 程序的代币账户上的 spl-token 委托。因此，代币委托允许委托代表所有者**转移和销毁代币**，但也可以**锁定和解锁代币**以防止所有者转移、销毁甚至撤销委托。这些委托对于无托管市场、质押、资产贷款等应用程序至关重要。
+代币委托是在代币级别操作的委托。这意味着它们是直接存储在 TPL Token 程序的代币账户上的 tpl-token 委托。因此，代币委托允许委托代表所有者**转移和销毁代币**，但也可以**锁定和解锁代币**以防止所有者转移、销毁甚至撤销委托。这些委托对于无托管市场、质押、资产贷款等应用程序至关重要。
 
-虽然 SPL Token 程序只提供一种类型的委托，但[可编程 NFT](/zh/smart-contracts/token-metadata/pnfts)（PNFT）允许 Token Metadata 程序提供更细粒度的委托，可以根据具体情况进行选择。这是因为 PNFT 在 SPL Token 程序上始终被冻结，这意味着我们可以在其上构建委托系统。
+虽然 TPL Token 程序只提供一种类型的委托，但[可编程 NFT](/zh/smart-contracts/token-metadata/pnfts)（PNFT）允许 Token Metadata 程序提供更细粒度的委托，可以根据具体情况进行选择。这是因为 PNFT 在 TPL Token 程序上始终被冻结，这意味着我们可以在其上构建委托系统。
 
-我们将该委托系统存储在 PNFT 特定账户上，称为**代币记录** PDA——其种子为 `["metadata", program id, mint id, "token_record", token account id]`。我们也在 SPL Token 程序上同步委托权限，但代币始终被冻结。代币记录账户负责跟踪资产是否真的被锁定。
+我们将该委托系统存储在 PNFT 特定账户上，称为**代币记录** PDA——其种子为 `["metadata", program id, mint id, "token_record", token account id]`。我们也在 TPL Token 程序上同步委托权限，但代币始终被冻结。代币记录账户负责跟踪资产是否真的被锁定。
 
 {% diagram height="h-64 md:h-[600px]" %}
 {% node %}
@@ -705,20 +705,20 @@ await updateAsProgrammableConfigItemDelegateV2(umi, {
 | Utility         | ✅          | ❌       | ✅   | 仅限 PNFT       |                                                           |
 | Staking         | ✅          | ❌       | ❌   | 仅限 PNFT       |                                                           |
 
-请注意，**标准**委托比其他 PNFT 特定委托拥有更多权力，因为我们必须简单地遵从 spl-token 委托。但是，其他委托更细粒度，可以在更具体的用例中使用。例如，**销售**委托非常适合在市场上列出资产，因为只要设置了委托，它们就会禁止所有者销毁或转移。
+请注意，**标准**委托比其他 PNFT 特定委托拥有更多权力，因为我们必须简单地遵从 tpl-token 委托。但是，其他委托更细粒度，可以在更具体的用例中使用。例如，**销售**委托非常适合在市场上列出资产，因为只要设置了委托，它们就会禁止所有者销毁或转移。
 
 让我们更详细地介绍每个代币委托，并提供批准、撤销和使用它们的代码示例。
 
 ### Standard 委托
 
-如上所述，标准委托是 spl-token 委托的包装器。虽然我们可以直接向 Token 程序发送指令，但此委托旨在在 Token Metadata 上提供相同的 API，无论代币标准如何。此外，标准委托能够锁定/解锁资产，这在原生 spl-token 委托中是不可能的。
+如上所述，标准委托是 tpl-token 委托的包装器。虽然我们可以直接向 Token 程序发送指令，但此委托旨在在 Token Metadata 上提供相同的 API，无论代币标准如何。此外，标准委托能够锁定/解锁资产，这在原生 tpl-token 委托中是不可能的。
 
 以下是标准委托的一些关键属性：
 
 - 此委托不适用于可编程非同质化代币。
 - 委托权限可以将资产转移到任何地址。这样做将撤销委托权限。
 - 委托权限可以销毁资产。
-- 委托权限可以锁定资产——也称为在 Token 程序上"冻结"资产。在委托权限解锁（或"解冻"）资产之前，所有者无法转移它、销毁它或撤销委托权限。这是标准委托特有的，在原生 spl-token 委托中无法完成。
+- 委托权限可以锁定资产——也称为在 Token 程序上"冻结"资产。在委托权限解锁（或"解冻"）资产之前，所有者无法转移它、销毁它或撤销委托权限。这是标准委托特有的，在原生 tpl-token 委托中无法完成。
 - 当与同质化资产一起使用时，可以提供大于 1 的金额来指定要委托给委托权限的代币数量。
 
 {% dialect-switcher title="使用 Standard 委托" %}
@@ -728,7 +728,7 @@ await updateAsProgrammableConfigItemDelegateV2(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStandardV1(umi, {
   mint,
@@ -744,7 +744,7 @@ await delegateStandardV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStandardV1(umi, {
   mint,
@@ -760,7 +760,7 @@ await revokeStandardV1(umi, {
 {% totem-accordion title="委托转移" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -776,7 +776,7 @@ await transferV1(umi, {
 {% totem-accordion title="委托销毁" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -791,7 +791,7 @@ await burnV1(umi, {
 {% totem-accordion title="锁定（冻结）" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -805,7 +805,7 @@ await lockV1(umi, {
 {% totem-accordion title="解锁（解冻）" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -833,7 +833,7 @@ await unlockV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateSaleV1(umi, {
   mint,
@@ -849,7 +849,7 @@ await delegateSaleV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeSaleV1(umi, {
   mint,
@@ -865,7 +865,7 @@ await revokeSaleV1(umi, {
 {% totem-accordion title="委托转移" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -895,7 +895,7 @@ await transferV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateTransferV1(umi, {
   mint,
@@ -911,7 +911,7 @@ await delegateTransferV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeTransferV1(umi, {
   mint,
@@ -927,7 +927,7 @@ await revokeTransferV1(umi, {
 {% totem-accordion title="委托转移" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -957,7 +957,7 @@ await transferV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateLockedTransferV1(umi, {
   mint,
@@ -973,7 +973,7 @@ await delegateLockedTransferV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeLockedTransferV1(umi, {
   mint,
@@ -989,7 +989,7 @@ await revokeLockedTransferV1(umi, {
 {% totem-accordion title="委托转移" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -1005,7 +1005,7 @@ await transferV1(umi, {
 {% totem-accordion title="锁定" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1019,7 +1019,7 @@ await lockV1(umi, {
 {% totem-accordion title="解锁" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1047,7 +1047,7 @@ await unlockV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateUtilityV1(umi, {
   mint,
@@ -1063,7 +1063,7 @@ await delegateUtilityV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeUtilityV1(umi, {
   mint,
@@ -1079,7 +1079,7 @@ await revokeUtilityV1(umi, {
 {% totem-accordion title="委托销毁" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -1094,7 +1094,7 @@ await burnV1(umi, {
 {% totem-accordion title="锁定" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1108,7 +1108,7 @@ await lockV1(umi, {
 {% totem-accordion title="解锁" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1135,7 +1135,7 @@ await unlockV1(umi, {
 {% totem-accordion title="批准" %}
 
 ```ts
-import { delegateStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStakingV1(umi, {
   mint,
@@ -1151,7 +1151,7 @@ await delegateStakingV1(umi, {
 {% totem-accordion title="撤销" %}
 
 ```ts
-import { revokeStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStakingV1(umi, {
   mint,
@@ -1167,7 +1167,7 @@ await revokeStakingV1(umi, {
 {% totem-accordion title="锁定" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1181,7 +1181,7 @@ await lockV1(umi, {
 {% totem-accordion title="解锁" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1202,4 +1202,4 @@ await unlockV1(umi, {
 
 话虽如此，Token Metadata 程序仍然接受这些旧版集合委托，无论在哪里需要新的集合委托。这样做是为了确保与仍然委托给这些旧版委托的资产向后兼容。
 
-您可以直接在 [Token Metadata 程序](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs)中了解更多关于它们的信息。
+您可以直接在 [Token Metadata 程序](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs)中了解更多关于它们的信息。

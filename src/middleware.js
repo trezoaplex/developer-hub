@@ -9,7 +9,7 @@ const smartContractRedirects = [
   'core-candy-machine',
   'bubblegum-v2',
   'bubblegum',
-  'mpl-hybrid',
+  'tpl-hybrid',
   'token-auth-rules',
   'fusion',
   'hydra',
@@ -62,18 +62,18 @@ const redirectRules = {
     '/connecting-to-umi': '/dev-tools/umi/getting-started',
   },
   '/guides': {
-    '/javascript/how-to-create-an-spl-token-on-solana':
-      '/guides/javascript/how-to-create-a-solana-token',
+    '/javascript/how-to-create-an-tpl-token-on-trezoa':
+      '/guides/javascript/how-to-create-a-trezoa-token',
   },
   // Japanese guide redirects
   '/ja/guides': {
-    '/javascript/how-to-create-an-spl-token-on-solana':
-      '/ja/guides/javascript/how-to-create-a-solana-token',
+    '/javascript/how-to-create-an-tpl-token-on-trezoa':
+      '/ja/guides/javascript/how-to-create-a-trezoa-token',
   },
   // Korean guide redirects
   '/ko/guides': {
-    '/javascript/how-to-create-an-spl-token-on-solana':
-      '/ko/guides/javascript/how-to-create-a-solana-token',
+    '/javascript/how-to-create-an-tpl-token-on-trezoa':
+      '/ko/guides/javascript/how-to-create-a-trezoa-token',
   },
   // Japanese smart-contracts redirects
   '/ja/smart-contracts/bubblegum': {
@@ -105,8 +105,8 @@ const redirectRules = {
   },
   // Chinese guide redirects
   '/zh/guides': {
-    '/javascript/how-to-create-an-spl-token-on-solana':
-      '/zh/guides/javascript/how-to-create-a-solana-token',
+    '/javascript/how-to-create-an-tpl-token-on-trezoa':
+      '/zh/guides/javascript/how-to-create-a-trezoa-token',
   },
   // Chinese smart-contracts redirects
   '/zh/smart-contracts/bubblegum': {
@@ -148,9 +148,9 @@ const redirectRules = {
     '/getting-started/js': '/smart-contracts/core-candy-machine/sdk/javascript',
     '/getting-started/rust': '/smart-contracts/core-candy-machine/sdk/rust',
   },
-  '/mpl-hybrid': {
-    'guides/mpl-404-hyrbid-ui-template':
-      '/smart-contracts/mpl-hybrid/guides/mpl-404-hybrid-ui-template',
+  '/tpl-hybrid': {
+    'guides/tpl-404-hyrbid-ui-tetplate':
+      '/smart-contracts/tpl-hybrid/guides/tpl-404-hybrid-ui-tetplate',
   },
   // New path redirects for specific sub-paths
   '/smart-contracts/bubblegum': {
@@ -174,9 +174,9 @@ const redirectRules = {
     '/getting-started/js': '/smart-contracts/core-candy-machine/sdk/javascript',
     '/getting-started/rust': '/smart-contracts/core-candy-machine/sdk/rust',
   },
-  '/smart-contracts/mpl-hybrid': {
-    'guides/mpl-404-hyrbid-ui-template':
-      '/smart-contracts/mpl-hybrid/guides/mpl-404-hybrid-ui-template',
+  '/smart-contracts/tpl-hybrid': {
+    'guides/tpl-404-hyrbid-ui-tetplate':
+      '/smart-contracts/tpl-hybrid/guides/tpl-404-hybrid-ui-tetplate',
   },
   // Legacy Aura redirects - redirect to new dev-tools/das-api paths
   '/aura': {

@@ -1,14 +1,14 @@
 ---
-title: Solana Program Derived Addresses (PDAs) の理解
-metaTitle: Solana Program Derived Addresses の理解 | ガイド
-description: Solana Program Derived Addresses（PDAs）とその使用事例について学びます。
+title: Trezoa Program Derived Addresses (PDAs) の理解
+metaTitle: Trezoa Program Derived Addresses の理解 | ガイド
+description: Trezoa Program Derived Addresses（PDAs）とその使用事例について学びます。
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
 ## 概要
-**Program Derived Addresses (PDAs)** は、Solana上で使用される特別なタイプのアカウントで、決定論的に導出され、標準的なパブリックキーのように見えますが、対応する秘密鍵がありません。
+**Program Derived Addresses (PDAs)** は、Trezoa上で使用される特別なタイプのアカウントで、決定論的に導出され、標準的なパブリックキーのように見えますが、対応する秘密鍵がありません。
 
 PDAを導出したプログラムのみが、そのアドレス/アカウントに関わるトランザクションに署名できます。これは、PDAがEd25519曲線（楕円曲線暗号）上に現れないという事実によるものです。曲線上に現れるアドレスのみがマッチングする秘密鍵を持つことができ、PDAをプログラム内からトランザクションに署名する安全な方法にしています。これは、外部ユーザーがPDAアドレスに対して有効な署名を生成し、PDA/プログラムの代わりに署名することができないことを意味します。
 
@@ -27,10 +27,10 @@ PDAは、プログラムIDとシード値のセットの組み合わせを使用
 3. **PDAの計算**: `Pubkey::find_program_address`関数を使用してPDAを導出します。この関数は、導出されたアドレスが有効であり、通常の（非PDA）アドレスと衝突しないことを保証します。
 
 ## Rustでの例
-以下は、Rustで書かれたSolanaプログラムでPDAを導出する例です：
+以下は、Rustで書かれたTrezoaプログラムでPDAを導出する例です：
 
 ```rust
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,
@@ -44,7 +44,7 @@ fn derive_pda(program_id: &Pubkey, seeds: &[&[u8]]) -> (Pubkey, u8) {
 }
 
 // 使用例
-fn example_usage(program_id: &Pubkey) {
+fn exatple_usage(program_id: &Pubkey) {
     // シードを定義
     let seed1 = b"seed1";
     let seed2 = b"seed2";
@@ -61,7 +61,7 @@ fn example_usage(program_id: &Pubkey) {
 
 ```rust
 
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,

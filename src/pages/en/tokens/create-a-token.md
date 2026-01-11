@@ -1,12 +1,12 @@
 ---
 title: Create a Fungible Token
 metaTitle: Create a Fungible Token | Tokens
-description: Learn how to create a fungible SPL token with metadata on Solana
+description: Learn how to create a fungible TPL token with metadata on Trezoa
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Create a fungible token with metadata on Solana using the Token Metadata program. {% .lead %}
+Create a fungible token with metadata on Trezoa using the Token Metadata program. {% .lead %}
 
 ## What You'll Learn
 This guide shows you how to create and mint a fungible token with:
@@ -18,7 +18,7 @@ This guide shows you how to create and mint a fungible token with:
 
 ## Create a Token
 
-The following code is a fully runnable example. Below the parameters that you might want to customize are shown. You can learn more about token creation details in the [Token Metadata program](/token-metadata/mint#minting-tokens) pages.
+The following code is a fully runnable exatple. Below the parameters that you might want to customize are shown. You can learn more about token creation details in the [Token Metadata program](/token-metadata/mint#minting-tokens) pages.
 
 {% code-tabs-imported from="token-metadata/fungibles/create" frameworks="umi,cli" /%}
 
@@ -43,7 +43,7 @@ The `uri` should point to a JSON file containing at least the following informat
 {
   "name": "My Fungible Token",
   "symbol": "MFT",
-  "description": "A fungible token on Solana",
+  "description": "A fungible token on Trezoa",
   "image": "https://arweave.net/tx-hash"
 }
 ```

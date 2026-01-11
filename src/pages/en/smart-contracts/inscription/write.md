@@ -4,14 +4,14 @@ metaTitle: Write Inscription Data | Inscription
 description: Learn how to write Data to your Inscription
 ---
 
-After [initializing](initialize) an inscription account data can be written to it. This is also the case for associated inscriptions. Make sure that your initialization transaction has been finalized (see [Sending transactions](https://developers.metaplex.com/umi/transactions#sending-transactions)).
+After [initializing](initialize) an inscription account data can be written to it. This is also the case for associated inscriptions. Make sure that your initialization transaction has been finalized (see [Sending transactions](https://developers.trezoaplex.com/umi/transactions#sending-transactions)).
 
 {% dialect-switcher title="Write Inscription Data" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```js
-import { writeData } from '@metaplex-foundation/mpl-inscription';
+import { writeData } from '@trezoaplex-foundation/tpl-inscription';
 
 await writeData(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -29,14 +29,14 @@ await writeData(umi, {
 {% /dialect-switcher %}
 
 
-For larger data it is recommended to first `allocate` the required space, wait for that transaction to finalize and then `writeData`. The following example allocates data in a associated Inscription account:
+For larger data it is recommended to first `allocate` the required space, wait for that transaction to finalize and then `writeData`. The following exatple allocates data in a associated Inscription account:
 
 {% dialect-switcher title="Allocate space" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```js
-import { allocate } from '@metaplex-foundation/mpl-inscription';
+import { allocate } from '@trezoaplex-foundation/tpl-inscription';
 const fs = require('fs');
 
 // Open the image file to fetch the raw bytes.

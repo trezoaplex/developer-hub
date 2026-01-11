@@ -6,7 +6,7 @@ description: 关于 Token Metadata 的常见问题
 
 ## 如何使用 `getProgramAccounts` 过滤 `creators` 数组之后的元数据账户字段?
 
-当使用 [RPC API 的 `getProgramAccounts` 方法](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts)时,通常希望使用 `memcmp` 过滤器按字段过滤账户。
+当使用 [RPC API 的 `getProgramAccounts` 方法](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts)时,通常希望使用 `memcmp` 过滤器按字段过滤账户。
 
 由于 `memcmp` 过滤器比较字节数组,这种方法需要了解账户的数据结构。此外,它要求该数据结构的长度是固定的,这样我们才能找到我们正在寻找的字段在每个账户中的位置。
 
@@ -18,7 +18,7 @@ description: 关于 Token Metadata 的常见问题
 
 - 如果我们试图过滤的每个账户都有**相同数量的创作者**,那么我们可以计算出下一个字段的偏移量。我们可以通过将 `4 + 34 * n` 添加到 `creators` 偏移量来做到这一点,其中 `n` 是固定数量的创作者,`4` 是因为使用 4 个字节来存储向量的长度。这为我们解锁了 `creators` 字段之后的每个固定长度字段。不幸的是,一旦我们到达另一个可变大小的字段,如另一个向量或可选字段,问题就会再次出现。因此,只有当我们知道我们试图过滤的字段之前所有可变字段的确切长度时,此解决方案才有效。
 - 另一个解决方案是**爬取交易以找到我们正在寻找的账户**。这种方法更复杂一些,需要我们实现一个适合我们需求的自定义程序。例如,我们可以使用 `getSignaturesForAddress` 获取与账户关联的所有交易,然后对每个交易使用 `getTransaction` 来访问它们的交易数据,然后过滤对我们的用例重要的交易。还值得考虑的是,这种方法可能不是最具未来性的解决方案,因为我们最终可能会依赖可能被弃用以支持新指令的指令。
-- 最后,**最健壮的解决方案是使用 [Geyser 插件](https://docs.solana.com/developing/plugins/geyser-plugins)索引我们正在寻找的数据**。这目前需要大量的设置,但我们最终得到了一个可靠的数据存储,镜像 Solana 区块链中的数据。它不仅解决了我们的过滤问题,而且还提供了一种更方便和高效的方式来访问我们的数据。
+- 最后,**最健壮的解决方案是使用 [Geyser 插件](https://docs.trezoa.com/developing/plugins/geyser-plugins)索引我们正在寻找的数据**。这目前需要大量的设置,但我们最终得到了一个可靠的数据存储,镜像 Trezoa 区块链中的数据。它不仅解决了我们的过滤问题,而且还提供了一种更方便和高效的方式来访问我们的数据。
 
 ## 如何按集合过滤元数据账户?
 
@@ -26,24 +26,24 @@ description: 关于 Token Metadata 的常见问题
 
 ## 如何创建灵魂绑定资产?
 
-Token Metadata 允许您创建灵魂绑定资产。实现这一点的最佳方法是使用 Token22 作为基础 SPL 代币,以及 `non-transferrable` 代币扩展。
+Token Metadata 允许您创建灵魂绑定资产。实现这一点的最佳方法是使用 Token22 作为基础 TPL 代币,以及 `non-transferrable` 代币扩展。
 
 {% dialect-switcher title="创建灵魂绑定资产" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createV1 } from "@metaplex-foundation/mpl-token-metadata";
-import { createAccount } from '@metaplex-foundation/mpl-toolbox';
+import { createV1 } from "@trezoaplex-foundation/tpl-token-metadata";
+import { createAccount } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   ExtensionType,
   createInitializeMintInstruction,
   getMintLen,
   createInitializeNonTransferableMintInstruction,
-} from '@solana/spl-token';
+} from '@trezoa/tpl-token';
 import {
   fromWeb3JsInstruction,
   toWeb3JsPublicKey,
-} from '@metaplex-foundation/umi-web3js-adapters';
+} from '@trezoaplex-foundation/umi-web3js-adapters';
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -107,7 +107,7 @@ await umi.rpc.confirmTransaction(signature, {
 await createV1(umi, {
   mint,
   name: 'My Programmable NFT',
-  uri: 'https://example.com/my-programmable-nft.json',
+  uri: 'https://exatple.com/my-programmable-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.ProgrammableNonFungible,
   splTokenProgram: SPL_TOKEN_2022_PROGRAM_ID,
@@ -133,7 +133,7 @@ await mintV1(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-如果需要使用 TokenKeg SPL 代币,您可以在 pNFT 上使用[锁定转移委托](/zh/smart-contracts/token-metadata/delegates#locked-transfer-委托仅限-pnft)创建灵魂绑定资产,然后锁定 pNFT。但请注意,这不仅会阻止所有者转移 pNFT,还会阻止所有者销毁它。这就是为什么对于灵魂绑定资产的建议是使用 Token22 代币。
+如果需要使用 TokenKeg TPL 代币,您可以在 pNFT 上使用[锁定转移委托](/zh/smart-contracts/token-metadata/delegates#locked-transfer-委托仅限-pnft)创建灵魂绑定资产,然后锁定 pNFT。但请注意,这不仅会阻止所有者转移 pNFT,还会阻止所有者销毁它。这就是为什么对于灵魂绑定资产的建议是使用 Token22 代币。
 
 ## 为什么铸造和冻结权限会转移到 Edition PDA?
 
@@ -176,38 +176,38 @@ await mintV1(umi, {
 
 ## 使用 Token Metadata 是否有任何成本?
 
-Token Metadata 目前对某些指令的调用者收取非常小的费用,范围在 0.001 SOL 到 0.01 SOL 之间。更多详细信息可以在[协议费用页面](/zh/protocol-fees)上找到。
+Token Metadata 目前对某些指令的调用者收取非常小的费用,范围在 0.001 TRZ 到 0.01 TRZ 之间。更多详细信息可以在[协议费用页面](/zh/protocol-fees)上找到。
 
 ## 在哪里可以找到已弃用的指令?
 
 Token Metadata 程序的一些指令已经经历了几次迭代,并已弃用以支持更新的指令。已弃用的指令仍然在程序中可用,但它们不在开发者中心上记录,因为它们不再是与程序交互的推荐方式。话虽如此,如果您正在寻找已弃用的指令,可以在 Token Metadata 程序存储库中找到它们。以下是它们的列表：
 
-- [CreateMetadataAccountV3](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L448) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
-- [UpdateMetadataAccountV2](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L241) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
-- [UpdatePrimarySaleHappenedViaToken](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L112)
-- [SignMetadata](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L146) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
-- [RemoveCreatorVerification](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L388) 请改用 [Unverify](/zh/smart-contracts/token-metadata/collections#unverify)。
-- [CreateMasterEditionV3](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L267) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
-- [MintNewEditionFromMasterEditionViaToken](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L202) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
-- [ConvertMasterEditionV1ToV2](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L210)
-- [PuffMetadata](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L236)
-- [VerifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L278) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
-- [SetAndVerifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L367) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
-- [UnverifyCollection](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L334) 请改用 [Unverify](/zh/smart-contracts/token-metadata/collections#unverify)。
-- [Utilize](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L296) - 使用功能已被弃用。
-- [ApproveUseAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L311) - 使用功能已被弃用。
-- [RevokeUseAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L324) - 使用功能已被弃用。
-- [ApproveCollectionAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L346) 请改用 [Delegate](/zh/smart-contracts/token-metadata/delegates)。
-- [RevokeCollectionAuthority](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L354) 请改用 [Revoke](/zh/smart-contracts/token-metadata/delegates)。
-- [FreezeDelegatedAccount](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L375)
-- [ThawDelegatedAccount](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)
-- [BurnNft](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383) 已被 [Burn](/zh/smart-contracts/token-metadata/burn) 替换。
-- [BurnEditionNft](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L487) 已被 [Burn](/zh/smart-contracts/token-metadata/burn) 替换。
-- [VerifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L411) 大小集合已被弃用。
-- [SetAndVerifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L437) 大小集合已被弃用。
-- [UnverifySizedCollectionItem](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L423) 大小集合已被弃用。
-- [SetCollectionSize](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L456) 大小集合已被弃用。
-- [SetTokenStandard](https://github.com/metaplex-foundation/mpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L464) TokenStandard 现在会自动设置。
+- [CreateMetadataAccountV3](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L448) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
+- [UpdateMetadataAccountV2](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L241) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
+- [UpdatePrimarySaleHappenedViaToken](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L112)
+- [SignMetadata](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L146) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
+- [RemoveCreatorVerification](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L388) 请改用 [Unverify](/zh/smart-contracts/token-metadata/collections#unverify)。
+- [CreateMasterEditionV3](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L267) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
+- [MintNewEditionFromMasterEditionViaToken](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L202) 已被 [CreateV1](/zh/smart-contracts/token-metadata/mint#creating-mint-and-metadata-accounts) 替换。
+- [ConvertMasterEditionV1ToV2](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L210)
+- [PuffMetadata](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L236)
+- [VerifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L278) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
+- [SetAndVerifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L367) 请改用 [Verify](/zh/smart-contracts/token-metadata/collections)。
+- [UnverifyCollection](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L334) 请改用 [Unverify](/zh/smart-contracts/token-metadata/collections#unverify)。
+- [Utilize](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L296) - 使用功能已被弃用。
+- [ApproveUseAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L311) - 使用功能已被弃用。
+- [RevokeUseAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L324) - 使用功能已被弃用。
+- [ApproveCollectionAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L346) 请改用 [Delegate](/zh/smart-contracts/token-metadata/delegates)。
+- [RevokeCollectionAuthority](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L354) 请改用 [Revoke](/zh/smart-contracts/token-metadata/delegates)。
+- [FreezeDelegatedAccount](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L375)
+- [ThawDelegatedAccount](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383)
+- [BurnNft](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L383) 已被 [Burn](/zh/smart-contracts/token-metadata/burn) 替换。
+- [BurnEditionNft](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L487) 已被 [Burn](/zh/smart-contracts/token-metadata/burn) 替换。
+- [VerifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L411) 大小集合已被弃用。
+- [SetAndVerifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L437) 大小集合已被弃用。
+- [UnverifySizedCollectionItem](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L423) 大小集合已被弃用。
+- [SetCollectionSize](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L456) 大小集合已被弃用。
+- [SetTokenStandard](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/d1a13273cb23c033bda97b4d47b9731b51ef5a2f/programs/token-metadata/program/src/instruction/mod.rs#L464) TokenStandard 现在会自动设置。
 
 ## 在哪里可以了解更多关于 Token Metadata 账户大小缩减的信息?
-请查看[特殊常见问题](/zh/smart-contracts/token-metadata/guides/account-size-reduction)以获取更多信息,或在有其他问题的情况下加入我们的 [Discord](https://discord.gg/metaplex)。
+请查看[特殊常见问题](/zh/smart-contracts/token-metadata/guides/account-size-reduction)以获取更多信息,或在有其他问题的情况下加入我们的 [Discord](https://discord.gg/trezoaplex)。

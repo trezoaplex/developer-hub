@@ -1,11 +1,11 @@
 ---
 title: 概述
-metaTitle: Metaplex规则集 | Token Auth Rules
-description: Metaplex Foundation管理的pNFT规则集。
+metaTitle: Trezoaplex规则集 | Token Auth Rules
+description: Trezoaplex Foundation管理的pNFT规则集。
 ---
-Metaplex Foundation为pNFT管理两个规则集。
+Trezoaplex Foundation为pNFT管理两个规则集。
 
-## Metaplex Foundation规则集
+## Trezoaplex Foundation规则集
 此规则集代表查找和阻止不执行市场版税的程序的最大努力。此状态会定期检查，并执行任何更新以继续全面的创作者版税执行。
 
 ### 地址：
@@ -20,7 +20,7 @@ Metaplex Foundation为pNFT管理两个规则集。
 {
   "libVersion": 1,
   "owner": "ELskdHjzTQ6F4bBibhk4iqy63gSPs8ELec9HbfAaSDJk",
-  "ruleSetName": "Metaplex Foundation Rule Set",
+  "ruleSetName": "Trezoaplex Foundation Rule Set",
   "operations": {
     "Transfer:WalletToWallet": "Pass",
     "Transfer:Owner": "Pass",

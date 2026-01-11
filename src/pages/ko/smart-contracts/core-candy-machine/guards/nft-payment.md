@@ -120,7 +120,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [NftPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftPayment.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [NftPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -136,7 +136,7 @@ NFT Payment 가드에는 다음 민트 설정이 포함됩니다:
 - **Token Account** (선택 사항): 선택적으로 NFT와 소유자를 명시적으로 연결하는 토큰 계정을 제공할 수 있습니다. 기본적으로 결제자의 연결된 토큰 계정이 사용됩니다.
 - **Rule Set** (선택 사항): Rule Set이 있는 Programmable NFT로 결제하는 경우, 결제에 사용되는 NFT의 Rule Set입니다.
 
-참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)를 참조하세요.
+참고로, SDK의 도움 없이 명령어를 구성할 계획이라면 이러한 민트 설정과 더 많은 것들을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftpayment)를 참조하세요.
 
 {% dialect-switcher title="NFT Payment Guard를 사용한 Candy Machine 설정" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ NFT Payment 가드에는 다음 민트 설정이 포함됩니다:
 다음과 같이 `mintArgs` 인수를 사용하여 NFT Payment 가드의 민트 설정을 전달할 수 있습니다.
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV1(umi, {
   // ...
@@ -159,7 +159,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [NftPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [NftPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

@@ -1,7 +1,7 @@
 ---
 title: Umi 플러그인
 metaTitle: 플러그인 | Umi
-description: Metaplex Umi의 플러그인
+description: Trezoaplex Umi의 플러그인
 ---
 Umi는 작은 무의존성 프레임워크이지만 플러그인으로 확장되도록 설계되었습니다. 플러그인을 통해 인터페이스와 상호작용하거나 인터페이스 구현을 교체할 뿐만 아니라 Umi 자체에 새로운 기능을 추가할 수 있습니다.
 
@@ -29,11 +29,11 @@ umi.use(somePlugin(somePluginOptions))
 일관성을 유지하기 위해 Umi에서 제공하는 플러그인은 인수가 필요하지 않더라도 항상 이 패턴을 따릅니다. 다음은 몇 가지 예시입니다:
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
-import { httpDownloader } from '@metaplex-foundation/umi-downloader-http';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
+import { httpDownloader } from '@trezoaplex-foundation/umi-downloader-http';
 
-umi.use(web3JsRpc('https://api.mainnet-beta.solana.com'))
+umi.use(web3JsRpc('https://api.mainnet-beta.trezoa.com'))
   .use(mockStorage())
   .use(httpDownloader());
 ```
@@ -118,7 +118,7 @@ export const defaultPlugins = (
 Umi의 인터페이스를 설정하고 업데이트하는 것 외에도 플러그인은 이를 사용할 수도 있습니다. 이에 대한 일반적인 사용 사례 중 하나는 라이브러리가 프로그램 저장소 인터페이스에 새 프로그램을 등록할 수 있도록 하는 것입니다. 다음은 Token Metadata 라이브러리가 프로그램을 등록하는 방법을 보여주는 예시입니다. `override` 인수를 `false`로 설정하여 프로그램이 이미 존재하지 않는 경우에만 등록되도록 하는 방법을 주목하세요.
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },
@@ -132,7 +132,7 @@ export const mplTokenMetadata = (): UmiPlugin => ({
 좋은 예는 모든 캔디 가드를 저장소에 저장하는 Candy Machine 라이브러리입니다(프로그램 저장소와 매우 유사). 이를 통해 최종 사용자는 자신의 가드를 등록하여 연관된 캔디 가드가 있는 캔디 머신을 생성, 가져오기 및 민팅할 때 인식될 수 있도록 합니다. 이를 작동시키기 위해 라이브러리는 Umi 인스턴스에 새 `guards` 속성을 추가하고 새 가드 저장소를 할당합니다.
 
 ```ts
-export const mplCandyMachine = (): UmiPlugin => ({
+export const tplCandyMachine = (): UmiPlugin => ({
   install(umi) {
     umi.guards = new DefaultGuardRepository(umi);
     umi.guards.add(botTaxGuardManifest);
@@ -146,7 +146,7 @@ export const mplCandyMachine = (): UmiPlugin => ({
 위 코드의 약간의 문제는 `Umi` 타입이 더 이상 실제 인스턴스를 반영하지 않는다는 것입니다. 즉, TypeScript는 `guards` 속성이 `Umi` 타입에 존재하지 않는다고 불평할 것입니다. 이를 수정하기 위해 TypeScript의 [모듈 증강](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation)을 사용하여 `Umi` 타입을 확장하여 다음과 같이 새 속성을 포함할 수 있습니다:
 
 ```ts
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     guards: GuardRepository;
   }
@@ -162,7 +162,7 @@ export const myRpcWithAddedMethods = (): UmiPlugin => ({
   },
 });
 
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     rpc: MyRpcWithAddedMethods;
   }

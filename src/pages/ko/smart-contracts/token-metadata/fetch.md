@@ -10,8 +10,8 @@ description: Token Metadata에서 자산의 다양한 온체인 계정을 가져
 
 [이전 페이지](/ko/smart-contracts/token-metadata/mint#creating-accounts)에서 언급했듯이, 대체 가능하거나 그렇지 않은 자산은 여러 온체인 계정을 생성해야 합니다. 자산의 토큰 표준에 따라 일부 계정은 필요하지 않을 수 있습니다. 다음은 이러한 계정에 대한 간단한 개요입니다:
 
-- **Mint** 계정 (SPL Token 프로그램에서): 기본 SPL 토큰의 핵심 속성을 정의합니다. 다른 모든 계정이 이로부터 파생되므로 모든 자산의 진입점입니다.
-- **Metadata** 계정: 기본 SPL 토큰에 추가 데이터와 기능을 제공합니다.
+- **Mint** 계정 (TPL Token 프로그램에서): 기본 TPL 토큰의 핵심 속성을 정의합니다. 다른 모든 계정이 이로부터 파생되므로 모든 자산의 진입점입니다.
+- **Metadata** 계정: 기본 TPL 토큰에 추가 데이터와 기능을 제공합니다.
 - **Master Edition** 또는 **Edition** 계정 (대체 불가능한 토큰만): 원본 NFT의 여러 복사본을 인쇄할 수 있게 해줍니다. NFT가 에디션 인쇄를 허용하지 않는 경우에도 **Master Edition** 계정은 대체 불가능성을 보장하기 위해 **Mint** 계정의 Mint authority와 Freeze authority로 사용되므로 여전히 생성됩니다.
 
 자산 가져오기를 더 쉽게 만들기 위해, 우리의 SDK는 한 번에 자산의 모든 관련 계정을 가져올 수 있는 헬퍼 메서드 세트를 제공합니다. 이러한 모든 계정을 저장하는 데이터 타입을 **디지털 자산**이라고 부릅니다. 다음 하위 섹션에서는 **디지털 자산**을 가져오는 다양한 방법을 살펴보겠습니다.
@@ -20,13 +20,13 @@ description: Token Metadata에서 자산의 다양한 온체인 계정을 가져
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi'
-import { Mint } from '@metaplex-foundation/mpl-toolbox'
+import { PublicKey } from '@trezoaplex-foundation/umi'
+import { Mint } from '@trezoaplex-foundation/tpl-toolbox'
 import {
   Metadata,
   MasterEdition,
   Edition,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 export type DigitalAsset = {
   publicKey: PublicKey
@@ -49,7 +49,7 @@ export type DigitalAsset = {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAsset(umi, mint)
 ```
@@ -65,7 +65,7 @@ const asset = await fetchDigitalAsset(umi, mint)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetByMetadata } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetByMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetByMetadata(umi, metadata)
 ```
@@ -81,7 +81,7 @@ const asset = await fetchDigitalAssetByMetadata(umi, metadata)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const [assetA, assetB] = await fetchAllDigitalAsset(umi, [mintA, mintB])
 ```
@@ -97,7 +97,7 @@ const [assetA, assetB] = await fetchAllDigitalAsset(umi, [mintA, mintB])
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByCreator } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByCreator } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 크리에이터가 Creator 배열에서 첫 번째인 자산.
 const assetsA = await fetchAllDigitalAssetByCreator(umi, creator)
@@ -119,7 +119,7 @@ const assetsB = await fetchAllDigitalAssetByCreator(umi, creator, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByOwner } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByOwner } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetByOwner(umi, owner)
 ```
@@ -135,7 +135,7 @@ const assets = await fetchAllDigitalAssetByOwner(umi, owner)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByUpdateAuthority } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByUpdateAuthority } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetByUpdateAuthority(umi, owner)
 ```
@@ -147,7 +147,7 @@ const assets = await fetchAllDigitalAssetByUpdateAuthority(umi, owner)
 
 위에서 언급한 **디지털 자산** 데이터 구조는 자산의 소유자에 대한 정보를 제공하지 않는다는 점에 주목하세요. 이 첫 번째 정의는 소유자와 관계없이 필요한 온체인 계정에만 초점을 맞춥니다. 그러나 자산의 더 완전한 그림을 제공하기 위해서는 누가 소유하고 있는지도 알아야 할 수 있습니다. 이것이 바로 **토큰이 있는 디지털 자산** 데이터 구조가 나오는 곳입니다. 이는 다음 계정도 포함하는 디지털 자산 데이터 구조의 확장입니다:
 
-- **Token** 계정 (SPL Token 프로그램에서): **Mint** 계정과 그 소유자 간의 관계를 정의합니다. 소유자가 소유한 토큰의 양과 같은 중요한 데이터를 저장합니다. NFT의 경우 양은 항상 1입니다.
+- **Token** 계정 (TPL Token 프로그램에서): **Mint** 계정과 그 소유자 간의 관계를 정의합니다. 소유자가 소유한 토큰의 양과 같은 중요한 데이터를 저장합니다. NFT의 경우 양은 항상 1입니다.
 - **Token Record** 계정 (PNFT만): 현재 [토큰 위임자](/ko/smart-contracts/token-metadata/delegates#token-delegates)와 그 역할과 같은 [프로그래머블 대체 불가능한 토큰](/ko/smart-contracts/token-metadata/pnfts)에 대한 추가 토큰 관련 정보를 정의합니다.
 
 대체 가능한 자산의 경우, 동일한 디지털 자산이 여러 토큰 계정을 통해 여러 소유자와 연결될 가능성이 높다는 점에 주목하세요. 따라서 동일한 디지털 자산에 대해 여러 토큰이 있는 디지털 자산이 있을 수 있습니다.
@@ -158,11 +158,11 @@ const assets = await fetchAllDigitalAssetByUpdateAuthority(umi, owner)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { Token } from '@metaplex-foundation/mpl-toolbox'
+import { Token } from '@trezoaplex-foundation/tpl-toolbox'
 import {
   DigitalAsset,
   TokenRecord,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 export type DigitalAssetWithToken = DigitalAsset & {
   token: Token
@@ -181,7 +181,7 @@ export type DigitalAssetWithToken = DigitalAsset & {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetWithTokenByMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetWithTokenByMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetWithTokenByMint(umi, mint)
 ```
@@ -197,7 +197,7 @@ const asset = await fetchDigitalAssetWithTokenByMint(umi, mint)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetWithAssociatedToken } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetWithAssociatedToken } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetWithAssociatedToken(umi, mint, owner)
 ```
@@ -213,7 +213,7 @@ const asset = await fetchDigitalAssetWithAssociatedToken(umi, mint, owner)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByOwner } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByOwner } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByOwner(umi, owner)
 ```
@@ -229,7 +229,7 @@ const assets = await fetchAllDigitalAssetWithTokenByOwner(umi, owner)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByMint(umi, mint)
 ```
@@ -245,7 +245,7 @@ const assets = await fetchAllDigitalAssetWithTokenByMint(umi, mint)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByOwnerAndMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByOwnerAndMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByOwnerAndMint(
   umi,

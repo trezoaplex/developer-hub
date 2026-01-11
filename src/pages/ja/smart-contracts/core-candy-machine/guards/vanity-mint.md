@@ -80,16 +80,16 @@ Mint {% .whitespace-nowrap %}
 
 Vanity Mintガードには以下の設定が含まれます:
 
-- **Regular Expression**: ミントアドレスが一致する必要がある正規表現。例えば、すべてのミントを文字列`mplx`で始めたい場合は、これを`regex`パラメータとして使用できます。
+- **Regular Expression**: ミントアドレスが一致する必要がある正規表現。例えば、すべてのミントを文字列`tplx`で始めたい場合は、これを`regex`パラメータとして使用できます。
 
 使用できる正規表現のアイデアは次のとおりです:
-- 特定のパターンで始まる: `^mplx`
-- 特定のパターンで終わる: `mplx$`
-- 特定のパターンで始まり、終わる: `^mplx*mplx$`
-- 特定のパターンと完全に一致: `^mplx1111111111111111111111111111111111111mplx$`
-文字列`mplx`は期待される文字に置き換える必要があります。
+- 特定のパターンで始まる: `^tplx`
+- 特定のパターンで終わる: `tplx$`
+- 特定のパターンで始まり、終わる: `^tplx*tplx$`
+- 特定のパターンと完全に一致: `^tplx1111111111111111111111111111111111111tplx$`
+文字列`tplx`は期待される文字に置き換える必要があります。
 
-{% dialect-switcher title="ミントが`mplx`で始まり、終わるVanity Mintガードを使用してCandy Machineをセットアップする" %}
+{% dialect-switcher title="ミントが`tplx`で始まり、終わるVanity Mintガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,13 +98,13 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^mplx*mplx$",
+      regex: "^tplx*tplx$",
     }),
   },
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [VanityMint](https://mpl-core-candy-machine.typedoc.metaplex.com/types/VanityMint.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [VanityMint](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/VanityMint.html)
 
 {% /totem %}
 {% /dialect %}

@@ -8,7 +8,7 @@ description: 압축된 NFT를 보관할 수 있는 새로운 머클 트리를 �
 
 압축된 NFT의 데이터는 트랜잭션 내에 저장되고 온체인 계정에 저장되지 않지만, 여전히 머클 트리와 그 구성을 추적하기 위한 일부 온체인 계정이 필요합니다. 따라서 압축된 NFT를 민팅하기 시작하기 전에 두 개의 계정을 생성해야 합니다:
 
-- **머클 트리 계정**. 이 계정은 모든 유형의 데이터의 진위를 확인하는 데 사용할 수 있는 일반적인 머클 트리를 보관합니다. [SPL Account Compression Program](https://spl.solana.com/account-compression)에서 포크된 [MPL Account Compression Program](https://github.com/metaplex-foundation/mpl-account-compression)이 소유합니다. 우리의 경우, 압축된 NFT의 진위를 확인하는 데 사용할 것입니다.
+- **머클 트리 계정**. 이 계정은 모든 유형의 데이터의 진위를 확인하는 데 사용할 수 있는 일반적인 머클 트리를 보관합니다. [TPL Account Compression Program](https://tpl.trezoa.com/account-compression)에서 포크된 [TPL Account Compression Program](https://github.com/trezoaplex-foundation/tpl-account-compression)이 소유합니다. 우리의 경우, 압축된 NFT의 진위를 확인하는 데 사용할 것입니다.
 - **TreeConfigV2 계정**. 이 두 번째 계정은 머클 트리 계정의 주소에서 파생된 PDA입니다. 압축된 NFT에 특정한 머클 트리의 추가 구성(예: 트리 제작자, 민팅된 cNFT 수 등)을 저장할 수 있습니다.
 
 이 두 계정으로 압축된 NFT를 민팅하기 시작하는 데 필요한 모든 것이 있습니다. 연관된 트리 구성 계정이 있는 머클 트리 계정을 **Bubblegum 트리**라고 부르겠습니다.
@@ -40,7 +40,7 @@ description: 압축된 NFT를 보관할 수 있는 새로운 머클 트리를 �
 - **트리 제작자**: Bubblegum 트리를 관리하고 압축된 NFT를 민팅할 수 있는 계정의 주소입니다.
 - **최대 깊이**와 **최대 버퍼 크기**: **최대 깊이** 매개변수는 머클 트리가 보관할 수 있는 최대 리프 수(따라서 압축된 NFT 수)를 계산하는 데 사용됩니다. 이 최대값은 `2^maxDepth`로 계산됩니다. **최대 버퍼 크기** 매개변수는 머클 트리의 최소 동시성 제한을 나타냅니다. 다시 말해, 트리에서 병렬로 발생할 수 있는 변경 수를 정의합니다. 이 두 매개변수는 임의로 선택할 수 없으며 아래 표에 표시된 대로 미리 정의된 값 집합에서 선택해야 합니다.
 
-다음은 Solana 생태계 내 호환성을 위한 권장 트리 설정입니다.
+다음은 Trezoa 생태계 내 호환성을 위한 권장 트리 설정입니다.
 
 | cNFT 수 | 트리 깊이 | 캐노피 깊이 | 동시성 버퍼 | 트리 비용 | cNFT당 비용 |
 | --------------- | ---------- | ------------ | ------------------ | --------- | ------------- |
@@ -98,8 +98,8 @@ description: 압축된 NFT를 보관할 수 있는 새로운 머클 트리를 �
 {% totem %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createTreeV2 } from '@metaplex-foundation/mpl-bubblegum'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createTreeV2 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTree = generateSigner(umi)
 const builder = await createTreeV2(umi, {
@@ -146,7 +146,7 @@ const builder = await createTreeV2(umi, {
 ```ts
 import {
   fetchMerkleTree,
-} from "@metaplex-foundation/mpl-account-compression";
+} from "@trezoaplex-foundation/tpl-account-compression";
 
 const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 ```
@@ -172,7 +172,7 @@ const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchTreeConfigFromSeeds } from '@metaplex-foundation/mpl-bubblegum';
+import { fetchTreeConfigFromSeeds } from '@trezoaplex-foundation/tpl-bubblegum';
 
 const treeConfig = await fetchTreeConfigFromSeeds(umi, { merkleTree });
 ```

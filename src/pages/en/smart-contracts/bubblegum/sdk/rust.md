@@ -1,24 +1,24 @@
 ---
-title: MPL-Bubblegum Rust SDK
-metaTitle: Rust SDK | MPL-Bubblegum
-description: Learn how to set up your project to run the MPL-Bubblegum Rust SDK.
+title: TPL-Bubblegum Rust SDK
+metaTitle: Rust SDK | TPL-Bubblegum
+description: Learn how to set up your project to run the TPL-Bubblegum Rust SDK.
 ---
 
-Metaplex provides a Rust library that can be used to interact with the MPL-Bubblegum program. The Rust library can be used in rust scripts/builds as well as onchain programs via CPI instructions.
+Trezoaplex provides a Rust library that can be used to interact with the TPL-Bubblegum program. The Rust library can be used in rust scripts/builds as well as onchain programs via CPI instructions.
 
 ## Installation
 
-The MPL-Bubblegum Rust SDK can be used in both scripts/desktop/mobile applications as well as with Solana onchain programs.
+The TPL-Bubblegum Rust SDK can be used in both scripts/desktop/mobile applications as well as with Trezoa onchain programs.
 
 ```rust
-cargo add mpl-bubblegum
+cargo add tpl-bubblegum
 ```
 
 {% quick-links %}
 
-{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/mpl-bubblegum" description="Get started with our MPL-Bubblegum Rust crate." /%}
+{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/tpl-bubblegum" description="Get started with our TPL-Bubblegum Rust crate." /%}
 
-{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/MPL-Bubblegum/latest/mpl_bubblegum/" description="The Rust SDK typedoc platform for MPL-Bubblegum." /%}
+{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/TPL-Bubblegum/latest/tpl_bubblegum/" description="The Rust SDK typedoc platform for TPL-Bubblegum." /%}
 
 {% /quick-links %}
 
@@ -26,20 +26,20 @@ cargo add mpl-bubblegum
 
 For local scripts is recommended to use the `Builder` versions of all the instructions listed. These builders abstract a lot of the work for you and return a instruction that can be added to a transaction.
 
-A list of all Bubblegum instructions can be found here: [MPL-Bubblegum - Rust Instructions](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+A list of all Bubblegum instructions can be found here: [TPL-Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-For a more comprehensive guide on using Rust check out the [Metaplex Rust SDKs Guide](/guides/rust/metaplex-rust-sdks) page.
+For a more comprehensive guide on using Rust check out the [Trezoaplex Rust SDKs Guide](/guides/rust/metaplex-rust-sdks) page.
 
-#### CreateTreeConfigBuilder - Example
+#### CreateTreeConfigBuilder - Exatple
 
 ```rust
-use mpl_bubblegum::{instructions::CreateTreeConfigBuilder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
-use solana_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
-use solana_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
+use tpl_bubblegum::{instructions::CreateTreeConfigBuilder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
+use trezoa_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
+use trezoa_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
 
 #[tokio::main]
 pub async fn create_tree(keypair: Keypair) {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com/".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com/".to_string());
 
     let payer = keypair;
         
@@ -52,7 +52,7 @@ pub async fn create_tree(keypair: Keypair) {
         &[
             &merkle_tree.pubkey().to_bytes(),
         ],
-        &mpl_bubblegum::ID,
+        &tpl_bubblegum::ID,
     );
 
     let create_tree_config_ix = CreateTreeConfigBuilder::new()
@@ -95,13 +95,13 @@ pub async fn create_tree(keypair: Keypair) {
 
 ## CPI (Cross Program Invocation)
 
-Performing CPI instructions from your own programs can be achieved easily by using the `CpiBuilder` version of an instruction function that can be found for all instructions in the `MPL-Bubblegum` Rust crate.
+Performing CPI instructions from your own programs can be achieved easily by using the `CpiBuilder` version of an instruction function that can be found for all instructions in the `TPL-Bubblegum` Rust crate.
 
-A list of all Bubblegum instructions can be found here: [Metaplex Bubblegum - Rust Instructions](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+A list of all Bubblegum instructions can be found here: [Trezoaplex Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-For a more comprehensive guide using Metaplex crates to create CPI instructions check out the [How to CPI into a Metaplex Program guide](/guides/rust/how-to-cpi-into-a-metaplex-program) page.
+For a more comprehensive guide using Trezoaplex crates to create CPI instructions check out the [How to CPI into a Trezoaplex Program guide](/guides/rust/how-to-cpi-into-a-metaplex-program) page.
 
-#### CreateTreeConfigCpiBuilder - Example
+#### CreateTreeConfigCpiBuilder - Exatple
 
 ```rust
 CreateTreeConfigCpiBuilder::new()

@@ -1,12 +1,12 @@
 ---
 title: Shank
-metaTitle: Shank | Metaplex Developer Hub
-description: 属性マクロを使用してRust SolanaプログラムコードからIDLを抽出
+metaTitle: Shank | Trezoaplex Developer Hub
+description: 属性マクロを使用してRust TrezoaプログラムコードからIDLを抽出
 ---
 
-Shankは、Shank属性マクロで注釈されたSolanaプログラムコードからインターフェース定義言語（IDL）を抽出するために設計されたRustクレートのコレクションです。抽出されたIDLは、TypeScript SDKの生成やSolanaプログラムとの相互作用を促進するために使用できます。
+Shankは、Shank属性マクロで注釈されたTrezoaプログラムコードからインターフェース定義言語（IDL）を抽出するために設計されたRustクレートのコレクションです。抽出されたIDLは、TypeScript SDKの生成やTrezoaプログラムとの相互作用を促進するために使用できます。
 
-ShankはIDLファイルの生成を自動化することで、Solanaプログラムの開発ワークフローを簡素化し、RustプログラムコードとクライアントサイドSDK間の橋渡しとして機能します。
+ShankはIDLファイルの生成を自動化することで、Trezoaプログラムの開発ワークフローを簡素化し、RustプログラムコードとクライアントサイドSDK間の橋渡しとして機能します。
 
 ## クイックスタート
 
@@ -17,7 +17,7 @@ ShankはIDLファイルの生成を自動化することで、Solanaプログラ
 
 ## 主な機能
 
-- **5つの派生マクロ** でSolanaプログラムに注釈（`ShankAccount`、`ShankInstruction`、`ShankBuilder`、`ShankContext`、`ShankType`）
+- **5つの派生マクロ** でTrezoaプログラムに注釈（`ShankAccount`、`ShankInstruction`、`ShankBuilder`、`ShankContext`、`ShankType`）
 - 注釈付きRustコードからの**自動IDL生成**
 - SolitaとKinobiとの統合による**TypeScript SDK生成**
 - 型オーバーライドとパディングフィールドを含む**Borshシリアライゼーションサポート**
@@ -29,7 +29,7 @@ ShankはIDLファイルの生成を自動化することで、Solanaプログラ
 
 ## 統合
 
-ShankはMetaplexの他のツールとシームレスに統合します：
+ShankはTrezoaplexの他のツールとシームレスに統合します：
 - **[Kinobi](/ja/dev-tools/umi/kinobi)** - モダンなIDL生成とクライアント作成
 - **[Solita](/ja/legacy-documentation/developer-tools/solita)** - TypeScript SDK生成
 

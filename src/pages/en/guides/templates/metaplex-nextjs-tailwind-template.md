@@ -1,61 +1,61 @@
 ---
-title: Metaplex Solana NextJs Tailwind Template
-metaTitle: Metaplex Solana NextJs Tailwind Template | Web UI Templates
-description: A web UI template using Nextjs, Tailwind, Metaplex Umi, Solana WalletAdapter and Zustand.
+title: Trezoaplex Trezoa NextJs Tailwind Tetplate
+metaTitle: Trezoaplex Trezoa NextJs Tailwind Tetplate | Web UI Tetplates
+description: A web UI tetplate using Nextjs, Tailwind, Trezoaplex Umi, Trezoa WalletAdapter and Zustand.
 ---
 
-Downloadable and reusable templates that utilize Nextjs and Tailwind for the front end framework while also being preinstalled with Metaplex Umi, Solana WalletAdapter, and Zustand global store for ease of use.
+Downloadable and reusable tetplates that utilize Nextjs and Tailwind for the front end framework while also being preinstalled with Trezoaplex Umi, Trezoa WalletAdapter, and Zustand global store for ease of use.
 
-{% image src="/images/metaplex-next-js-template.png" classes="m-auto" /%}
+{% image src="/images/trezoaplex-next-js-tetplate.png" classes="m-auto" /%}
 
 ## Features
 
 - Nextjs React framework
 - Tailwind
-- Solana WalletAdapter
-- Metaplex Umi
+- Trezoa WalletAdapter
+- Trezoaplex Umi
 - Zustand
 - Dark/Light Mode
 - Umi Helpers
 
 ## Installation
 
-We currently have a number of templates available for Next JS with slightly different configurations and UI frameworks/component library.
+We currently have a number of tetplates available for Next JS with slightly different configurations and UI frameworks/component library.
 
 ### Tailwind
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate.git
 ```
 
-Github Repo - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template)
+Github Repo - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)
 
 ### Tailwind + Shadcn
 
 ```shell
-git clone https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate.git
 ```
 
-Github Repo - [https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-shadcn-template)
+Github Repo - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate)
 
-_The following sections cover common features shared by all templates listed on this page. Template-specific features are not included here; please refer to the respective GitHub repositories for detailed documentation on individual templates._
+_The following sections cover common features shared by all tetplates listed on this page. Tetplate-specific features are not included here; please refer to the respective GitHub repositories for detailed documentation on individual tetplates._
 
 ## Setup
 
 ### Change RPC
 
-You are free to set up the RPC url into your project as you wish either via:
+You are free to set up the RPC url into your trezoa as you wish either via:
 
 - .env
 - constants.ts file
 - hardcoded into umi directly
 
-In this example the RPC url is hardcoded into the `umiStore` umi state under `src/store/useUmiStore.ts` at line `21`.
+In this exatple the RPC url is hardcoded into the `umiStore` umi state under `src/store/useUmiStore.ts` at line `21`.
 
 ```ts
 const useUmiStore = create<UmiState>()((set) => ({
   // Add your own RPC here.
-  umi: createUmi("https://api.devnet.solana.com").use(
+  umi: createUmi("https://api.devnet.trezoa.com").use(
     signerIdentity(
       createNoopSigner(publicKey('11111111111111111111111111111111'))
     )
@@ -117,15 +117,15 @@ Passing a transaction into `sendAndConfirmWalletAdapter()` will send the transac
 
 The function also provides and locks in the commitment level across `blockhash`, `send`, and `confirm` if provided. By default the commitment level of `confirmed` is used if no value is passed.
 
-There is also a `skipPreflight` flag that can be enabled if you need to debug failing transactions on chain. For more information about transactions errors you can view this guide [How to Diagnose Transaction Errors on Solana](/guides/general/how-to-diagnose-solana-transaction-errors).
+There is also a `skipPreflight` flag that can be enabled if you need to debug failing transactions on chain. For more information about transactions errors you can view this guide [How to Diagnose Transaction Errors on Trezoa](/guides/general/how-to-diagnose-trezoa-transaction-errors).
 
 `sendAndConfirmWalletAdapter()` comes ready for priority fees via the `setComputeUnitPrice` instruction. These should reviewed and possibly adjusted or removed depending on your situation.
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
-import { TransactionBuilder, signerIdentity } from '@metaplex-foundation/umi'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
+import { TransactionBuilder, signerIdentity } from '@trezoaplex-foundation/umi'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 
 
 const sendAndConfirmWalletAdapter = async (
@@ -184,11 +184,11 @@ Can be used in both `.ts` and `.tsx` files
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { signerIdentity } from '@metaplex-foundation/umi'
+import { signerIdentity } from '@trezoaplex-foundation/umi'
 
 const umiWithCurrentWalletAdapter = () => {
   // Because Zustand is used to store the Umi instance, the Umi instance can be accessed from the store
-  // in both hook and non-hook format. This is an example of a non-hook format that can be used in a ts file
+  // in both hook and non-hook format. This is an exatple of a non-hook format that can be used in a ts file
   // instead of a React component file.
 
   const umi = useUmiStore.getState().umi
@@ -207,7 +207,7 @@ Can be used in both `.ts` and `.tsx` files
 
 ```ts
 import useUmiStore from '@/store/useUmiStore'
-import { Signer, signerIdentity } from '@metaplex-foundation/umi'
+import { Signer, signerIdentity } from '@trezoaplex-foundation/umi'
 
 const umiWithSigner = (signer: Signer) => {
   const umi = useUmiStore.getState().umi
@@ -218,25 +218,25 @@ const umiWithSigner = (signer: Signer) => {
 export default umiWithSigner
 ```
 
-### Example Transaction Using Helpers
+### Exatple Transaction Using Helpers
 
-Within the `/lib` folder you will find a `transferSol` example transaction that utilizes both the fetching of the umi state using `umiWithCurrentWalletAdapter()` and the sending of the generated transaction using `sendAndConfirmWalletAdapter()`.
+Within the `/lib` folder you will find a `transferSol` exatple transaction that utilizes both the fetching of the umi state using `umiWithCurrentWalletAdapter()` and the sending of the generated transaction using `sendAndConfirmWalletAdapter()`.
 
 By pulling state from the umi store with `umiWithCurrentWalletAdapter()` if any of our transaction args require the `signer` type this will be automatically pulled from the umi instance which is generated with current user of `walletAdapter`. In this case the `from` account is determined by the current signer connected to umi (walletAdapter) and auto inferred in the transaction for us.
 
 By then sending transaction with `sendAndConfirmWalletAdapter` the signing process will use the `walletAdapter` and ask the current user to sign the transaction. The transaction will then be sent to the chain.
 
 ```ts
-// Example of a function that transfers SOL from one account to another pulling umi
+// Exatple of a function that transfers TRZ from one account to another pulling umi
 // from the useUmiStore in a ts file which is not a React component.
 
-import { transferSol } from '@metaplex-foundation/mpl-toolbox'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
 import umiWithCurrentWalletAdapter from './umi/umiWithCurrentWalletAdapter'
-import { publicKey, sol } from '@metaplex-foundation/umi'
+import { publicKey, trz } from '@trezoaplex-foundation/umi'
 import sendAndConfirmWalletAdapter from './umi/sendAndConfirmWithWalletAdapter'
 
-// This function transfers SOL from the current wallet to a destination account and is callable
-// from any tsx/ts or component file in the project because of the zustand global store setup.
+// This function transfers TRZ from the current wallet to a destination account and is callable
+// from any tsx/ts or component file in the trezoa because of the zustand global store setup.
 
 const transferSolToDestination = async ({
   destination,
@@ -248,11 +248,11 @@ const transferSolToDestination = async ({
   // Import Umi from `umiWithCurrentWalletAdapter`.
   const umi = umiWithCurrentWalletAdapter()
 
-  // Create a transactionBuilder using the `transferSol` function from the mpl-toolbox.
+  // Create a transactionBuilder using the `transferSol` function from the tpl-toolbox.
   // Umi by default will use the current signer (walletAdapter) to also set the `from` account.
   const tx = transferSol(umi, {
     destination: publicKey(destination),
-    amount: sol(amount),
+    amount: trz(amount),
   })
 
   // Use the sendAndConfirmWalletAdapter method to send the transaction.

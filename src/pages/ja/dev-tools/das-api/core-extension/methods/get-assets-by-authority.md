@@ -1,20 +1,20 @@
 ---
 title: 権限別にCore アセットを取得
 metaTitle: 権限別にCore アセットを取得 | DAS API Core 拡張機能
-description: 指定された権限を持つすべてのMPL Core アセットの情報を返します
+description: 指定された権限を持つすべてのTPL Core アセットの情報を返します
 ---
 
-メタデータ、オーナー、解析されたプラグインデータ、およびコレクションから継承されたデータを含む、指定された権限を持つすべてのMPL Core アセットの情報を返します。
+メタデータ、オーナー、解析されたプラグインデータ、およびコレクションから継承されたデータを含む、指定された権限を持つすべてのTPL Core アセットの情報を返します。
 
 ## コード例
 
 `<ENDPOINT>`を個人のRPCに、`<PublicKey>`値をNFTを取得したい権限の公開鍵に置き換えてください。
 
 ```js
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 
@@ -53,7 +53,7 @@ console.log(assets);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],

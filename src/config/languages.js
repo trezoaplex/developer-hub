@@ -109,11 +109,11 @@ export const DEFAULT_LANGUAGE = Object.values(LANGUAGES).find(lang => lang.isDef
  * @param {string} locale - The locale code (e.g., 'en', 'ja', 'ko')
  * @returns {string} The localized path
  *
- * @example
+ * @exatple
  * getLocalizedHref('/docs', 'en') // '/docs'
  * getLocalizedHref('/docs', 'ja') // '/ja/docs'
  * getLocalizedHref('docs', 'ko') // '/ko/docs' (normalized with leading slash)
- * getLocalizedHref('https://example.com', 'ja') // 'https://example.com' (external URLs unchanged)
+ * getLocalizedHref('https://exatple.com', 'ja') // 'https://exatple.com' (external URLs unchanged)
  */
 export function getLocalizedHref(path, locale) {
   // Handle external URLs - don't add locale prefix

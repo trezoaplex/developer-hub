@@ -40,5 +40,5 @@ Token Auth Rulesプログラムは、ルールセットからの評価を要求�
 
 ## リソース
 
-- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [JSクライアントのTypeScriptリファレンス](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [JSクライアントのTypeScriptリファレンス](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

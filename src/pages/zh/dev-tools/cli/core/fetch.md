@@ -1,22 +1,22 @@
 ---
 title: 获取资产或集合
-description: 通过铸币地址获取 MPL Core 资产或集合
+description: 通过铸币地址获取 TPL Core 资产或集合
 ---
 
-`mplx core fetch` 命令允许您通过铸币地址获取 MPL Core 资产或集合。您可以查看元数据并可选择下载关联的文件。
+`tplx core fetch` 命令允许您通过铸币地址获取 TPL Core 资产或集合。您可以查看元数据并可选择下载关联的文件。
 
 ## 获取资产
 
 ### 基本用法
 ```bash
-mplx core fetch asset <assetId>
+tplx core fetch asset <assetId>
 ```
 
 ### 下载选项
 ```bash
-mplx core fetch asset <assetId> --download --output ./assets
-mplx core fetch asset <assetId> --download --image
-mplx core fetch asset <assetId> --download --metadata
+tplx core fetch asset <assetId> --download --output ./assets
+tplx core fetch asset <assetId> --download --image
+tplx core fetch asset <assetId> --download --metadata
 ```
 
 ### 资产获取选项
@@ -30,12 +30,12 @@ mplx core fetch asset <assetId> --download --metadata
 
 ### 基本用法
 ```bash
-mplx core fetch collection <collectionId>
+tplx core fetch collection <collectionId>
 ```
 
 ### 下载选项
 ```bash
-mplx core fetch collection <collectionId> --output ./collections
+tplx core fetch collection <collectionId> --output ./collections
 ```
 
 ### 集合获取选项
@@ -46,28 +46,28 @@ mplx core fetch collection <collectionId> --output ./collections
 ### 获取资产示例
 1. 获取单个资产：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. 将资产文件下载到指定目录：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. 仅下载图片：
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
 ### 获取集合示例
 1. 获取集合：
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. 将集合文件下载到指定目录：
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## 输出

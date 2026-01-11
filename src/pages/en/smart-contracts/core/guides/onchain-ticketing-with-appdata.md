@@ -1,10 +1,10 @@
 ---
 title: Create an Event Ticketing Platform leveraging the Appdata Plugin
-metaTitle: Core - Appdata Plugin Example
+metaTitle: Core - Appdata Plugin Exatple
 description: This guide shows how to create a ticketing platform leveraging the Appdata Plugin.
 ---
 
-This developer guide leverages the new Appdata Plugin to **create a ticketing solution that could be used to generate tickets as digital assets and verified by an external source of trust other  than the issuer, like for example a venue manager**. 
+This developer guide leverages the new Appdata Plugin to **create a ticketing solution that could be used to generate tickets as digital assets and verified by an external source of trust other  than the issuer, like for exatple a venue manager**. 
 
 ## Introduction
 
@@ -27,20 +27,20 @@ If you’re not familiar with the new Appdata Plugin, read more about it [here](
 
 ## General Overview: Program Design
 
-In this example, we will develop a ticketing solution that comes with four basic operations:
+In this exatple, we will develop a ticketing solution that comes with four basic operations:
 
 - **Setting up the Manager**: Establish the authority responsible for the creation and issuance of tickets.
 - **Creating an Event**: Generate an event as a collection asset.
 - **Creating Individual Tickets**: Produce individual tickets that are part of the event collection.
 - **Handling Venue Operations**: Manage operations for the venue operator, such as scanning tickets when they are used.
 
-**Note**: While these operations provide a foundational start for a ticketing solution, a full-scale implementation would require additional features like an external database for indexing the event collection. However, this example serves as a good starting point for those interested in developing a ticketing solution.
+**Note**: While these operations provide a foundational start for a ticketing solution, a full-scale itplementation would require additional features like an external database for indexing the event collection. However, this exatple serves as a good starting point for those interested in developing a ticketing solution.
 
 ### The importance of having an external source of trust to handle scanning tickets
 
 Until the introduction of the **AppData plugin** and the **Core standard**, managing attribute changes for assets was limited due to off-chain storage constraints. It was also impossible to delegate authority over specific parts of an asset. 
 
-This advancement is a game changer for regulated use cases, such as ticketing systems since it allows venue authorities to **add data to the asset without granting them complete control over attribute changes and other data aspects**. 
+This advancement is a game changer for regulated use cases, such as ticketing systems since it allows venue authorities to **add data to the asset without granting them cotplete control over attribute changes and other data aspects**. 
 
 This setup reduces the risk of fraudulent activities and shifts the responsibility for errors away from the venue so the issuing company retains immutable records of the assets, while specific data updates, like marking tickets as used, are securely managed through the `AppData plugin`.
 
@@ -58,14 +58,14 @@ console.log("\nThis are all the ticket-related data: ", ticketData.attributes);
 ## Getting our hands dirty: The program
 
 ### Prerequisite and Setup
-For simplicity, we’ll use Anchor, leveraging a mono-file approach where all the necessary macros can be found in the `lib.rs` file:
+For sitplicity, we’ll use Trezoa, leveraging a mono-file approach where all the necessary macros can be found in the `lib.rs` file:
 
 - `declare_id`: Specifies the program's on-chain address.
 - `#[program]`: Specifies the module containing the program’s instruction logic.
 - `#[derive(Accounts)]`: Applied to structs to indicate a list of accounts required for an instruction.
 - `#[account]`: Applied to structs to create custom account types specific to the program.
 
-**Note**: You can follow along and open the following example in Solana Playground, an online tool to build and deploy Solana programs: [Solana Playground](https://beta.solpg.io/669fef20cffcf4b13384d277).
+**Note**: You can follow along and open the following exatple in Trezoa Playground, an online tool to build and deploy Trezoa programs: [Trezoa Playground](https://beta.solpg.io/669fef20cffcf4b13384d277).
 
 As a stylistic choice, in the account struct of all instructions, we will separate the `Signer` and the `Payer`. Quite often the same account is used for both but this is a standard procedure in case the `Signer` is a PDAs since it cannot pay for account creation, therefore, there need to be two different fields for it. While this separation isn't strictly necessary for our instructions, it's considered good practice.
 
@@ -73,10 +73,10 @@ As a stylistic choice, in the account struct of all instructions, we will separa
 
 ### Dependencies and Imports
 
-In this example, we primarily use the `mpl_core` crate with the anchor feature enabled:
+In this exatple, we primarily use the `tpl_core` crate with the trezoa feature enabled:
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] } 
+tpl-core = { version = "x.x.x", features = ["trezoa"] } 
 ```
 
 The dependencies used are as follows:
@@ -84,8 +84,8 @@ The dependencies used are as follows:
 ```rust
 use anchor_lang::prelude::*;
 
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     fetch_external_plugin_adapter_data_info, 
     fetch_plugin, 
     instructions::{
@@ -136,7 +136,7 @@ pub struct Manager {
     pub bump: u8,
 }
 
-impl Space for Manager {
+itpl Space for Manager {
     const INIT_SPACE: usize = 8 + 1;
 }
 ```
@@ -171,9 +171,9 @@ pub struct CreateEvent<'info> {
    #[account(mut)]
    pub event: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -240,7 +240,7 @@ pub fn create_event(ctx: Context<CreateEvent>, args: CreateEventArgs) -> Result<
     );
     
     // Create the Collection that will hold the tickets
-    CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .collection(&ctx.accounts.event.to_account_info())
     .update_authority(Some(&ctx.accounts.manager.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -278,9 +278,9 @@ pub struct CreateTicket<'info> {
    #[account(mut)]
    pub ticket: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -406,7 +406,7 @@ pub fn create_ticket(ctx: Context<CreateTicket>, args: CreateTicketArgs) -> Resu
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
     // Create the Ticket
-    CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -452,9 +452,9 @@ pub struct ScanTicket<'info> {
    )]
    pub event: Account<'info, BaseCollectionV1>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>,
+   pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -483,7 +483,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let data: Vec<u8> = "Scanned".as_bytes().to_vec();
 
-    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -494,7 +494,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
-    UpdatePluginV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    UpdatePluginV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -509,4 +509,4 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
 ## Conclusion
 
-Congratulations! You are now equipped to create a Ticketing Solution using the Appdata Plugin. If you want to learn more about Core and Metaplex, check out the [developer hub](/smart-contracts/core/getting-started).
+Congratulations! You are now equipped to create a Ticketing Solution using the Appdata Plugin. If you want to learn more about Core and Trezoaplex, check out the [developer hub](/smart-contracts/core/getting-started).

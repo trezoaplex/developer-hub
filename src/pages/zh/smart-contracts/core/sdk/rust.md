@@ -1,24 +1,24 @@
 ---
-title: MPL-Core Rust SDK
-metaTitle: Rust SDK | MPL-Core
-description: 了解如何设置您的项目以运行 MPL-Core Rust SDK。
+title: TPL-Core Rust SDK
+metaTitle: Rust SDK | TPL-Core
+description: 了解如何设置您的项目以运行 TPL-Core Rust SDK。
 ---
 
-Metaplex 提供了一个可用于与 MPL-Core 程序交互的 Rust 库。Rust 库可以在 rust 脚本/构建以及通过 CPI 指令在链上程序中使用。
+Trezoaplex 提供了一个可用于与 TPL-Core 程序交互的 Rust 库。Rust 库可以在 rust 脚本/构建以及通过 CPI 指令在链上程序中使用。
 
 ## 安装
 
-MPL-Core Rust SDK 可以在脚本/桌面/移动应用程序以及 Solana 链上程序中使用。
+TPL-Core Rust SDK 可以在脚本/桌面/移动应用程序以及 Trezoa 链上程序中使用。
 
 ```rust
-cargo add mpl-core
+cargo add tpl-core
 ```
 
 {% quick-links %}
 
-{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/mpl-core" description="开始使用我们基于 Umi 框架的 JavaScript 库。" /%}
+{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/tpl-core" description="开始使用我们基于 Umi 框架的 JavaScript 库。" /%}
 
-{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/mpl-core/latest/mpl_core/" description="Rust SDK typedoc 平台。" /%}
+{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/tpl-core/latest/tpl_core/" description="Rust SDK typedoc 平台。" /%}
 
 {% /quick-links %}
 
@@ -26,30 +26,30 @@ cargo add mpl-core
 
 对于本地脚本，建议使用所有列出指令的 `Builder` 版本。这些构建器为您抽象了很多工作，并返回可以添加到交易中的指令。
 
-所有 Core 指令的列表可以在这里找到：[Metaplex Core - Rust 指令](https://docs.rs/mpl-core/latest/mpl_core/instructions/index.html)
+所有 Core 指令的列表可以在这里找到：[Trezoaplex Core - Rust 指令](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-有关使用 Rust 的更全面指南，请查看 [Metaplex Rust SDKs 指南](/zh/guides/rust/metaplex-rust-sdks)页面。
+有关使用 Rust 的更全面指南，请查看 [Trezoaplex Rust SDKs 指南](/zh/guides/rust/metaplex-rust-sdks)页面。
 
 #### CreateV1Builder - 示例
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub fn create_asset() {
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let keypair_path = ".../my-key.json"
-    let keypair = solana_sdk::signature::read_keypair_file(keypair_path).unwrap();
+    let keypair = trezoa_sdk::signature::read_keypair_file(keypair_path).unwrap();
     let asset = Keypair::new();
 
     let create_asset_ix = CreateV1Builder::new()
         .asset(asset.pubkey())
         .payer(keypair.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .instruction();
 
     let signers = vec![&asset, &keypair];
@@ -72,11 +72,11 @@ let keypair_path = ".../my-key.json"
 
 ## CPI（跨程序调用）
 
-从您自己的程序执行 CPI 指令可以通过使用指令函数的 `CpiBuilder` 版本轻松实现，这可以在 `mpl-core` Rust crate 中的所有指令中找到。
+从您自己的程序执行 CPI 指令可以通过使用指令函数的 `CpiBuilder` 版本轻松实现，这可以在 `tpl-core` Rust crate 中的所有指令中找到。
 
-所有 Core 指令的列表可以在这里找到：[Metaplex Core - Rust 指令](https://docs.rs/mpl-core/latest/mpl_core/instructions/index.html)
+所有 Core 指令的列表可以在这里找到：[Trezoaplex Core - Rust 指令](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-有关使用 Metaplex crates 创建 CPI 指令的更全面指南，请查看[如何 CPI 到 Metaplex 程序指南](/zh/guides/rust/how-to-cpi-into-a-metaplex-program)页面。
+有关使用 Trezoaplex crates 创建 CPI 指令的更全面指南，请查看[如何 CPI 到 Trezoaplex 程序指南](/zh/guides/rust/how-to-cpi-into-a-metaplex-program)页面。
 
 #### CreateV1CpiBuilder - 示例
 

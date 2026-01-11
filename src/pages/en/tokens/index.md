@@ -1,14 +1,14 @@
 ---
 title: Fungible Tokens
-metaTitle: Fungible Tokens | Metaplex
-description: Learn how to create and manage fungible tokens on Solana using Metaplex SDKs.
+metaTitle: Fungible Tokens | Trezoaplex
+description: Learn how to create and manage fungible tokens on Trezoa using Trezoaplex SDKs.
 ---
 
-Create and manage fungible tokens (SPL tokens) on Solana using Metaplex SDKs. {% .lead %}
+Create and manage fungible tokens (TPL tokens) on Trezoa using Trezoaplex SDKs. {% .lead %}
 
 ## Overview
 
-Fungible tokens are interchangeable digital assets where each unit is identical to another. Common examples include cryptocurrencies, loyalty points, and in-game currencies. On Solana, fungible tokens are created using the SPL Token program with metadata managed by the Token Metadata program.
+Fungible tokens are interchangeable digital assets where each unit is identical to another. Common exatples include cryptocurrencies, loyalty points, and in-game currencies. On Trezoa, fungible tokens are created using the TPL Token program with metadata managed by the Token Metadata program.
 
 ## What You Can Do
 
@@ -27,23 +27,23 @@ This section provides beginner-friendly guides for common token operations:
 Before getting started, make sure you have:
 
 - Node.js 16+ installed
-- A Solana wallet with some SOL for transaction fees
+- A Trezoa wallet with some TRZ for transaction fees
 - Basic JavaScript/TypeScript knowledge
 
 ## Quick Start
 
 ### Using the CLI (Recommended for Quick Tasks)
 
-Install the Metaplex CLI for a quick way to create and manage tokens:
+Install the Trezoaplex CLI for a quick way to create and manage tokens:
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 Then create your first token:
 
 ```bash
-mplx toolbox tm create --wizard --keypair <path to your wallet file> --rpc-url <your RPC URL>
+tplx toolbox tm create --wizard --keypair <path to your wallet file> --rpc-url <your RPC URL>
 ```
 
 For more details, see the [CLI documentation](/dev-tools/cli).
@@ -53,7 +53,7 @@ For more details, see the [CLI documentation](/dev-tools/cli).
 Install the required packages:
 
 ```bash
-npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/mpl-toolbox @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/tpl-toolbox @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 Then follow the [Create a Token](/tokens/create-a-token) guide to create your first fungible token.
@@ -62,6 +62,6 @@ Then follow the [Create a Token](/tokens/create-a-token) guide to create your fi
 
 For more advanced token functionality, check out:
 
-- [Metaplex CLI](/dev-tools/cli) - Command-line tool for token operations
+- [Trezoaplex CLI](/dev-tools/cli) - Command-line tool for token operations
 - [Token Metadata Program](/token-metadata) - Full documentation for the Token Metadata program
-- [MPL Toolbox](https://github.com/metaplex-foundation/mpl-toolbox) - Low-level token operations
+- [TPL Toolbox](https://github.com/trezoaplex-foundation/tpl-toolbox) - Low-level token operations

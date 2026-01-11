@@ -8,4 +8,4 @@ curl -X POST \
       "id": "<Mint Address>"
     }
   }' \
-  https://api.devnet.solana.com
+  https://api.devnet.trezoa.com

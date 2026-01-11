@@ -34,7 +34,7 @@ const ticketData = await fetchAsset(umi, ticket)
 console.log("チケット属性: ", ticketData.attributes)
 ```
 
-## プログラム実装（Anchor）
+## プログラム実装（Trezoa）
 
 単一ファイル（lib.rs）にモジュールをまとめる簡易構成で示します。必要マクロ:
 - declare_id / #[program] / #[derive(Accounts)] / #[account]
@@ -42,14 +42,14 @@ console.log("チケット属性: ", ticketData.attributes)
 依存関係（例）:
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] }
+tpl-core = { version = "x.x.x", features = ["trezoa"] }
 ```
 
 主なインポート:
 
 ```rust
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     fetch_external_plugin_adapter_data_info,
     fetch_plugin,
     instructions::{
@@ -77,7 +77,7 @@ pub struct SetupManager<'info> { /* 省略（英語版同様） */ }
 
 #[account]
 pub struct Manager { pub bump: u8 }
-impl Space for Manager { const INIT_SPACE: usize = 8 + 1; }
+itpl Space for Manager { const INIT_SPACE: usize = 8 + 1; }
 
 pub fn setup_manager(ctx: Context<SetupManager>) -> Result<()> {
     ctx.accounts.manager.bump = ctx.bumps.manager;

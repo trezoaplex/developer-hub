@@ -1,10 +1,10 @@
 ---
 title: Android SDK
 metaTitle: Android SDK | 개발자 허브
-description: Metaplex Android SDK
+description: Trezoaplex Android SDK
 ---
 
-Metaplex Android SDK는 다음을 가능하게 하는 라이브러리입니다:
+Trezoaplex Android SDK는 다음을 가능하게 하는 라이브러리입니다:
 
 - 계정 로드 및 역직렬화
 - 트랜잭션 생성
@@ -38,7 +38,7 @@ repositories {
 	...
 	maven {
        name = "GitHubPackages"
-       url = "https://github.com/metaplex-foundation/metaplex-android"
+       url = "https://github.com/trezoaplex-foundation/trezoaplex-android"
        credentials {
 		   username = "<YOUR_GITHUB_USERNAME>"
 		   password = "<YOUR_GITHUB_TOKENS>"
@@ -53,7 +53,7 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.metaplex:metaplex:+' // 버전 설정
+	itplementation 'com.trezoaplex:trezoaplex:+' // 버전 설정
 }
 ```
 
@@ -76,31 +76,31 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.github.metaplex-foundation:metaplex-android:{version}'
+	itplementation 'com.github.trezoaplex-foundation:trezoaplex-android:{version}'
 }
 ```
 
 ## 설정
 
-Android SDK의 진입점은 API에 대한 액세스를 제공하는 `Metaplex` 인스턴스입니다.
+Android SDK의 진입점은 API에 대한 액세스를 제공하는 `Trezoaplex` 인스턴스입니다.
 
-`SolanaConnectionDriver`를 설정하고 환경을 설정합니다. `StorageDriver` 및 `IdentityDriver`를 제공합니다. OKHttp용 OkHttpSharedStorageDriver 및 읽기 전용 Identity Driver용 ReadOnlyIdentityDriver와 같은 구체적인 구현을 사용할 수도 있습니다.
+`TrezoaConnectionDriver`를 설정하고 환경을 설정합니다. `StorageDriver` 및 `IdentityDriver`를 제공합니다. OKHttp용 OkHttpSharedStorageDriver 및 읽기 전용 Identity Driver용 ReadOnlyIdentityDriver와 같은 구체적인 구현을 사용할 수도 있습니다.
 
 SDK가 누구를 대신하여 상호 작용해야 하는지 및 자산을 업로드할 때 사용할 스토리지 공급자를 사용자 정의할 수 있습니다. 향후 기본적이고 간단한 구현을 제공할 수 있습니다.
 
 ```kotlin
 val ownerPublicKey = PublicKey("<Any PublicKey>")
-val solanaConnection = SolanaConnectionDriver(RPCEndpoint.mainnetBetaSolana)
-val solanaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, solanaConnection.solanaRPC)
+val trezoaConnection = TrezoaConnectionDriver(RPCEndpoint.mainnetBetaTrezoa)
+val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
 val storageDriver = OkHttpSharedStorageDriver()
-val metaplex = Metaplex(solanaConnection, solanaIdentityDriver, storageDriver)
+val trezoaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
 ```
 
 # 사용법
-올바르게 구성되면 해당 `Metaplex` 인스턴스를 사용하여 다양한 기능 세트를 제공하는 모듈에 액세스할 수 있습니다. 현재 `nft` 속성을 통해 액세스할 수 있는 NFT 모듈이 하나만 있습니다. 해당 모듈에서 NFT를 찾고, 생성하고, 업데이트할 수 있으며 더 많은 기능이 추가될 예정입니다.
+올바르게 구성되면 해당 `Trezoaplex` 인스턴스를 사용하여 다양한 기능 세트를 제공하는 모듈에 액세스할 수 있습니다. 현재 `nft` 속성을 통해 액세스할 수 있는 NFT 모듈이 하나만 있습니다. 해당 모듈에서 NFT를 찾고, 생성하고, 업데이트할 수 있으며 더 많은 기능이 추가될 예정입니다.
 
 ## NFT
-NFT 모듈은 `Metaplex.nft`를 통해 액세스할 수 있으며 다음 메서드를 제공합니다. 현재는 읽기 메서드만 지원합니다. NFT 작성 및 생성은 향후 지원될 예정입니다.
+NFT 모듈은 `Trezoaplex.nft`를 통해 액세스할 수 있으며 다음 메서드를 제공합니다. 현재는 읽기 메서드만 지원합니다. NFT 작성 및 생성은 향후 지원될 예정입니다.
 
 - findByMint(mint, callback)
 - findAllByMintList(mints, callback)
@@ -115,7 +115,7 @@ NFT 모듈은 `Metaplex.nft`를 통해 액세스할 수 있으며 다음 메서�
 다음 코드 스니펫은 publicKey에서 NFT를 가져오는 데 사용할 수 있는 기본 코드입니다. 이 사용 사례는 지갑에서 매우 일반적일 수 있습니다:
 
 ```kotlin
-metaplex.nft.findByMint(mintPublicKey){
+trezoaplex.nft.findByMint(mintPublicKey){
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -144,12 +144,12 @@ class NFT(
     val symbol: String = metadataAccount.data.symbol
     val uri: String = metadataAccount.data.uri
     val sellerFeeBasisPoints: Int = metadataAccount.data.sellerFeeBasisPoints
-    val creators: Array<MetaplexCreator> = metadataAccount.data.creators
+    val creators: Array<TrezoaplexCreator> = metadataAccount.data.creators
     val primarySaleHappened: Boolean = metadataAccount.primarySaleHappened
     val isMutable: Boolean = metadataAccount.isMutable
     val editionNonce: Int? = metadataAccount.editionNonce
-    val tokenStandard: MetaplexTokenStandard? = metadataAccount.tokenStandard
-    val collection: MetaplexCollection? = metadataAccount.collection
+    val tokenStandard: TrezoaplexTokenStandard? = metadataAccount.tokenStandard
+    val collection: TrezoaplexCollection? = metadataAccount.collection
 	...
 }
 ```
@@ -159,7 +159,7 @@ class NFT(
 이러한 속성을 로드하려면 `Nft` 객체의 `metadata` 속성을 실행할 수 있습니다.
 
 ```kotlin
-nft..metadata(metaplex) { result ->
+nft..metadata(trezoaplex) { result ->
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -169,9 +169,9 @@ nft..metadata(metaplex) { result ->
 ```
 
 ## 경매
-Metaplex Auction House 프로토콜을 사용하면 누구나 분산된 판매 계약을 구현하고 원하는 SPL 토큰을 수락할 수 있습니다.
+Trezoaplex Auction House 프로토콜을 사용하면 누구나 분산된 판매 계약을 구현하고 원하는 TPL 토큰을 수락할 수 있습니다.
 
-경매 모듈은 `Metaplex.auctions`를 통해 액세스할 수 있으며 다음 메서드를 제공합니다. 현재는 읽기 메서드만 지원합니다. Auction House 생성 및 입찰 및 목록 생성 및 상호 작용 기능은 향후 지원될 예정입니다.
+경매 모듈은 `Trezoaplex.auctions`를 통해 액세스할 수 있으며 다음 메서드를 제공합니다. 현재는 읽기 메서드만 지원합니다. Auction House 생성 및 입찰 및 목록 생성 및 상호 작용 기능은 향후 지원될 예정입니다.
 
 - [`findAuctionHouseByAddress(address)`](#findAuctionHouseByAddress)
 - [`findAuctionHouseByCreatorAndMint(creator, treasuryMint)`](#findAllByMintList)
@@ -189,7 +189,7 @@ Metaplex Auction House 프로토콜을 사용하면 누구나 분산된 판매 �
 `findAuctionHouseByAddress` 메서드는 공개 키를 받아들이고 AuctionHouse 객체를 반환하거나 주어진 주소에 대한 AuctionHouse를 찾을 수 없는 경우 오류를 반환합니다.
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
 ```
 
 ### findAuctionHouseByCreatorAndMint
@@ -197,22 +197,22 @@ val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress
 `findAuctionHouseByCreatorAndMint` 메서드는 공개 키를 받아들이고 AuctionHouse 객체를 반환하거나 주어진 주소에 대한 AuctionHouse를 찾을 수 없는 경우 오류를 반환합니다.
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
 ```
 
 반환된 `AuctionHouse` 모델에는 체인의 Auction House 계정에 대한 세부 정보가 포함됩니다. 향후 이 모델은 경매와 상호 작용하고 거래를 수행하기 위해 `AuctionHouseClient` 인스턴스를 구성하는 데 사용됩니다.
 
 ## Identity
-`Metaplex` 인스턴스의 현재 ID는 `metaplex.identity()`를 통해 액세스할 수 있으며 SDK와 상호 작용할 때 우리가 대신하여 행동하는 지갑에 대한 정보를 제공합니다.
+`Trezoaplex` 인스턴스의 현재 ID는 `trezoaplex.identity()`를 통해 액세스할 수 있으며 SDK와 상호 작용할 때 우리가 대신하여 행동하는 지갑에 대한 정보를 제공합니다.
 
-이 메서드는 다음 인터페이스를 가진 ID 객체를 반환합니다. 모든 메서드에는 solana api 인스턴스가 필요합니다
+이 메서드는 다음 인터페이스를 가진 ID 객체를 반환합니다. 모든 메서드에는 trezoa api 인스턴스가 필요합니다
 
 ```kotlin
 interface IdentityDriver {
     val publicKey: PublicKey
-    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onComplete: ((Result<String>) -> Unit))
-    fun signTransaction(transaction: Transaction, onComplete: (Result<Transaction>) -> Unit)
-    fun signAllTransactions(transactions: List<Transaction>, onComplete: (Result<List<Transaction?>>) -> Unit)
+    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onCotplete: ((Result<String>) -> Unit))
+    fun signTransaction(transaction: Transaction, onCotplete: (Result<Transaction>) -> Unit)
+    fun signAllTransactions(transactions: List<Transaction>, onCotplete: (Result<List<Transaction?>>) -> Unit)
 }
 ```
 
@@ -236,11 +236,11 @@ interface IdentityDriver {
 
 ## Storage
 
-`metaplex.storage()`를 사용하여 현재 스토리지 드라이버에 액세스할 수 있으며 다음 인터페이스에 액세스할 수 있습니다.
+`trezoaplex.storage()`를 사용하여 현재 스토리지 드라이버에 액세스할 수 있으며 다음 인터페이스에 액세스할 수 있습니다.
 
 ```kotlin
 interface StorageDriver {
-    fun download(url: URL, onComplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
+    fun download(url: URL, onCotplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
 }
 ```
 
@@ -256,9 +256,9 @@ OkHttp 네트워킹을 사용합니다. 가장 인기 있는 Android 네트워�
 
 ## 샘플 앱
 
-SDK에는 [샘플 앱](https://github.com/metaplex-foundation/metaplex-android/tree/main/sample)이 함께 제공됩니다. 휴대폰에서 복제하여 실행하고 도움이 될 수 있는 것을 가져가세요.
+SDK에는 [샘플 앱](https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple)이 함께 제공됩니다. 휴대폰에서 복제하여 실행하고 도움이 될 수 있는 것을 가져가세요.
 
-[github]: https://github.com/metaplex-foundation/metaplex-android
-[sample]: https://github.com/metaplex-foundation/metaplex-android/tree/main/sample
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-android
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple
 
 

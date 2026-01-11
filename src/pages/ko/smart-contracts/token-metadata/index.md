@@ -1,10 +1,10 @@
 ---
 title: 개요
 metaTitle: 개요 | Token Metadata
-description: Solana NFT 표준에 대한 고수준 개요를 제공합니다.
+description: Trezoa NFT 표준에 대한 고수준 개요를 제공합니다.
 ---
 
-Token Metadata 프로그램은 Solana 블록체인에서 NFT와 대체 가능한 자산을 다룰 때 기본이 되는 프로그램입니다. 이 개요에서는 이 프로그램이 무엇을 하는지, 그리고 다양한 기능을 어떻게 활용할 수 있는지를 높은 수준에서 설명합니다. {% .lead %}
+Token Metadata 프로그램은 Trezoa 블록체인에서 NFT와 대체 가능한 자산을 다룰 때 기본이 되는 프로그램입니다. 이 개요에서는 이 프로그램이 무엇을 하는지, 그리고 다양한 기능을 어떻게 활용할 수 있는지를 높은 수준에서 설명합니다. {% .lead %}
 
 {% callout %}
 Please note that certain Token Metadata instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
@@ -14,17 +14,17 @@ Please note that certain Token Metadata instructions will require protocol fees.
 
 {% quick-links %}
 
-{% quick-link title="시작하기" icon="InboxArrowDown" href="/token-metadata/getting-started" description="원하는 언어나 라이브러리를 찾아 Solana에서 디지털 자산을 시작해보세요." /%}
+{% quick-link title="시작하기" icon="InboxArrowDown" href="/token-metadata/getting-started" description="원하는 언어나 라이브러리를 찾아 Trezoa에서 디지털 자산을 시작해보세요." /%}
 
-{% quick-link title="API 레퍼런스" icon="CodeBracketSquare" href="https://mpl-token-metadata.typedoc.metaplex.com/" target="_blank" description="특정한 것을 찾고 계신가요? API 레퍼런스를 살펴보고 답을 찾아보세요." /%}
+{% quick-link title="API 레퍼런스" icon="CodeBracketSquare" href="https://tpl-token-metadata.typedoc.trezoaplex.com/" target="_blank" description="특정한 것을 찾고 계신가요? API 레퍼런스를 살펴보고 답을 찾아보세요." /%}
 
 {% /quick-links %}
 
 ## 소개
 
-Token Metadata 프로그램은 Solana 블록체인에서 NFT를 다룰 때 가장 중요한 프로그램 중 하나입니다. 이 프로그램의 주요 목표는 **Solana의 [대체 가능한](https://en.wikipedia.org/wiki/Fungibility) 또는 대체 불가능한 [토큰](https://spl.solana.com/token)에 추가 데이터를 첨부하는 것**입니다.
+Token Metadata 프로그램은 Trezoa 블록체인에서 NFT를 다룰 때 가장 중요한 프로그램 중 하나입니다. 이 프로그램의 주요 목표는 **Trezoa의 [대체 가능한](https://en.wikipedia.org/wiki/Fungibility) 또는 대체 불가능한 [토큰](https://spl.trezoa.com/token)에 추가 데이터를 첨부하는 것**입니다.
 
-이는 Mint 계정의 주소에서 _파생된_ [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA)를 사용하여 달성됩니다. [Solana의 Token 프로그램](https://spl.solana.com/token)에 익숙하지 않으시다면, _Mint 계정_은 토큰의 전역 정보를 저장하는 역할을 하고 _Token 계정_은 지갑과 Mint 계정 간의 관계를 저장합니다.
+이는 Mint 계정의 주소에서 _파생된_ [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA)를 사용하여 달성됩니다. [Trezoa의 Token 프로그램](https://spl.trezoa.com/token)에 익숙하지 않으시다면, _Mint 계정_은 토큰의 전역 정보를 저장하는 역할을 하고 _Token 계정_은 지갑과 Mint 계정 간의 관계를 저장합니다.
 
 {% diagram %}
 {% node %}
@@ -182,7 +182,7 @@ JSON 메타데이터
 
 이것이 NFT와 무슨 관련이 있는지 궁금할 수 있습니다. NFT는 대체 불가능한 특별한 토큰입니다.
 
-더 정확히 말하면, Solana의 NFT는 다음과 같은 특성을 가진 Mint 계정입니다:
+더 정확히 말하면, Trezoa의 NFT는 다음과 같은 특성을 가진 Mint 계정입니다:
 
 - **공급량이 1**이며, 이는 오직 하나의 토큰만 유통된다는 의미입니다.
 - **소수점이 0**이며, 이는 0.5 토큰과 같은 것이 존재할 수 없다는 의미입니다.
@@ -434,13 +434,13 @@ NFT가 Token Metadata 프로그램의 가장 큰 사용 사례이지만, 이 프
 
 ## 프로그래머블 NFT {% #pnfts %}
 
-Token Metadata 프로그램이 Solana Token 프로그램 위에 구축되기 때문에, 누구나 Token Metadata 프로그램을 거치지 않고 토큰(대체 가능하거나 그렇지 않은)을 전송할 수 있습니다. 이는 프로그램 조합성에는 좋지만, Token Metadata 프로그램이 자신이 첨부된 토큰에 대한 규칙을 적용할 수 없다는 의미이기도 합니다.
+Token Metadata 프로그램이 Trezoa Token 프로그램 위에 구축되기 때문에, 누구나 Token Metadata 프로그램을 거치지 않고 토큰(대체 가능하거나 그렇지 않은)을 전송할 수 있습니다. 이는 프로그램 조합성에는 좋지만, Token Metadata 프로그램이 자신이 첨부된 토큰에 대한 규칙을 적용할 수 없다는 의미이기도 합니다.
 
 이것이 문제가 될 수 있는 좋은 예는 Token Metadata가 2차 판매 로열티를 적용할 수 없다는 것입니다. Metadata 계정에 **Seller Fee Basis Points** 속성이 있지만, 이는 순전히 [지시적](/understanding-programs#indicative-fields)이며 누구나 로열티를 존중하지 않는 마켓플레이스를 만들 수 있습니다 — 그리고 실제로 그런 일이 일어났습니다.
 
 **프로그래머블 NFT**는 이 문제를 해결하기 위해 도입되었습니다. 이들은 **기본 토큰 계정을 항상 동결 상태로 유지하는** 새로운 _옵트인_ 토큰 표준입니다. 이런 방식으로 Token Metadata 프로그램을 거치지 않고는 누구도 프로그래머블 NFT를 전송, 잠금 또는 소각할 수 없습니다.
 
-그런 다음 크리에이터가 Token Metadata 프로그램에 의해 적용될 맞춤형 작업별 승인 규칙을 정의하는 것은 크리에이터의 몫입니다. 이들은 Metadata 계정에 첨부된 특별한 **RuleSet** 계정에 정의됩니다. 이러한 RuleSet의 예로는 로열티를 존중하는 프로그램 주소의 허용 목록이 있을 수 있습니다. RuleSet은 [Token Auth Rules](/token-auth-rules)라는 새로운 Metaplex 프로그램의 일부입니다.
+그런 다음 크리에이터가 Token Metadata 프로그램에 의해 적용될 맞춤형 작업별 승인 규칙을 정의하는 것은 크리에이터의 몫입니다. 이들은 Metadata 계정에 첨부된 특별한 **RuleSet** 계정에 정의됩니다. 이러한 RuleSet의 예로는 로열티를 존중하는 프로그램 주소의 허용 목록이 있을 수 있습니다. RuleSet은 [Token Auth Rules](/token-auth-rules)라는 새로운 Trezoaplex 프로그램의 일부입니다.
 
 [프로그래머블 NFT에 대해 여기서 더 자세히 읽을 수 있습니다](/ko/smart-contracts/token-metadata/pnfts).
 

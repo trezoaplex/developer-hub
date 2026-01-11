@@ -4,15 +4,15 @@ metaTitle: トークン管理 | Toolbox
 description: Umiでトークンを管理する方法。
 ---
 
-以下の命令は、Tokenプログラム、Associated Tokenプログラム、およびMPL Token Extrasプログラムの一部です。TokenプログラムとAssociated Tokenプログラムは、Mintアカウント、Tokenアカウント、Associated Token PDAs の作成、トークンのミント、転送、委任などを可能にするため、Solana上でトークンを管理するために不可欠です。これらのプログラムについては、[Solanaの公式ドキュメント](https://spl.solana.com/token)で詳しく学ぶことができます。
+以下の命令は、Tokenプログラム、Associated Tokenプログラム、およびTPL Token Extrasプログラムの一部です。TokenプログラムとAssociated Tokenプログラムは、Mintアカウント、Tokenアカウント、Associated Token PDAs の作成、トークンのミント、転送、委任などを可能にするため、Trezoa上でトークンを管理するために不可欠です。これらのプログラムについては、[Trezoaの公式ドキュメント](https://spl.trezoa.com/token)で詳しく学ぶことができます。
 
 ## Mintの作成
 
 この命令により、新しいMintアカウントを作成できます。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMint } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMint } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -29,8 +29,8 @@ await createMint(umi, {
 この命令は、特定の所有者のために特定のmintのトークンを保持するために使用される新しいTokenアカウントを作成します。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const token = generateSigner(umi)
 
@@ -42,7 +42,7 @@ await createToken(umi, { token, mint, owner }).sendAndConfirm(umi)
 この命令は、所有者とmintの公開鍵から導出される決定論的なTokenアカウントであるAssociated Tokenアカウントを作成します。
 
 ```ts
-import { createAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { createAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 ```
@@ -52,7 +52,7 @@ await createAssociatedToken(umi, { mint, owner }).sendAndConfirm(umi)
 この命令により、指定されたTokenアカウントに新しいトークンをミントできます。
 
 ```ts
-import { mintTokensTo } from '@metaplex-foundation/mpl-toolbox'
+import { mintTokensTo } from '@trezoaplex-foundation/tpl-toolbox'
 
 await mintTokensTo(umi, {
   mintAuthority,
@@ -67,8 +67,8 @@ await mintTokensTo(umi, {
 このヘルパーは、指定されたmintと所有者のためにMintアカウントとAssociated Tokenアカウントを作成します。また、ゼロより大きい量が提供された場合、そのアカウントにトークンをミントします。
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createMintWithAssociatedToken } from '@metaplex-foundation/mpl-toolbox'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createMintWithAssociatedToken } from '@trezoaplex-foundation/tpl-toolbox'
 
 const mint = generateSigner(umi)
 
@@ -84,7 +84,7 @@ await createMintWithAssociatedToken(umi, {
 この命令により、あるTokenアカウントから別のTokenアカウントにトークンを転送できます。
 
 ```ts
-import { transferTokens } from '@metaplex-foundation/mpl-toolbox'
+import { transferTokens } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transferTokens(umi, {
   source: sourceTokenAccount,
@@ -99,7 +99,7 @@ await transferTokens(umi, {
 この命令により、TokenまたはMintアカウントの権限を変更できます。
 
 ```ts
-import { setAuthority, AuthorityType } from '@metaplex-foundation/mpl-toolbox'
+import { setAuthority, AuthorityType } from '@trezoaplex-foundation/tpl-toolbox'
 
 await setAuthority(umi, {
   owned: tokenAccount,
@@ -121,7 +121,7 @@ import {
   fetchAllTokenByOwner,
   fetchAllMintByOwner,
   fetchAllMintPublicKeyByOwner,
-} from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-toolbox'
 
 // Mintアカウントを取得。
 const mintAccount = await fetchMint(umi, mint)
@@ -148,8 +148,8 @@ const mintKeysFromOwner = await fetchAllMintPublicKeyByOwner(umi, owner)
 - アカウントが存在しない場合、命令は成功してAssociated Tokenアカウントを作成します。
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { createTokenIfMissing } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createTokenIfMissing } from '@trezoaplex-foundation/tpl-toolbox'
 
 // トークンアカウントがAssociated Tokenアカウントの場合。
 await transactionBuilder()

@@ -83,7 +83,7 @@ contains x amount tokens{% .whitespace-nowrap %}
 토큰 게이트 가드는 다음 설정을 포함합니다:
 
 - **Amount**: 필요한 토큰 개수입니다.
-- **Mint**: 게이트를 설정하려는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 게이트를 설정하려는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 
 {% dialect-switcher title="토큰 게이트 가드를 사용하여 Candy Machine 설정" %}
 {% dialect title="JavaScript" id="js" %}
@@ -101,7 +101,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenGate](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenGateArgs.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenGate](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenGateArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -125,9 +125,9 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 토큰 게이트 가드는 다음 민팅 설정을 포함합니다:
 
-- **Mint**: 게이트를 설정하려는 SPL 토큰을 정의하는 민트 계정의 주소입니다.
+- **Mint**: 게이트를 설정하려는 TPL 토큰을 정의하는 민트 계정의 주소입니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokengate)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정 및 그 이상을 명령어 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokengate)를 참조하세요.
 
 {% dialect-switcher title="토큰 게이트 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -144,7 +144,7 @@ mintV2(umi, {
 });
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [TokenGateMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenGateMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [TokenGateMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

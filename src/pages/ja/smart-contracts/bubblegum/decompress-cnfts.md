@@ -75,14 +75,14 @@ Token Metadata NFTへの解凍は、Bubblegum v1でのみ利用可能です。
 
 解凍プロセスの最初のステップを開始するために、圧縮NFTの所有者は**Redeem**命令を送信し、トランザクションに署名する必要があります。これにより、解凍プロセスの次のステップで使用されるcNFT用のVoucherアカウントが作成されます。
 
-この命令はBubblegum TreeからリーフKを削除することに注意してください。したがって、削除する圧縮NFTの整合性を検証するために追加のパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[以下のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)に文書化されています。幸い、Metaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
+この命令はBubblegum TreeからリーフKを削除することに注意してください。したがって、削除する圧縮NFTの整合性を検証するために追加のパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[以下のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)に文書化されています。幸い、Trezoaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
 
 {% dialect-switcher title="圧縮NFTの償還" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, redeem } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, redeem } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await redeem(umi, {
@@ -103,7 +103,7 @@ await redeem(umi, {
 - **Voucher**: 前のステップで作成されたVoucherアカウントのアドレス。このアドレスも、Merkle Treeアドレスとリーフのインデックスから派生します。
 - **Metadata**: cNFTのすべてのデータを含むメタデータオブジェクト。この属性は圧縮NFTのデータと正確に一致する必要があります。そうでないと、ハッシュが一致せず、解凍が失敗します。
 
-ここでも、SDKが提供するヘルパー関数を使用して、Metaplex DAS APIからこれらの属性のほとんどを取得し、解析できます。
+ここでも、SDKが提供するヘルパー関数を使用して、Trezoaplex DAS APIからこれらの属性のほとんどを取得し、解析できます。
 
 {% dialect-switcher title="償還された圧縮NFTの解凍" %}
 {% dialect title="JavaScript" id="js" %}
@@ -114,7 +114,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   decompressV1,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await decompressV1(umi, {
@@ -131,7 +131,7 @@ await decompressV1(umi, {
 
 ## 償還されたNFTのキャンセル
 
-所有者がcNFTの解凍について気が変わった場合、**Cancel Redeem**命令を送信することで解凍プロセスをキャンセルできます。これにより、リーフがtreeに追加され、Voucherアカウントが閉じられます。**Decompress**命令と同様に、**Voucher**アドレスを提供する必要があり、Metaplex DAS APIを使用して取得できる他の属性も必要です。
+所有者がcNFTの解凍について気が変わった場合、**Cancel Redeem**命令を送信することで解凍プロセスをキャンセルできます。これにより、リーフがtreeに追加され、Voucherアカウントが閉じられます。**Decompress**命令と同様に、**Voucher**アドレスを提供する必要があり、Trezoaplex DAS APIを使用して取得できる他の属性も必要です。
 
 {% dialect-switcher title="償還された圧縮NFTの解凍をキャンセル" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   cancelRedeem,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await cancelRedeem(umi, {

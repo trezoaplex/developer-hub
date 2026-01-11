@@ -100,7 +100,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetMintLimit.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetMintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ NFT Mint Limit 가드에는 다음 민팅 설정이 포함됩니다:
 - **ID**: 이 가드의 고유 식별자입니다.
 - **Asset**: 지불자가 필수 컬렉션에서 Asset을 소유하고 있음을 증명하기 위해 제공할 Asset의 주소입니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetmintlimit)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetmintlimit)를 참조하세요.
 
 {% dialect-switcher title="Asset Mint Limit 가드로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -145,7 +145,7 @@ _Asset Mint Limit 가드는 route instruction을 지원하지 않습니다._
 import {
   findAssetMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findAssetMintCounterPda(umi, {
   id: 1, // 가드 설정에서 설정한 nftMintLimit id

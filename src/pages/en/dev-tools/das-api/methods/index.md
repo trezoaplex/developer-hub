@@ -1,7 +1,7 @@
 ---
 title: Methods
 metaTitle: Methods | DAS API
-description: Callable API Methods for the Metaplex DAS API client.
+description: Callable API Methods for the Trezoaplex DAS API client.
 ---
 
 The DAS API supports the following methods:
@@ -13,6 +13,6 @@ The DAS API supports the following methods:
 - [`getAssetSignatures`](/dev-tools/das-api/methods/get-asset-signatures): Returns the transaction signatures for compressed assets.
 - [`getAssetsByAuthority`](/dev-tools/das-api/methods/get-assets-by-authority): Returns the list of assets given an authority address.
 - [`getAssetsByCreator`](/dev-tools/das-api/methods/get-assets-by-creator): Return the list of assets given a creator address.
-- [`getAssetsByGroup`](/dev-tools/das-api/methods/get-assets-by-group): Return the list of assets given a group (key, value) pair. For example this can be used to get all assets in a collection.
+- [`getAssetsByGroup`](/dev-tools/das-api/methods/get-assets-by-group): Return the list of assets given a group (key, value) pair. For exatple this can be used to get all assets in a collection.
 - [`getAssetsByOwner`](/dev-tools/das-api/methods/get-assets-by-owner): Return the list of assets given an owner address.
 - [`searchAssets`](/dev-tools/das-api/methods/search-assets): Return the list of assets given a search criteria.

@@ -31,7 +31,7 @@ To lock an asset, the delegate may use the **Lock** instruction of the Token Met
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -50,8 +50,8 @@ import {
   fetchDigitalAssetWithAssociatedToken,
   lockV1,
   TokenStandard,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 // Mint ID of the pNFT Asset
 const mintId = publicKey("11111111111111111111111111111111");
@@ -92,7 +92,7 @@ Reciprocally, the delegate may use the **Unlock** instruction of the Token Metad
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -113,9 +113,9 @@ import {
     fetchDigitalAssetWithAssociatedToken,
     TokenStandard,
     unlockV1
-} from "@metaplex-foundation/mpl-token-metadata";
-import { publicKey } from "@metaplex-foundation/umi";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // Mint pNFT ID of the Asset
 const mintId = publicKey("11111111111111111111111111111111");

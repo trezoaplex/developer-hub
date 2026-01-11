@@ -14,7 +14,7 @@ SugarはCandy Machineと対話するためのコマンドラインツールで�
 Sugarのセットアップは、お気に入りのターミナルアプリケーションを開いてバイナリファイルをダウンロードするだけです。
 
 {% callout %}
-Sugarを使用してCandy Machineを作成する完全なガイドは[こちら](/ja/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine)をご覧ください。
+Sugarを使用してCandy Machineを作成する完全なガイドは[こちら](/ja/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine)をご覧ください。
 
 {% /callout %}
 
@@ -27,7 +27,7 @@ sugar
 これにより、コマンドとその簡単な説明のリストが表示されます：
 ```
 sugar-cli 2.7.1
-Metaplex Candy Machineを作成・管理するためのコマンドラインツール。
+Trezoaplex Candy Machineを作成・管理するためのコマンドラインツール。
 
 USAGE:
     sugar [OPTIONS] <SUBCOMMAND>
@@ -86,7 +86,7 @@ OPTIONS:
             ヘルプ情報を出力
 
     -k, --keypair <KEYPAIR>
-            キーペアファイルへのパス、Sol設定を使用するか、"~/.config/solana/id.json"をデフォルト
+            キーペアファイルへのパス、Sol設定を使用するか、"~/.config/trezoa/id.json"をデフォルト
 
     -l, --log-level <LOG_LEVEL>
             ログレベル: trace, debug, info, warn, error, off

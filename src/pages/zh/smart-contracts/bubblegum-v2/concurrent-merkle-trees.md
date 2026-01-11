@@ -108,7 +108,7 @@ description: 了解更多关于并发默克尔树及其在Bubblegum中的使用�
 
 当我们谈论在区块链上存储数据状态时，如果我们存储这个默克尔根，我们可以有效地存储一个代表之前哈希以创建根的所有数据完整性的单一值。如果树上的任何叶值发生变化，现有的默克尔根将变得无效，需要重新计算。
 
-对于Bubblegum压缩NFT，叶节点哈希是[叶子模式](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/leaf_schema.rs#L40)的哈希。叶子模式包含叶子ID、所有者/委托人信息、代表cNFT[创作者](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/metaplex_adapter.rs#L103)的[`creator_hash`](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/lib.rs#L433)，以及代表压缩NFT的[元数据](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/metaplex_adapter.rs#L81)的[`data_hash`](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/lib.rs#L450)（它再次包含创作者数组）。因此，我们需要以密码学方式验证单个压缩NFT的所有信息都存储在哈希叶子模式中。
+对于Bubblegum压缩NFT，叶节点哈希是[叶子模式](https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/leaf_schema.rs#L40)的哈希。叶子模式包含叶子ID、所有者/委托人信息、代表cNFT[创作者](https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/metaplex_adapter.rs#L103)的[`creator_hash`](https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/lib.rs#L433)，以及代表压缩NFT的[元数据](https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/state/metaplex_adapter.rs#L81)的[`data_hash`](https://github.com/metaplex-foundation/tpl-bubblegum/blob/main/programs/bubblegum-v2/program/src/lib.rs#L450)（它再次包含创作者数组）。因此，我们需要以密码学方式验证单个压缩NFT的所有信息都存储在哈希叶子模式中。
 
 ## 叶子路径
 
@@ -324,6 +324,6 @@ description: 了解更多关于并发默克尔树及其在Bubblegum中的使用�
 
 用于cNFT的链上默克尔树必须能够处理同一区块中发生的多次写入。这是因为可以有多个交易向树中铸造新的cNFT、转移cNFT、委托cNFT、销毁cNFT等。问题是第一次对链上树的写入会使同一区块内其他写入发送的证明失效。
 
-解决方案是[spl-account-compression](https://spl.solana.com/account-compression)使用的默克尔树不仅存储一个默克尔根，还存储先前根的[`ChangeLog`](https://github.com/solana-labs/solana-program-library/blob/master/libraries/concurrent-merkle-tree/src/changelog.rs#L9)和先前修改叶子的路径。即使新交易发送的根和证明已被先前的更新使无效，程序也会快进证明。请注意，可用的`ChangeLog`数量由创建树时使用的[最大缓冲区大小](/zh/smart-contracts/bubblegum-v2/create-trees#creating-a-bubblegum-tree)设置。
+解决方案是[spl-account-compression](https://spl.trezoa.com/account-compression)使用的默克尔树不仅存储一个默克尔根，还存储先前根的[`ChangeLog`](https://github.com/trezoa-labs/trezoa-program-library/blob/master/libraries/concurrent-merkle-tree/src/changelog.rs#L9)和先前修改叶子的路径。即使新交易发送的根和证明已被先前的更新使无效，程序也会快进证明。请注意，可用的`ChangeLog`数量由创建树时使用的[最大缓冲区大小](/zh/smart-contracts/bubblegum-v2/create-trees#creating-a-bubblegum-tree)设置。
 
 还要注意，默克尔树的最右侧证明存储在链上。这允许在不需要发送证明的情况下向树追加内容。这正是Bubblegum能够在不需要证明的情况下铸造新cNFT的方式。

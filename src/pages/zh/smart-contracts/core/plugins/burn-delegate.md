@@ -14,8 +14,8 @@ description: 了解 Core 资产销毁委托插件。委托方可以在任何时�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ❌  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ❌  |
 
 ## 参数
 
@@ -23,12 +23,12 @@ description: 了解 Core 资产销毁委托插件。委托方可以在任何时�
 
 ## 向资产添加销毁插件
 
-{% dialect-switcher title="向 MPL Core 资产添加销毁插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加销毁插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
     const asset = publicKey('11111111111111111111111111111111')
@@ -45,16 +45,16 @@ import { addPlugin } from '@metaplex-foundation/mpl-core'
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{BurnDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_burn_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -96,8 +96,8 @@ pub async fn add_burn_delegate_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { approvePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
     const assetAddress = publicKey('11111111111111111111111111111111')
@@ -123,8 +123,8 @@ import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { revokePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { revokePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
     const assetAddress = publicKey('11111111111111111111111111111111')

@@ -1,9 +1,9 @@
 ---
 title: Uploading and Downloading Assets
 metaTitle: Uploading and Downloading Assets | Umi
-description: Uploading and downloading assets using Metaplex Umi
+description: Uploading and downloading assets using Trezoaplex Umi
 ---
-Umi enables us to upload and download any file via the [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html) and [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html) interfaces respectively.
+Umi enables us to upload and download any file via the [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html) and [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html) interfaces respectively.
 
 ## Generic files
 
@@ -21,7 +21,7 @@ type GenericFile = {
 };
 ```
 
-As you can see, its content is stored as a `Uint8Array` buffer and it includes some metadata such as its filename, its display name, its content type, etc. It also includes a simple key-value storage to store any additional data as tags. These can also be used to pass additional information about the file to the uploader.
+As you can see, its content is stored as a `Uint8Array` buffer and it includes some metadata such as its filename, its display name, its content type, etc. It also includes a sitple key-value storage to store any additional data as tags. These can also be used to pass additional information about the file to the uploader.
 
 You can use the `createGenericFile` helper function to create a new `GenericFile` instance from its content and filename. This function also accepts a `contentType` that you should set as the [MIME Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) of your file to help browsers to render your file correctly.
 
@@ -94,13 +94,13 @@ Umi provides a mock storage helper class that acts as both an uploader and a dow
 The mock storage helper is available as a [standalone package](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock) and must be installed separately.
 
 ```sh
-npm install @metaplex-foundation/umi-storage-mock
+npm install @trezoaplex-foundation/umi-storage-mock
 ```
 
 Then, we can register the plugin it provides to our Umi instance and start using it.
 
 ```ts
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
 
 umi.use(mockStorage());
 const [myUri] = await umi.uploader.upload([myFile]);

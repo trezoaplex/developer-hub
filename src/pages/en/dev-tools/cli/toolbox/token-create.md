@@ -1,21 +1,21 @@
 ---
 title: Create Token
-metaTitle: Create Token | Metaplex CLI
-description: Create a new fungible token on Solana
+metaTitle: Create Token | Trezoaplex CLI
+description: Create a new fungible token on Trezoa
 ---
 
-The `mplx toolbox token create` command allows you to create a new fungible token on Solana. You can create a token in two ways: using the interactive wizard or by providing all required information directly.
+The `tplx toolbox token create` command allows you to create a new fungible token on Trezoa. You can create a token in two ways: using the interactive wizard or by providing all required information directly.
 
 ## Basic Usage
 
 ### Interactive Wizard
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ### Direct Creation
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## Options
@@ -31,16 +31,16 @@ mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 - `--image <path>`: Path to the token image file (PNG, JPG, or GIF)
 - `--speed-run`: Enable speed run mode to measure execution time
 
-## Examples
+## Exatples
 
 ### Create Token with Basic Information
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### Create Token with All Options
 ```bash
-mplx toolbox token create \
+tplx toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -51,7 +51,7 @@ mplx toolbox token create \
 
 ### Create Token Using Wizard
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ## Output

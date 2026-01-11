@@ -97,14 +97,14 @@ description: 了解如何在 Token Metadata 上打印 NFT 版本
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createNft, printSupply } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createNft, printSupply } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createNft(umi, {
   mint,
   name: 'My Master Edition NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   printSupply: printSupply('Limited', [100]), // 或 printSupply('Unlimited')
 }).sendAndConfirm(umi)
@@ -130,11 +130,11 @@ await createNft(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   printV1,
   fetchMasterEditionFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 // （可选）获取 master edition 账户以铸造下一个版本号。
 const masterEdition = await fetchMasterEditionFromSeeds(umi, {

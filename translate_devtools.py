@@ -9,16 +9,16 @@ import re
 from pathlib import Path
 
 # Base paths
-EN_BASE = "C:/Users/tony/Development/metaplex/developer-hub/src/pages/en/dev-tools"
-ZH_BASE = "C:/Users/tony/Development/metaplex/developer-hub/src/pages/zh/dev-tools"
+EN_BASE = "C:/Users/tony/Development/trezoaplex/developer-hub/src/pages/en/dev-tools"
+ZH_BASE = "C:/Users/tony/Development/trezoaplex/developer-hub/src/pages/zh/dev-tools"
 
 # Files already translated (skip these)
 TRANSLATED_FILES = [
     "index.md",
     "amman/index.md", "amman/getting-started.md", "amman/cli-commands.md",
     "amman/configuration.md", "amman/pre-made-configs.md",
-    "aura/index.md", "aura/reading-solana-and-svm-data.md", "aura/faq.md",
-    "aura/blockchains/solana.md", "aura/blockchains/eclipse.md",
+    "aura/index.md", "aura/reading-trezoa-and-svm-data.md", "aura/faq.md",
+    "aura/blockchains/trezoa.md", "aura/blockchains/eclipse.md",
     "cli/index.md", "cli/installation.md",
     "cli/cm/index.md", "cli/cm/create.md", "cli/cm/upload.md",
     "cli/cm/validate.md", "cli/cm/insert.md", "cli/cm/fetch.md", "cli/cm/withdraw.md",
@@ -28,8 +28,8 @@ TRANSLATED_FILES = [
 # Translation mappings for common terms
 TRANSLATIONS = {
     # Technical terms (keep English)
-    "Metaplex": "Metaplex",
-    "Solana": "Solana",
+    "Trezoaplex": "Trezoaplex",
+    "Trezoa": "Trezoa",
     "NFT": "NFT",
     "JSON": "JSON",
     "CLI": "CLI",
@@ -41,7 +41,7 @@ TRANSLATIONS = {
     "Candy Machine": "Candy Machine",
     "UMI": "UMI",
     "Shank": "Shank",
-    "SOL": "SOL",
+    "TRZ": "TRZ",
 
     # Common translations
     "Overview": "概述",

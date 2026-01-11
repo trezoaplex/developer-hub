@@ -1,20 +1,20 @@
 ---
 title: Core Candy MachineからアセットをミントするためのWebサイトを作成する
 metaTitle: Core Candy MachineからアセットをミントするためのWebサイトを作成する | Core Candy Machine
-description: SolanaでCandy Machineミントプログラムと対話するUIの作成方法。
+description: TrezoaでCandy Machineミントプログラムと対話するUIの作成方法。
 ---
 
-SolanaでCore NFTコレクションをローンチする場合、通常はユーザーがアセットを購入できるCandy Machineを使用します。ユーザーフレンドリーなエクスペリエンスを提供するために、Webサイトを用意することをお勧めします。このガイドでは、独自のミント機能を構築する方法に焦点を当てます。また、Candy Machineからデータを取得して、例えばミント可能な残り数量を表示する方法も示します。
+TrezoaでCore NFTコレクションをローンチする場合、通常はユーザーがアセットを購入できるCandy Machineを使用します。ユーザーフレンドリーなエクスペリエンスを提供するために、Webサイトを用意することをお勧めします。このガイドでは、独自のミント機能を構築する方法に焦点を当てます。また、Candy Machineからデータを取得して、例えばミント可能な残り数量を表示する方法も示します。
 
 このガイドは、完全なWebサイトの実装ではなく、コアとなるCandy Machineの機能と対話に焦点を当てています。Webサイトにボタンを追加したり、ウォレットアダプターと統合したりする方法は含まれていません。代わりに、Core Candy Machineを操作するための重要な情報を提供します。
 
-UIエレメントやウォレット統合を含む完全なWebサイト実装については、[`metaplex-nextjs-tailwind-template`](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template)のようなテンプレートから始めることをお勧めします。このテンプレートには、Wallet Adapterのようなコンポーネントの多くのセットアップ手順が含まれています。
+UIエレメントやウォレット統合を含む完全なWebサイト実装については、[`trezoaplex-nextjs-tailwind-tetplate`](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)のようなテンプレートから始めることをお勧めします。このテンプレートには、Wallet Adapterのようなコンポーネントの多くのセットアップ手順が含まれています。
 
 一般的なWeb開発の実践方法や特定のフレームワークの使用方法に関するガイダンスをお探しの場合は、Visual Studio Codeなどのツールが豊富なドキュメントとコミュニティリソースを提供しています。
 
 ## 前提条件
 
-- すでに作成されたCandy Machine。作成方法の詳細は[こちら](https://developers.metaplex.com/core-candy-machine/create)をご覧ください。
+- すでに作成されたCandy Machine。作成方法の詳細は[こちら](https://developers.trezoaplex.com/core-candy-machine/create)をご覧ください。
 - Web開発と選択したフレームワークの基本的な知識。umiとの互換性を最も簡単にするために、Next JSをお勧めします。
 
 ## 必要なパッケージ
@@ -24,7 +24,7 @@ UIエレメントやウォレット統合を含む完全なWebサイト実装に
 {% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore"] type="npm" /%}
 
 ```ts
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core-candy-machine
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core-candy-machine
 ```
 
 ## オンチェーンデータの取得
@@ -44,19 +44,19 @@ Candy Machineアカウントには、利用可能および償還されたアセ�
 
 Candy Machineを取得するには、以下のように`fetchCandyMachine`関数を使用できます:
 
-Solana Devnetエンドポイントを使用します。
+Trezoa Devnetエンドポイントを使用します。
 
 ```ts
 import {
-  mplCandyMachine,
+  tplCandyMachine,
   fetchCandyMachine,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 // 次の2行は、以前にumiをセットアップしていない場合のみ必要です
-// エンドポイントとしてSolana Devnetを使用します
-const umi = createUmi("https://api.devnet.solana.com")
-            .use(mplCandyMachine());
+// エンドポイントとしてTrezoa Devnetを使用します
+const umi = createUmi("https://api.devnet.trezoa.com")
+            .use(tplCandyMachine());
 
 const candyMachineId = "Ct5CWicvmjETYXarcUVJenfz3CCh2hcrCM3CMiB8x3k9";
 const candyMachine = await fetchCandyMachine(umi, publicKey(candyMachineId));
@@ -77,7 +77,7 @@ console.log(candyMachine)
         "owner": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
         "lamports": {
             "basisPoints": "91814160",
-            "identifier": "SOL",
+            "identifier": "TRZ",
             "decimals": 9
         },
         "rentEpoch": "18446744073709551616",
@@ -150,14 +150,14 @@ const availableString = `${candyMachine.itemsAvailable - candyMachine.itemsRedee
 ### Candy Guardデータの取得
 Candy Guardには、ミントを許可するために満たさなければならない条件が含まれています。これには、例えばSolまたはTokenの支払い、1つのウォレットがミントできるアセットの数の制限などが含まれます。Candy Guardの詳細については、[Candy Guardページ](/ja/smart-contracts/core-candy-machine/guards)をご覧ください。
 
-Candy Machineデータと同様に、guardアカウントを取得することは必須ではありません。そうすることで、Candy GuardのSOL価格を更新するだけで、Webサイトの数値も自動的に更新されるような柔軟性が得られます。
+Candy Machineデータと同様に、guardアカウントを取得することは必須ではありません。そうすることで、Candy GuardのTRZ価格を更新するだけで、Webサイトの数値も自動的に更新されるような柔軟性が得られます。
 
 複数のCandy Machineに使用できるより柔軟なUIを構築したい場合、Candy Guardを取得することで、ミント機能の構築と適格性の動的なチェックの両方が可能になります。
 
 次のスニペットは、`candyMachine`アカウントが以前に取得されていることを前提としています。または、`candyMachine.mintAuthority`の代わりにCandy GuardのpublicKeyをハードコーディングすることもできます。
 
 ```ts
-import { safeFetchCandyGuard } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchCandyGuard } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 ```
@@ -178,7 +178,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
         "owner": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
         "lamports": {
             "basisPoints": "2561280",
-            "identifier": "SOL",
+            "identifier": "TRZ",
             "decimals": 9
         },
         "rentEpoch": "18446744073709551616",
@@ -301,7 +301,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
                     "value": {
                         "lamports": {
                             "basisPoints": "10000000",
-                            "identifier": "SOL",
+                            "identifier": "TRZ",
                             "decimals": 9
                         },
                         "lastInstruction": false
@@ -312,7 +312,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
                     "value": {
                         "lamports": {
                             "basisPoints": "100000000",
-                            "identifier": "SOL",
+                            "identifier": "TRZ",
                             "decimals": 9
                         },
                         "destination": "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV"
@@ -434,7 +434,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 以下のコードスニペットは、`MintCounter`を取得する方法を示しています。この例は、すでにCandy MachineとCandy Guardデータを取得していることを前提としています:
 
 ```ts
-import { safeFetchMintCounterFromSeeds } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchMintCounterFromSeeds } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
   id: 1, // Guard設定で設定したmintLimit id
@@ -453,7 +453,7 @@ const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
 import {
   findNftMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findNftMintCounterPda(umi, {
   id: 1, // Guard設定で設定したnftMintLimit id
@@ -474,7 +474,7 @@ const nftMintCounter = fetchNftMintCounter(umi, pda)
 import {
   findAssetMintCounterPda,
   fetchAssetMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findAssetMintCounterPda(umi, {
   id: 1, // Guard設定で設定したassetMintLimit id
@@ -494,7 +494,7 @@ const assetMintCounter = fetchAssetMintCounter(umi, pda);
 ```ts
 import {
   safeFetchAllocationTrackerFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allocationTracker = await safeFetchAllocationTrackerFromSeeds(umi, {
   id: 1, // Guard設定で設定したallocation id
@@ -514,7 +514,7 @@ UI観点から、このアカウントを照会することは有益です。こ
 import {
   safeFetchAllowListProofFromSeeds,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowlist = [
   "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV",
@@ -531,9 +531,9 @@ const allowListProof = await safeFetchAllowListProofFromSeeds(umi, {
 ```
 
 ### ウォレットデータの取得
-適格性を検証するために、接続されたウォレットに関する情報を取得することもできます。使用しているGuardに応じて、ウォレット内のSOLの量、ウォレットが所有しているTokenとNFTを知りたい場合があります。
+適格性を検証するために、接続されたウォレットに関する情報を取得することもできます。使用しているGuardに応じて、ウォレット内のTRZの量、ウォレットが所有しているTokenとNFTを知りたい場合があります。
 
-SOL残高を取得するには、組み込みの`getAccount` umi関数を使用してウォレットアカウントを取得できます:
+TRZ残高を取得するには、組み込みの`getAccount` umi関数を使用してウォレットアカウントを取得できます:
 ```ts
 const account = await umi.rpc.getAccount(umi.identity.publicKey);
 const solBalance = account.lamports;
@@ -542,8 +542,8 @@ const solBalance = account.lamports;
 TokenまたはNFTを必要とするguardのいずれかを使用している場合は、それらも取得することをお勧めします。このためには[DAS API](/ja/dev-tools/das-api/methods/get-assets-by-owner)を使用することをお勧めします。DASは、RPCプロバイダーによって維持されるTokenのインデックスです。これを使用すると、すべての必要な情報を1回の呼び出しで取得できます。UIでは、返されたオブジェクトを使用して、接続されたウォレットが必要なトークンまたはNFTを所有しているかどうかを確認できます。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 // 以前のどこかでumiインスタンスを定義するときに、
 // すでに`.use(dasApi());`を追加できるので、umiを再度定義する必要はありません。
@@ -564,35 +564,35 @@ Candy Machineにグループが添付されている場合、`default` guardsは
 
 グループを活用していない`startDate`、`SolPayment`、および`mintLimit` guardsが添付されたCandy Machineが与えられた場合、ユーザーがミント関数を呼び出すことを許可する前に、次の検証を行う必要があります。`candyGuard`が以前に取得されており、1つのCore NFTアセットをミントすることを前提としています。
 
-1. `startDate`が過去であることを検証します。ここではユーザーのデバイス時間を使用せず、代わりに現在の内部Solanaブロックタイムをフェッチしています。これは、Candy Machineがミント時の検証に使用する時間だからです:
+1. `startDate`が過去であることを検証します。ここではユーザーのデバイス時間を使用せず、代わりに現在の内部Trezoaブロックタイムをフェッチしています。これは、Candy Machineがミント時の検証に使用する時間だからです:
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 
 let allowed = true;
 
 // 現在のスロットを取得してブロックタイムを読み取ります
 const slot = await umi.rpc.getSlot();
-let solanaTime = await umi.rpc.getBlockTime(slot);
+let trezoaTime = await umi.rpc.getBlockTime(slot);
 
 // `default` startDate guardが添付されているかを確認します
 const startDate = unwrapOption(candyGuard.guards.startDate);
 if (startDate) {
   // startTimeが将来にあることを検証します
-  if (solanaTime < startDate) {
+  if (trezoaTime < startDate) {
         console.info(`StartDate not reached!`);
         allowed = false;
   }
 }
 ```
 
-2. ウォレットがミントの支払いに十分なSOLを持っているかを確認します。ここでは取引手数料を含めておらず、`SolBalance`が上記のように取得されていると仮定しています。
+2. ウォレットがミントの支払いに十分なTRZを持っているかを確認します。ここでは取引手数料を含めておらず、`SolBalance`が上記のように取得されていると仮定しています。
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 
 const solPayment = unwrapOption(candyGuard.guards.solPayment);
 if (solPayment){
   if (solPayment.lamports.basisPoints > solBalance){
-    console.info(`Not enough SOL!`);
+    console.info(`Not enough TRZ!`);
     allowed = false;
   }
 }
@@ -600,10 +600,10 @@ if (solPayment){
 
 3. `mintLimit`にまだ達していないことを確認します:
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 import {
   safeFetchMintCounterFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintLimit = unwrapOption(candyGuard.guards.mintLimit);
 if (mintLimit){
@@ -622,7 +622,7 @@ if (mintLimit){
 }
 ```
 
-ウォレットがミント不適格な場合、ミントボタンを無効にして、ミント不適格の理由をユーザーに表示すると役立ちます。例えば、`Not enough SOL!`メッセージなど。
+ウォレットがミント不適格な場合、ミントボタンを無効にして、ミント不適格の理由をユーザーに表示すると役立ちます。例えば、`Not enough TRZ!`メッセージなど。
 
 ## Guard Routes
 特定のGuardは、ミントが発生する前に実行する必要がある特定の命令を必要とします。これらの命令は、データを保存するアカウントを作成するか、ウォレットのミント適格性の証明を提供します。これらの命令の実行頻度は、Guardのタイプによって異なります。
@@ -633,7 +633,7 @@ if (mintLimit){
 
 一部のGuardは、Candy Machine全体に対して一度だけルートを実行する必要があります。これらについては、UIに関数を含める必要はありませんが、スクリプトを介して一度事前に実行できます:
 - [Allocation](/ja/smart-contracts/core-candy-machine/guards/allocation)
-- [FreezeSolPayment](/ja/smart-contracts/core-candy-machine/guards/freeze-sol-payment)
+- [FreezeSolPayment](/ja/smart-contracts/core-candy-machine/guards/freeze-trz-payment)
 - [FreezeTokenPayment](/ja/smart-contracts/core-candy-machine/guards/freeze-token-payment)
 
 他のGuardは、個々のウォレットごとにルートを実行する必要があります。これらの場合、ルート命令はミントトランザクションの前に実行する必要があります:
@@ -646,10 +646,10 @@ import {
   getMerkleRoot,
   getMerkleProof,
   route
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 import {
   publicKey,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 // 上記で説明したようにAllowListProofを取得したと仮定します
 if (allowListProof === null) {
@@ -675,10 +675,10 @@ if (allowListProof === null) {
 再び`startDate`、`SolPayment`、および`mintLimit` Guardsが添付されたCandy Machineを仮定して、`mintArgs`を構築する方法を見てみましょう。
 
 ```ts
-import { some, unwrapOption } from '@metaplex-foundation/umi';
+import { some, unwrapOption } from '@trezoaplex-foundation/umi';
 import {
   DefaultGuardSetMintArgs
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 let mintArgs: Partial<DefaultGuardSetMintArgs> = {};
 
@@ -740,7 +740,7 @@ let builder = transactionBuilder()
 Guard groupsは、異なる設定で複数のguardセットを定義できるCore Candy Machineの強力な機能です。以下のようなシナリオで特に役立ちます:
 
 1. 階層化されたミント:VIP、早期アクセス、一般販売用の異なるグループ。
-2. 複数の支払いオプション:SOL支払い、SPLトークン支払いなどのグループ。
+2. 複数の支払いオプション:TRZ支払い、TPLトークン支払いなどのグループ。
 3. 時間ベースのミント:異なる開始日と終了日を持つグループ。
 4. Allowlistベースのミント:Allowlistユーザーと一般販売用のグループ。
 

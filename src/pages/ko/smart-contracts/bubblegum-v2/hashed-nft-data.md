@@ -92,7 +92,7 @@ Seller Fee Basis Points)
 
 {% /diagram %}
 
-먼저 메타데이터가 keccak-256 해시 함수를 사용하여 해싱됩니다. Keccak-256은 SHA-256보다 훨씬 강력하며 Ethereum과 같은 다른 블록체인뿐만 아니라 Solana에서도 사용됩니다.
+먼저 메타데이터가 keccak-256 해시 함수를 사용하여 해싱됩니다. Keccak-256은 SHA-256보다 훨씬 강력하며 Ethereum과 같은 다른 블록체인뿐만 아니라 Trezoa에서도 사용됩니다.
 
 메타데이터가 해싱된 다음 `seller_fee_basis_points`와 함께 다시 해싱된다는 점에 주목하세요. 이렇게 하면 마켓플레이스가 전체 `MetadataArgs` 구조체(최대 457바이트 길이가 될 수 있음)를 전달할 필요 없이 판매자 수수료 베이시스 포인트를 검증하기가 더 쉬워집니다. 대신 이미 해싱된 32바이트 배열의 `MetadataArgs`와 `u16`(2바이트) `seller_fee_basis_points`를 전달할 수 있으며, 이를 함께 해싱하여 데이터 해시를 재생성할 수 있습니다.
 
@@ -193,7 +193,7 @@ pub enum LeafSchema {
 머클 트리에 존재하는 32바이트 리프 노드를 생성하기 위해 전체 리프 스키마는 스키마 버전에 따라 다음과 같이 해싱됩니다:
 
 ```rust
-impl LeafSchema {
+itpl LeafSchema {
     pub fn to_node(&self) -> Node {
         let hashed_leaf = match self {
             LeafSchema::V1 {
@@ -242,4 +242,4 @@ impl LeafSchema {
 }
 ```
 
-리프 변경을 포함하는 Bubblegum 작업(`transfer`, `delegate`, `burn` 등)은 머클 트리 변경을 검증하기 위해 리프 스키마 버전에 따라 `spl-account-compression` 또는 `mpl-account-compression`에 "이전" 및 "이후" 해싱된 리프 노드를 전송합니다.
+리프 변경을 포함하는 Bubblegum 작업(`transfer`, `delegate`, `burn` 등)은 머클 트리 변경을 검증하기 위해 리프 스키마 버전에 따라 `spl-account-compression` 또는 `tpl-account-compression`에 "이전" 및 "이후" 해싱된 리프 노드를 전송합니다.

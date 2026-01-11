@@ -48,7 +48,7 @@ UMI의 내장 업로더는 **Irys**와 **ArDrive Turbo**와 같은 서비스의 
 ```typescript
 import fs from "fs";
 import mime from "mime";
-import { createGenericFile } from "@metaplex-foundation/umi";
+import { createGenericFile } from "@trezoaplex-foundation/umi";
 
 const umi = // umi 인스턴스를 가져오거나 생성합니다.
 

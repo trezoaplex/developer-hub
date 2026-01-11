@@ -4,13 +4,13 @@ import { Hero } from './Hero';
 
 export const cli = {
   name: 'CLI',
-  headline: 'MPLX CLI',
+  headline: 'TPLX CLI',
   description:
-    'A CLI for the MPLX ecosystem',
+    'A CLI for the TPLX ecosystem',
   navigationMenuCatergory: 'Dev Tools',
   path: 'dev-tools/cli',
   icon: <CommandLineIcon />,
-  github: 'https://github.com/metaplex-foundation/cli/',
+  github: 'https://github.com/trezoaplex-foundation/cli/',
   className: 'accent-green',
   primaryCta: {
     disabled: false,
@@ -124,16 +124,16 @@ export const cli = {
               href: '/dev-tools/cli/toolbox/token-transfer',
             },
             {
-              title: 'SOL Airdrop',
-              href: '/dev-tools/cli/toolbox/sol-airdrop',
+              title: 'TRZ Airdrop',
+              href: '/dev-tools/cli/toolbox/trz-airdrop',
             },
             {
-              title: 'SOL Balance',
-              href: '/dev-tools/cli/toolbox/sol-balance',
+              title: 'TRZ Balance',
+              href: '/dev-tools/cli/toolbox/trz-balance',
             },
             {
-              title: 'SOL Transfer',
-              href: '/dev-tools/cli/toolbox/sol-transfer',
+              title: 'TRZ Transfer',
+              href: '/dev-tools/cli/toolbox/trz-transfer',
             },
             
             
@@ -144,8 +144,8 @@ export const cli = {
   ],
   localizedNavigation: {
     en: {
-      headline: 'MPLX CLI',
-      description: 'A CLI for the MPLX ecosystem',
+      headline: 'TPLX CLI',
+      description: 'A CLI for the TPLX ecosystem',
       sections: {
         'Introduction': 'Introduction',
         'Configuration': 'Configuration',
@@ -161,8 +161,8 @@ export const cli = {
       }
     },
     ja: {
-      headline: 'MPLX CLI',
-      description: 'MPLXエコシステム用のCLI',
+      headline: 'TPLX CLI',
+      description: 'TPLXエコシステム用のCLI',
       sections: {
         'Introduction': '紹介',
         'Configuration': '設定',
@@ -178,8 +178,8 @@ export const cli = {
       }
     },
     ko: {
-      headline: 'MPLX CLI',
-      description: 'MPLX 에코시스템을 위한 CLI',
+      headline: 'TPLX CLI',
+      description: 'TPLX 에코시스템을 위한 CLI',
       sections: {
         'Introduction': '소개',
         'Configuration': '구성',
@@ -195,8 +195,8 @@ export const cli = {
       }
     },
     zh: {
-      headline: 'MPLX CLI',
-      description: 'MPLX生态系统的命令行工具',
+      headline: 'TPLX CLI',
+      description: 'TPLX生态系统的命令行工具',
       sections: {
         'Getting Started': '快速入门',
         'Configuration': '配置',
@@ -225,9 +225,9 @@ export const cli = {
         'Withdraw': '提取',
         'Token Creation': '创建代币',
         'Token Transfer': '转移代币',
-        'SOL Airdrop': 'SOL空投',
-        'SOL Balance': 'SOL余额',
-        'SOL Transfer': 'SOL转账'
+        'TRZ Airdrop': 'TRZ空投',
+        'TRZ Balance': 'TRZ余额',
+        'TRZ Transfer': 'TRZ转账'
       }
     }
   }

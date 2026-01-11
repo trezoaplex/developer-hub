@@ -1,12 +1,12 @@
 ---
 title: "Sol Payment 가드"
 metaTitle: Sol Payment 가드 | Candy Machine
-description: "Sol Payment 가드는 민팅할 때 지불자에게 SOL 금액을 청구할 수 있게 해줍니다."
+description: "Sol Payment 가드는 민팅할 때 지불자에게 TRZ 금액을 청구할 수 있게 해줍니다."
 ---
 
 ## 개요
 
-**Sol Payment** 가드는 민팅할 때 지불자에게 SOL 금액을 청구할 수 있게 해줍니다. SOL 금액과 대상 주소 모두 구성할 수 있습니다.
+**Sol Payment** 가드는 민팅할 때 지불자에게 TRZ 금액을 청구할 수 있게 해줍니다. TRZ 금액과 대상 주소 모두 구성할 수 있습니다.
 
 {% diagram  %}
 
@@ -70,7 +70,7 @@ description: "Sol Payment 가드는 민팅할 때 지불자에게 SOL 금액을 
 {% edge from="mint-candy-guard" to="payer" %}
 지불자로부터
 
-SOL 전송
+TRZ 전송
 {% /edge %}
 {% edge from="mint-candy-guard" to="mint-candy-machine" /%}
 
@@ -80,7 +80,7 @@ SOL 전송
 
 Sol Payment 가드는 다음 설정들을 포함합니다:
 
-- **Lamports**: 지불자에게 청구할 SOL(또는 lamports) 금액입니다.
+- **Lamports**: 지불자에게 청구할 TRZ(또는 lamports) 금액입니다.
 - **Destination**: 이 가드와 관련된 모든 결제를 받을 지갑의 주소입니다.
 
 {% dialect-switcher title="Sol Payment 가드를 사용하여 Candy Machine 설정" %}
@@ -94,14 +94,14 @@ create(umi, {
   // ...
   guards: {
     solPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 });
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [SolPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/SolPayment.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [SolPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/SolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -127,7 +127,7 @@ Sol Payment 가드는 다음 민팅 설정들을 포함합니다:
 
 - **Destination**: 이 가드와 관련된 모든 결제를 받을 지갑의 주소입니다.
 
-SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정들을 명령어 인수와 나머지 계정의 조합으로 제공해야 함을 참고하세요. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#solpayment)를 참조하세요.
+SDK의 도움 없이 명령어를 구성할 계획이라면, 이러한 민팅 설정들을 명령어 인수와 나머지 계정의 조합으로 제공해야 함을 참고하세요. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#solpayment)를 참조하세요.
 
 {% dialect-switcher title="Sol Payment 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -144,7 +144,7 @@ mintV2(umi, {
 });
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [SolPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/SolPaymentMintArgs.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [SolPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/SolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

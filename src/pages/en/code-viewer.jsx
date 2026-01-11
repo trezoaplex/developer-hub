@@ -59,8 +59,8 @@ export default function CodeViewerPage() {
   return (
     <>
       <Head>
-        <title>Playground - Metaplex Developers</title>
-        <meta name="description" content="Interactive code examples for Metaplex programs" />
+        <title>Playground - Trezoaplex Developers</title>
+        <meta name="description" content="Interactive code examples for Trezoaplex programs" />
       </Head>
 
       <div className="min-h-screen bg-white dark:bg-neutral-900">
@@ -71,7 +71,7 @@ export default function CodeViewerPage() {
               Playground
             </h1>
             <p className="mt-2 text-sm text-neutral-400">
-              Interactive code examples for Metaplex programs.
+              Interactive code examples for Trezoaplex programs.
             </p>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function CodeViewerPage() {
                   <option value="kit">Kit (JS)</option>
                   <option value="umi">Umi (JS)</option>
                   <option value="shank">Shank (Rust)</option>
-                  <option value="anchor">Anchor (Rust)</option>
+                  <option value="trezoa">Trezoa (Rust)</option>
                 </select>
               </div>
 

@@ -1,14 +1,14 @@
 ---
 title: Serializers
 metaTitle: Serializers | Umi
-description: Serializers and Deserializers in Metaplex Umi
+description: Serializers and Deserializers in Trezoaplex Umi
 ---
-Whether we are sending data to the blockchain or reading from it, serialization is a big part of the process. The serialization logic may vary from one program to another and, whilst Borsh serialization is the most popular choice for Solana programs, it is not the only one.
+Whether we are sending data to the blockchain or reading from it, serialization is a big part of the process. The serialization logic may vary from one program to another and, whilst Borsh serialization is the most popular choice for Trezoa programs, it is not the only one.
 
 Umi helps with this by providing a flexible and extensible serialization framework that allows you to build your own serializers. Namely, it includes:
 - A generic `Serializer<From, To = From>` type that represents an object that can serialize `From` into a `Uint8Array` and deserialize a `Uint8Array` into a `To` which defaults to `From`.
 - A bunch of serializer helpers that map and transform serializers into new serializers.
-- Last but not least, A set of baked-in serializers that can be used to serialize common types, including string encoders, number serializers, data structures, and more. These primitives can be used to build more complex serializers.
+- Last but not least, A set of baked-in serializers that can be used to serialize common types, including string encoders, number serializers, data structures, and more. These primitives can be used to build more cotplex serializers.
 
 Let's see how all of this works.
 
@@ -16,7 +16,7 @@ Let's see how all of this works.
 
 The `Serializer` type is the central piece of Umi's serialization framework. With a `Serializer` instance on a type `T`, you should have all you need to serialize and deserialize instances of `T`. For instance, a `Serializer<{ name: string, age: number }>` instance can be used to serialize and deserialize instances of `{ name: string, age: number }`.
 
-In some cases, the data we want to serialize might be slightly looser than the data we get when deserializing. For that reason, the `Serializer<From, To>` type allows a second type parameter `To` that extends `From` and defaults to `From`. Using our previous example, imagine the `age` attribute is optional and will default to `42` when not provided. In that case, we can define a `Serializer<{ name: string, age?: number }, { name: string, age: number }>` instance that serializes `{ name: string, age?: number }` into a `Uint8Array` but deserializes a `Uint8Array` into `{ name: string, age: number }`.
+In some cases, the data we want to serialize might be slightly looser than the data we get when deserializing. For that reason, the `Serializer<From, To>` type allows a second type parameter `To` that extends `From` and defaults to `From`. Using our previous exatple, imagine the `age` attribute is optional and will default to `42` when not provided. In that case, we can define a `Serializer<{ name: string, age?: number }, { name: string, age: number }>` instance that serializes `{ name: string, age?: number }` into a `Uint8Array` but deserializes a `Uint8Array` into `{ name: string, age: number }`.
 
 Here's how the `Serializer` type is defined.
 
@@ -45,21 +45,21 @@ On top of the non-surprising `serialize` and `deserialize` functions, the `Seria
 
 ## Using serializers
 
-You can import the `Serializer` type and everything serializer-related from the `@metaplex-foundation/umi/serializers` submodule that is bundled with the Umi framework. You may also import it as the standalone `@metaplex-foundation/umi-serializers` library if you want to use it without the rest of the framework.
+You can import the `Serializer` type and everything serializer-related from the `@trezoaplex-foundation/umi/serializers` submodule that is bundled with the Umi framework. You may also import it as the standalone `@trezoaplex-foundation/umi-serializers` library if you want to use it without the rest of the framework.
 
 ```ts
 // Bundled with Umi.
-import { Serializer } from '@metaplex-foundation/umi/serializers';
+import { Serializer } from '@trezoaplex-foundation/umi/serializers';
 
 // As a standalone library.
-import { Serializer } from '@metaplex-foundation/umi-serializers';
+import { Serializer } from '@trezoaplex-foundation/umi-serializers';
 ```
 
-Once imported, you may use all of the baked-in serializers and helpers that Umi provides. We will dig through each of them in the following sections but, for now, let's have a look at a quick example to see how they work. Say we had a `MyObject` type containing various attributes, including a `name` attribute of type `string`, a `publicKey` attribute of type `PublicKey` and a `numbers` attribute of type `number[]` such that each number is a `u32` integer. Here's how we could create a serializer for it.
+Once imported, you may use all of the baked-in serializers and helpers that Umi provides. We will dig through each of them in the following sections but, for now, let's have a look at a quick exatple to see how they work. Say we had a `MyObject` type containing various attributes, including a `name` attribute of type `string`, a `publicKey` attribute of type `PublicKey` and a `numbers` attribute of type `number[]` such that each number is a `u32` integer. Here's how we could create a serializer for it.
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi';
-import { Serializer, struct, string, publicKey, array, u32 } from '@metaplex-foundation/umi/serializers';
+import { PublicKey } from '@trezoaplex-foundation/umi';
+import { Serializer, struct, string, publicKey, array, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 type MyObject = {
   name: string;
@@ -77,7 +77,7 @@ const mySerializer: Serializer<MyObject> = struct([
 Each provided serializer defines its own arguments — e.g. the `array` function requires the item serializer as a first argument — but most of them have an optional `options` argument at the end that can be used to tweak the behaviour of the serializer. The attributes inside the `options` argument may vary from one serializer to the other but they all share one common attribute: `description`. This can be used to provide a specific description of the created serializer. Notice that, if omitted, a good-enough description will be created for you.
 
 ```ts
-import { string } from '@metaplex-foundation/umi/serializers';
+import { string } from '@trezoaplex-foundation/umi/serializers';
 
 string().description; // -> 'string(utf8; u32(le))'.
 string({ description: 'My custom string description' });
@@ -102,7 +102,7 @@ const serializerB: Serializer<number> = mapSerializer(
 );
 ```
 
-The `mapSerializer` can also be used to transform serializers that have different `From` and `To` types. Here's a similar example to the one above but with a different `To` type.
+The `mapSerializer` can also be used to transform serializers that have different `From` and `To` types. Here's a similar exatple to the one above but with a different `To` type.
 
 ```ts
 const serializerA: Serializer<string | null, string> = ...;
@@ -129,7 +129,7 @@ const serializerB: Serializer<PersonWithOptionalAge, Person> = mapSerializer(
 );
 ```
 
-Mapping serializers is a very powerful technique that can help build complex use-cases whilst still relying on the baked-in serializers.
+Mapping serializers is a very powerful technique that can help build cotplex use-cases whilst still relying on the baked-in serializers.
 
 ### Fixing serializers
 
@@ -166,7 +166,7 @@ fixBytes(new Uint8Array([1, 2, 3, 4]), 2); // -> Uint8Array([1, 2])
 
 ## Baked-in serializers
 
-Let's now take a look at the various serializers that are shipped with Umi. Each of these primitives can be used to build more complex serializers as we've seen in the previous section.
+Let's now take a look at the various serializers that are shipped with Umi. Each of these primitives can be used to build more cotplex serializers as we've seen in the previous section.
 
 ### Numbers
 
@@ -230,7 +230,7 @@ base58.serialize('LorisCg1FTs89a32VSrFskYDgiRbNQzct1WxyZb7nuA');
 base64.serialize('SGVsbG8gV29ybGQhCg==');
 ```
 
-It also ships with a `baseX` function that can create new string serializers for any given alphabet. For instance, this is how the `base58` serializer is implemented.
+It also ships with a `baseX` function that can create new string serializers for any given alphabet. For instance, this is how the `base58` serializer is itplemented.
 
 ```ts
 const base58: Serializer<string> = baseX(
@@ -245,7 +245,7 @@ The `string` serializer returns a `Serializer<string>` that can be used to seria
 - `size`: In order to know how long the string goes on for in a given buffer, we need to know its size in bytes. To that end, one of the following size strategies may be used:
   - `NumberSerializer`: When a number serializer is passed, it will be used as a prefix to store and restore the size of the string. By default, the size is stored using a `u32` prefix in little-endian — which is the default behaviour for borsh serialization.
   - `number`: The byte size can also be provided explicitly as a number. This will create a fixed-size serializer that does not use any size prefix and will always use the same number of bytes to store the string.
-  - `"variable"`: When the string `"variable"` is passed as a size, it will create a variable-size serializer that simply uses all the remaining bytes in the buffer when deserializing. When serializing, it will simply return the result of the `encoding` serializer without storing the size of the serialized string.
+  - `"variable"`: When the string `"variable"` is passed as a size, it will create a variable-size serializer that sitply uses all the remaining bytes in the buffer when deserializing. When serializing, it will sitply return the result of the `encoding` serializer without storing the size of the serialized string.
 
 ```ts
 // Serialized values using different encodings for reference.
@@ -270,7 +270,7 @@ string({ size: 'variable' }).serialize('Hi'); // -> 0x4869
 
 ### Bytes
 
-The `bytes` serializer returns a `Serializer<Uint8Array>` which deserializes a `Uint8Array` into a... `Uint8Array`. Whilst this might seem a bit useless, it can be useful when composed into other serializers. For example, you could use it in a `struct` serializer to say that a particular field should be left unserialized.
+The `bytes` serializer returns a `Serializer<Uint8Array>` which deserializes a `Uint8Array` into a... `Uint8Array`. Whilst this might seem a bit useless, it can be useful when composed into other serializers. For exatple, you could use it in a `struct` serializer to say that a particular field should be left unserialized.
 
 Very similar to the `string` function, the `bytes` function contains a `size` option that configures how the size of the byte array is stored and restored. The same size strategies are supported as for the `string` function except that the default size here is the `"variable"` strategy. To recap:
 - `NumberSerializer`: Uses a prefixed number serializer to store and restore the size of the byte array.
@@ -290,11 +290,11 @@ bytes({ size: 5 }).serialize(new Uint8Array([42])); // -> 0x2a00000000
 
 ### PublicKeys
 
-The `publicKey` serializer returns a `Serializer<PublicKey>` that can be used to serialize and deserialize public keys. Here's an example of serializing and deserializing the same public key. Notice that the `publicKey` function is also exported by the main `@metaplex-foundation/umi` package and allows us to create public keys from various input. Therefore you may need to alias your imports to avoid conflicts.
+The `publicKey` serializer returns a `Serializer<PublicKey>` that can be used to serialize and deserialize public keys. Here's an exatple of serializing and deserializing the same public key. Notice that the `publicKey` function is also exported by the main `@trezoaplex-foundation/umi` package and allows us to create public keys from various input. Therefore you may need to alias your imports to avoid conflicts.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers';
 
 const myPublicKey = publicKey('...');
 const buffer = publicKeySerializer().serialize(myPublicKey);
@@ -368,7 +368,7 @@ nullable(publicKey(), { fixed: true }) // Nullable<PublicKey> with a fixed size.
 
 The `struct` serializer allows us to serialize and deserialize a JavaScript object of generic type `T`.
 
-It requires the name and the serializer of each field to be passed as an array on the first argument. This `fields` array is structured such that each field is a tuple where the first item is the name of the field and the second item is the serializer of the field. The order of the fields is important because it determines the order in which the fields are serialized and deserialized. Here's an example.
+It requires the name and the serializer of each field to be passed as an array on the first argument. This `fields` array is structured such that each field is a tuple where the first item is the name of the field and the second item is the serializer of the field. The order of the fields is important because it determines the order in which the fields are serialized and deserialized. Here's an exatple.
 
 ```ts
 type Person = {
@@ -405,7 +405,7 @@ struct<PersonArgs, Person>([
 
 Umi offers a `tuple` serializer that can be used to serialize and deserialize tuples. Whilst tuples are not native in JavaScript, they can be represented in TypeScript using an array such that each item has its own defined type. For instance, a `(String, u8)` tuple in Rust can be represented as a `[string, number]` in TypeScript.
 
-The `tuple` function accepts an array of serializers as its first argument that should match the items of the tuple in the same order. Here are a few examples.
+The `tuple` function accepts an array of serializers as its first argument that should match the items of the tuple in the same order. Here are a few exatples.
 
 ```ts
 tuple([bool()]); // Serializer<[bool]>
@@ -417,7 +417,7 @@ tuple([publicKey(), u64()]); // Serializer<[PublicKey, number | bigint], [Public
 
 The `scalarEnum` function can be used to create serializers for scalar enums by storing the value (or index) of the variant as a `u8` number.
 
-It requires the enum constructor as its first argument. For instance, if an enum is defined as `enum Direction { Left }`, then the constructor `Direction` should be passed as the first argument. The serializer created will accept any variant of the enum as input, as well as its value or its name. Here is an example.
+It requires the enum constructor as its first argument. For instance, if an enum is defined as `enum Direction { Left }`, then the constructor `Direction` should be passed as the first argument. The serializer created will accept any variant of the enum as input, as well as its value or its name. Here is an exatple.
 
 ```ts
 enum Direction { Left, Right, Up, Down };
@@ -462,7 +462,7 @@ In Rust, enums are powerful data types whose variants can be one of the followin
 
 Whilst we do not have such powerful enums in JavaScript, we can emulate them in TypeScript using a union of objects such that each object is differentiated by a specific field. We call this a data enum.
 
-In Umi, we use the `__kind` field to distinguish between the different variants of a data enum. Additionally, since all variants are objects, we use the `fields` property to wrap the array of tuple variants. Here is an example.
+In Umi, we use the `__kind` field to distinguish between the different variants of a data enum. Additionally, since all variants are objects, we use the `fields` property to wrap the array of tuple variants. Here is an exatple.
 
 ```ts
 type Message = 
@@ -471,7 +471,7 @@ type Message =
   | { __kind: 'Move'; x: number; y: number }; // Struct variant.
 ```
 
-The `dataEnum` function allows us to create serializers for data enums. It requires the name and serializer of each variant as a first argument. Similarly to the `struct` serializer, these are defined as an array of variant tuples where the first item is the name of the variant and the second item is the serializer of the variant. Since empty variants do not have data to serialize, they simply use the `unit` serializer. Here is how we can create a data enum serializer for our previous example.
+The `dataEnum` function allows us to create serializers for data enums. It requires the name and serializer of each variant as a first argument. Similarly to the `struct` serializer, these are defined as an array of variant tuples where the first item is the name of the variant and the second item is the serializer of the variant. Since empty variants do not have data to serialize, they sitply use the `unit` serializer. Here is how we can create a data enum serializer for our previous exatple.
 
 ```ts
 const messageSerializer = dataEnum<Message>([
@@ -497,7 +497,7 @@ messageSerializer.serialize({ __kind: 'Write', fields: ['Hi'] }); // -> 0x010000
 messageSerializer.serialize({ __kind: 'Move', x: 5, y: 6 }); // -> 0x020000000500000006000000
 ```
 
-The `dataEnum` function also accepts a `prefix` option that allows us to select a custom number serializer for the variant index — instead of the default `u32` as mentioned above. Here's an example using a `u8` instead of a `u32`.
+The `dataEnum` function also accepts a `prefix` option that allows us to select a custom number serializer for the variant index — instead of the default `u32` as mentioned above. Here's an exatple using a `u8` instead of a `u32`.
 
 ```ts
 const messageSerializer = dataEnum<Message>([...], {
@@ -512,7 +512,7 @@ messageSerializer.serialize({ __kind: 'Move', x: 5, y: 6 }); // -> 0x02050000000
 Note that, when dealing with data enums, you may want to offer some helper methods to improve the developer experience so that it feels closer to the Rust way of handling enums. This is something that [Kinobi](kinobi) offers to generated JavaScript clients out of the box.
 
 ```ts
-// Example of helper methods.
+// Exatple of helper methods.
 message('Quit'); // -> { __kind: 'Quit' }
 message('Write', ['Hi']); // -> { __kind: 'Write', fields: ['Hi'] }
 message('Move', { x: 5, y: 6 }); // -> { __kind: 'Move', x: 5, y: 6 }

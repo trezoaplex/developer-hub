@@ -1,22 +1,22 @@
 ---
 title: 概述
 metaTitle: 概述 | Inscription
-description: 提供Metaplex Inscriptions标准的高级概述。
+description: 提供Trezoaplex Inscriptions标准的高级概述。
 ---
 
-Metaplex Inscription程序允许您将数据直接写入Solana，使用区块链作为数据存储方式。Inscription程序还允许此数据存储可选地链接到NFT。在本概述中，我们解释此程序的工作原理以及如何在高级别利用其各种功能。 {% .lead %}
+Trezoaplex Inscription程序允许您将数据直接写入Trezoa，使用区块链作为数据存储方式。Inscription程序还允许此数据存储可选地链接到NFT。在本概述中，我们解释此程序的工作原理以及如何在高级别利用其各种功能。 {% .lead %}
 
 {% quick-links %}
 
-{% quick-link title="快速开始" icon="InboxArrowDown" href="/zh/smart-contracts/inscription/getting-started" description="找到您选择的语言或库，开始在Solana上使用数字资产。" /%}
+{% quick-link title="快速开始" icon="InboxArrowDown" href="/zh/smart-contracts/inscription/getting-started" description="找到您选择的语言或库，开始在Trezoa上使用数字资产。" /%}
 
-{% quick-link title="API参考" icon="CodeBracketSquare" href="https://mpl-inscription.typedoc.metaplex.com/" target="_blank" description="寻找特定内容？查看我们的API参考并找到您的答案。" /%}
+{% quick-link title="API参考" icon="CodeBracketSquare" href="https://tpl-inscription.typedoc.trezoaplex.com/" target="_blank" description="寻找特定内容？查看我们的API参考并找到您的答案。" /%}
 
 {% /quick-links %}
 
 ## 介绍
 
-NFT JSON数据和图像历史上一直存储在Arweave或IPFS等去中心化存储提供商上。Inscription程序引入Solana作为NFT数据存储的另一个选项，允许您将该数据直接写入链上。Metaplex Inscription程序引入了NFT的所有关联数据现在都存储在Solana上的新用例。这启用了许多新用例，如基于特征的Solana程序出价、通过程序更新的动态图像，甚至链上RPG游戏状态。
+NFT JSON数据和图像历史上一直存储在Arweave或IPFS等去中心化存储提供商上。Inscription程序引入Trezoa作为NFT数据存储的另一个选项，允许您将该数据直接写入链上。Trezoaplex Inscription程序引入了NFT的所有关联数据现在都存储在Trezoa上的新用例。这启用了许多新用例，如基于特征的Trezoa程序出价、通过程序更新的动态图像，甚至链上RPG游戏状态。
 
 有两种不同类型的Inscriptions：
 
@@ -102,7 +102,7 @@ inscriptionMetadataAccount
 
 {% /diagram %}
 
-下面的脚本为您创建这两个账户，并将新铸造的NFT指向Metaplex网关。这样您的NFT就完全在链上了。
+下面的脚本为您创建这两个账户，并将新铸造的NFT指向Trezoaplex网关。这样您的NFT就完全在链上了。
 
 {% dialect-switcher title="使用网关为新NFT铭刻数据" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,8 +110,8 @@ inscriptionMetadataAccount
 
 ```js
 const umi = await createUmi()
-umi.use(mplTokenMetadata())
-umi.use(mplInscription())
+umi.use(tplTokenMetadata())
+umi.use(tplInscription())
 
 // 创建并铸造要铭刻的NFT。
 const mint = generateSigner(umi)
@@ -121,7 +121,7 @@ const inscriptionAccount = await findMintInscriptionPda(umi, {
 await createV1(umi, {
   mint,
   name: 'My NFT',
-  uri: `https://igw.metaplex.com/devnet/${inscriptionAccount[0]}`,
+  uri: `https://igw.trezoaplex.com/devnet/${inscriptionAccount[0]}`,
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.NonFungible,
 }).sendAndConfirm(umi)
@@ -330,17 +330,17 @@ await builder.sendAndConfirm(umi, { confirm: { commitment: 'finalized' } })
 
 ## 关联Inscription账户
 
-[Metaplex JSON标准](/zh/smart-contracts/token-metadata/token-standard)包括通过JSON模式中的files属性将关联文件链接到代币的选项。Inscription程序引入了一种使用PDA功能关联额外数据的新方法！PDA从Inscription和**关联标签**派生，从而产生一种以编程方式派生额外铭刻数据的方法，而不需要昂贵的JSON反序列化和解析。
+[Trezoaplex JSON标准](/zh/smart-contracts/token-metadata/token-standard)包括通过JSON模式中的files属性将关联文件链接到代币的选项。Inscription程序引入了一种使用PDA功能关联额外数据的新方法！PDA从Inscription和**关联标签**派生，从而产生一种以编程方式派生额外铭刻数据的方法，而不需要昂贵的JSON反序列化和解析。
 
 ## Inscription网关
 
 结合[Inscription网关](https://github.com/metaplex-foundation/inscription-gateway)，您可以使用正常的Token Metadata标准，只需将URI指向网关，网关再直接从链上读取您的数据，而无需所有工具（如钱包和浏览器）以不同于通常读取NFT的方式读取数据。
 
-您可以使用Metaplex托管的网关，URL结构如下：`https://igw.metaplex.com/<network>/<account>`，例如[https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.metaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF)，或者使用自定义URL自行托管网关。
+您可以使用Trezoaplex托管的网关，URL结构如下：`https://igw.trezoaplex.com/<network>/<account>`，例如[https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF](https://igw.trezoaplex.com/devnet/Fgf4Wn3wjVcLWp5XnMQ4t4Gpaaq2iRbc2cmtXjrQd5hF)，或者使用自定义URL自行托管网关。
 
 ## Inscription排名
 
-Inscription排名是每个inscription的唯一编号。此编号代表基于创建时总Inscription数量的所有Metaplex Inscriptions的顺序全局排名。Inscription排名通过并行化计数器管理，在[Inscription分片](/zh/smart-contracts/inscription/sharding)中有进一步解释。
+Inscription排名是每个inscription的唯一编号。此编号代表基于创建时总Inscription数量的所有Trezoaplex Inscriptions的顺序全局排名。Inscription排名通过并行化计数器管理，在[Inscription分片](/zh/smart-contracts/inscription/sharding)中有进一步解释。
 
 要找到您的Inscription的`inscriptionRank`，您需要获取`inscriptionMetadata`账户并读取`inscriptionRank` `bigint`：
 
@@ -380,7 +380,7 @@ const randomShard = Math.floor(Math.random() * 32)
 {% /dialect %}
 {% /dialect-switcher %}
 
-Solana上Metaplex Inscriptions的总数量可以这样计算：
+Trezoa上Trezoaplex Inscriptions的总数量可以这样计算：
 
 {% dialect-switcher title="获取Inscription总数" %}
 {% dialect title="JavaScript" id="js" %}
@@ -390,7 +390,7 @@ Solana上Metaplex Inscriptions的总数量可以这样计算：
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys = []
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {

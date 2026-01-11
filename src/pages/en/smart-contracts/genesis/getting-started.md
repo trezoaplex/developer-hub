@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 metaTitle: Genesis - Getting Started
-description: Learn the fundamentals of launching a token with Genesis on Solana.
+description: Learn the fundamentals of launching a token with Genesis on Trezoa.
 ---
 
 This guide introduces the core concepts and workflow for launching a token with Genesis. You'll learn how to initialize a Genesis Account, understand the bucket system, and finalize your launch configuration.
@@ -10,7 +10,7 @@ This guide introduces the core concepts and workflow for launching a token with 
 
 Before you begin, make sure you have:
 - Node.js 16+ installed
-- A Solana wallet with SOL for transaction fees
+- A Trezoa wallet with TRZ for transaction fees
 - The Genesis SDK installed and configured (see [JavaScript SDK](/smart-contracts/genesis/sdk/javascript))
 
 ## The Genesis Launch Flow
@@ -37,7 +37,7 @@ Every Genesis token launch follows the same fundamental flow:
 ## Step 1: Initialize a Genesis Account
 
 The Genesis Account is the foundation of your token launch. Initialization creates:
-- A new SPL token with metadata
+- A new TPL token with metadata
 - A master account that coordinates all distribution buckets
 - The total token supply held in escrow
 
@@ -45,14 +45,14 @@ The Genesis Account is the foundation of your token launch. Initialization creat
 import {
   findGenesisAccountV2Pda,
   initializeV2,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi';
 
 // Generate a new mint keypair for your token
 const baseMint = generateSigner(umi);
 
-// wSOL is the standard quote token
-const WSOL_MINT = publicKey('So11111111111111111111111111111111111111112');
+// wTRZ is the standard quote token
+const WTRZ_MINT = publicKey('So11111111111111111111111111111111111111112');
 
 // Derive the Genesis Account PDA
 const [genesisAccount] = findGenesisAccountV2Pda(umi, {
@@ -63,12 +63,12 @@ const [genesisAccount] = findGenesisAccountV2Pda(umi, {
 // Initialize the Genesis Account
 await initializeV2(umi, {
   baseMint,
-  quoteMint: WSOL_MINT,
+  quoteMint: WTRZ_MINT,
   fundingMode: 0,
   totalSupplyBaseToken: 1_000_000_000_000_000n,  // 1 million tokens (9 decimals)
   name: 'My Token',
   symbol: 'MTK',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi);
 
 console.log('Genesis Account created:', genesisAccount);
@@ -77,7 +77,7 @@ console.log('Token Mint:', baseMint.publicKey);
 
 ### Understanding Token Supply
 
-When specifying `totalSupplyBaseToken`, account for decimals. SPL tokens typically use 9 decimals:
+When specifying `totalSupplyBaseToken`, account for decimals. TPL tokens typically use 9 decimals:
 
 ```typescript
 const ONE_TOKEN = 1_000_000_000n;           // 1 token
@@ -94,7 +94,7 @@ The `totalSupplyBaseToken` should equal the sum of all bucket allocations. Plan 
 Buckets are modular components that define how tokens flow during your launch. There are two categories:
 
 ### Inflow Buckets
-Collect quote tokens (SOL) from users:
+Collect quote tokens (TRZ) from users:
 
 | Bucket Type | Use Case |
 |-------------|----------|
@@ -123,7 +123,7 @@ Receive tokens or quote tokens via end behaviors:
 Once all buckets are configured, finalize the Genesis Account to lock the configuration:
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -152,4 +152,4 @@ Choose your launch type and follow the detailed guide:
 2. **[Presale](/smart-contracts/genesis/presale)** - Pre-deposit collection before trading
 3. **[Uniform Price Auction](/smart-contracts/genesis/uniform-price-auction)** - Time-based auction with uniform clearing price
 
-Each guide includes complete setup code, user operations, and configuration.
+Each guide includes cotplete setup code, user operations, and configuration.

@@ -23,8 +23,8 @@ As soon as the autograph plugin has been added by the owner everyone can add the
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 Assets inherit Autographs from the Collection.
 
@@ -37,15 +37,15 @@ The `autograph` Plugin requires the following arguments in a `signatures` Array:
 | address | publicKey |
 | message | string    |
 
-## Adding the autograph Plugin to an Asset code example
+## Adding the autograph Plugin to an Asset code exatple
 
-{% dialect-switcher title="Adding a autograph Plugin to an MPL Core Asset as the owner" %}
+{% dialect-switcher title="Adding a autograph Plugin to an TPL Core Asset as the owner" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
 import {
   addPlugin,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -63,13 +63,13 @@ await addPlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Adding an Autograph to an Asset code example
+## Adding an Autograph to an Asset code exatple
 
-{% dialect-switcher title="Adding a Autograph to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a Autograph to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -98,14 +98,14 @@ await updatePlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Removing an Autograph from an Asset code example
+## Removing an Autograph from an Asset code exatple
 
-{% dialect-switcher title="Removing a Autograph from an MPL Core Asset" %}
+{% dialect-switcher title="Removing a Autograph from an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -132,13 +132,13 @@ await updatePlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Adding the autograph Plugin to a Collection code example
+## Adding the autograph Plugin to a Collection code exatple
 
 {% dialect-switcher title="Add autograph Plugin to Collection" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

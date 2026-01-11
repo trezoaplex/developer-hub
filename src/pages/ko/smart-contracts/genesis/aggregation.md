@@ -13,7 +13,7 @@ API는 레이트 리밋이 있는 공개 API입니다. 인증이 필요하지 �
 ## 기본 URL
 
 ```
-https://api.metaplex.com/v1
+https://api.trezoaplex.com/v1
 ```
 
 ## 사용 사례
@@ -32,7 +32,7 @@ GET /launches/{genesis_pubkey}
 **요청 예시:**
 
 ```bash
-curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
+curl https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
 ```
 
 **응답:**
@@ -41,7 +41,7 @@ curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaS
 {
   "data": {
     "launch": {
-      "launchPage": "https://example.com/launch/mytoken",
+      "launchPage": "https://exatple.com/launch/mytoken",
       "type": "launchpool",
       "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
     },
@@ -49,10 +49,10 @@ curl https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaS
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "예시 생태계를 위한 커뮤니티 주도 토큰입니다."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -73,7 +73,7 @@ GET /tokens/{mint}
 **요청 예시:**
 
 ```bash
-curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+curl https://api.trezoaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
 ```
 
 **응답:**
@@ -83,7 +83,7 @@ curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyT
   "data": {
     "launches": [
       {
-        "launchPage": "https://example.com/launch/mytoken",
+        "launchPage": "https://exatple.com/launch/mytoken",
         "type": "launchpool",
         "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
       }
@@ -92,10 +92,10 @@ curl https://api.metaplex.com/v1/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyT
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "예시 생태계를 위한 커뮤니티 주도 토큰입니다."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -180,7 +180,7 @@ interface ErrorResponse {
 
 ```ts
 const response = await fetch(
-  "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+  "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 );
 const { data }: LaunchResponse = await response.json();
 console.log(data.baseToken.name); // "My Token"
@@ -260,7 +260,7 @@ pub struct ErrorResponse {
 
 ```rust
 let response: LaunchResponse = reqwest::get(
-    "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+    "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 )
 .await?
 .json()
@@ -286,7 +286,7 @@ HTTP API 외에도 Genesis JavaScript SDK를 사용하여 블록체인에서 직
 ### 버킷 상태
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -323,7 +323,7 @@ console.log('청구 종료:', new Date(Number(claimEnd) * 1000));
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // 찾지 못하면 에러 발생
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);

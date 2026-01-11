@@ -22,8 +22,8 @@ transfer delegate権限は一時的であり、アセット転送時にリセッ
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## 引数
 
@@ -35,12 +35,12 @@ Transferプラグインには渡す引数は含まれていません。
 
 `addPlugin`コマンドは、アセットにTransfer Delegateプラグインを追加します。このプラグインにより、委任者がいつでもアセットを転送できるようになります。
 
-{% dialect-switcher title="MPL Core AssetにTransferプラグインを追加" %}
+{% dialect-switcher title="TPL Core AssetにTransferプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('22222222222222222222222222222222')
@@ -58,7 +58,7 @@ await addPlugin(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -71,16 +71,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{Plugin, TransferDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_transfer_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -123,8 +123,8 @@ pub async fn add_transfer_delegate_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { approvePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey("11111111111111111111111111111111");
 const collection = publicKey("22222222222222222222222222222222");
@@ -142,7 +142,7 @@ await approvePluginAuthority(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -155,16 +155,16 @@ ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::ApprovePluginAuthorityV1Builder,
     types::{PluginAuthority, PluginType},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn approve_plugin_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let new_authority = Keypair::new();
@@ -207,7 +207,7 @@ pub async fn approve_plugin_authority() {
 
 `transfer`インストラクションは、transfer delegate権限を使用してアセットを別のアドレスに転送します。
 
-{% dialect-switcher title="MPL Core Assetの転送" %}
+{% dialect-switcher title="TPL Core Assetの転送" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
@@ -215,8 +215,8 @@ import {
   fetchAsset,
   fetchCollection,
   transfer,
-} from "@metaplex-foundation/mpl-core";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-core";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 // 転送したいアセットID
 const assetId = publicKey("11111111111111111111111111111111");
@@ -244,7 +244,7 @@ const { signature } = await transfer(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-TransferV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+TransferV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.asset.to_account_info())
     .new_owner(&ctx.accounts.new_owner.to_account_info())
     .payer(&ctx.accounts.payer.to_account_info())

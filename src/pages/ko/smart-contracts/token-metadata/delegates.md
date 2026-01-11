@@ -103,7 +103,7 @@ Token Metadata가 제공하는 위임자는 **메타데이터 위임자**와 **�
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateAuthorityItemV1(umi, {
   mint,
@@ -118,7 +118,7 @@ await delegateAuthorityItemV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeAuthorityItemV1(umi, {
   mint,
@@ -133,7 +133,7 @@ await revokeAuthorityItemV1(umi, {
 {% totem-accordion title="위임된 업데이트" %}
 
 ```ts
-import { updateAsAuthorityItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsAuthorityItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsAuthorityItemDelegateV2(umi, {
   mint,
@@ -163,7 +163,7 @@ await updateAsAuthorityItemDelegateV2(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionV1(umi, {
   mint,
@@ -178,7 +178,7 @@ await delegateCollectionV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionV1(umi, {
   mint,
@@ -196,7 +196,7 @@ await revokeCollectionV1(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -215,7 +215,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -233,7 +233,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   verifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -250,7 +250,7 @@ await verifyCollectionV1(umi, {
 import {
   unverifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -277,7 +277,7 @@ await unverifyCollectionV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionItemV1(umi, {
   mint,
@@ -292,7 +292,7 @@ await delegateCollectionItemV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionItemV1(umi, {
   mint,
@@ -307,7 +307,7 @@ await revokeCollectionItemV1(umi, {
 {% totem-accordion title="위임된 업데이트" %}
 
 ```ts
-import { updateAsCollectionItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsCollectionItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionItemDelegateV2(umi, {
   mint,
@@ -337,7 +337,7 @@ await updateAsCollectionItemDelegateV2(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataV1(umi, {
   mint,
@@ -352,7 +352,7 @@ await delegateDataV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataV1(umi, {
   mint,
@@ -370,7 +370,7 @@ await revokeDataV1(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -388,7 +388,7 @@ await updateAsDataDelegateV2(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -418,7 +418,7 @@ await updateAsDataDelegateV2(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataItemV1(umi, {
   mint,
@@ -433,7 +433,7 @@ await delegateDataItemV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataItemV1(umi, {
   mint,
@@ -451,7 +451,7 @@ await revokeDataItemV1(umi, {
 import {
   updateAsDataItemDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataItemDelegateV2(umi, {
@@ -480,7 +480,7 @@ await updateAsDataItemDelegateV2(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigV1(umi, {
   mint,
@@ -495,7 +495,7 @@ await delegateProgrammableConfigV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigV1(umi, {
   mint,
@@ -513,8 +513,8 @@ await revokeProgrammableConfigV1(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -532,8 +532,8 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -563,7 +563,7 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigItemV1(umi, {
   mint,
@@ -578,7 +578,7 @@ await delegateProgrammableConfigItemV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigItemV1(umi, {
   mint,
@@ -596,8 +596,8 @@ await revokeProgrammableConfigItemV1(umi, {
 import {
   updateAsProgrammableConfigItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigItemDelegateV2(umi, {
   mint,
@@ -615,11 +615,11 @@ await updateAsProgrammableConfigItemDelegateV2(umi, {
 
 ## 토큰 위임자
 
-토큰 위임자는 토큰 수준에서 작동하는 위임자입니다. 이는 SPL Token 프로그램의 Token 계정에 직접 저장되는 spl-token 위임자를 의미합니다. 따라서 토큰 위임자는 위임자가 소유자를 대신하여 **토큰을 전송하고 소각**할 수 있게 해주지만 **토큰을 잠그고 잠금 해제**하여 소유자가 전송, 소각하거나 심지어 위임자를 취소하는 것을 방지할 수도 있습니다. 이러한 위임자는 에스크로 없는 마켓플레이스, 스테이킹, 자산 대출 등과 같은 애플리케이션에 중요합니다.
+토큰 위임자는 토큰 수준에서 작동하는 위임자입니다. 이는 TPL Token 프로그램의 Token 계정에 직접 저장되는 tpl-token 위임자를 의미합니다. 따라서 토큰 위임자는 위임자가 소유자를 대신하여 **토큰을 전송하고 소각**할 수 있게 해주지만 **토큰을 잠그고 잠금 해제**하여 소유자가 전송, 소각하거나 심지어 위임자를 취소하는 것을 방지할 수도 있습니다. 이러한 위임자는 에스크로 없는 마켓플레이스, 스테이킹, 자산 대출 등과 같은 애플리케이션에 중요합니다.
 
-SPL Token 프로그램에서 제공하는 위임자 유형은 하나뿐이지만, [프로그래머블 NFT](/ko/smart-contracts/token-metadata/pnfts)(PNFT)는 Token Metadata 프로그램이 케이스별로 선택할 수 있는 더 세분화된 위임자를 제공할 수 있게 해주었습니다. 이는 PNFT가 SPL Token 프로그램에서 항상 동결되어 있어 그 위에 위임자 시스템을 구축할 수 있기 때문입니다.
+TPL Token 프로그램에서 제공하는 위임자 유형은 하나뿐이지만, [프로그래머블 NFT](/ko/smart-contracts/token-metadata/pnfts)(PNFT)는 Token Metadata 프로그램이 케이스별로 선택할 수 있는 더 세분화된 위임자를 제공할 수 있게 해주었습니다. 이는 PNFT가 TPL Token 프로그램에서 항상 동결되어 있어 그 위에 위임자 시스템을 구축할 수 있기 때문입니다.
 
-우리는 **Token Record** PDA라고 하는 PNFT 전용 계정에 해당 위임자 시스템을 저장합니다 — 시드는 `["metadata", program id, mint id, "token_record", token account id]`입니다. SPL Token 프로그램에서도 위임된 권한을 동기화하지만 토큰은 항상 동결되어 있습니다. Token Record 계정이 자산이 실제로 잠겨 있는지 여부를 추적하는 것은 Token Record 계정의 책임입니다.
+우리는 **Token Record** PDA라고 하는 PNFT 전용 계정에 해당 위임자 시스템을 저장합니다 — 시드는 `["metadata", program id, mint id, "token_record", token account id]`입니다. TPL Token 프로그램에서도 위임된 권한을 동기화하지만 토큰은 항상 동결되어 있습니다. Token Record 계정이 자산이 실제로 잠겨 있는지 여부를 추적하는 것은 Token Record 계정의 책임입니다.
 
 {% diagram height="h-64 md:h-[600px]" %}
 {% node %}
@@ -705,20 +705,20 @@ SPL Token 프로그램에서 제공하는 위임자 유형은 하나뿐이지만
 | Utility         | ✅          | ❌       | ✅   | PNFT만       |                                                           |
 | Staking         | ✅          | ❌       | ❌   | PNFT만       |                                                           |
 
-**Standard** 위임자는 spl-token 위임자에 단순히 위임해야 하므로 다른 PNFT 전용 위임자보다 훨씬 더 많은 권한을 가진다는 점에 주목하세요. 그러나 다른 위임자들은 더 세분화되어 더 구체적인 사용 사례에서 사용할 수 있습니다. 예를 들어, **Sale** 위임자는 위임자가 설정되어 있는 한 소유자가 소각하거나 전송하는 것을 금지하므로 마켓플레이스에서 자산을 상장하는 데 완벽합니다.
+**Standard** 위임자는 tpl-token 위임자에 단순히 위임해야 하므로 다른 PNFT 전용 위임자보다 훨씬 더 많은 권한을 가진다는 점에 주목하세요. 그러나 다른 위임자들은 더 세분화되어 더 구체적인 사용 사례에서 사용할 수 있습니다. 예를 들어, **Sale** 위임자는 위임자가 설정되어 있는 한 소유자가 소각하거나 전송하는 것을 금지하므로 마켓플레이스에서 자산을 상장하는 데 완벽합니다.
 
 이러한 각 토큰 위임자에 대해 좀 더 자세히 살펴보고 승인, 취소 및 사용에 대한 코드 샘플을 제공해보겠습니다.
 
 ### Standard 위임자
 
-위에서 언급했듯이, Standard 위임자는 spl-token 위임자를 감싸는 래퍼입니다. Token 프로그램에 직접 명령어를 보낼 수도 있지만, 이 위임자는 토큰 표준에 관계없이 Token Metadata에서 동일한 API를 제공하는 것을 목표로 합니다. 또한 Standard 위임자는 네이티브 spl-token 위임자로는 불가능한 자산을 잠그고 잠금 해제할 수 있습니다.
+위에서 언급했듯이, Standard 위임자는 tpl-token 위임자를 감싸는 래퍼입니다. Token 프로그램에 직접 명령어를 보낼 수도 있지만, 이 위임자는 토큰 표준에 관계없이 Token Metadata에서 동일한 API를 제공하는 것을 목표로 합니다. 또한 Standard 위임자는 네이티브 tpl-token 위임자로는 불가능한 자산을 잠그고 잠금 해제할 수 있습니다.
 
 Standard 위임자의 주요 속성은 다음과 같습니다:
 
 - 이 위임자는 프로그래머블 대체 불가능한 토큰과 작동하지 않습니다.
 - 위임자 권한은 자산을 어떤 주소로든 전송할 수 있습니다. 그렇게 하면 위임자 권한이 취소됩니다.
 - 위임자 권한은 자산을 소각할 수 있습니다.
-- 위임자 권한은 자산을 잠글 수 있습니다 — Token 프로그램에서 자산을 "동결"하는 것으로도 알려져 있습니다. 위임자 권한이 자산을 잠금 해제(또는 "해동")할 때까지, 소유자는 자산을 전송하거나 소각하거나 위임자 권한을 취소할 수 없습니다. 이는 Standard 위임자에 특화된 것으로 네이티브 spl-token 위임자로는 할 수 없습니다.
+- 위임자 권한은 자산을 잠글 수 있습니다 — Token 프로그램에서 자산을 "동결"하는 것으로도 알려져 있습니다. 위임자 권한이 자산을 잠금 해제(또는 "해동")할 때까지, 소유자는 자산을 전송하거나 소각하거나 위임자 권한을 취소할 수 없습니다. 이는 Standard 위임자에 특화된 것으로 네이티브 tpl-token 위임자로는 할 수 없습니다.
 - 대체 가능한 자산과 함께 사용할 때, 위임자 권한에 위임할 토큰 수를 지정하기 위해 1보다 큰 양을 제공할 수 있습니다.
 
 {% dialect-switcher title="Standard 위임자 작업" %}
@@ -728,7 +728,7 @@ Standard 위임자의 주요 속성은 다음과 같습니다:
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStandardV1(umi, {
   mint,
@@ -744,7 +744,7 @@ await delegateStandardV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStandardV1(umi, {
   mint,
@@ -760,7 +760,7 @@ await revokeStandardV1(umi, {
 {% totem-accordion title="위임된 전송" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -776,7 +776,7 @@ await transferV1(umi, {
 {% totem-accordion title="위임된 소각" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -791,7 +791,7 @@ await burnV1(umi, {
 {% totem-accordion title="잠금 (동결)" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -805,7 +805,7 @@ await lockV1(umi, {
 {% totem-accordion title="잠금 해제 (해동)" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -833,7 +833,7 @@ await unlockV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateSaleV1(umi, {
   mint,
@@ -849,7 +849,7 @@ await delegateSaleV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeSaleV1(umi, {
   mint,
@@ -865,7 +865,7 @@ await revokeSaleV1(umi, {
 {% totem-accordion title="위임된 전송" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -895,7 +895,7 @@ await transferV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateTransferV1(umi, {
   mint,
@@ -911,7 +911,7 @@ await delegateTransferV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeTransferV1(umi, {
   mint,
@@ -927,7 +927,7 @@ await revokeTransferV1(umi, {
 {% totem-accordion title="위임된 전송" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -957,7 +957,7 @@ await transferV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateLockedTransferV1(umi, {
   mint,
@@ -973,7 +973,7 @@ await delegateLockedTransferV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeLockedTransferV1(umi, {
   mint,
@@ -989,7 +989,7 @@ await revokeLockedTransferV1(umi, {
 {% totem-accordion title="위임된 전송" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -1005,7 +1005,7 @@ await transferV1(umi, {
 {% totem-accordion title="잠금" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1019,7 +1019,7 @@ await lockV1(umi, {
 {% totem-accordion title="잠금 해제" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1047,7 +1047,7 @@ await unlockV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateUtilityV1(umi, {
   mint,
@@ -1063,7 +1063,7 @@ await delegateUtilityV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeUtilityV1(umi, {
   mint,
@@ -1079,7 +1079,7 @@ await revokeUtilityV1(umi, {
 {% totem-accordion title="위임된 소각" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -1094,7 +1094,7 @@ await burnV1(umi, {
 {% totem-accordion title="잠금" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1108,7 +1108,7 @@ await lockV1(umi, {
 {% totem-accordion title="잠금 해제" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1135,7 +1135,7 @@ await unlockV1(umi, {
 {% totem-accordion title="승인" %}
 
 ```ts
-import { delegateStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStakingV1(umi, {
   mint,
@@ -1151,7 +1151,7 @@ await delegateStakingV1(umi, {
 {% totem-accordion title="취소" %}
 
 ```ts
-import { revokeStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStakingV1(umi, {
   mint,
@@ -1167,7 +1167,7 @@ await revokeStakingV1(umi, {
 {% totem-accordion title="잠금" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1181,7 +1181,7 @@ await lockV1(umi, {
 {% totem-accordion title="잠금 해제" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1202,4 +1202,4 @@ await unlockV1(umi, {
 
 그렇긴 하지만, Token Metadata 프로그램은 새로운 Collection 위임자가 예상되는 곳에서 이러한 레거시 컬렉션 위임자를 여전히 받아들입니다. 이는 여전히 이러한 레거시 위임자에 위임하고 있는 자산과의 하위 호환성을 보장하기 위해 수행됩니다.
 
-[Token Metadata 프로그램](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs)에서 직접 이에 대해 더 자세히 알아볼 수 있습니다.
+[Token Metadata 프로그램](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs)에서 직접 이에 대해 더 자세히 알아볼 수 있습니다.

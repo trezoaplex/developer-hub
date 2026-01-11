@@ -48,7 +48,7 @@ UMI 的内置上传器是 **Irys** 和 **ArDrive Turbo** 等服务的包装器�
 ```typescript
 import fs from "fs";
 import mime from "mime";
-import { createGenericFile } from "@metaplex-foundation/umi";
+import { createGenericFile } from "@trezoaplex-foundation/umi";
 
 const umi = // 导入或创建您的 umi 实例。
 

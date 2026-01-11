@@ -1,6 +1,6 @@
 ---
 title: RPCs
-metaTitle: RPCs | Metaplex CLI
+metaTitle: RPCs | Trezoaplex CLI
 description: Manage RPC endpoints in your configuration
 ---
 
@@ -10,16 +10,16 @@ Manage RPC endpoints in your configuration. You can add, list, remove, and set a
 
 ```bash
 # Add a new RPC endpoint
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 
 # List all RPC endpoints
-mplx config rpcs list
+tplx config rpcs list
 
 # Remove an RPC endpoint
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 
 # Set active RPC endpoint
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 ## Commands
@@ -29,7 +29,7 @@ mplx config rpcs set <name>
 Add a new RPC endpoint to your configuration.
 
 ```bash
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 ```
 
 #### Arguments
@@ -39,10 +39,10 @@ mplx config rpcs add <name> <endpoint>
 | `name` | A unique name for the RPC endpoint (e.g., 'mainnet', 'devnet') |
 | `endpoint` | The RPC endpoint URL |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
+tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### List RPCs
@@ -50,7 +50,7 @@ mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
 Display all configured RPC endpoints.
 
 ```bash
-mplx config rpcs list
+tplx config rpcs list
 ```
 
 #### Output
@@ -60,11 +60,11 @@ mplx config rpcs list
 RPC Endpoints
 --------------------------------
 Name: mainnet
-Endpoint: https://api.mainnet-beta.solana.com
+Endpoint: https://api.mainnet-beta.trezoa.com
 Active: true
 
 Name: devnet
-Endpoint: https://api.devnet.solana.com
+Endpoint: https://api.devnet.trezoa.com
 Active: false
 --------------------------------
 ```
@@ -74,7 +74,7 @@ Active: false
 Remove an RPC endpoint from your configuration.
 
 ```bash
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 ```
 
 #### Arguments
@@ -83,10 +83,10 @@ mplx config rpcs remove <name>
 |----------|-------------|
 | `name` | The name of the RPC endpoint to remove |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config rpcs remove devnet
+tplx config rpcs remove devnet
 ```
 
 ### Set Active RPC
@@ -94,7 +94,7 @@ mplx config rpcs remove devnet
 Set the active RPC endpoint for your configuration.
 
 ```bash
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 #### Arguments
@@ -103,25 +103,25 @@ mplx config rpcs set <name>
 |----------|-------------|
 | `name` | The name of the RPC endpoint to set as active |
 
-#### Example
+#### Exatple
 
 ```bash
-mplx config rpcs set mainnet
+tplx config rpcs set mainnet
 ```
 
 ## Configuration File
 
-RPCs are stored in your configuration file at `~/.mplx/config.json`:
+RPCs are stored in your configuration file at `~/.tplx/config.json`:
 
 ```json
 {
   "rpcs": {
     "mainnet": {
-      "endpoint": "https://api.mainnet-beta.solana.com",
+      "endpoint": "https://api.mainnet-beta.trezoa.com",
       "active": true
     },
     "devnet": {
-      "endpoint": "https://api.devnet.solana.com",
+      "endpoint": "https://api.devnet.trezoa.com",
       "active": false
     }
   }

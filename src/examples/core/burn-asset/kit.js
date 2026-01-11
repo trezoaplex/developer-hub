@@ -1,5 +1,5 @@
 // [IMPORTS]
-import { burn } from '@metaplex-foundation/mpl-core-kit'
+import { burn } from '@trezoaplex-foundation/tpl-core-kit'
 // [/IMPORTS]
 
 // [SETUP]

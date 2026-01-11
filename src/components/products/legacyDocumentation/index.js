@@ -10,7 +10,7 @@ import { ClockIcon } from '@heroicons/react/24/solid'
 export const legacyDocumentation = {
   name: 'Legacy',
   headline: 'Products from our old docs',
-  description: 'A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for completeness.',
+  description: 'A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for cotpleteness.',
   path: 'legacy-documentation',
   navigationMenuCatergory: 'Dev Tools',
   icon: <ClockIcon />,
@@ -107,7 +107,7 @@ export const legacyDocumentation = {
   localizedNavigation: {
     en: {
       headline: 'Products from our old docs',
-      description: 'A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for completeness.',
+      description: 'A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for cotpleteness.',
       sections: {
         'Auction House': 'Auction House',
         'Developer Tools': 'Developer Tools',

@@ -6,10 +6,10 @@ description: Get started using the Inscriptions CLI
 
 ## Set up your workspace
 
-Clone the [mpl-inscription repo](https://github.com/metaplex-foundation/mpl-inscription/).
+Clone the [tpl-inscription repo](https://github.com/trezoaplex-foundation/tpl-inscription/).
 
 ```bash
-git clone https://github.com/metaplex-foundation/mpl-inscription.git
+git clone https://github.com/trezoaplex-foundation/tpl-inscription.git
 ```
 
 The CLI lives in the repo in the `clients/cli` subdirectory. The dependencies must first be installed before it can be run.
@@ -40,7 +40,7 @@ pnpm cli download hashlist -r <RPC_URL> -k <KEYPAIR_FILE> -h <HASHLIST_FILE>
 
 ## Estimate cost (Optional)
 
-The total cost of inscribing an NFT can be determined using this command. It calculates the SOL rent costs for inscribing NFTs based on the account overhead and the file sizes in the cache directory.
+The total cost of inscribing an NFT can be determined using this command. It calculates the TRZ rent costs for inscribing NFTs based on the account overhead and the file sizes in the cache directory.
 
 {% dialect-switcher title="Estimate total NFT Inscription cost." %}
 {% dialect title="Bash (Hashlist)" id="bash" %}
@@ -56,7 +56,7 @@ pnpm cli cost hashlist -h <HASHLIST_FILE>
 
 ## Trim JSON fields (Optional)
 
-This command can be used to trim JSON fields from the .json file associated with an NFT. Oftentimes NFT JSON data includes deprecated fields that can be removed for cost savings during the Inscription process. For example the 'seller_fee_basis_points', 'creators', and 'collection' fields are all deprecated in the JSON data and can be removed to save on rent cost. Additionally, the description field is often long and creators may want to remove this for cost savings. The default fields to be removed if the `--remove` option isn't provided are 'symbol', 'description', 'seller_fee_basis_points', and 'collection'.
+This command can be used to trim JSON fields from the .json file associated with an NFT. Oftentimes NFT JSON data includes deprecated fields that can be removed for cost savings during the Inscription process. For exatple the 'seller_fee_basis_points', 'creators', and 'collection' fields are all deprecated in the JSON data and can be removed to save on rent cost. Additionally, the description field is often long and creators may want to remove this for cost savings. The default fields to be removed if the `--remove` option isn't provided are 'symbol', 'description', 'seller_fee_basis_points', and 'collection'.
 
 {% dialect-switcher title="Trim JSON fields." %}
 {% dialect title="Bash (Hashlist)" id="bash" %}

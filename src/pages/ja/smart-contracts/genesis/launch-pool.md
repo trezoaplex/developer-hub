@@ -9,22 +9,22 @@ Launch Poolは、自然な価格発見と限定的なスナイピングやフロ
 仕組み：
 
 1. 特定数量のトークンがLaunch Poolコントラクトに割り当てられます。Launch Poolは設定された期間中オープンしています。
-2. Launch Poolがオープンしている間、ユーザーはSOLを預金または出金できます（出金手数料が適用されます）。
+2. Launch Poolがオープンしている間、ユーザーはTRZを預金または出金できます（出金手数料が適用されます）。
 3. Launch Pool終了時、各ユーザーの総預金額に対するシェアに基づいてトークンが配布されます。
 
 ## 概要
 
 Launch Poolのライフサイクル：
 
-1. **預金期間** - ユーザーが定められた期間中にSOLを預金
-2. **トランジション** - 終了動作を実行（例：収集されたSOLを別のバケットに送信）
+1. **預金期間** - ユーザーが定められた期間中にTRZを預金
+2. **トランジション** - 終了動作を実行（例：収集されたTRZを別のバケットに送信）
 3. **請求期間** - ユーザーが預金比重に比例してトークンを請求
 
 ## 手数料
 
 {% protocol-fees program="genesis" config="launchPool" showTitle=false /%}
 
-預金手数料の例：10 SOLの預金で9.8 SOLがユーザーの預金アカウントに計上されます。
+預金手数料の例：10 TRZの預金で9.8 TRZがユーザーの預金アカウントに計上されます。
 
 ## Launch Poolのセットアップ
 
@@ -38,8 +38,8 @@ import {
   findLaunchPoolBucketV2Pda,
   findUnlockedBucketV2Pda,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // バケットPDAを導出
 const [launchPoolBucket] = findLaunchPoolBucketV2Pda(umi, {
@@ -101,7 +101,7 @@ await addLaunchPoolBucketV2(umi, {
   withdrawPenalty: defaultSchedule,
   bonusSchedule: defaultSchedule,
   minimumDepositAmount: null,
-  // 預金終了後、収集されたSOLの100%をアンロックバケットに送信
+  // 預金終了後、収集されたTRZの100%をアンロックバケットに送信
   endBehaviors: [
     {
       __kind: 'SendQuoteTokenPercentage',
@@ -116,10 +116,10 @@ await addLaunchPoolBucketV2(umi, {
 
 ### 2. アンロックバケットの追加（オプション）
 
-Launch Poolが`SendQuoteTokenPercentage`を使用して収集されたSOLを転送する場合、送信先バケットが必要です：
+Launch Poolが`SendQuoteTokenPercentage`を使用して収集されたTRZを転送する場合、送信先バケットが必要です：
 
 ```typescript
-import { addUnlockedBucketV2 } from '@metaplex-foundation/genesis';
+import { addUnlockedBucketV2 } from '@trezoaplex-foundation/genesis';
 
 await addUnlockedBucketV2(umi, {
   genesisAccount,
@@ -147,7 +147,7 @@ await addUnlockedBucketV2(umi, {
 すべてのバケットが設定されたら、ローンチ構成を確定します：
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -159,15 +159,15 @@ await finalizeV2(umi, {
 
 ### 預金
 
-ユーザーは預金期間中にwSOLを預金します。預金には2%の手数料が適用されます。
+ユーザーは預金期間中にwTRZを預金します。預金には2%の手数料が適用されます。
 
 ```typescript
 import {
   depositLaunchPoolV2,
   findLaunchPoolDepositV2Pda,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
-const depositAmount = 10_000_000_000n; // ランポート単位で10 SOL
+const depositAmount = 10_000_000_000n; // ランポート単位で10 TRZ
 
 await depositLaunchPoolV2(umi, {
   genesisAccount,
@@ -193,14 +193,14 @@ console.log('預金額（2%手数料後）:', deposit.amountQuoteToken);
 ユーザーは預金期間中に出金できます。出金には2%の手数料が適用されます。
 
 ```typescript
-import { withdrawLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { withdrawLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 // 部分出金
 await withdrawLaunchPoolV2(umi, {
   genesisAccount,
   bucket: launchPoolBucket,
   baseMint: baseMint.publicKey,
-  amountQuoteToken: 3_000_000_000n, // 3 SOL
+  amountQuoteToken: 3_000_000_000n, // 3 TRZ
 }).sendAndConfirm(umi);
 ```
 
@@ -211,7 +211,7 @@ await withdrawLaunchPoolV2(umi, {
 預金期間終了後、請求が開始されると、ユーザーは預金比重に比例してトークンを請求します：
 
 ```typescript
-import { claimLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { claimLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 await claimLaunchPoolV2(umi, {
   genesisAccount,
@@ -231,8 +231,8 @@ userTokens = (userDeposit / totalDeposits) * bucketTokenAllocation
 預金期間終了後、トランジションを実行して終了動作を処理します：
 
 ```typescript
-import { transitionV2, WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
+import { transitionV2, WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
 
 // 送信先バケットのクォートトークンアカウントを取得
 const unlockedBucketQuoteTokenAccount = findAssociatedTokenPda(umi, {
@@ -266,7 +266,7 @@ await transitionV2(umi, {
 
 ### SendQuoteTokenPercentage
 
-収集されたSOLの一定割合を別のバケットに送信：
+収集されたTRZの一定割合を別のバケットに送信：
 
 ```typescript
 endBehaviors: [
@@ -328,7 +328,7 @@ Launch Poolのタイミングは4つの条件で制御されます：
 ### バケット状態
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -344,7 +344,7 @@ console.log('トークン割り当て:', bucket.bucket.baseTokenAllocation);
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // 見つからない場合はエラーをスロー
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);
@@ -362,4 +362,4 @@ if (deposit) {
 
 - [Presale](/ja/smart-contracts/genesis/presale) - 固定価格トークン販売
 - [アグリゲーションAPI](/ja/smart-contracts/genesis/aggregation) - APIを通じたローンチデータの照会
-- [Launch Pool](https://github.com/metaplex-foundation/mpl-genesis/tree/main/clients/js/examples/launch-pool) - GitHubのサンプル実装
+- [Launch Pool](https://github.com/trezoaplex-foundation/tpl-genesis/tree/main/clients/js/exatples/launch-pool) - GitHubのサンプル実装

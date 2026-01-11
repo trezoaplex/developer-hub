@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[NftBurn](https://mpl-candy-machine.typedoc.metaplex.com/types/NftBurn.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[NftBurn](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftBurn.html)
 
 {% /totem %}
 {% /dialect %}
@@ -126,7 +126,7 @@ NFT Burn 守卫包含以下铸造设置：
 - **Token Standard（代币标准）**：要燃烧的 NFT 的代币标准。
 - **Token Account（代币账户）**（可选）：您可以选择显式提供将 NFT 与其所有者链接的代币账户。默认情况下，将使用付款人的关联代币账户。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#nftburn)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftburn)。
 
 {% dialect-switcher title="使用 NFT Burn 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -135,7 +135,7 @@ NFT Burn 守卫包含以下铸造设置：
 您可以使用 `mintArgs` 参数传递 NFT Burn 守卫的铸造设置，如下所示。
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV2(umi, {
   // ...
@@ -149,7 +149,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[NftBurnMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/NftBurnMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[NftBurnMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

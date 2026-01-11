@@ -1,11 +1,11 @@
 ---
 title: Overview
-metaTitle: Metaplex Rule Sets | Token Auth Rules
-description: The pNFT Rule Sets that Metaplex Foundation manages.
+metaTitle: Trezoaplex Rule Sets | Token Auth Rules
+description: The pNFT Rule Sets that Trezoaplex Foundation manages.
 ---
-The Metaplex Foundation manages two Rule Sets for pNFTs.
+The Trezoaplex Foundation manages two Rule Sets for pNFTs.
 
-## Metaplex Foundation Rule Set
+## Trezoaplex Foundation Rule Set
 This rule set represents the best efforts of finding and blocking programs that do not enforce marketplace royalties. This status is periodically checked and any updates are performed to continue comprehensive creator royalty enforcement.
 
 ### Address:
@@ -20,7 +20,7 @@ Note that at the moment there are no programs bypassing creator royalties, there
 {
   "libVersion": 1,
   "owner": "ELskdHjzTQ6F4bBibhk4iqy63gSPs8ELec9HbfAaSDJk",
-  "ruleSetName": "Metaplex Foundation Rule Set",
+  "ruleSetName": "Trezoaplex Foundation Rule Set",
   "operations": {
     "Transfer:WalletToWallet": "Pass",
     "Transfer:Owner": "Pass",

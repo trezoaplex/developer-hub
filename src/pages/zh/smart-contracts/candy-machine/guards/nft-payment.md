@@ -118,7 +118,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[NftPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/NftPayment.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[NftPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -147,7 +147,7 @@ NFT Payment 守卫包含以下铸造设置：
 - **Token Account（代币账户）**（可选）：您可以选择显式提供将 NFT 与其所有者链接的代币账户。默认情况下，将使用付款人的关联代币账户。
 - **Rule Set（规则集）**（可选）：如果我们使用具有规则集的可编程 NFT 支付，则为用于支付的 NFT 的规则集。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#nftpayment)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftpayment)。
 
 {% dialect-switcher title="使用 NFT Payment 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -156,7 +156,7 @@ NFT Payment 守卫包含以下铸造设置：
 您可以使用 `mintArgs` 参数传递 NFT Payment 守卫的铸造设置，如下所示。
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV2(umi, {
   // ...
@@ -170,7 +170,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[NftPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/NftPaymentMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[NftPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

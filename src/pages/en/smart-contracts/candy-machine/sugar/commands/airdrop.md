@@ -8,7 +8,7 @@ description: Command to airdrop (p)NFTs with sugar.
 
 The `airdrop` command mints NFTs from a Candy Machine to a list of wallets from the command-line.
 
-It requires a file, by default called `airdrop_list.json` which contains the wallet public keys and the amount of NFTs each wallet should receive. In the following example `address1` would receive 2 NFTs, `address2` would receive 7. The file should have the following format:
+It requires a file, by default called `airdrop_list.json` which contains the wallet public keys and the amount of NFTs each wallet should receive. In the following exatple `address1` would receive 2 NFTs, `address2` would receive 7. The file should have the following format:
 
 ```json
 {
@@ -17,7 +17,7 @@ It requires a file, by default called `airdrop_list.json` which contains the wal
 }
 ```
 
-After completing you will find a `airdrop_results.json` file with the results of your airdrop and possible issues.
+After cotpleting you will find a `airdrop_results.json` file with the results of your airdrop and possible issues.
 
 {% callout %}
 

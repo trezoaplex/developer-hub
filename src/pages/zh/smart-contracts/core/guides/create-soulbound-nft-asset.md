@@ -1,7 +1,7 @@
 ---
-title: MPL Core 中的灵魂绑定资产
-metaTitle: MPL Core 中的灵魂绑定资产 | Core 指南
-description: 本指南探讨 MPL Core 中灵魂绑定资产的不同选项
+title: TPL Core 中的灵魂绑定资产
+metaTitle: TPL Core 中的灵魂绑定资产 | Core 指南
+description: 本指南探讨 TPL Core 中灵魂绑定资产的不同选项
 ---
 
 
@@ -9,9 +9,9 @@ description: 本指南探讨 MPL Core 中灵魂绑定资产的不同选项
 
 ## 概述
 
-在本指南中，我们将探讨如何使用 MPL Core 和 Umi 框架创建灵魂绑定资产。无论您是希望在 TypeScript 中实现灵魂绑定 NFT 的开发者，还是只想了解它们的工作原理，我们都将涵盖从基本概念到实际实现的所有内容。我们将检查使资产灵魂绑定的不同方法，并逐步在集合中创建您的第一个灵魂绑定 NFT。
+在本指南中，我们将探讨如何使用 TPL Core 和 Umi 框架创建灵魂绑定资产。无论您是希望在 TypeScript 中实现灵魂绑定 NFT 的开发者，还是只想了解它们的工作原理，我们都将涵盖从基本概念到实际实现的所有内容。我们将检查使资产灵魂绑定的不同方法，并逐步在集合中创建您的第一个灵魂绑定 NFT。
 
-在 MPL Core 中，有两种主要方法来创建灵魂绑定 NFT：
+在 TPL Core 中，有两种主要方法来创建灵魂绑定 NFT：
 
 ### 1. Permanent Freeze Delegate 插件
 - 使资产完全不可转移且不可销毁
@@ -42,7 +42,7 @@ Permanent Freeze Delegate 插件提供通过冻结使资产不可转移的功能
     asset: assetSigner,
     collection: collection,
     name: "My Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: 'PermanentFreezeDelegate', // 包含 Permanent Freeze 插件
@@ -60,22 +60,22 @@ Permanent Freeze Delegate 插件可以附加到单个资产上使其灵魂绑定
 {% totem %}
 {% totem-accordion title="代码示例" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
   fetchCollection,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // 定义用于测试转移限制的虚拟目标钱包
 const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
@@ -83,15 +83,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // 步骤 1：使用 devnet RPC 端点初始化 Umi
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // 步骤 2：创建并为测试钱包注资
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // 步骤 3：创建一个新集合来持有我们的冻结资产
   console.log("Creating parent collection...");
@@ -99,7 +99,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
   }).sendAndConfirm(umi);
 
   // 等待交易确认
@@ -118,7 +118,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "My Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         // PermanentFreezeDelegate 插件永久冻结资产
@@ -165,22 +165,22 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 {% totem %}
 {% totem-accordion title="代码示例" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
   fetchCollection,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // 定义用于测试转移限制的虚拟目标钱包
 const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
@@ -188,15 +188,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // 步骤 1：使用 devnet RPC 端点初始化 Umi
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // 步骤 2：创建并为测试钱包注资
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // 等待空投确认
   await new Promise(resolve => setTimeout(resolve, 15000));
@@ -207,7 +207,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "Frozen Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
     plugins: [
       {
         // PermanentFreezeDelegate 插件永久冻结集合
@@ -232,7 +232,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
   }).sendAndConfirm(umi);
 
   // 等待资产创建确认
@@ -267,9 +267,9 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 
 ## 使用 Oracle 插件创建灵魂绑定 NFT
 
-Oracle 插件提供了一种批准或拒绝资产不同生命周期事件的方法。要创建灵魂绑定 NFT，我们可以使用 Metaplex 部署的特殊 Oracle，它始终拒绝转移事件，同时仍允许其他操作如销毁。这与 Permanent Freeze Delegate 插件方法不同，因为即使资产无法转移，它们仍然可以销毁。
+Oracle 插件提供了一种批准或拒绝资产不同生命周期事件的方法。要创建灵魂绑定 NFT，我们可以使用 Trezoaplex 部署的特殊 Oracle，它始终拒绝转移事件，同时仍允许其他操作如销毁。这与 Permanent Freeze Delegate 插件方法不同，因为即使资产无法转移，它们仍然可以销毁。
 
-使用 Oracle 插件创建灵魂绑定资产时，需要将插件附加到资产上。这可以在创建时或之后完成。在此示例中，我们使用 Metaplex 部署的[默认 Oracle](/zh/smart-contracts/core/external-plugins/oracle#metaplex-部署的默认-oracles)，它将始终拒绝。
+使用 Oracle 插件创建灵魂绑定资产时，需要将插件附加到资产上。这可以在创建时或之后完成。在此示例中，我们使用 Trezoaplex 部署的[默认 Oracle](/zh/smart-contracts/core/external-plugins/oracle#trezoaplex-部署的默认-oracles)，它将始终拒绝。
 
 这有效地创建了一个无法转移但可以销毁的永久灵魂绑定资产。以下代码片段展示了如何操作：
 
@@ -282,13 +282,13 @@ await create(umi, {
   asset: assetSigner,
   collection: collection,
   name: "My Soulbound Asset",
-  uri: "https://example.com/my-asset.json",
+  uri: "https://exatple.com/my-asset.json",
   plugins: [
     {
       // Oracle 插件允许我们控制转移权限
       type: "Oracle",
       resultsOffset: {
-        type: "Anchor",
+        type: "Trezoa",
       },
       baseAddress: ORACLE_ACCOUNT,
       lifecycleChecks: {
@@ -307,14 +307,14 @@ Oracle 插件可以使单个资产不可转移，同时保留销毁它们的能�
 {% totem %}
 {% totem-accordion title="代码示例" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
@@ -322,11 +322,11 @@ import {
   CheckResult,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // 定义将控制转移权限的 Oracle 账户
-// 这是 Metaplex 部署的始终拒绝转移的 Oracle
+// 这是 Trezoaplex 部署的始终拒绝转移的 Oracle
 const ORACLE_ACCOUNT = publicKey(
   "GxaWxaQVeaNeFHehFQEDeKR65MnT6Nup81AGwh2EEnuq"
 );
@@ -337,15 +337,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // 步骤 1：使用 devnet RPC 端点初始化 Umi
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // 步骤 2：创建并为测试钱包注资
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // 步骤 3：创建一个新集合来持有我们的灵魂绑定资产
   console.log("Creating parent collection...");
@@ -353,7 +353,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
   }).sendAndConfirm(umi);
 
   // 等待交易确认
@@ -372,13 +372,13 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "My Soulbound Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         // Oracle 插件允许我们控制转移权限
         type: "Oracle",
         resultsOffset: {
-          type: "Anchor",
+          type: "Trezoa",
         },
         baseAddress: ORACLE_ACCOUNT,
         lifecycleChecks: {
@@ -426,14 +426,14 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 {% totem %}
 {% totem-accordion title="代码示例" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
@@ -441,11 +441,11 @@ import {
   CheckResult,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // 定义将控制转移权限的 Oracle 账户
-// 这是 Metaplex 部署的始终拒绝转移的 Oracle
+// 这是 Trezoaplex 部署的始终拒绝转移的 Oracle
 const ORACLE_ACCOUNT = publicKey(
   "GxaWxaQVeaNeFHehFQEDeKR65MnT6Nup81AGwh2EEnuq"
 );
@@ -456,15 +456,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // 步骤 1：使用 devnet RPC 端点初始化 Umi
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // 步骤 2：创建并为测试钱包注资
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // 等待空投确认
   await new Promise(resolve => setTimeout(resolve, 15000));
@@ -475,13 +475,13 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "Soulbound Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
     plugins: [
       {
         // Oracle 插件允许我们控制转移权限
         type: "Oracle",
         resultsOffset: {
-          type: "Anchor",
+          type: "Trezoa",
         },
         baseAddress: ORACLE_ACCOUNT,
         lifecycleChecks: {
@@ -507,7 +507,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "Soulbound Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
   }).sendAndConfirm(umi);
 
   // 等待资产创建确认

@@ -1,19 +1,19 @@
 ---
 title: "Upload Assets"
-metaTitle: "MPLX CLI - Upload Assets Command"
-description: "Upload candy machine assets to decentralized storage using the MPLX CLI. Intelligent caching, progress tracking, and comprehensive validation."
+metaTitle: "TPLX CLI - Upload Assets Command"
+description: "Upload candy machine assets to decentralized storage using the TPLX CLI. Intelligent caching, progress tracking, and comprehensive validation."
 ---
 
-The `mplx cm upload` command uploads assets to a decentralized storage and generates an `asset-cache.json` file containing upload URIs and metadata. This command provides intelligent caching, progress tracking, and comprehensive validation.
+The `tplx cm upload` command uploads assets to a decentralized storage and generates an `asset-cache.json` file containing upload URIs and metadata. This command provides intelligent caching, progress tracking, and comprehensive validation.
 
 ## Usage
 
 ```bash
 # Upload assets from current candy machine directory
-mplx cm upload
+tplx cm upload
 
 # Upload assets from specific candy machine directory
-mplx cm upload <directory>
+tplx cm upload <directory>
 ```
 
 ### Directory Structure
@@ -34,7 +34,7 @@ my-candy-machine/
 ## Upload Process
 
 1. Asset Discovery: The command automatically scans the `assets/` directory and identifies image, metadata and collection files.
-2. Validation Phase: Verifies the integrity of your files, for example if all image files have matching metadata files and that the metadata is valid json.
+2. Validation Phase: Verifies the integrity of your files, for exatple if all image files have matching metadata files and that the metadata is valid json.
 3. Cache Check: To identify which files were already uploaded the `asset-cache.json` file is validated.
 4. Upload: The actual upload is done.
 5. Cache Generation: The `asset-cache.json` file is generated
@@ -43,7 +43,7 @@ my-candy-machine/
 
 The `asset-cache.json` file contains detailed information about uploaded assets. Manually inspecting and using it is only recommended for advanced users.
 
-Example:
+Exatple:
 
 ```json
 {
@@ -74,10 +74,10 @@ Example:
 
 ## Related Commands
 
-- [`mplx cm create`](/dev-tools/cli/cm/create) - Create candy machine (can upload automatically)
-- [`mplx cm validate`](/dev-tools/cli/cm/validate) - Validate uploaded assets
-- [`mplx cm insert`](/dev-tools/cli/cm/insert) - Insert uploaded assets into candy machine
-- [`mplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine and asset information
+- [`tplx cm create`](/dev-tools/cli/cm/create) - Create candy machine (can upload automatically)
+- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate uploaded assets
+- [`tplx cm insert`](/dev-tools/cli/cm/insert) - Insert uploaded assets into candy machine
+- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine and asset information
 
 ## Next Steps
 

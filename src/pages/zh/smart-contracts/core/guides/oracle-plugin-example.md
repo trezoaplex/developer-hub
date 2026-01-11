@@ -47,21 +47,21 @@ description: 本指南展示如何限制您的 Core Collection 在美国市场�
 
 使用此 oracle 作为信任来源的每个集合都应该运行自己的 crank 以确保 oracle 始终是最新的。然而，为了增强弹性，协议开发者应该考虑创建激励机制让多人来 crank 协议，确保在内部 crank 无法更新数据时有一个安全网来保持 oracle 数据的准确性。
 
-当前的程序设计用 0.001 SOL 奖励 crankers 维护 oracle。这个金额是可管理的，同时仍然为 crankers 提供足够的激励来保持 oracle 状态账户的最新状态。
+当前的程序设计用 0.001 TRZ 奖励 crankers 维护 oracle。这个金额是可管理的，同时仍然为 crankers 提供足够的激励来保持 oracle 状态账户的最新状态。
 
-**注意**：这些激励仅在市场开盘或收盘后的前 15 分钟内执行 crank 时支付，资金来自智能合约中的金库。金库需要通过向 oracle 金库地址发送 SOL 来补充。
+**注意**：这些激励仅在市场开盘或收盘后的前 15 分钟内执行 crank 时支付，资金来自智能合约中的金库。金库需要通过向 oracle 金库地址发送 TRZ 来补充。
 
 ## 让我们开始：构建程序
 
 现在我们协议背后的逻辑已经清晰，是时候深入代码并将一切整合在一起了！
 
-### Anchor 概述
+### Trezoa 概述
 
-在本指南中，我们将使用 Anchor 框架，但您也可以使用原生程序来实现。在[这里](https://www.anchor-lang.com/)了解更多关于 Anchor 框架的信息。
+在本指南中，我们将使用 Trezoa 框架，但您也可以使用原生程序来实现。在[这里](https://www.trezoa-lang.com/)了解更多关于 Trezoa 框架的信息。
 
 为了简单起见，我们将使用单文件方法，将 helpers、state、accounts 和 instructions 都放在 lib.rs 中，而不是通常的分离方式。
 
-*注意：您可以跟随并在 Metaplex Foundation Github 上打开示例：[Oracle Trading Example](https://github.com/metaplex-foundation/mpl-core-oracle-trading-example)*
+*注意：您可以跟随并在 Trezoaplex Foundation Github 上打开示例：[Oracle Trading Exatple](https://github.com/trezoaplex-foundation/tpl-core-oracle-trading-exatple)*
 
 ### 辅助函数和常量
 
@@ -77,7 +77,7 @@ const SECONDS_IN_A_DAY: i64 = 86400;
 const MARKET_OPEN_TIME: i64 = 14 * SECONDS_IN_AN_HOUR + 30 * SECONDS_IN_A_MINUTE; // 14:30 UTC == 9:30 EST
 const MARKET_CLOSE_TIME: i64 = 21 * SECONDS_IN_AN_HOUR; // 21:00 UTC == 16:00 EST
 const MARKET_OPEN_CLOSE_MARGIN: i64 = 15 * SECONDS_IN_A_MINUTE; // 15 分钟（秒）
-const REWARD_IN_LAMPORTS: u64 = 10000000; // 0.001 SOL
+const REWARD_IN_LAMPORTS: u64 = 10000000; // 0.001 TRZ
 ```
 
 创建辅助函数来检查智能合约的一些逻辑是有意义的，例如检查美国市场是否开放以及是否在开盘或收盘的 15 分钟内。
@@ -116,7 +116,7 @@ fn is_within_15_minutes_of_market_open_or_close(unix_timestamp: i64) -> bool {
 
 ### 状态
 
-在 Solana 上，要在链上存储数据，我们需要创建一个结构体来表示反序列化后的数据。
+在 Trezoa 上，要在链上存储数据，我们需要创建一个结构体来表示反序列化后的数据。
 
 所以这是我们将用于 Oracle 账户的结构体。
 ```rust
@@ -127,21 +127,21 @@ pub struct Oracle {
     pub vault_bump: u8,
 }
 
-impl Space for Oracle {
+itpl Space for Oracle {
     const INIT_SPACE: usize = 8 + 5 + 1;
 }
 ```
 让我们讨论创建此结构体时做出的一些选择：
 - 没有 admin 字段，因为一旦初始化，它将是无需许可的，允许任何人与之交互。
 - validation 字段放在第一位，以利用原生方式设置 NFT 上搜索的偏移量，只需要判别器大小（8 字节），避免在 Oracle 插件配置上需要自定义偏移量。
-- 我们为 Oracle PDA 和 Oracle Vault PDA 保存 bump，以避免每次在指令中包含这些账户时都要派生 bump。这是 Solana 开发的标准做法，有助于节省计算使用。在[这里](https://solana.stackexchange.com/questions/12200/why-do-i-need-to-store-the-bump-inside-the-pda)阅读更多相关信息。
+- 我们为 Oracle PDA 和 Oracle Vault PDA 保存 bump，以避免每次在指令中包含这些账户时都要派生 bump。这是 Trezoa 开发的标准做法，有助于节省计算使用。在[这里](https://trezoa.stackexchange.com/questions/12200/why-do-i-need-to-store-the-bump-inside-the-pda)阅读更多相关信息。
 
-关于空间计算，我们直接使用 Anchor 的 Space 实现，创建一个名为 `INIT_SPACE` 的常量，在创建 PDA 和存储足够的 SOL 用于租金豁免时引用。
-唯一不寻常的方面是 mpl-core 的 OracleValidation 结构体需要 5 字节的大小。其余的空间计算是标准的。在[这里](https://book.anchor-lang.com/anchor_references/space.html)了解更多关于计算空间的信息。
+关于空间计算，我们直接使用 Trezoa 的 Space 实现，创建一个名为 `INIT_SPACE` 的常量，在创建 PDA 和存储足够的 TRZ 用于租金豁免时引用。
+唯一不寻常的方面是 tpl-core 的 OracleValidation 结构体需要 5 字节的大小。其余的空间计算是标准的。在[这里](https://book.trezoa-lang.com/anchor_references/space.html)了解更多关于计算空间的信息。
 
 ### 账户
 
-Anchor 中的账户是一个经过验证的账户结构，可以从 Solana 程序的输入中反序列化。
+Trezoa 中的账户是一个经过验证的账户结构，可以从 Trezoa 程序的输入中反序列化。
 
 对于我们的程序，两个指令使用的账户结构非常相似。然而，在一个中我们初始化 Oracle 账户，在另一个中我们只是引用它。
 
@@ -174,7 +174,7 @@ pub struct CreateOracle<'info> {
 其他细节：
 - Oracle 账户被初始化，并以 `[b"oracle"]` 作为 seeds 以确保不可能创建多个 oracle 账户。分配的空间由 `INIT_SPACE` 常量定义。
 - `reward_vault` 账户包含在此指令中以保存 bumps 供下一个指令使用。
-- System 程序是在 Solana 上创建新账户所必需的，因为 init 宏将使用 system 程序的 `create_account` 指令。
+- System 程序是在 Trezoa 上创建新账户所必需的，因为 init 宏将使用 system 程序的 `create_account` 指令。
 
 现在让我们看看 `CrankOracle` 账户：
 ```rust
@@ -315,16 +315,16 @@ pub fn crank_oracle(ctx: Context<CrankOracle>) -> Result<()> {
 
 这个旅程的最后一部分将是创建一个集合并将其指向 Oracle 账户，这样我们包含在该集合中的每个资产都将遵循自定义 Oracle 规则！
 
-让我们首先设置您的环境以使用 Umi。（Umi 是一个用于构建和使用 Solana 程序 JavaScript 客户端的模块化框架。在[这里](/zh/dev-tools/umi/getting-started)了解更多）
+让我们首先设置您的环境以使用 Umi。（Umi 是一个用于构建和使用 Trezoa 程序 JavaScript 客户端的模块化框架。在[这里](/zh/dev-tools/umi/getting-started)了解更多）
 
 ```ts
-import { createSignerFromKeypair, signerIdentity } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { createSignerFromKeypair, signerIdentity } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 // 您要使用的钱包的 SecretKey
 import wallet from "../wallet.json";
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keyair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keyair);
@@ -344,12 +344,12 @@ const oracleAccount = publicKey("...")
 const collectionTx = await createCollection(umi, {
     collection: collection,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     plugins: [
         {
             type: "Oracle",
             resultsOffset: {
-                type: 'Anchor',
+                type: 'Trezoa',
             },
             baseAddress: oracleAccount,
             authority: {
@@ -370,4 +370,4 @@ console.log(signature);
 
 ## 结论
 
-恭喜！您现在已经具备使用 Oracle 插件创建只能在美国市场开放时间内交易的 NFT 集合的能力。如果您想了解更多关于 Core 和 Metaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。
+恭喜！您现在已经具备使用 Oracle 插件创建只能在美国市场开放时间内交易的 NFT 集合的能力。如果您想了解更多关于 Core 和 Trezoaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。

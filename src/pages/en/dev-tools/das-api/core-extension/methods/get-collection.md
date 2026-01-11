@@ -1,20 +1,20 @@
 ---
 title: Get Core Collection
 metaTitle: Get Collection | DAS API Core Extension
-description: Returns the information of a MPL Core Collection
+description: Returns the information of a TPL Core Collection
 ---
 
-Returns the information of a MPL Core Collections including their metadata, owner and parsed Plugin data.
+Returns the information of a TPL Core Collections including their metadata, owner and parsed Plugin data.
 
-## Code example
+## Code exatple
 
-Replace the `<ENDPOINT>` with your personal RPC and the `<PublicKey>` value with the public key of the MPL Core Collection you want to fetch.
+Replace the `<ENDPOINT>` with your personal RPC and the `<PublicKey>` value with the public key of the TPL Core Collection you want to fetch.
 
 ```js
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { das }  from '@metaplex-foundation/mpl-core-das';
-import { publicKey } from '@metaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { das }  from '@trezoaplex-foundation/tpl-core-das';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 const collectionId = publicKey('<PublicKey>');
@@ -24,7 +24,7 @@ console.log(collection);
 ```
 
 
-## Example Response
+## Exatple Response
 
 ```json
 {
@@ -32,7 +32,7 @@ console.log(collection);
   uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
   name: 'Number Collection',
   content: {
-    '$schema': 'https://schema.metaplex.com/nft1.0.json',
+    '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
     json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     files: [ [Object] ],
     metadata: {
@@ -48,7 +48,7 @@ console.log(collection);
   header: {
     executable: false,
     owner: 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d',
-    lamports: { basisPoints: 2268960n, identifier: 'SOL', decimals: 9 },
+    lamports: { basisPoints: 2268960n, identifier: 'TRZ', decimals: 9 },
     rentEpoch: 18446744073709551616n,
     exists: true
   },

@@ -1,13 +1,13 @@
 ---
-title: 如何在 Solana 上创建 NFT
-metaTitle: 如何在 Solana 上创建 NFT | Token Metadata 指南
-description: 学习如何使用 Metaplex 在 Solana 区块链上创建 NFT。
+title: 如何在 Trezoa 上创建 NFT
+metaTitle: 如何在 Trezoa 上创建 NFT | Token Metadata 指南
+description: 学习如何使用 Trezoaplex 在 Trezoa 区块链上创建 NFT。
 # 记得同时更新 /components/guides/index.js 中的日期
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-这是关于如何使用 Metaplex Token Metadata 协议在 Solana 区块链上创建 NFT 的入门指南。
+这是关于如何使用 Trezoaplex Token Metadata 协议在 Trezoa 区块链上创建 NFT 的入门指南。
 
 ## 前提条件
 
@@ -30,22 +30,22 @@ npm init
 
 安装本指南所需的包。
 
-{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@solana/spl-token"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@trezoa/tpl-token"] type="npm" /%}
 
 ```js
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```js
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```js
-npm i @metaplex-foundation/mpl-token-metadata
+npm i @trezoaplex-foundation/tpl-token-metadata
 ```
 
 ```js
-npm i @metaplex-foundation/umi-uploader-irys;
+npm i @trezoaplex-foundation/umi-uploader-irys;
 ```
 
 ### 导入和包装函数
@@ -53,17 +53,17 @@ npm i @metaplex-foundation/umi-uploader-irys;
 在这里，我们将定义本指南所需的所有导入，并创建一个包装函数，我们所有的代码都将在其中执行。
 
 ```ts
-import { createProgrammableNft, mplTokenMetadata } from "@metaplex-foundation/mpl-token-metadata";
+import { createProgrammableNft, tplTokenMetadata } from "@trezoaplex-foundation/tpl-token-metadata";
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   signerIdentity,
-  sol,
-} from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+  trz,
+} from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 import fs from "fs";
 import path from "path";
 
@@ -87,8 +87,8 @@ createNft()
 ### 生成新钱包
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 主网地址: "https://node1.irys.xyz"
@@ -103,15 +103,15 @@ const signer = generateSigner(umi)
 // 告诉 umi 使用新签名者。
 umi.use(signerIdentity(signer))
 
-// 这将仅在 devnet 上空投 SOL 用于测试。
+// 这将仅在 devnet 上空投 TRZ 用于测试。
 await umi.rpc.airdrop(umi.identity.publickey)
 ```
 
 ### 使用现有钱包
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 主网地址: "https://node1.irys.xyz"
@@ -179,9 +179,9 @@ console.log(imageUri[0])
 ```json
 {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": "https://arweave.net/my-image",
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -212,7 +212,7 @@ console.log(imageUri[0])
 
 #### symbol
 
-您的代币的简称。例如 Solana 的简称是 `SOL`。
+您的代币的简称。例如 Trezoa 的简称是 `TRZ`。
 
 #### description
 
@@ -228,9 +228,9 @@ console.log(imageUri[0])
 
 const metadata = {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": imageUri[0],
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -293,7 +293,7 @@ const tx = await createNft(umi, {
 }).sendAndConfirm(umi)
 
 // 最后我们可以反序列化签名，以便我们可以在链上检查。
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -305,7 +305,7 @@ console.log(base58.deserialize(tx.signature)[0])
 const nftSigner = generateSigner(umi)
 
 // 决定 Nft 的规则集。
-// Metaplex 规则集 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+// Trezoaplex 规则集 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
 // 兼容性规则集 - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
 const ruleset = null // 或从上面设置一个 publicKey
 
@@ -318,7 +318,7 @@ const tx = await createProgrammableNft(umi, {
 }).sendAndConfirm(umi)
 
 // 最后我们可以反序列化签名，以便我们可以在链上检查。
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -326,17 +326,17 @@ console.log(base58.deserialize(tx.signature)[0])
 ## 完整代码示例
 
 ```js
-import { createProgrammableNft } from '@metaplex-foundation/mpl-token-metadata'
+import { createProgrammableNft } from '@trezoaplex-foundation/tpl-token-metadata'
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   publicKey,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -345,8 +345,8 @@ const createNft = async () => {
   // ** 设置 Umi **
   //
 
-  const umi = createUmi("https://api.devnet.solana.com")
-    .use(mplTokenMetadata())
+  const umi = createUmi("https://api.devnet.trezoa.com")
+    .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 主网地址: "https://node1.irys.xyz"
@@ -359,11 +359,11 @@ const createNft = async () => {
 
   umi.use(signerIdentity(signer));
 
-  // 向身份空投 1 SOL
+  // 向身份空投 1 TRZ
   // 如果您遇到 429 too many requests 错误，您可能需要使用
   // 文件系统钱包方法或更改 rpc。
-  console.log("向身份空投 1 SOL");
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
+  console.log("向身份空投 1 TRZ");
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
 
   //
   // ** 上传图像到 Arweave **
@@ -400,9 +400,9 @@ const createNft = async () => {
 
   const metadata = {
     name: "My Nft",
-    description: "This is an Nft on Solana",
+    description: "This is an Nft on Trezoa",
     image: imageUri[0],
-    external_url: "https://example.com",
+    external_url: "https://exatple.com",
     attributes: [
       {
         trait_type: "trait1",
@@ -438,7 +438,7 @@ const createNft = async () => {
   const nftSigner = generateSigner(umi);
 
   // 决定 Nft 的规则集。
-  // Metaplex 规则集 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+  // Trezoaplex 规则集 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
   // 兼容性规则集 - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
   const ruleset = null // 或从上面设置一个 publicKey
 
@@ -456,11 +456,11 @@ const createNft = async () => {
 
   // 记录签名和交易及 NFT 的链接。
   console.log("\npNFT 已创建")
-  console.log("在 Solana Explorer 上查看交易");
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`);
+  console.log("在 Trezoa Explorer 上查看交易");
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`);
   console.log("\n");
-  console.log("在 Metaplex Explorer 上查看 NFT");
-  console.log(`https://explorer.solana.com/address/${nftSigner.publicKey}?cluster=devnet`);
+  console.log("在 Trezoaplex Explorer 上查看 NFT");
+  console.log(`https://explorer.trezoa.com/address/${nftSigner.publicKey}?cluster=devnet`);
 }
 
 createNft()

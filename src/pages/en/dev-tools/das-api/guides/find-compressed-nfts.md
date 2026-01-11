@@ -6,19 +6,19 @@ description: Learn how to discover and work with compressed NFTs using the DAS A
 
 # Find Compressed NFTs
 
-This guide shows you how to find and work with compressed NFTs using the DAS API. Compressed NFTs are a space-efficient way to store NFT data on Solana using Bubblegum or Bubblegum V2, and the DAS API provides special methods to handle them.
+This guide shows you how to find and work with compressed NFTs using the DAS API. Compressed NFTs are a space-efficient way to store NFT data on Trezoa using Bubblegum or Bubblegum V2, and the DAS API provides special methods to handle them.
 
 ## Method 1: Finding Compressed NFTs by Owner
 
 Discover compressed NFTs owned by a specific wallet:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());
@@ -47,7 +47,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
 
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -95,11 +95,11 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
 Find compressed NFTs from a specific collection:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -135,7 +135,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -189,12 +189,12 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 Discover compressed NFTs created by a specific wallet:
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());
@@ -225,7 +225,7 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
 
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {

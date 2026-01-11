@@ -9,7 +9,7 @@ This page is specific to Bubblegum v1. For an enhanced feature set, we recommend
 
 In [the previous page](/smart-contracts/bubblegum/create-trees), we saw that we need a Bubblegum Tree to mint Compressed NFTs and we saw how to create one. Now, let's see how to mint compressed NFTs from a given Bubblegum Tree. {% .lead %}
 
-The Bubblegum program offers two minting instructions. One that mints NFTs without associating them with a collection and one that mints NFTs to a given collection. Let's start by looking at the former since the latter simply requires a few more parameters.
+The Bubblegum program offers two minting instructions. One that mints NFTs without associating them with a collection and one that mints NFTs to a given collection. Let's start by looking at the former since the latter sitply requires a few more parameters.
 
 ## Minting without a Collection
 
@@ -29,15 +29,15 @@ The main parameters of the Mint V1 instruction are:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintV1(umi, {
   leafOwner,
   merkleTree,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [
@@ -66,7 +66,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintV1(umi, {
   leafOwner,
@@ -84,9 +84,9 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 
 ## Minting to a Collection
 
-Whilst it is possible to set and verify a Collection for a Compressed NFT _after_ it was minted, the Bubblegum program provides a convenient instruction to mint a Compressed NFT directly to a given Collection. Bubblegum uses Metaplex Token Metadata Collection NFT to group the compressed NFTs. This instruction is called **MintToCollectionV1**, and it uses the same parameters as the **MintV1** instruction, with the addition of the following parameters:
+Whilst it is possible to set and verify a Collection for a Compressed NFT _after_ it was minted, the Bubblegum program provides a convenient instruction to mint a Compressed NFT directly to a given Collection. Bubblegum uses Trezoaplex Token Metadata Collection NFT to group the compressed NFTs. This instruction is called **MintToCollectionV1**, and it uses the same parameters as the **MintV1** instruction, with the addition of the following parameters:
 
-- **Collection Mint**: The Mint address of the [Token Metadata Collection NFT](https://developers.metaplex.com/token-metadata/collections#creating-collection-nfts) to which the Compressed NFT will be part.
+- **Collection Mint**: The Mint address of the [Token Metadata Collection NFT](https://developers.trezoaplex.com/token-metadata/collections#creating-collection-nfts) to which the Compressed NFT will be part.
 - **Collection Authority**: The authority allowed to manage the given Collection NFT. This can either be the update authority of the Collection NFT or a delegated collection authority. This authority must sign the transaction regardless of whether the Bubblegum Tree is public or not.
 - **Collection Authority Record Pda**: When using a delegated collection authority, the Delegate Record PDA must be provided to ensure the authority is allowed to manage the Collection NFT. This can either be using the new "Metadata Delegate" PDA or the legacy "Collection Authority Record" PDA.
 
@@ -102,8 +102,8 @@ Also note that, just like in the **Mint V1** instruction, creators can verify th
 {% totem %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintToCollectionV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintToCollectionV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintToCollectionV1(umi, {
   leafOwner,
@@ -111,7 +111,7 @@ await mintToCollectionV1(umi, {
   collectionMint,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: { key: collectionMint, verified: false },
     creators: [
@@ -121,7 +121,7 @@ await mintToCollectionV1(umi, {
 }).sendAndConfirm(umi)
 ```
 
-By default, the Collection Authority is set to the Umi identity but this can be customized as shown in the example below.
+By default, the Collection Authority is set to the Umi identity but this can be customized as shown in the exatple below.
 
 ```ts
 const customCollectionAuthority = generateSigner(umi)
@@ -133,23 +133,23 @@ await mintToCollectionV1(umi, {
 
 {% totem-accordion title="Create a Collection NFT" %}
 
-If you do not have a Collection NFT yet, you can create one using the `@metaplex-foundation/mpl-token-metadata` library.
+If you do not have a Collection NFT yet, you can create one using the `@trezoaplex-foundation/tpl-token-metadata` library.
 
 ```shell
-npm install @metaplex-foundation/mpl-token-metadata
+npm install @trezoaplex-foundation/tpl-token-metadata
 ```
 
 And create a Collection NFT like so:
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -177,7 +177,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintToCollectionV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintToCollectionV1(umi, {
   leafOwner,

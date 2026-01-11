@@ -1,7 +1,7 @@
 ---
 title: Umi 插件
 metaTitle: 插件 | Umi
-description: Metaplex Umi 中的插件
+description: Trezoaplex Umi 中的插件
 ---
 虽然 Umi 是一个小型零依赖框架，但它被设计为可通过插件扩展。插件不仅允许我们与其接口交互或更换其接口实现，还可以向 Umi 本身添加新功能。
 
@@ -29,11 +29,11 @@ umi.use(somePlugin(somePluginOptions))
 为了保持一致，Umi 提供的插件始终遵循此模式，即使它们不需要任何参数。以下是一些示例：
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
-import { httpDownloader } from '@metaplex-foundation/umi-downloader-http';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
+import { httpDownloader } from '@trezoaplex-foundation/umi-downloader-http';
 
-umi.use(web3JsRpc('https://api.mainnet-beta.solana.com'))
+umi.use(web3JsRpc('https://api.mainnet-beta.trezoa.com'))
   .use(mockStorage())
   .use(httpDownloader());
 ```
@@ -118,7 +118,7 @@ export const defaultPlugins = (
 除了设置和更新 Umi 的接口外，插件还可以使用它们。一个常见的用例是允许库将新程序注册到程序仓库接口。这是一个示例，说明 Token Metadata 库如何注册其程序。请注意，它将 `override` 参数设置为 `false`，以便仅在程序不存在时才注册。
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },
@@ -132,7 +132,7 @@ export const mplTokenMetadata = (): UmiPlugin => ({
 一个很好的例子是 Candy Machine 库，它将所有 candy guards 存储在一个仓库中——非常像程序仓库。这允许最终用户注册自己的 guards，以便在创建、获取和从带有关联 candy guards 的 candy machines 铸造时可以识别它们。为了使其工作，库向 Umi 实例添加了一个新的 `guards` 属性，并为其分配了一个新的 guard 仓库。
 
 ```ts
-export const mplCandyMachine = (): UmiPlugin => ({
+export const tplCandyMachine = (): UmiPlugin => ({
   install(umi) {
     umi.guards = new DefaultGuardRepository(umi);
     umi.guards.add(botTaxGuardManifest);
@@ -146,7 +146,7 @@ export const mplCandyMachine = (): UmiPlugin => ({
 上述代码的轻微问题是 `Umi` 类型不再反映实际实例。也就是说，TypeScript 会抱怨 `Umi` 类型上不存在 `guards` 属性。要解决这个问题，我们可以使用 TypeScript 的[模块增强](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation)来扩展 `Umi` 类型，使其包含新属性，如下所示
 
 ```ts
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     guards: GuardRepository;
   }
@@ -162,7 +162,7 @@ export const myRpcWithAddedMethods = (): UmiPlugin => ({
   },
 });
 
-declare module '@metaplex-foundation/umi' {
+declare module '@trezoaplex-foundation/umi' {
   interface Umi {
     rpc: MyRpcWithAddedMethods;
   }

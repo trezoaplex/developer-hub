@@ -4,15 +4,15 @@ metaTitle: 우선순위 수수료 및 컴퓨트 관리 | Toolbox
 description: Umi와 함께 우선순위 수수료 및 컴퓨트 예산 프로그램을 사용하는 방법.
 ---
 
-컴퓨트 예산 프로그램을 사용하면 사용자 정의 컴퓨트 유닛 제한과 가격을 설정할 수 있습니다. 이 프로그램에 대한 자세한 내용은 [Solana의 공식 문서](https://docs.solana.com/developing/programming-model/runtime#compute-budget)에서 확인할 수 있습니다.
+컴퓨트 예산 프로그램을 사용하면 사용자 정의 컴퓨트 유닛 제한과 가격을 설정할 수 있습니다. 이 프로그램에 대한 자세한 내용은 [Trezoa의 공식 문서](https://docs.trezoa.com/developing/programming-model/runtime#compute-budget)에서 확인할 수 있습니다.
 
 ## 컴퓨트 유닛 제한 설정
 
 이 인스트럭션을 사용하면 트랜잭션에 대한 사용자 정의 컴퓨트 유닛 제한을 설정할 수 있습니다.
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitLimit(umi, { units: 600_000 })) // 컴퓨트 유닛 제한 설정
@@ -25,8 +25,8 @@ await transactionBuilder()
 이 인스트럭션을 사용하면 트랜잭션에 대한 컴퓨트 유닛당 사용자 정의 가격을 설정할 수 있습니다.
 
 ```ts
-import { transactionBuilder } from '@metaplex-foundation/umi'
-import { setComputeUnitPrice } from '@metaplex-foundation/mpl-toolbox'
+import { transactionBuilder } from '@trezoaplex-foundation/umi'
+import { setComputeUnitPrice } from '@trezoaplex-foundation/tpl-toolbox'
 
 await transactionBuilder()
   .add(setComputeUnitPrice(umi, { microLamports: 1 })) // 마이크로 람포트 단위로 컴퓨트 유닛당 가격 설정

@@ -8,7 +8,7 @@ The quickest and easiest way to install Sugar is to download the pre-built binar
 
 Run the following in your terminal:
 ```bash
-bash <(curl -sSf https://sugar.metaplex.com/install.sh)
+bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 ```
 
 {% callout %}
@@ -32,7 +32,7 @@ If you are using Windows, follow the steps below:
 
    ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
-4. If you trust the Metaplex developer team, check the `Unblock` button as show in the image below. This will allow you to run this binary on your computer since Microsoft does not trust it automatically.
+4. If you trust the Trezoaplex developer team, check the `Unblock` button as show in the image below. This will allow you to run this binary on your computer since Microsoft does not trust it automatically.
 
    ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
@@ -40,13 +40,13 @@ If you are using Windows, follow the steps below:
 
 6. Double-click the executable file, and it will open a terminal and begin to install Sugar.
 
-7. If everything completed successfully you will get a message saying so.
+7. If everything cotpleted successfully you will get a message saying so.
 
    ![windows installed](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/installed.png)
 
 8. Try running `sugar` in your terminal and see if it prints a list of commands you can use. If so you're good to go!
 
-9. Report any errors to the `#candy-machine` forum on the [Metaplex Discord](https://discord.gg/metaplex).
+9. Report any errors to the `#candy-machine` forum on the [Trezoaplex Discord](https://discord.gg/metaplex).
    
 {% callout %}
 
@@ -82,7 +82,7 @@ In order to install sugar from Crates.io, you will need to have [Rust](https://w
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-After the installation completes, running:
+After the installation cotpletes, running:
 
 ```bash
 rustc --version
@@ -106,7 +106,7 @@ In order to build Sugar from the source code, you will need to have [Rust](https
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-After the installation completes, running:
+After the installation cotpletes, running:
 
 ```bash
 rustc --version

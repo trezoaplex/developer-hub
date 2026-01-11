@@ -103,7 +103,7 @@ from the payer{% .whitespace-nowrap %}
 
 {% callout %}
 
-**Token2022 Payment**ガードは**Token Payment**ガードと同じように動作します&mdash;唯一の違いは、ミントとトークンアカウントが[SPL Token-2022 program](https://spl.solana.com/token-2022)からのものであることです。
+**Token2022 Payment**ガードは**Token Payment**ガードと同じように動作します&mdash;唯一の違いは、ミントとトークンアカウントが[TPL Token-2022 program](https://tpl.trezoa.com/token-2022)からのものであることです。
 
 {% /callout %}
 
@@ -112,7 +112,7 @@ from the payer{% .whitespace-nowrap %}
 Token Paymentガードには以下の設定が含まれます：
 
 - **Amount**: 支払者に請求するトークンの数。
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。このアドレスは、**Token Mint**属性とこれらのトークンを受け取るウォレットのアドレスを使用してAssociated Token Address PDAを見つけることで取得できます。
 
 {% dialect-switcher title="Token Paymentガードを使用してCandy Machineを設定する" %}
@@ -122,7 +122,7 @@ Token Paymentガードには以下の設定が含まれます：
 この例では、現在のIDを宛先ウォレットとして使用しています。
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -135,7 +135,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -160,10 +160,10 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Token Paymentガードには以下のミント設定が含まれます：
 
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。
 
-注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。
+注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。
 
 {% dialect-switcher title="Token2022 Paymentガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -183,7 +183,7 @@ mintV2(umi, {
 });
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/Token2022PaymentMintArgs.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [TokenPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Token2022PaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

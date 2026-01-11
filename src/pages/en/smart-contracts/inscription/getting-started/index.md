@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 metaTitle: Getting Started | Inscription
-description: Get started with Metaplex Inscriptions.
+description: Get started with Trezoaplex Inscriptions.
 ---
 
 Select the language / library you want to use below to get started with Inscriptions.

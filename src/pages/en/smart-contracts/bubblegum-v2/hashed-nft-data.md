@@ -92,7 +92,7 @@ Seller Fee Basis Points)
 
 {% /diagram %}
 
-First the metadata is hashed, using the keccak-256 hash function.  Keccak-256 is much stronger than SHA-256, and is used in Solana as well as other blockchains such as Ethereum.
+First the metadata is hashed, using the keccak-256 hash function.  Keccak-256 is much stronger than SHA-256, and is used in Trezoa as well as other blockchains such as Ethereum.
 
 Note that the metadata is hashed, and then hashed again with the `seller_fee_basis_points`.  This makes it easier for marketplaces to validate seller fee basis points, because they do not have to pass a full `MetadataArgs` struct around (which can be up to 457 bytes in length).  Instead, they can pass a 32-byte array of already-hashed `MetadataArgs`, and the `u16` (2 bytes) `seller_fee_basis_points`, and by hashing them together they can recreate the data hash.
 
@@ -193,7 +193,7 @@ Other than data, creator, collection and asset data hashes, the leaf schema cont
 To create the 32-byte leaf node that exists on the Merkle tree, the entire leaf schema is hashed as follows, depending on the Schema version:
 
 ```rust
-impl LeafSchema {
+itpl LeafSchema {
     pub fn to_node(&self) -> Node {
         let hashed_leaf = match self {
             LeafSchema::V1 {
@@ -242,4 +242,4 @@ impl LeafSchema {
 }
 ```
 
-Bubblegum operations that involve changing a leaf (`transfer`, `delegate`, `burn`, etc.) will send a "before" and "after" hashed leaf node to `spl-account-compression` or `mpl-account-compression` depending on the leaf schema version to validate the Merkle tree change.
+Bubblegum operations that involve changing a leaf (`transfer`, `delegate`, `burn`, etc.) will send a "before" and "after" hashed leaf node to `spl-account-compression` or `tpl-account-compression` depending on the leaf schema version to validate the Merkle tree change.

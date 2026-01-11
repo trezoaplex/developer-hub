@@ -112,7 +112,7 @@ import {
   delegateStandardV1, 
   revokeStandardV1,
   transferV1 
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 承認
 await delegateStandardV1(umi, {

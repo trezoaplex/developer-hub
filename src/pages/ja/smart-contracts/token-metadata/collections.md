@@ -27,7 +27,7 @@ Collection NFTと通常のNFTは、Metadataアカウントの**「Belong To」�
 
 そのため、`Collection`フィールドには2つのネストされたフィールドが含まれています：
 
-- `Key`: このフィールドは、NFTが属するCollection NFTを指します。より正確には、Collection NFTの**Mintアカウントの公開鍵**を指します。このMintアカウントはSPL Tokenプログラムによって所有されている必要があります。
+- `Key`: このフィールドは、NFTが属するCollection NFTを指します。より正確には、Collection NFTの**Mintアカウントの公開鍵**を指します。このMintアカウントはTPL Tokenプログラムによって所有されている必要があります。
 - `Verified`: このブール値は、NFTが指すコレクションの真の一部であることを確認するために使用されるため、非常に重要です。詳細は後述します。
 
 {% diagram %}
@@ -109,7 +109,7 @@ Collection
 
 `CollectionDetails`は、現在`V1`オプションのみを含むオプションの列挙型です。このオプションは以下のフィールドを含む構造体です：
 
-- `Size`: コレクションのサイズ、すなわち、このCollection NFTに直接リンクされているNFTの数です。この数はToken Metadataプログラムによって自動的に計算されますが、移行プロセスを促進するために手動で設定することもできます。なお、[この`Size`属性を非推奨にするMIPが現在実施されています](https://github.com/metaplex-foundation/mip/blob/main/mip-3.md)。
+- `Size`: コレクションのサイズ、すなわち、このCollection NFTに直接リンクされているNFTの数です。この数はToken Metadataプログラムによって自動的に計算されますが、移行プロセスを促進するために手動で設定することもできます。なお、[この`Size`属性を非推奨にするMIPが現在実施されています](https://github.com/trezoaplex-foundation/mip/blob/main/mip-3.md)。
 
 {% diagram %}
 
@@ -197,14 +197,14 @@ Collection NFTの作成は、通常のNFTの作成と非常に似ています。
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -423,8 +423,8 @@ NFTに`Collection`属性が設定されると、Collection NFTの権限がToken 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { verifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { verifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 後で使用するmetadata PDAを最初に見つける
 const metadata = findMetadataPda(umi, { 
@@ -449,8 +449,8 @@ await verifyCollectionV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
-import { unverifyCollectionV1, findMetadataPda } from '@metaplex-foundation/mpl-token-metadata'
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { unverifyCollectionV1, findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 後で使用するmetadata PDAを最初に見つける
 const metadata = findMetadataPda(umi, { 

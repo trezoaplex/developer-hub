@@ -16,7 +16,7 @@ inscriptionの更新権限は、inscriptionが刻印されていない限り、*
 
 ```ts
 
-import { clearData, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription'
+import { clearData, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

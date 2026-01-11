@@ -8,7 +8,7 @@ description: 現在使用されていない、または非推奨となってい�
 
 {% quick-links %}
 
-{% quick-link title="Auction House" icon="BookOpen" href="/legacy-documentation/auction-house" description="Solanaブロックチェーン内でユーザーが資産を交換できるようにします。" /%}
+{% quick-link title="Auction House" icon="BookOpen" href="/legacy-documentation/auction-house" description="Trezoaブロックチェーン内でユーザーが資産を交換できるようにします。" /%}
 
 {% quick-link title="Fixed Price Sale" icon="BookOpen" href="/legacy-documentation/fixed-price-sale" description="単一のマスターエディションからプリントエディションをミントすることで、固定価格でNFTを販売します。" /%}
 

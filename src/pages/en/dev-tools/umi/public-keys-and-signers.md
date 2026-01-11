@@ -1,11 +1,11 @@
 ---
 title: Public keys and Signers
 metaTitle: Public keys and Signers | Umi
-description: Public keys and signers in Metaplex Umi
+description: Public keys and signers in Trezoaplex Umi
 ---
 On this page, we'll see how to manage public keys and signers in Umi which is partially made possible by the EdDSA interface.
 
-The [EdDSA interface](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html) is used to create keypairs, find PDAs and sign/verify messages using the EdDSA algorithm. We can either use this interface directly and/or use helper methods that delegate to this interface to provide a better developer experience.
+The [EdDSA interface](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html) is used to create keypairs, find PDAs and sign/verify messages using the EdDSA algorithm. We can either use this interface directly and/or use helper methods that delegate to this interface to provide a better developer experience.
 
 Let's tackle this on a per-use case basis.
 
@@ -15,7 +15,7 @@ Looking for a snippet to use the Wallet Adapter or a Filesystem wallet? Check ou
 
 ## Public keys
 
-In Umi, a public key is a simple base58 `string` representing a 32-byte array. We use an opaque type to tell TypeScript that the given public key has been verified and is valid. We also use a type parameter to offer more granular type safety.
+In Umi, a public key is a sitple base58 `string` representing a 32-byte array. We use an opaque type to tell TypeScript that the given public key has been verified and is valid. We also use a type parameter to offer more granular type safety.
 
 ```ts
 // In short:
@@ -84,11 +84,11 @@ To derive a new PDA, we can use the `findPda` method of the EdDSA interface.
 const pda = umi.eddsa.findPda(programId, seeds);
 ```
 
-Each seed must be serialized as a `Uint8Array`. You can learn more about serializers on [the Serializers page](serializers) but here is a quick example showing how to find the metadata PDA of a given mint address.
+Each seed must be serialized as a `Uint8Array`. You can learn more about serializers on [the Serializers page](serializers) but here is a quick exatple showing how to find the metadata PDA of a given mint address.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer, string } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer, string } from '@trezoaplex-foundation/umi/serializers';
 
 const tokenMetadataProgramId = publicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
@@ -98,10 +98,10 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-Note that in most cases, programs will provide helper methods to find specific PDAs. For instance, the code snippet above can be simplified to the following using the `findMetadataPda` method of the [`@metaplex-foundation/mpl-token-metadata`](https://github.com/metaplex-foundation/mpl-token-metadata) [Kinobi](kinobi)-generated library.
+Note that in most cases, programs will provide helper methods to find specific PDAs. For instance, the code snippet above can be sitplified to the following using the `findMetadataPda` method of the [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi)-generated library.
 
 ```ts
-import { findMetadataPda } from '@metaplex-foundation/mpl-token-metadata';
+import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';
 
 const metadata = findMetadataPda(umi, { mint })
 ```
@@ -169,7 +169,7 @@ umi.use(generatedSignerIdentity());
 umi.use(generatedSignerPayer());
 ```
 
-In some cases, a library may require a `Signer` to be provided but the current environment does not have access to this wallet as a signer. For instance, this can happen if a transaction is being created on the client but will be later on signed on a private server. It's for that reason that Umi provides a `createNoopSigner` helper that creates a new signer from the given public key and simply ignores any signing request. It is then your responsibility to ensure that the transaction is signed before being sent to the blockchain.
+In some cases, a library may require a `Signer` to be provided but the current environment does not have access to this wallet as a signer. For instance, this can happen if a transaction is being created on the client but will be later on signed on a private server. It's for that reason that Umi provides a `createNoopSigner` helper that creates a new signer from the given public key and sitply ignores any signing request. It is then your responsibility to ensure that the transaction is signed before being sent to the blockchain.
 
 ```ts
 const mySigner = createNoopSigner(myPublicKey);
@@ -234,7 +234,7 @@ const mySignatureIsCorrect = umi.eddsa.verify(myMessage, mySignature, mySigner.p
 
 ## Signing transactions
 
-Once we have a `Signer` instance, signing a transaction or a set of transactions is as simple as calling the `signTransaction` or `signAllTransactions` methods.
+Once we have a `Signer` instance, signing a transaction or a set of transactions is as sitple as calling the `signTransaction` or `signAllTransactions` methods.
 
 ```ts
 const mySignedTransaction = await mySigner.signTransaction(myTransaction);
@@ -250,7 +250,7 @@ const mySignedTransaction = await signTransaction(myTransaction, mySigners);
 Going one step further, if you have multiple transactions that each need to be signed by one or more signers, the `signAllTransactions` function can help you with that. It will even ensure that, if a signer is required to sign more than one transaction, it will use the `signer.signAllTransactions` method on all of them at once.
 
 ```ts
-// In this example, mySigner2 will sign both transactions
+// In this exatple, mySigner2 will sign both transactions
 // using the signAllTransactions method.
 const mySignedTransactions = await signAllTransactions([
   { transaction: myFirstTransaction, signers: [mySigner1, mySigner2] },
@@ -258,7 +258,7 @@ const mySignedTransactions = await signAllTransactions([
 ]);
 ```
 
-If you are creating a `Signer` manually and therefore implementing its `signTransaction` method, you may want to use the `addTransactionSignature` helper function to add the signature to the transaction. This will ensure the provided signature is required by the transaction and pushed at the right index of the transaction's `signatures` array.
+If you are creating a `Signer` manually and therefore itplementing its `signTransaction` method, you may want to use the `addTransactionSignature` helper function to add the signature to the transaction. This will ensure the provided signature is required by the transaction and pushed at the right index of the transaction's `signatures` array.
 
 ```ts
 const mySignedTransaction = addTransactionSignature(myTransaction, mySignature, myPublicKey);

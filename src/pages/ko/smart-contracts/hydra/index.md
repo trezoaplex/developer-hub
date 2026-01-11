@@ -4,15 +4,15 @@ metaTitle: 개요 | Hydra
 description: Hydra 지갑의 고수준 개요를 제공합니다.
 ---
 
-Hydra는 지갑들의 지갑, 팬아웃 지갑입니다. 중앙 지갑에서 자금 분배에 참여할 수 있는 매우 큰 멤버십 세트를 가능하게 합니다. SOL 및 모든 SPL 토큰과 함께 작동합니다. {% .lead %}
+Hydra는 지갑들의 지갑, 팬아웃 지갑입니다. 중앙 지갑에서 자금 분배에 참여할 수 있는 매우 큰 멤버십 세트를 가능하게 합니다. TRZ 및 모든 TPL 토큰과 함께 작동합니다. {% .lead %}
 
 🔗 **유용한 링크:**
 
-- [Hydra UI](https://hydra.metaplex.com/)
-- [Hydra UI on Github](https://github.com/metaplex-foundation/hydra-ui)
-- [Program GitHub Repository](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/hydra)
+- [Hydra UI](https://hydra.trezoaplex.com/)
+- [Hydra UI on Github](https://github.com/trezoaplex-foundation/hydra-ui)
+- [Program GitHub Repository](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/hydra)
 - [JS SDK](https://www.npmjs.com/package/@glasseaters/hydra-sdk)
-- [Umi Based JS SDK](https://www.npmjs.com/package/@metaplex-foundation/mpl-hydra)
+- [Umi Based JS SDK](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-hydra)
 - [Rust Crate](https://crates.io/crates/hydra_wallet)
 
 {% callout %}
@@ -59,12 +59,12 @@ const init = await fanoutSdk.initializeFanout({
 })
 ```
 
-### SPL 토큰도 허용
+### TPL 토큰도 허용
 
-다른 특정 SPL 토큰도 허용하려면, 지갑을 초기화한 후 해당 토큰의 공개 키를 지정하여 Hydra 지갑이 해당 토큰들을 허용하도록 업데이트할 수 있습니다.
+다른 특정 TPL 토큰도 허용하려면, 지갑을 초기화한 후 해당 토큰의 공개 키를 지정하여 Hydra 지갑이 해당 토큰들을 허용하도록 업데이트할 수 있습니다.
 
 ```ts
-const mintPublicKey = 'SPL-Token-Public-Key'
+const mintPublicKey = 'TPL-Token-Public-Key'
 
 const { fanoutForMint, tokenAccount } = await fanoutSdk.initializeFanoutForMint(
   {
@@ -117,14 +117,14 @@ const { membershipAccount } = await fanoutSdk.addMemberNft({
 ...
 ```
 
-3. **토큰** - 가장 유연한 멤버십 모델이지만 약간 더 복잡합니다. 이 모델에서 멤버십은 지정된 토큰의 스테이킹된 소유권과 연관됩니다. 토큰 모델로 Hydra 지갑을 생성할 때, SPL 토큰의 민트를 지정하고 해당 토큰을 원하는 비율로 멤버들에게 분배합니다. 그러면 해당 멤버들은 분배 지분을 청구할 수 있도록 토큰을 Hydra 지갑에 스테이킹해야 합니다.
+3. **토큰** - 가장 유연한 멤버십 모델이지만 약간 더 복잡합니다. 이 모델에서 멤버십은 지정된 토큰의 스테이킹된 소유권과 연관됩니다. 토큰 모델로 Hydra 지갑을 생성할 때, TPL 토큰의 민트를 지정하고 해당 토큰을 원하는 비율로 멤버들에게 분배합니다. 그러면 해당 멤버들은 분배 지분을 청구할 수 있도록 토큰을 Hydra 지갑에 스테이킹해야 합니다.
 
    예를 들어, 1000개의 토큰 공급량을 민팅하고 모든 1000개를 분배하지만 40개만 스테이킹된 경우, 분배는 총 1000개 공급량이 아닌 스테이킹된 40개를 기준으로 계산됩니다. 스테이킹하지 않은 멤버는 0%를 받고, 스테이킹한 멤버는 분배의 `staked / 40`를 받습니다.
 
    이 모델에는 일부 초기화 문제가 있음을 알고 있으므로, 현재로서는 멤버들이 토큰을 스테이킹할 충분한 시간을 준 후까지 Hydra 지갑에 자금을 지원하지 않는 것을 권장합니다.
 
 ```ts
-const membershipMintPublicKey = 'SPL-TokenPublicKey'
+const membershipMintPublicKey = 'TPL-TokenPublicKey'
 
 const { fanout } = await fanoutSdk.initializeFanout({
   totalShares: 0,
@@ -192,7 +192,7 @@ const ixs = await fanoutSdk.stakeForTokenMemberInstructions(
 
 ## 자금 분배
 
-분배 메서드는 Hydra 지갑의 생명주기 동안 여러 번 호출될 것으로 예상됩니다. 임의로 큰 멤버십 세트를 가능하게 하면서 처리 및 메모리 비용을 Solana 한도 내에 유지하기 위해, 자금을 분배하려는 멤버(그리고 해당하는 경우 멤버의 NFT 또는 SPL 민트)를 지정해야 합니다.
+분배 메서드는 Hydra 지갑의 생명주기 동안 여러 번 호출될 것으로 예상됩니다. 임의로 큰 멤버십 세트를 가능하게 하면서 처리 및 메모리 비용을 Trezoa 한도 내에 유지하기 위해, 자금을 분배하려는 멤버(그리고 해당하는 경우 멤버의 NFT 또는 TPL 민트)를 지정해야 합니다.
 
 {% callout type="warning" %}
 
@@ -211,7 +211,7 @@ publicKey = "Member1.publicKey";
 const distributionBot = new Keypair();
 // 이는 분배 메서드의 호출자로, 봇이나 사용자일 수 있으며,
 // 거래 수수료를 지불할 충분한 자금만 있으면 됩니다. 이 코드를 사용하는 경우,
-// distributionBot에 sol을 에어드롭하세요.
+// distributionBot에 trz을 에어드롭하세요.
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -260,7 +260,7 @@ let distributeToMember1 = await fanoutSdk.distributeNftMemberInstructions(
 ```ts
 const membershiptMint
 .
-publicKey = "SPL-Token-PublicKey";
+publicKey = "TPL-Token-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
   {
@@ -273,7 +273,7 @@ let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
 );
 ```
 
-### SPL 토큰 분배
+### TPL 토큰 분배
 
 프로세스는 기본적으로 동일하며, 추가로 분배하려는 토큰의 민트를 지정하고 distributeForMint를 true로 설정합니다.
 
@@ -282,7 +282,7 @@ let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
 ```ts
 const mint
 .
-publicKey = "SPL-Token-To-Distribute-PublicKey";
+publicKey = "TPL-Token-To-Distribute-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {

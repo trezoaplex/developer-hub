@@ -1,7 +1,7 @@
 ---
 title: Fetching a Core Candy Machine
 metaTitle: Fetching a Core Candy Machine | Core Candy Machine
-description: How to fetch the data of a Core Core Candy Machine from the Solana blockchain.
+description: How to fetch the data of a Core Core Candy Machine from the Trezoa blockchain.
 ---
 
 Fetching a Core Candy Machine and its data can be achieved as follows:
@@ -10,15 +10,15 @@ Fetching a Core Candy Machine and its data can be achieved as follows:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchCandyMachine, mplCandyMachine as mplCoreCandyMachine } from "@metaplex-foundation/mpl-core-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { fetchCandyMachine, tplCandyMachine as tplCoreCandyMachine } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
-const mainnet = "https://api.mainnet-beta.solana.com"
-const devnet = "https://api.devnet.solana.com"
+const mainnet = "https://api.mainnet-beta.trezoa.com"
+const devnet = "https://api.devnet.trezoa.com"
 
 const umi = createUmi(mainnet)
-.use(mplCoreCandyMachine())
+.use(tplCoreCandyMachine())
 
 const candyMachineId = "11111111111111111111111111111111"
 

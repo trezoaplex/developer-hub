@@ -6,16 +6,16 @@ description: 版税插件允许您设置市场二级销售的版税百分比。�
 
 版税插件是一个`权限管理`插件，允许资产的权限设置和更改版税插件数据。
 
-此插件可以用于 `MPL Core 资产`和 `MPL Core 集合`。
+此插件可以用于 `TPL Core 资产`和 `TPL Core 集合`。
 
-当同时分配给 MPL Core 资产和 MPL Core 集合时，MPL Core 资产版税插件将优先于 MPL Core 集合插件。
+当同时分配给 TPL Core 资产和 TPL Core 集合时，TPL Core 资产版税插件将优先于 TPL Core 集合插件。
 
 ## 适用于
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ✅  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ✅  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -29,7 +29,7 @@ description: 版税插件允许您设置市场二级销售的版税百分比。�
 
 ## basisPoints
 
-这是您希望创作者数组中的创作者在二级销售中获得的版税百分比（以基点表示）。如果版税插件设置为 500，则表示 5%。因此，如果您以 1 SOL 的价格出售 MPL Core 资产，资产指定的创作者将总共收到 0.05 SOL 在他们之间分配。我们的一些 SDK 提供了辅助方法，如 umi 中的 `percentAmount`，这样您就不必自己进行计算。
+这是您希望创作者数组中的创作者在二级销售中获得的版税百分比（以基点表示）。如果版税插件设置为 500，则表示 5%。因此，如果您以 1 TRZ 的价格出售 TPL Core 资产，资产指定的创作者将总共收到 0.05 TRZ 在他们之间分配。我们的一些 SDK 提供了辅助方法，如 umi 中的 `percentAmount`，这样您就不必自己进行计算。
 
 ## 创作者
 
@@ -39,7 +39,7 @@ description: 版税插件允许您设置市场二级销售的版税百分比。�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const creators = [
     { address: publicKey("11111111111111111111111111111111"), percentage: 80 }
@@ -52,8 +52,8 @@ const creators = [
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::types::Creator;
-use solana_sdk::pubkey::Pubkey
+use tpl_core::types::Creator;
+use trezoa_sdk::pubkey::Pubkey
 use std::str::FromStr;
 
 let creators = vec![
@@ -80,8 +80,8 @@ let creators = vec![
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const creator1 = publicKey('11111111111111111111111111111111')
@@ -111,16 +111,16 @@ await updatePlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{Creator, Plugin, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_royalties_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -176,8 +176,8 @@ pub async fn update_royalties_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('11111111111111111111111111111111')
 const creator1 = publicKey('11111111111111111111111111111111')
@@ -202,16 +202,16 @@ await updateCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdateCollectionPluginV1Builder,
     types::{Creator, Plugin, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_collection_royalties_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -263,18 +263,18 @@ pub async fn update_collection_royalties_plugin() {
 
 ## 规则集
 
-规则集允许您控制哪些程序可以或不可以对分配了版税插件的 MPL Core 资产执行操作。
+规则集允许您控制哪些程序可以或不可以对分配了版税插件的 TPL Core 资产执行操作。
 
 ### 允许列表
 
-允许列表是允许与您的 MPL Core 资产/集合交互的程序列表。不在此列表中的任何程序都将抛出错误。
+允许列表是允许与您的 TPL Core 资产/集合交互的程序列表。不在此列表中的任何程序都将抛出错误。
 
 {% dialect-switcher title="规则集允许列表" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const ruleSet = ruleSet('ProgramAllowList', [
     [
@@ -289,8 +289,8 @@ const ruleSet = ruleSet('ProgramAllowList', [
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::RuleSet;
-use solana_sdk::pubkey::Pubkey
+use tpl_core::types::RuleSet;
+use trezoa_sdk::pubkey::Pubkey
 use std::str::FromStr;
 
 let rule_set = RuleSet::ProgramAllowList(
@@ -306,14 +306,14 @@ let rule_set = RuleSet::ProgramAllowList(
 
 ### 拒绝列表
 
-拒绝列表是不允许与您的 MPL Core 资产/集合交互的程序列表。此列表中的任何程序都将抛出错误。
+拒绝列表是不允许与您的 TPL Core 资产/集合交互的程序列表。此列表中的任何程序都将抛出错误。
 
 {% dialect-switcher title="规则集拒绝列表" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const ruleSet = ruleSet('ProgramDenyList', [
     [
@@ -328,8 +328,8 @@ const ruleSet = ruleSet('ProgramDenyList', [
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::RuleSet;
-use solana_sdk::pubkey::Pubkey
+use tpl_core::types::RuleSet;
+use trezoa_sdk::pubkey::Pubkey
 use std::str::FromStr;
 
 let rule_set = RuleSet::ProgramDenyList(
@@ -351,7 +351,7 @@ let rule_set = RuleSet::ProgramDenyList(
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { ruleSet } from '@metaplex-foundation/mpl-core'
+import { ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const rule_set = ruleSet('None')
 ```
@@ -361,7 +361,7 @@ const rule_set = ruleSet('None')
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::RuleSet;
+use tpl_core::types::RuleSet;
 
 let ruleSet = RuleSet::None;
 ```
@@ -371,12 +371,12 @@ let ruleSet = RuleSet::None;
 
 ## 向资产添加版税插件代码示例
 
-{% dialect-switcher title="向 MPL Core 资产添加版税插件" %}
+{% dialect-switcher title="向 TPL Core 资产添加版税插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const creator1 = publicKey('11111111111111111111111111111111')
 const creator2 = publicKey('2222222222222222222222222222222')
@@ -409,8 +409,8 @@ await addPlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const creator1 = publicKey('11111111111111111111111111111111')
 const creator2 = publicKey('2222222222222222222222222222222')
@@ -439,16 +439,16 @@ await addCollectionPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddCollectionPluginV1Builder,
     types::{Creator, Plugin, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_royalties_pluging_to_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

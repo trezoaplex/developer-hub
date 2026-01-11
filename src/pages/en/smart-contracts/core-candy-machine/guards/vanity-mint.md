@@ -80,16 +80,16 @@ matches the Regular Expression
 
 The Vanity Mint guard contains the following settings:
 
-- **Regular Expression**: A Regex that the mint address has to match. E.g. if you want all mints to start with string `mplx` you could use this as `regex` Parameter.
+- **Regular Expression**: A Regex that the mint address has to match. E.g. if you want all mints to start with string `tplx` you could use this as `regex` Parameter.
 
-Ideas for regular expressions that can be used for example could be:
-- Starting with a specific pattern: `^mplx`
-- Ending with a specific pattern: `mplx$`
-- Starting and Ending with a specific pattern: `^mplx*mplx$`
-- Exactly matches a specific pattern: `^mplx1111111111111111111111111111111111111mplx$`
-The string `mplx` would need to be replaced with the expected characters. 
+Ideas for regular expressions that can be used for exatple could be:
+- Starting with a specific pattern: `^tplx`
+- Ending with a specific pattern: `tplx$`
+- Starting and Ending with a specific pattern: `^tplx*tplx$`
+- Exactly matches a specific pattern: `^tplx1111111111111111111111111111111111111tplx$`
+The string `tplx` would need to be replaced with the expected characters. 
 
-{% dialect-switcher title="Set up a Candy Machine using the Vanity Mint Guard where the mint starts and ends with `mplx`" %}
+{% dialect-switcher title="Set up a Candy Machine using the Vanity Mint Guard where the mint starts and ends with `tplx`" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,13 +98,13 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^mplx*mplx$",
+      regex: "^tplx*tplx$",
     }),
   },
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [VanityMint](https://mpl-core-candy-machine.typedoc.metaplex.com/types/VanityMint.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [VanityMint](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/VanityMint.html)
 
 {% /totem %}
 {% /dialect %}

@@ -1,7 +1,7 @@
 ---
 title: 시작하기
 metaTitle: Genesis - 시작하기
-description: Genesis를 사용하여 Solana에서 토큰을 런칭하는 기본 사항을 알아보세요.
+description: Genesis를 사용하여 Trezoa에서 토큰을 런칭하는 기본 사항을 알아보세요.
 ---
 
 이 가이드에서는 Genesis로 토큰을 런칭하기 위한 핵심 개념과 워크플로우를 소개합니다. Genesis 계정을 초기화하고, 버킷 시스템을 이해하고, 런칭 구성을 확정하는 방법을 배웁니다.
@@ -10,7 +10,7 @@ description: Genesis를 사용하여 Solana에서 토큰을 런칭하는 기본 
 
 시작하기 전에 다음을 준비하세요:
 - Node.js 16+ 설치
-- 트랜잭션 수수료를 위한 SOL이 있는 Solana 지갑
+- 트랜잭션 수수료를 위한 TRZ이 있는 Trezoa 지갑
 - Genesis SDK 설치 및 구성 완료 ([JavaScript SDK](/ko/smart-contracts/genesis/sdk/javascript) 참조)
 
 ## Genesis 런칭 흐름
@@ -37,7 +37,7 @@ description: Genesis를 사용하여 Solana에서 토큰을 런칭하는 기본 
 ## 1단계: Genesis 계정 초기화
 
 Genesis 계정은 토큰 런칭의 기반입니다. 초기화 시 다음이 생성됩니다:
-- 메타데이터가 포함된 새 SPL 토큰
+- 메타데이터가 포함된 새 TPL 토큰
 - 모든 배포 버킷을 조정하는 마스터 계정
 - 에스크로에 보관된 총 토큰 공급량
 
@@ -45,14 +45,14 @@ Genesis 계정은 토큰 런칭의 기반입니다. 초기화 시 다음이 생�
 import {
   findGenesisAccountV2Pda,
   initializeV2,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi';
 
 // 토큰용 새 민트 키페어 생성
 const baseMint = generateSigner(umi);
 
-// wSOL이 표준 기준 토큰
-const WSOL_MINT = publicKey('So11111111111111111111111111111111111111112');
+// wTRZ이 표준 기준 토큰
+const WTRZ_MINT = publicKey('So11111111111111111111111111111111111111112');
 
 // Genesis 계정 PDA 유도
 const [genesisAccount] = findGenesisAccountV2Pda(umi, {
@@ -63,12 +63,12 @@ const [genesisAccount] = findGenesisAccountV2Pda(umi, {
 // Genesis 계정 초기화
 await initializeV2(umi, {
   baseMint,
-  quoteMint: WSOL_MINT,
+  quoteMint: WTRZ_MINT,
   fundingMode: 0,
   totalSupplyBaseToken: 1_000_000_000_000_000n,  // 100만 토큰 (9 데시멀)
   name: 'My Token',
   symbol: 'MTK',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi);
 
 console.log('Genesis 계정 생성됨:', genesisAccount);
@@ -77,7 +77,7 @@ console.log('토큰 민트:', baseMint.publicKey);
 
 ### 토큰 공급량 이해하기
 
-`totalSupplyBaseToken`을 지정할 때 데시멀을 고려하세요. SPL 토큰은 일반적으로 9 데시멀을 사용합니다:
+`totalSupplyBaseToken`을 지정할 때 데시멀을 고려하세요. TPL 토큰은 일반적으로 9 데시멀을 사용합니다:
 
 ```typescript
 const ONE_TOKEN = 1_000_000_000n;           // 1 토큰
@@ -94,7 +94,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000 토큰
 버킷은 런칭 중 토큰 흐름을 정의하는 모듈식 구성요소입니다. 두 가지 카테고리가 있습니다:
 
 ### 유입 버킷
-사용자로부터 기준 토큰(SOL)을 수집합니다:
+사용자로부터 기준 토큰(TRZ)을 수집합니다:
 
 | 버킷 유형 | 사용 사례 |
 |-------------|----------|
@@ -115,7 +115,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000 토큰
 {% /callout %}
 
 {% callout type="note" %}
-**[Presale](/ko/smart-contracts/genesis/presale)** - 고정 가격 토큰 판매. 사용자가 SOL을 예치하고 미리 정해진 비율로 토큰을 받습니다.
+**[Presale](/ko/smart-contracts/genesis/presale)** - 고정 가격 토큰 판매. 사용자가 TRZ을 예치하고 미리 정해진 비율로 토큰을 받습니다.
 {% /callout %}
 
 ## 3단계: 확정
@@ -123,7 +123,7 @@ const ONE_BILLION = 1_000_000_000_000_000_000n; // 1,000,000,000 토큰
 모든 버킷이 구성되면 Genesis 계정을 확정하여 구성을 잠급니다:
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,

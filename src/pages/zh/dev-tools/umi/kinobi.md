@@ -3,13 +3,13 @@ title: 通过 Kinobi 生成 Umi 客户端
 metaTitle: 通过 Kinobi 生成 Umi 客户端 | Umi
 description: 通过 Kinobi 生成 Umi 客户端
 ---
-Umi 框架为在 JavaScript 中构建 Solana 客户端提供了基础。当程序提供与 Umi 兼容的库时，它变得更加强大，因为它允许最终用户只需将他们的 Umi 实例插入到这些库提供的任何辅助函数中。为了简化和自动化创建与 Umi 兼容库的过程，Umi 提供了一个强大的代码生成器，称为 Kinobi。
+Umi 框架为在 JavaScript 中构建 Trezoa 客户端提供了基础。当程序提供与 Umi 兼容的库时，它变得更加强大，因为它允许最终用户只需将他们的 Umi 实例插入到这些库提供的任何辅助函数中。为了简化和自动化创建与 Umi 兼容库的过程，Umi 提供了一个强大的代码生成器，称为 Kinobi。
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi) 引入了 Solana 客户端的语言无关表示，可以由一个或多个程序组成。它通过使用可被 `Visitor` 类访问的节点树来实现这一点。访问者可用于更新树的任何方面，允许开发者根据需要定制客户端。一旦树符合开发者的需求，就可以使用特定语言的访问者来为目标语言或框架生成代码。
+[Kinobi](https://github.com/metaplex-foundation/kinobi) 引入了 Trezoa 客户端的语言无关表示，可以由一个或多个程序组成。它通过使用可被 `Visitor` 类访问的节点树来实现这一点。访问者可用于更新树的任何方面，允许开发者根据需要定制客户端。一旦树符合开发者的需求，就可以使用特定语言的访问者来为目标语言或框架生成代码。
 
 好消息是 Kinobi 附带了一个 `RenderJavaScriptVisitor`，可以为我们生成与 Umi 兼容的库。
 
-以下是如何使用 Kinobi 和 Umi 为 Solana 程序创建 JavaScript 客户端的快速概述。请注意，[您可能对这个逐步讲解此图表的帖子感兴趣](https://twitter.com/lorismatic/status/1637890024992833536)。
+以下是如何使用 Kinobi 和 Umi 为 Trezoa 程序创建 JavaScript 客户端的快速概述。请注意，[您可能对这个逐步讲解此图表的帖子感兴趣](https://twitter.com/lorismatic/status/1637890024992833536)。
 
 ![](https://pbs.twimg.com/media/Frr0StQaIAAc16a?format=jpg&name=4096x4096)
 
@@ -20,13 +20,13 @@ Umi 框架为在 JavaScript 中构建 Solana 客户端提供了基础。当程�
 首先，您需要安装 Kinobi：
 
 ```sh
-npm install @metaplex-foundation/kinobi
+npm install @trezoaplex-foundation/kinobi
 ```
 
 然后，您需要创建一个 JavaScript 文件——例如 `kinobi.js`——来创建和渲染 Kinobi 树。这是通过创建一个 `Kinobi` 实例并向其传递 IDL 文件路径数组来完成的。您可能想查看 [Shank JS 库](https://github.com/metaplex-foundation/shank-js)来生成您的 IDL 文件。然后，您可以使用访问者来更新树，并通过 `RenderJavaScriptVisitor` 将其渲染为与 Umi 兼容的库。以下是一个示例。
 
 ```ts
-import { createFromIdls, RenderJavaScriptVisitor } from "@metaplex-foundation/kinobi";
+import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";
 
 // 实例化 Kinobi。
 const kinobi = createFromIdls([
@@ -153,7 +153,7 @@ Kinobi 还会为客户端中定义的每个程序生成一个返回 `Program` �
 
 ```ts
 // 程序的公钥作为常量变量。
-MPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
+TPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
 
 // 创建可以注册到程序仓库的程序对象。
 createMplTokenMetadataProgram(); // -> Program
@@ -168,7 +168,7 @@ getMplTokenMetadataProgramId(umi); // -> PublicKey
 请注意，Kinobi 不会为您的客户端自动生成 Umi 插件，允许您根据需要进行自定义。这意味着您需要自己创建插件，并至少注册客户端定义的程序。以下是使用 `MplTokenMetadata` 程序的示例。
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },

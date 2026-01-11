@@ -1,12 +1,12 @@
 ---
 title: 快速开始
 metaTitle: 快速开始 | Fusion
-description: 如何使用Metaplex Fusion。
+description: 如何使用Trezoaplex Fusion。
 ---
 
 ## 什么是Fusion？
 
-Fusion是Metaplex对可组合NFT的解决方案。Fusion本身是多个Metaplex程序的组合，使项目方、艺术家或收藏家能够创建完全动态的NFT。在合约层面，Fusion由Trifle驱动，管理NFT的链上跟踪和基于规则的融合/拆解操作。
+Fusion是Trezoaplex对可组合NFT的解决方案。Fusion本身是多个Trezoaplex程序的组合，使项目方、艺术家或收藏家能够创建完全动态的NFT。在合约层面，Fusion由Trifle驱动，管理NFT的链上跟踪和基于规则的融合/拆解操作。
 
 ## 设置步骤
 

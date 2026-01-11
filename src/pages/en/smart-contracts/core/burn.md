@@ -1,10 +1,10 @@
 ---
 title: Burning Assets
 metaTitle: Burning Assets | Core
-description: Learn how to burn Core NFT Assets with the Metaplex Core packages.
+description: Learn how to burn Core NFT Assets with the Trezoaplex Core packages.
 ---
 
-Assets can be burnt using the `burn` instruction. This will return the rent-exempt fees to the owner. Only a very small amount of SOL (0.00089784) will stay in the account to prevent it from being reopened.
+Assets can be burnt using the `burn` instruction. This will return the rent-exempt fees to the owner. Only a very small amount of TRZ (0.00089784) will stay in the account to prevent it from being reopened.
 
 {% totem %}
 {% totem-accordion title="Technical Instruction Details" %}
@@ -12,19 +12,19 @@ Assets can be burnt using the `burn` instruction. This will return the rent-exem
 
 | Account       | Description                                     |
 | ------------- | ----------------------------------------------- |
-| asset         | The address of the MPL Core Asset.              |
+| asset         | The address of the TPL Core Asset.              |
 | collection    | The collection to which the Core Asset belongs. |
 | payer         | The account paying for the storage fees.        |
 | authority     | The owner or delegate of the asset.             |
 | systemProgram | The System Program account.                     |
-| logWrapper    | The SPL Noop Program.                           |
+| logWrapper    | The TPL Noop Program.                           |
 
 Some of the accounts may be abstracted out and/or optional in our sdks for ease of use.
-A full detailed look at the on chain instruction it can be viewed on [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L123).
+A full detailed look at the on chain instruction it can be viewed on [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L123).
 {% /totem-accordion %}
 {% /totem %}
 
-## Code Example
+## Code Exatple
 
 Here is how you can use our SDKs to burn a Core asset. The snippet assumes that you are the owner of the asset.
 
@@ -32,13 +32,13 @@ Here is how you can use our SDKs to burn a Core asset. The snippet assumes that 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -52,13 +52,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -99,16 +99,16 @@ Here is how you can use our SDKs to burn a Core asset that is part of a collecti
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { burnV1, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { burnV1, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   burn,
   fetchAsset,
   collectionAddress,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -131,13 +131,13 @@ await burn(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::BurnV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::BurnV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn burn_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

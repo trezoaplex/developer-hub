@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [NftBurn](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftBurn.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [NftBurn](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftBurn.html)
 
 {% /totem %}
 {% /dialect %}
@@ -113,7 +113,7 @@ NFT Burnガードには以下のミント設定が含まれます:
 - **Token Standard**: バーンするNFTのトークン標準。
 - **Token Account** (オプション): NFTとその所有者を明示的にリンクするトークンアカウントをオプションで提供できます。デフォルトでは、支払者の関連トークンアカウントが使用されます。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftburn)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftburn)を参照してください。
 
 {% dialect-switcher title="NFT Burnガードを使用してミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -122,7 +122,7 @@ SDKを使用せずに手動で命令を構築する場合は、これらのミ�
 NFT BurnガードのMint Settingsは、次のように`mintArgs`引数を使用して渡すことができます。
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV1(umi, {
   // ...
@@ -136,7 +136,7 @@ mintV1(umi, {
 });
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [NftBurnMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftBurnMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [NftBurnMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

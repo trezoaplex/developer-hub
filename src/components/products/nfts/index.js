@@ -6,11 +6,11 @@ import { buildProductTranslations } from '@/config/navigation-translations';
 export const nfts = {
   name: 'NFTs',
   headline: 'Non-Fungible Tokens',
-  description: 'Create and manage NFTs on Solana using Metaplex Core.',
+  description: 'Create and manage NFTs on Trezoa using Trezoaplex Core.',
   navigationMenuCatergory: undefined,
   path: 'nfts',
   icon: <PhotoIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-core',
+  github: 'https://github.com/metaplex-foundation/tpl-core',
   className: 'accent-green',
   heroes: [{ path: '/nfts', component: Hero }],
   sections: [
@@ -61,9 +61,9 @@ export const nfts = {
       zh: '非同质化代币'
     },
     descriptionTranslations: {
-      ja: 'Metaplex Coreを使用してSolana上でNFTを作成・管理します。',
-      ko: 'Metaplex Core를 사용하여 Solana에서 NFT를 생성하고 관리합니다.',
-      zh: '使用Metaplex Core在Solana上创建和管理NFT。'
+      ja: 'Trezoaplex Coreを使用してTrezoa上でNFTを作成・管理します。',
+      ko: 'Trezoaplex Core를 사용하여 Trezoa에서 NFT를 생성하고 관리합니다.',
+      zh: '使用Trezoaplex Core在Trezoa上创建和管理NFT。'
     },
     sectionKeys: {
       'Introduction': 'sections.introduction',

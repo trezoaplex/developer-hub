@@ -8,7 +8,7 @@ description: The different options for Trifle composition rules.
 
 No requirements and allows transferring in any token.
 
-## Metaplex Certified Collections
+## Trezoaplex Certified Collections
 
 The token must belong to a specific Collection.
 

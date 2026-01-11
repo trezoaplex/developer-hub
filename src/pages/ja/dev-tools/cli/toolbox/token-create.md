@@ -1,21 +1,21 @@
 ---
 title: トークンの作成
-metaTitle: トークンの作成 | Metaplex CLI
-description: Solanaで新しい代替可能トークンを作成
+metaTitle: トークンの作成 | Trezoaplex CLI
+description: Trezoaで新しい代替可能トークンを作成
 ---
 
-`mplx toolbox token create`コマンドを使用すると、Solanaで新しい代替可能トークンを作成できます。トークンは2つの方法で作成できます：インタラクティブウィザードを使用するか、必要な情報をすべて直接提供します。
+`tplx toolbox token create`コマンドを使用すると、Trezoaで新しい代替可能トークンを作成できます。トークンは2つの方法で作成できます：インタラクティブウィザードを使用するか、必要な情報をすべて直接提供します。
 
 ## 基本的な使用法
 
 ### インタラクティブウィザード
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ### 直接作成
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## オプション
@@ -35,12 +35,12 @@ mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 
 ### 基本情報でトークンを作成
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### すべてのオプションでトークンを作成
 ```bash
-mplx toolbox token create \
+tplx toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -51,7 +51,7 @@ mplx toolbox token create \
 
 ### ウィザードを使用してトークンを作成
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ## 出力

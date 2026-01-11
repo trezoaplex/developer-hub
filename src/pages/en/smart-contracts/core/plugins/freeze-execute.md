@@ -1,7 +1,7 @@
 ---
 title: Freeze Execute
 metaTitle: Freeze Execute Plugin | Core
-description: Learn about the MPL Core Asset Freeze Execute Plugin. The 'Freeze Execute' plugin can freeze the Execute lifecycle event, preventing the asset from executing arbitrary instructions.
+description: Learn about the TPL Core Asset Freeze Execute Plugin. The 'Freeze Execute' plugin can freeze the Execute lifecycle event, preventing the asset from executing arbitrary instructions.
 ---
 
 ## Overview
@@ -14,11 +14,11 @@ The Freeze Execute Plugin is an `Owner Managed` plugin that allows freezing the 
 
 The Freeze Execute Plugin is particularly useful for scenarios such as:
 
-- **Backed NFTs**: Lock NFTs that represent ownership of underlying assets (SOL, tokens) to prevent unauthorized withdrawals
+- **Backed NFTs**: Lock NFTs that represent ownership of underlying assets (TRZ, tokens) to prevent unauthorized withdrawals
 - **Escrowless asset management**: Freeze assets while they're involved in financial operations without transferring ownership
 - **Staking protocols**: Prevent asset execution during staking periods while maintaining ownership
-- **Smart contract security**: Add a layer of protection for assets that can execute complex operations
-- **Governance controls**: Implement freezing mechanisms for assets involved in governance or voting
+- **Smart contract security**: Add a layer of protection for assets that can execute cotplex operations
+- **Governance controls**: Itplement freezing mechanisms for assets involved in governance or voting
 - **Asset rental**: Prevent execution while assets are being rented out
 - **Collateral management**: Lock assets used as collateral in DeFi protocols
 
@@ -26,8 +26,8 @@ The Freeze Execute Plugin is particularly useful for scenarios such as:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -41,16 +41,16 @@ The Freeze Execute Plugin is particularly useful for scenarios such as:
 
 The `addPlugin` command adds the Freeze Execute Plugin to an Asset. This plugin allows the Asset's Execute functionality to be frozen, preventing execution of arbitrary instructions.
 
-{% dialect-switcher title="Adding a Freeze Execute Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a Freeze Execute Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
   const assetAddress = publicKey('11111111111111111111111111111111')
 
@@ -66,7 +66,7 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 {% dialect title="Rust CPI" id="rust-cpi" %}
 
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -80,16 +80,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_freeze_execute_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -131,19 +131,19 @@ You can also add the Freeze Execute Plugin during asset creation:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { create, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { create, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetSigner = generateSigner(umi)
   const delegateAddress = generateSigner(umi)
 
   await create(umi, {
     asset: assetSigner,
     name: 'My Asset',
-    uri: 'https://example.com/my-asset.json',
+    uri: 'https://exatple.com/my-asset.json',
     plugins: [
       {
         type: 'FreezeExecute',
@@ -166,18 +166,18 @@ The Freeze Execute Plugin can also be applied to collections:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const collectionSigner = generateSigner(umi)
 
   await createCollection(umi, {
     collection: collectionSigner,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     plugins: [{ type: 'FreezeExecute', frozen: false }],
   }).sendAndConfirm(umi)
 })()
@@ -190,15 +190,15 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 
 The `updatePlugin` command can be used to freeze the Asset's Execute functionality, preventing it from executing arbitrary instructions until unfrozen.
 
-{% dialect-switcher title="Freeze Execute Operations on an MPL Core Asset" %}
+{% dialect-switcher title="Freeze Execute Operations on an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -229,16 +229,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn freeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -280,15 +280,15 @@ pub async fn freeze_execute_operations() {
 
 The `updatePlugin` command can also be used to unfreeze the Asset's Execute functionality, restoring its ability to execute arbitrary instructions.
 
-{% dialect-switcher title="Unfreeze Execute Operations on an MPL Core Asset" %}
+{% dialect-switcher title="Unfreeze Execute Operations on an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -319,16 +319,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn unfreeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -378,12 +378,12 @@ The Freeze Execute Plugin supports different authority types for controlling who
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from "@metaplex-foundation/umi";
-import { create, mplCore } from "@metaplex-foundation/mpl-core";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { generateSigner } from "@trezoaplex-foundation/umi";
+import { create, tplCore } from "@trezoaplex-foundation/tpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   const assetSigner = generateSigner(umi);
   const delegateAddress = generateSigner(umi);
@@ -391,7 +391,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "My Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: "FreezeExecute",
@@ -419,34 +419,34 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
 
 
 
-## Example Use Case: Backed NFT
+## Exatple Use Case: Backed NFT
 
-A common use case for the Freeze Execute Plugin is creating "backed NFTs" where the NFT represents ownership of underlying assets (like SOL or tokens) that can be withdrawn via execute instructions. The plugin allows you to temporarily freeze these execute operations.
+A common use case for the Freeze Execute Plugin is creating "backed NFTs" where the NFT represents ownership of underlying assets (like TRZ or tokens) that can be withdrawn via execute instructions. The plugin allows you to temporarily freeze these execute operations.
 
-{% dialect-switcher title="Backed NFT Example" %}
+{% dialect-switcher title="Backed NFT Exatple" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
 import {
   generateSigner,
   publicKey,
-  sol,
+  trz,
   createNoopSigner,
   keypairIdentity,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   create,
   execute,
   findAssetSignerPda,
   updatePlugin,
   fetchAsset,
-  mplCore,
-} from "@metaplex-foundation/mpl-core";
-import { transferSol } from "@metaplex-foundation/mpl-toolbox";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCore,
+} from "@trezoaplex-foundation/tpl-core";
+import { transferSol } from "@trezoaplex-foundation/tpl-toolbox";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   //use your wallet instead
   const wallet = generateSigner(umi);
@@ -458,7 +458,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "Backed NFT",
-    uri: "https://example.com/backed-nft.json",
+    uri: "https://exatple.com/backed-nft.json",
     plugins: [{ type: "FreezeExecute", frozen: true }],
   }).sendAndConfirm(umi);
 
@@ -467,11 +467,11 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     asset: assetSigner.publicKey,
   });
 
-  // 3. Deposit SOL to "back" the NFT
+  // 3. Deposit TRZ to "back" the NFT
   await transferSol(umi, {
     source: umi.identity,
     destination: publicKey(assetSignerPda),
-    amount: sol(0.01), // 0.01 SOL backing
+    amount: trz(0.01), // 0.01 TRZ backing
   }).sendAndConfirm(umi);
 
   // 4. Execute operations are blocked while frozen
@@ -482,7 +482,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
       instructions: transferSol(umi, {
         source: createNoopSigner(publicKey(assetSignerPda)),
         destination: generateSigner(umi).publicKey,
-        amount: sol(0.001),
+        amount: trz(0.001),
       }),
     }).sendAndConfirm(umi, { send: { skipPreflight: true } });
   } catch (e) {
@@ -502,7 +502,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     instructions: transferSol(umi, {
       source: createNoopSigner(publicKey(assetSignerPda)),
       destination: recipient.publicKey,
-      amount: sol(0.001),
+      amount: trz(0.001),
     }),
   }).sendAndConfirm(umi);
 })();

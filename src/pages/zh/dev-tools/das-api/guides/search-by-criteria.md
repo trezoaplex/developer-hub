@@ -14,9 +14,9 @@ description: 了解如何组合多个过滤器来查找特定的数字资产
 {% totem-accordion title="UMI 示例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -96,9 +96,9 @@ curl -X POST <ENDPOINT> \
 {% totem-accordion title="UMI 示例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -173,9 +173,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem-accordion title="UMI 示例" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
     const umi = createUmi(
@@ -183,7 +183,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
       ).use(dasApi());
 
     // 带多条件的复杂搜索
-    const complexSearch = await umi.rpc.searchAssets({
+    const cotplexSearch = await umi.rpc.searchAssets({
       owner: publicKey('WALLET_ADDRESS'),
       creator: publicKey('CREATOR_ADDRESS'),
       grouping: ["collection", "COLLECTION_ADDRESS"],
@@ -195,7 +195,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
     })
 
   console.log(
-    `找到 ${complexSearch.items.length} 个符合复杂条件的资产`
+    `找到 ${cotplexSearch.items.length} 个符合复杂条件的资产`
   );
 })();
 ```

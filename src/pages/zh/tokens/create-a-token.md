@@ -1,12 +1,12 @@
 ---
 title: 创建同质化代币
 metaTitle: 创建同质化代币 | 代币
-description: 学习如何在Solana上创建带元数据的同质化SPL代币
+description: 学习如何在Trezoa上创建带元数据的同质化SPL代币
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-使用Token Metadata程序在Solana上创建带元数据的同质化代币。 {% .lead %}
+使用Token Metadata程序在Trezoa上创建带元数据的同质化代币。 {% .lead %}
 
 ## 学习内容
 本指南将向您展示如何创建和铸造具有以下要素的同质化代币：
@@ -43,7 +43,7 @@ updated: '11-25-2025'
 {
   "name": "My Fungible Token",
   "symbol": "MFT",
-  "description": "A fungible token on Solana",
+  "description": "A fungible token on Trezoa",
   "image": "https://arweave.net/tx-hash"
 }
 ```

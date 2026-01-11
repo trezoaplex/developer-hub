@@ -1,7 +1,7 @@
 ---
 title: 反序列化
 metaTitle: 反序列化 | Core
-description: 了解如何使用 Metaplex Core 包反序列化 Asset 账户、Collection 账户和插件。
+description: 了解如何使用 Trezoaplex Core 包反序列化 Asset 账户、Collection 账户和插件。
 ---
 
 Core 上的数字资产由**一个链上账户**组成，该账户包含基础资产数据和插件。
@@ -37,7 +37,7 @@ console.log({ assetData })
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -49,7 +49,7 @@ println!("assetV1: {:?}", asset_v1);
 ```
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 ```rust
 let asset = ctx.accounts.asset;
 
@@ -93,7 +93,7 @@ console.log({ assetData })
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -106,7 +106,7 @@ println!("collection_V1: {:?}", collection_v1);
 
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 
 ```rust
 let collection = ctx.accounts.collection;

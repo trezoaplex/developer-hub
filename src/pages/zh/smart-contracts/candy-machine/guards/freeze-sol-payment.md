@@ -1,12 +1,12 @@
 ---
 title: Freeze Sol Payment 守卫
 metaTitle: Freeze Sol Payment 守卫 | Candy Machine
-description: '使用冻结期设置 SOL 铸造价格。'
+description: '使用冻结期设置 TRZ 铸造价格。'
 ---
 
 ## 概述
 
-**Freeze Sol Payment** 守卫允许通过向付款人收取一定数量的 SOL 来铸造冻结的 NFT。冻结的 NFT 在解冻之前无法转移或在任何市场上架。
+**Freeze Sol Payment** 守卫允许通过向付款人收取一定数量的 TRZ 来铸造冻结的 NFT。冻结的 NFT 在解冻之前无法转移或在任何市场上架。
 
 冻结的 NFT 可以被任何人解冻，只要满足以下条件之一：
 
@@ -80,7 +80,7 @@ _当所有 NFT 已解冻时。_
 
 Freeze Sol Payment 守卫包含以下设置：
 
-- **Lamports**：向付款人收取的 SOL 数量（或 lamports）。
+- **Lamports**：向付款人收取的 TRZ 数量（或 lamports）。
 - **Destination（目标）**：最终应接收与此守卫相关的所有付款的钱包地址。
 
 {% dialect-switcher title="使用 Freeze Sol Payment 守卫设置 Candy Machine" %}
@@ -92,14 +92,14 @@ create(umi, {
   // ...
   guards: {
     freezeSolPayment: some({
-      lamports: sol(1.5),
+      lamports: trz(1.5),
       destination: umi.identity.publicKey,
     }),
   },
 })
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[FreezeSolPayment](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPayment.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[FreezeSolPayment](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -109,7 +109,7 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 
 ```json
 "freezeSolPayment" : {
-    "value": SOL value,
+    "value": TRZ value,
     "destination": "<PUBKEY>"
 }
 ```
@@ -125,7 +125,7 @@ Freeze Sol Payment 守卫包含以下铸造设置：
 - **Destination（目标）**：最终应接收与此守卫相关的所有付款的钱包地址。
 - **NFT Rule Set**（可选）：铸造的 NFT 的规则集，如果我们正在铸造带有规则集的可编程 NFT。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#freezesolpayment)。
 
 {% dialect-switcher title="使用 Freeze Sol Payment 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ mintV2(umi, {
 })
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[FreezeSolPaymentMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[FreezeSolPaymentMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -328,7 +328,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsInitialize](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
+API 参考：[route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsInitialize](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsInitialize.html)
 
 {% /totem %}
 {% /dialect %}
@@ -363,7 +363,7 @@ sugar freeze initialize
             打印帮助信息
 
     -k, --keypair <KEYPAIR>
-            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/solana/id.json"
+            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             日志级别：trace, debug, info, warn, error, off
@@ -479,7 +479,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsThaw](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
+API 参考：[route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsThaw](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsThaw.html)
 
 {% /totem %}
 {% /dialect %}
@@ -521,7 +521,7 @@ OPTIONS:
             打印帮助信息
 
     -k, --keypair <KEYPAIR>
-            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/solana/id.json"
+            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             日志级别：trace, debug, info, warn, error, off
@@ -638,7 +638,7 @@ route(umi, {
 })
 ```
 
-API 参考：[route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsUnlockFunds](https://mpl-candy-machine.typedoc.metaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
+API 参考：[route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html)、[FreezeSolPaymentRouteArgsUnlockFunds](https://tpl-candy-machine.typedoc.trezoaplex.com/types/FreezeSolPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -673,7 +673,7 @@ sugar freeze unlock-funds
             打印帮助信息
 
     -k, --keypair <KEYPAIR>
-            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/solana/id.json"
+            密钥对文件路径，使用 Sol 配置或默认为 "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             日志级别：trace, debug, info, warn, error, off
@@ -736,17 +736,17 @@ Owner: Candy Machine Core Program {% .whitespace-nowrap %}
 {% node label="Owner: Candy Guard Program" theme="dimmed" /%}
 {% node #guards label="Guard Group 1" theme="mint" z=1/%}
 {% node #freezeSolPayment label="Freeze Sol Payment" /%}
-{% node #amount label="Amount = 1 SOL" /%}
+{% node #amount label="Amount = 1 TRZ" /%}
 {% node #destination label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-2 label="Guard Group 2" theme="mint" z=1/%}
 {% node #freezeSolPayment-2 label="Freeze Sol Payment" /%}
-{% node #amount-2 label="Amount = 2 SOL" /%}
+{% node #amount-2 label="Amount = 2 TRZ" /%}
 {% node #destination-2 label="Destination A" /%}
 {% node label="..." /%}
 {% node #guards-3 label="Guard Group 3" theme="mint" z=1/%}
 {% node #freezeSolPayment-3 label="Freeze Sol Payment" /%}
-{% node #amount-3 label="Amount = 3 SOL" /%}
+{% node #amount-3 label="Amount = 3 TRZ" /%}
 {% node #destination-3 label="Destination B" /%}
 {% node label="..." /%}
 {% /node %}

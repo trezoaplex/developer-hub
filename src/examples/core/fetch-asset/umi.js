@@ -1,13 +1,13 @@
 // [IMPORTS]
-import { fetchAsset, fetchCollection, mplCore } from '@metaplex-foundation/mpl-core';
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { fetchAsset, fetchCollection, tplCore } from '@trezoaplex-foundation/tpl-core';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize UMI
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // [/SETUP]
 

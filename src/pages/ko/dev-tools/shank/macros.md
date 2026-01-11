@@ -1,10 +1,10 @@
 ---
 title: Shank 매크로 참조
-metaTitle: Shank 매크로 참조 | Metaplex Developer Hub
-description: Solana 프로그램에서 사용되는 Shank derive 매크로 및 속성에 대한 완전한 참조
+metaTitle: Shank 매크로 참조 | Trezoaplex Developer Hub
+description: Trezoa 프로그램에서 사용되는 Shank derive 매크로 및 속성에 대한 완전한 참조
 ---
 
-Shank는 IDL 추출을 위해 Solana Rust 프로그램에 주석을 달기 위해 사용되는 여러 매크로를 제공합니다:
+Shank는 IDL 추출을 위해 Trezoa Rust 프로그램에 주석을 달기 위해 사용되는 여러 매크로를 제공합니다:
 
 ## ShankAccount
 
@@ -159,7 +159,7 @@ pub enum MyInstruction {
 
 ## ShankContext
 
-명령어를 위한 계정 구조체를 생성하여 Anchor 프레임워크 패턴과 통합되는 프로그램 명령어를 위한 컨텍스트 구조를 생성합니다.
+명령어를 위한 계정 구조체를 생성하여 Trezoa 프레임워크 패턴과 통합되는 프로그램 명령어를 위한 컨텍스트 구조를 생성합니다.
 
 ```rust
 #[derive(Debug, Clone, ShankInstruction, ShankContext, BorshSerialize, BorshDeserialize)]
@@ -218,4 +218,4 @@ pub enum TokenInstruction {
 }
 ```
 
-이 참조는 Solana 프로그램에서 효과적인 IDL 생성을 위한 모든 필수 Shank 매크로와 사용 패턴을 다룹니다.
+이 참조는 Trezoa 프로그램에서 효과적인 IDL 생성을 위한 모든 필수 Shank 매크로와 사용 패턴을 다룹니다.

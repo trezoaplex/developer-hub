@@ -217,7 +217,7 @@ Merkle Treesの管理を支援するために、Umiライブラリは`getMerkleR
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
+} from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -236,7 +236,7 @@ const invalidMerkleProof = getMerkleProof(allowList, "invalid-address");
 許可リストのMerkle Rootを計算したら、それを使用してCandy MachineにAllow Listガードを設定できます。
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -252,7 +252,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [AllowList](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowList.html)
+APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AllowList](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowList.html)
 
 {% /totem %}
 {% /dialect %}
@@ -279,7 +279,7 @@ Allow Listガードには以下のミント設定が含まれます：
 
 ミントできるようになる前に、**Merkle Proofを提供してミントウォレットを検証する必要があります**。詳細については、下記の[Merkle Proofを検証する](#validate-a-merkle-proof)を参照してください。
 
-また、SDK の助けなしで命令を構築する予定の場合、ミント命令の残りのアカウントにAllow List Proof PDAを追加する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allowlist)を参照してください。
+また、SDK の助けなしで命令を構築する予定の場合、ミント命令の残りのアカウントにAllow List Proof PDAを追加する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allowlist)を参照してください。
 
 {% dialect-switcher title="Allow Listガードでミントする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -288,7 +288,7 @@ Allow Listガードには以下のミント設定が含まれます：
 次のように`mintArgs`引数を使用してAllow Listガードのミント設定を渡すことができます。
 
 ```ts
-import { getMerkleRoot } from "@metaplex-foundation/mpl-candy-machine";
+import { getMerkleRoot } from "@trezoaplex-foundation/tpl-candy-machine";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -304,7 +304,7 @@ mintV2(umi, {
 });
 ```
 
-APIリファレンス: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [AllowListMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListMintArgs.html)
+APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [AllowListMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListMintArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -348,8 +348,8 @@ Merkle Proofをミント命令に直接渡すのではなく、ミントウォ�
 import {
   getMerkleProof,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/tpl-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
 
 const allowList = [
   "Ur1CbWSGsXCdedknRbJsEk7urwAvu1uddmQv51nAnXB",
@@ -370,7 +370,7 @@ await route(umi, {
 
 `umi.identity`ウォレットは、Candy Machineからミントできるようになりました。
 
-APIリファレンス: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [AllowListRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllowListRouteArgs.html)
+APIリファレンス: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllowListRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllowListRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}

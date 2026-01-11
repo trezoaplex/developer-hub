@@ -1,16 +1,16 @@
 ---
 title: Fetch an NFT
 metaTitle: Fetch an NFT | NFTs
-description: Learn how to fetch NFTs using Metaplex Core on Solana
+description: Learn how to fetch NFTs using Trezoaplex Core on Trezoa
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Fetch NFT data from the Solana blockchain. {% .lead %}
+Fetch NFT data from the Trezoa blockchain. {% .lead %}
 
 ## Fetch an NFT or a Collection
 
-In the following section you can find a full code example and the parameters that you might need to change. You can learn more about fetching NFTs and collections in the [Core documentation](/smart-contracts/core/fetch).
+In the following section you can find a full code exatple and the parameters that you might need to change. You can learn more about fetching NFTs and collections in the [Core documentation](/smart-contracts/core/fetch).
 
 {% code-tabs-imported from="core/fetch-asset" frameworks="umi,cli,das,curl" /%}
 

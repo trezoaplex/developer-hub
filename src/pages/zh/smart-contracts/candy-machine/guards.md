@@ -213,7 +213,7 @@ guard不存在于主Candy Machine程序中的原因是为了将访问控制逻�
 要使用Umi库启用guard,只需向`create`函数提供`guards`属性,并传入要启用的每个guard的设置。任何设置为`none()`或未提供的guard都将被禁用。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -226,7 +226,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API参考:[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API参考:[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -247,7 +247,7 @@ API参考:[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/crea
 因此,确保为要启用的所有guard提供设置,即使它们的设置没有更改。您可能希望首先获取candy guard账户以回退到其当前的guard。
 
 ```tsx
-import { some, none, sol } from '@metaplex-foundation/umi'
+import { some, none, sol } from '@trezoaplex-foundation/umi'
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -260,7 +260,7 @@ await updateCandyGuard(umi, {
 })
 ```
 
-API参考:[updateCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API参考:[updateCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -278,7 +278,7 @@ API参考:[updateCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/func
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -292,12 +292,12 @@ candyGuard.guards.solPayment // Sol Payment设置。
 请注意,使用`create`函数时,会为每个candy machine自动创建一个关联的candy guard账户,以便其地址是确定性的。因此,在这种情况下,我们可以使用一个RPC调用获取两个账户,如下所示。
 
 ```ts
-import { assertAccountExists } from '@metaplex-foundation/umi'
+import { assertAccountExists } from '@trezoaplex-foundation/umi'
 import {
   findCandyGuardPda,
   deserializeCandyMachine,
   deserializeCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyGuardAddress = findCandyGuardPda(umi, { base: candyMachineAddress })
 const [rawCandyMachine, rawCandyGuard] = await umi.rpc.getAccounts([
@@ -311,7 +311,7 @@ const candyMachine = deserializeCandyMachine(umi, rawCandyMachine)
 const candyGuard = deserializeCandyGuard(umi, rawCandyGuard)
 ```
 
-API参考:[fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://mpl-candy-machine.typedoc.metaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API参考:[fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html), [findCandyGuardPda](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/findCandyGuardPda.html), [CandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -332,7 +332,7 @@ Umi库的`create`函数已经负责为创建的每个Candy Machine账户创建�
 但是,如果您想分别创建它们并手动关联/解除关联它们,这是您的做法。
 
 ```ts
-import { some, percentAmount, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, percentAmount, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 // 创建一个没有Candy Guard的Candy Machine。
 const candyMachine = generateSigner(umi)
@@ -349,7 +349,7 @@ await (await createCandyMachineV2(umi, {
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 3,
-    prefixUri: 'https://example.com/',
+    prefixUri: 'https://exatple.com/',
     uriLength: 20,
     isSequential: false,
   }),
@@ -380,7 +380,7 @@ await unwrap(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API参考:[createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyGuard.html), [wrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/wrap.html), [unwrap](https://mpl-candy-machine.typedoc.metaplex.com/functions/unwrap.html)
+API参考:[createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html), [createCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyGuard.html), [wrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/wrap.html), [unwrap](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/unwrap.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

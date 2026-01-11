@@ -5,15 +5,15 @@ description: Umi 接口概述
 ---
 ## 核心接口
 
-Umi 定义了一组核心接口，使与 Solana 区块链的交互变得简单。它们是：
-- [`Signer`](https://umi.typedoc.metaplex.com/interfaces/umi.Signer.html): 表示可以签署交易和消息的钱包的接口。
-- [`EddsaInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html): 使用 EdDSA 算法创建密钥对、查找 PDA 和签署/验证消息的接口。
-- [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html): 表示 Solana RPC 客户端的接口。
-- [`TransactionFactoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html): 允许我们创建和序列化交易的接口。
-- [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html): 允许我们上传文件并获取访问它们的 URI 的接口。
-- [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html): 允许我们从给定 URI 下载文件的接口。
-- [`HttpInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.HttpInterface.html): 允许我们发送 HTTP 请求的接口。
-- [`ProgramRepositoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.ProgramRepositoryInterface.html): 用于注册和检索程序的接口。
+Umi 定义了一组核心接口，使与 Trezoa 区块链的交互变得简单。它们是：
+- [`Signer`](https://umi.typedoc.trezoaplex.com/interfaces/umi.Signer.html): 表示可以签署交易和消息的钱包的接口。
+- [`EddsaInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html): 使用 EdDSA 算法创建密钥对、查找 PDA 和签署/验证消息的接口。
+- [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html): 表示 Trezoa RPC 客户端的接口。
+- [`TransactionFactoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html): 允许我们创建和序列化交易的接口。
+- [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html): 允许我们上传文件并获取访问它们的 URI 的接口。
+- [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html): 允许我们从给定 URI 下载文件的接口。
+- [`HttpInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.HttpInterface.html): 允许我们发送 HTTP 请求的接口。
+- [`ProgramRepositoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.ProgramRepositoryInterface.html): 用于注册和检索程序的接口。
 
 ## Context 接口
 
@@ -50,12 +50,12 @@ interface Umi extends Context {
 因此，最终用户可以像这样向其 `Umi` 实例添加插件：
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters';
-import { awsUploader } from '@metaplex-foundation/umi-uploader-aws';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters';
+import { awsUploader } from '@trezoaplex-foundation/umi-uploader-aws';
 import { myProgramRepository } from '../plugins';
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(walletAdapterIdentity(...))
   .use(awsUploader(...))
   .use(myProgramRepository());

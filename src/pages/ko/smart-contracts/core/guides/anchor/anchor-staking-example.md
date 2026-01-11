@@ -1,14 +1,14 @@
 ---
-title: Anchor로 스테이킹 프로그램 만들기
-metaTitle: Anchor로 스테이킹 프로그램 만들기 | Core 가이드
-description: 이 가이드는 FreezeDelegate와 Attribute 플러그인을 활용하여 Metaplex Core 디지털 자산 표준을 사용한 스테이킹 프로그램을 만드는 방법을 보여줍니다!
+title: Trezoa로 스테이킹 프로그램 만들기
+metaTitle: Trezoa로 스테이킹 프로그램 만들기 | Core 가이드
+description: 이 가이드는 FreezeDelegate와 Attribute 플러그인을 활용하여 Trezoaplex Core 디지털 자산 표준을 사용한 스테이킹 프로그램을 만드는 방법을 보여줍니다!
 ---
 
-이 개발자 가이드는 `Attribute` 및 `Freeze Delegate` 플러그인을 활용하여 Anchor를 사용해 컬렉션을 위한 스테이킹 프로그램을 만드는 방법을 보여줍니다. 이 접근법은 시간 계산 및 자산 상태 관리(스테이킹/언스테이킹)와 같은 스테이킹 로직을 위해 스마트 컨트랙트를 사용하지만, Core 이전의 표준처럼 PDA에 데이터를 저장하지 않고 자산 자체에 데이터를 저장합니다.
+이 개발자 가이드는 `Attribute` 및 `Freeze Delegate` 플러그인을 활용하여 Trezoa를 사용해 컬렉션을 위한 스테이킹 프로그램을 만드는 방법을 보여줍니다. 이 접근법은 시간 계산 및 자산 상태 관리(스테이킹/언스테이킹)와 같은 스테이킹 로직을 위해 스마트 컨트랙트를 사용하지만, Core 이전의 표준처럼 PDA에 데이터를 저장하지 않고 자산 자체에 데이터를 저장합니다.
 
 ## 시작하기: 프로그램 뒤의 로직 이해하기
 
-이 프로그램은 표준 Anchor와 함께 작동하며, 모든 필요한 매크로가 lib.rs 파일에서 찾을 수 있는 모노파일 접근법을 활용합니다:
+이 프로그램은 표준 Trezoa와 함께 작동하며, 모든 필요한 매크로가 lib.rs 파일에서 찾을 수 있는 모노파일 접근법을 활용합니다:
 - declare_id: 프로그램의 온체인 주소를 지정합니다.
 - #[program]: 프로그램의 명령어 로직을 포함하는 모듈을 지정합니다.
 - #[derive(Accounts)]: 명령어에 필요한 계정 목록을 나타내기 위해 구조체에 적용됩니다.
@@ -34,7 +34,7 @@ _자세한 내용은 [여기](/ko/smart-contracts/core/plugins/freeze-delegate)�
 
 **Attribute 플러그인**은 **권한자 관리 플러그인**으로, 자산에 적용하려면 권한자의 서명이 필요합니다. 컬렉션에 포함된 자산의 경우, 자산의 권한자 필드가 컬렉션 주소로 점유되어 있기 때문에 컬렉션 권한자가 권한자 역할을 합니다.
 
-이 플러그인은 **온체인 속성 또는 특성으로 작동하는 자산에 직접 데이터 저장**을 허용합니다. mpl-token-metadata 프로그램과 달리 오프체인에 저장되지 않기 때문에 이러한 특성들은 온체인 프로그램에서 직접 액세스할 수 있습니다.
+이 플러그인은 **온체인 속성 또는 특성으로 작동하는 자산에 직접 데이터 저장**을 허용합니다. tpl-token-metadata 프로그램과 달리 오프체인에 저장되지 않기 때문에 이러한 특성들은 온체인 프로그램에서 직접 액세스할 수 있습니다.
 
 **이 플러그인은 AttributeList 필드를 받습니다**, 이는 키와 값 쌍의 배열로 구성되며, 둘 다 문자열입니다.
 
@@ -60,16 +60,16 @@ _Stake와 Unstake 함수 모두 이전에 소개된 플러그인을 다르게 �
 
 스마트 컨트랙트를 작성하기 전에, 스마트 컨트랙트가 작동하도록 하기 위해 필요한 크레이트와 그 함수들을 살펴봅시다!
 
-이 예제에서는 주로 [anchor](/ko/smart-contracts/core/using-core-in-anchor) 기능이 활성화된 mpl_core 크레이트를 사용합니다:
+이 예제에서는 주로 [trezoa](/ko/smart-contracts/core/using-core-in-trezoa) 기능이 활성화된 tpl_core 크레이트를 사용합니다:
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] }
+tpl-core = { version = "x.x.x", features = ["trezoa"] }
 ```
 
 그리고 해당 크레이트에서 가져오는 다양한 함수들은 다음과 같습니다:
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     ID as CORE_PROGRAM_ID,
     fetch_plugin,
     accounts::{BaseAssetV1, BaseCollectionV1},
@@ -78,21 +78,21 @@ use mpl_core::{
 };
 ```
 
-### Anchor 개요
+### Trezoa 개요
 
-이 가이드에서는 Anchor 프레임워크를 사용하지만, 네이티브 프로그램을 사용하여 구현할 수도 있습니다. Anchor 프레임워크에 대해 더 자세히 알아보려면 여기를 확인하세요: [Anchor Framework](https://book.anchor-lang.com/introduction/what_is_anchor.html).
+이 가이드에서는 Trezoa 프레임워크를 사용하지만, 네이티브 프로그램을 사용하여 구현할 수도 있습니다. Trezoa 프레임워크에 대해 더 자세히 알아보려면 여기를 확인하세요: [Trezoa Framework](https://book.trezoa-lang.com/introduction/what_is_anchor.html).
 
 간단함과 이 연습을 위해, 일반적인 분리 대신 계정과 명령어가 모두 lib.rs에 있는 모노파일 접근법을 사용합니다.
 
-**참고**: Solana 프로그램을 구축하고 배포하는 온라인 도구인 Solana Playground에서 예제를 따라하고 열 수 있습니다: Solana Playground.
+**참고**: Trezoa 프로그램을 구축하고 배포하는 온라인 도구인 Trezoa Playground에서 예제를 따라하고 열 수 있습니다: Trezoa Playground.
 
 모든 명령어의 계정 구조체에서는 Signer와 Payer를 분리합니다. PDA는 계정 생성 비용을 지불할 수 없기 때문에, 사용자가 PDA를 명령어의 권한자로 원한다면 이를 위해 두 개의 다른 필드가 필요하므로 이는 표준 절차입니다. 이 분리가 우리 명령어에는 꼭 필요하지 않지만, 좋은 관행으로 간주됩니다.
 
 ### 계정 구조체
 
-이 예제에서는 mpl-core 크레이트의 anchor 플래그를 사용하여 계정 구조체에서 Asset 및 Collection 계정을 직접 역직렬화하고 여기에 일부 제약조건을 적용합니다.
+이 예제에서는 tpl-core 크레이트의 trezoa 플래그를 사용하여 계정 구조체에서 Asset 및 Collection 계정을 직접 역직렬화하고 여기에 일부 제약조건을 적용합니다.
 
-_자세한 내용은 [여기](/ko/smart-contracts/core/using-core-in-anchor)에서 확인하세요_
+_자세한 내용은 [여기](/ko/smart-contracts/core/using-core-in-trezoa)에서 확인하세요_
 
 동일한 계정과 동일한 제약조건을 사용하므로 `stake` 및 `unstake` 명령어 모두에 대해 단일 계정 구조체인 `Stake`를 사용합니다.
 
@@ -125,16 +125,16 @@ pub struct Stake<'info> {
 - 자산의 `owner`가 계정 구조체의 `owner`와 동일합니다.
 - 자산의 `update_authority`가 Collection이고 해당 컬렉션의 주소가 계정 구조체의 `collection`과 동일합니다.
 - 컬렉션의 `update_authority`가 계정 구조체의 `update_authority`와 동일합니다. 이것이 자산에 대한 `update_authority`가 될 것이기 때문입니다.
-- `core_program`이 `mpl_core` 크레이트에 있는 `ID`(CORE_PROGRAM_ID로 이름을 바꿈)와 동일합니다.
+- `core_program`이 `tpl_core` 크레이트에 있는 `ID`(CORE_PROGRAM_ID로 이름을 바꿈)와 동일합니다.
 
 ### 스테이킹 명령어
 
-mpl-core 크레이트의 `fetch_plugin` 함수를 사용하여 자산의 attribute 플러그인에 대한 정보를 검색하는 것으로 시작합니다.
+tpl-core 크레이트의 `fetch_plugin` 함수를 사용하여 자산의 attribute 플러그인에 대한 정보를 검색하는 것으로 시작합니다.
 
 ```rust
 match fetch_plugin::<BaseAssetV1, Attributes>(
     &ctx.accounts.asset.to_account_info(),
-    mpl_core::types::PluginType::Attributes
+    tpl_core::types::PluginType::Attributes
 )
 ```
 
@@ -250,7 +250,7 @@ AddPluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 ```rust
 pub fn stake(ctx: Context<Stake>) -> Result<()> {
     // Check if the asset has the attribute plugin already on
-    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
         Ok((_, fetched_attribute_list, _)) => {
             // If yes, check if the asset is already staked, and if the staking attribute are already initialized
             let mut attribute_list: Vec<Attribute> = Vec::new();
@@ -335,10 +335,10 @@ pub fn stake(ctx: Context<Stake>) -> Result<()> {
 
 언스테이킹 명령어는 언스테이킹 명령어가 스테이킹 명령어 후에만 호출될 수 있기 때문에 훨씬 더 간단합니다. 많은 확인 사항이 스테이킹 명령어 자체에 의해 본질적으로 다뤄지기 때문입니다.
 
-mpl-core 크레이트의 `fetch_plugin` 함수를 사용하여 자산의 attribute 플러그인에 대한 정보를 검색하는 것으로 시작합니다.
+tpl-core 크레이트의 `fetch_plugin` 함수를 사용하여 자산의 attribute 플러그인에 대한 정보를 검색하는 것으로 시작합니다.
 
 ```rust
-match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)
+match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)
 ```
 하지만 이번에는 Attribute 플러그인을 찾지 못하면 강한 에러를 던집니다.
 
@@ -455,7 +455,7 @@ RemovePluginV1CpiBuilder::new(&ctx.accounts.core_program)
 ```rust
 pub fn unstake(ctx: Context<Unstake>) -> Result<()> {
     // Check if the asset has the attribute plugin already on
-    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes) {
+    match fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes) {
         Ok((_, fetched_attribute_list, _)) => {
             let mut attribute_list: Vec<Attribute> = Vec::new();
             let mut is_initialized: bool = false;
@@ -534,4 +534,4 @@ pub fn unstake(ctx: Context<Unstake>) -> Result<()> {
 
 ## 결론
 
-축하합니다! 이제 NFT 컬렉션을 위한 스테이킹 솔루션을 만들 수 있게 되었습니다! Core와 Metaplex에 대해 더 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.
+축하합니다! 이제 NFT 컬렉션을 위한 스테이킹 솔루션을 만들 수 있게 되었습니다! Core와 Trezoaplex에 대해 더 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.

@@ -17,7 +17,7 @@ const ApiComponentWrapper = (args) => {
   const [responce, setResponce] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [selectedExample, setSelectedExample] = useState(-1)
-  const [activeEndpoint, setActiveEndpoint] = useState("https://api.devnet.solana.com")
+  const [activeEndpoint, setActiveEndpoint] = useState("https://api.devnet.trezoa.com")
 
   useEffect(() => {
     // Load saved endpoint from localStorage on component mount
@@ -53,9 +53,9 @@ const ApiComponentWrapper = (args) => {
     // Update endpoint based on example chain if available
     if (api.examples[index].chain) {
       const chainEndpoint = api.examples[index].chain === 'devnet' 
-        ? 'https://api.devnet.solana.com'
+        ? 'https://api.devnet.trezoa.com'
         : api.examples[index].chain === 'mainnet'
-          ? 'https://api.mainnet-beta.solana.com'
+          ? 'https://api.mainnet-beta.trezoa.com'
           : activeEndpoint
       
       setActiveEndpoint(chainEndpoint)

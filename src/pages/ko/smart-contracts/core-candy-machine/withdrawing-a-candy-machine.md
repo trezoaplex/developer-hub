@@ -14,8 +14,8 @@ Core Candy Machine의 철회는 Candy Machine의 모든 온체인 저장소 임�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { deleteCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine'
-import { publicKey } from '@metaplex-foundation/umi'
+import { deleteCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const candyMachineId = '11111111111111111111111111111111'
 

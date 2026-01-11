@@ -1,16 +1,16 @@
 ---
 title: アセットの更新
-metaTitle: アセットの更新 | Metaplex CLI
-description: MPLコアアセットのメタデータとプロパティの更新
+metaTitle: アセットの更新 | Trezoaplex CLI
+description: TPLコアアセットのメタデータとプロパティの更新
 ---
 
-`mplx core asset update`コマンドを使用すると、メタデータ、名前、URI、または画像を変更してMPLコアアセットを更新できます。単一のアセットまたは複数のアセットを一度に更新できます。
+`tplx core asset update`コマンドを使用すると、メタデータ、名前、URI、または画像を変更してTPLコアアセットを更新できます。単一のアセットまたは複数のアセットを一度に更新できます。
 
 ## 基本的な使用法
 
 ### 単一アセットの更新
 ```bash
-mplx core asset update <assetId> [options]
+tplx core asset update <assetId> [options]
 ```
 
 ### 更新オプション
@@ -23,39 +23,39 @@ mplx core asset update <assetId> [options]
 
 ### 1. 名前とURIの更新
 ```bash
-mplx core asset update <assetId> --name "Updated Asset" --uri "https://example.com/metadata.json"
+tplx core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. JSONファイルで更新
 ```bash
-mplx core asset update <assetId> --json ./asset/metadata.json
+tplx core asset update <assetId> --json ./asset/metadata.json
 ```
 
 ### 3. 画像で更新
 ```bash
-mplx core asset update <assetId> --image ./asset/image.jpg
+tplx core asset update <assetId> --image ./asset/image.jpg
 ```
 
 ### 4. JSONと画像で更新
 ```bash
-mplx core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
+tplx core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
 ```
 
 ## 例
 
 ### アセット名の更新
 ```bash
-mplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
+tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
 ```
 
 ### 新しい画像でアセットを更新
 ```bash
-mplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
+tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
 ```
 
 ### 新しいメタデータでアセットを更新
 ```bash
-mplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
+tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
 ```
 
 ## 出力
@@ -66,7 +66,7 @@ mplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./met
   Asset: <assetId>
   Signature: <transactionSignature>
   Explorer: <explorerUrl>
-  Core Explorer: https://core.metaplex.com/explorer/<assetId>
+  Core Explorer: https://core.trezoaplex.com/explorer/<assetId>
 --------------------------------
 ```
 

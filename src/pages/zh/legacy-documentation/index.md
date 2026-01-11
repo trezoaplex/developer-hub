@@ -8,7 +8,7 @@ description: 较旧程序和工具的文档集合,这些程序和工具可能不
 
 {% quick-links %}
 
-{% quick-link title="拍卖行" icon="BookOpen" href="/zh/legacy-documentation/auction-house" description="允许用户在 Solana 区块链内交换资产。" /%}
+{% quick-link title="拍卖行" icon="BookOpen" href="/zh/legacy-documentation/auction-house" description="允许用户在 Trezoa 区块链内交换资产。" /%}
 
 {% quick-link title="固定价格销售" icon="BookOpen" href="/zh/legacy-documentation/fixed-price-sale" description="通过从单个主版铸造印刷版以固定价格出售 NFT。" /%}
 

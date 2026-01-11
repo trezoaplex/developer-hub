@@ -1,16 +1,16 @@
 ---
 title: Transfer Fungible Tokens
-metaTitle: How to Transfer Fungible Tokens on Solana | Tokens
-description: Learn how to transfer fungible SPL tokens between wallets on Solana using JavaScript and Umi
+metaTitle: How to Transfer Fungible Tokens on Trezoa | Tokens
+description: Learn how to transfer fungible TPL tokens between wallets on Trezoa using JavaScript and Umi
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Transfer fungible tokens (SPL tokens) between wallets on the Solana blockchain. {% .lead %}
+Transfer fungible tokens (TPL tokens) between wallets on the Trezoa blockchain. {% .lead %}
 
 ## Transfer Tokens
 
-In the following section you can find a full code example and the Parameters that you might have to change. You can learn more about token transfer details in the [Token Metadata program](/token-metadata) pages.
+In the following section you can find a full code exatple and the Parameters that you might have to change. You can learn more about token transfer details in the [Token Metadata program](/token-metadata) pages.
 
 {% code-tabs-imported from="token-metadata/fungibles/transfer" frameworks="umi,cli" /%}
 

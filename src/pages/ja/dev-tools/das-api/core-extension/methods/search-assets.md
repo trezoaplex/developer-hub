@@ -1,7 +1,7 @@
 ---
 title: Core アセットを検索
 metaTitle: Core アセットを検索 | DAS API Core 拡張機能
-description: 検索条件を指定してMPL Core アセットのリストを返します
+description: 検索条件を指定してTPL Core アセットのリストを返します
 ---
 
 検索条件を指定してCore アセットのリストを返します。
@@ -17,9 +17,9 @@ description: 検索条件を指定してMPL Core アセットのリストを返�
 追加の可能なパラメータは[下記](#parameters)に記載されています。
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 
@@ -59,7 +59,7 @@ console.log(asset);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],
@@ -101,4 +101,4 @@ console.log(asset);
 | `after`             |          | 指定されたID以降のアセットを取得します。    |
 | `jsonUri`           |          | JSON URIの値。  |
 
-技術的には、これらすべてのパラメータは標準DASパッケージから継承されているため受け入れられますが、一部は使用が推奨されません。例えば、パッケージはMPL Coreの`interface`をいずれにせよフィルタリングします。
+技術的には、これらすべてのパラメータは標準DASパッケージから継承されているため受け入れられますが、一部は使用が推奨されません。例えば、パッケージはTPL Coreの`interface`をいずれにせよフィルタリングします。

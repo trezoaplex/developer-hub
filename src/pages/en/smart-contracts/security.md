@@ -1,7 +1,7 @@
 ---
 title: Stability Index
 metaTitle: Stability Index | Developer Hub
-description: A list of Metaplex's products and their stability levels
+description: A list of Trezoaplex's products and their stability levels
 ---
 
 Throughout the documentation are indications of a section's stability. Some APIs and projects are so proven and so relied upon that they are unlikely to ever change at all. Others are brand new and experimental, or known to be hazardous.

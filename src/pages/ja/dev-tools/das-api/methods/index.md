@@ -1,7 +1,7 @@
 ---
 title: メソッド
 metaTitle: メソッド | DAS API
-description: Metaplex DAS APIクライアントの呼び出し可能なAPIメソッド。
+description: Trezoaplex DAS APIクライアントの呼び出し可能なAPIメソッド。
 ---
 
 DAS APIは以下のメソッドをサポートしています：

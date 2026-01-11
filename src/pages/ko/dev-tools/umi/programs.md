@@ -1,9 +1,9 @@
 ---
 title: 프로그램 등록
 metaTitle: 프로그램 등록 | Umi
-description: Metaplex Umi에 프로그램 등록하기
+description: Trezoaplex Umi에 프로그램 등록하기
 ---
-Solana 프로그램과 상호작용하는 클라이언트를 생성하려면 클러스터 내에서 어떤 프로그램이 사용 가능하고 어떤 주소에 있는지 알아야 합니다. Umi는 클라이언트를 위한 하나의 큰 프로그램 레지스트리 역할을 하는 `ProgramRepositoryInterface`를 제공합니다.
+Trezoa 프로그램과 상호작용하는 클라이언트를 생성하려면 클러스터 내에서 어떤 프로그램이 사용 가능하고 어떤 주소에 있는지 알아야 합니다. Umi는 클라이언트를 위한 하나의 큰 프로그램 레지스트리 역할을 하는 `ProgramRepositoryInterface`를 제공합니다.
 
 이를 통해 다음과 같은 작업이 가능합니다:
 - 다른 라이브러리의 프로그램 등록
@@ -13,7 +13,7 @@ Solana 프로그램과 상호작용하는 클라이언트를 생성하려면 클
 
 ## 프로그램 정의
 
-Umi는 Solana 프로그램을 나타내는 `Program` 타입을 제공합니다. 이 타입에는 프로그램의 이름, 공개 키, 그리고 오류를 해결하고 배포된 클러스터를 확인하는 데 사용할 수 있는 몇 가지 함수가 포함되어 있습니다.
+Umi는 Trezoa 프로그램을 나타내는 `Program` 타입을 제공합니다. 이 타입에는 프로그램의 이름, 공개 키, 그리고 오류를 해결하고 배포된 클러스터를 확인하는 데 사용할 수 있는 몇 가지 함수가 포함되어 있습니다.
 
 ```ts
 export type Program = {
@@ -25,7 +25,7 @@ export type Program = {
 };
 ```
 
-[API 레퍼런스를 통해 `Program` 타입의 속성에 대해 자세히 알아볼 수 있습니다](https://umi.typedoc.metaplex.com/types/umi.Program.html). 단, `name` 속성은 고유해야 하며 관례적으로 camelCase 형식을 사용해야 합니다. 다른 조직과의 충돌을 피하기 위해 프로그램 이름 앞에 조직 고유의 네임스페이스를 붙이는 것이 권장됩니다. 예를 들어, Metaplex 프로그램은 `mplTokenMetadata` 또는 `mplCandyMachine`과 같이 `mpl`로 접두사를 붙입니다.
+[API 레퍼런스를 통해 `Program` 타입의 속성에 대해 자세히 알아볼 수 있습니다](https://umi.typedoc.trezoaplex.com/types/umi.Program.html). 단, `name` 속성은 고유해야 하며 관례적으로 camelCase 형식을 사용해야 합니다. 다른 조직과의 충돌을 피하기 위해 프로그램 이름 앞에 조직 고유의 네임스페이스를 붙이는 것이 권장됩니다. 예를 들어, Trezoaplex 프로그램은 `tplTokenMetadata` 또는 `tplCandyMachine`과 같이 `tpl`로 접두사를 붙입니다.
 
 ## 프로그램 추가
 
@@ -53,9 +53,9 @@ const myProgram = umi.programs.get('myProgram');
 const myProgram = umi.programs.get(publicKey('...'));
 ```
 
-기본적으로 `get` 메서드는 현재 클러스터에 배포된 프로그램만 반환합니다(즉, `isOnCluster` 메서드가 현재 클러스터에 대해 `true`를 반환하는 경우). [`ClusterFilter`](https://umi.typedoc.metaplex.com/types/umi.ClusterFilter.html)를 허용하는 두 번째 인수를 통해서만 다른 클러스터를 지정할 수 있습니다.
+기본적으로 `get` 메서드는 현재 클러스터에 배포된 프로그램만 반환합니다(즉, `isOnCluster` 메서드가 현재 클러스터에 대해 `true`를 반환하는 경우). [`ClusterFilter`](https://umi.typedoc.trezoaplex.com/types/umi.ClusterFilter.html)를 허용하는 두 번째 인수를 통해서만 다른 클러스터를 지정할 수 있습니다.
 
-`ClusterFilter`는 명시적인 [`Cluster`](https://umi.typedoc.metaplex.com/types/umi.Cluster.html), 현재 클러스터를 선택하는 `"current"`, 또는 모든 클러스터에 배포된 프로그램을 선택하는 `"all"`이 될 수 있습니다.
+`ClusterFilter`는 명시적인 [`Cluster`](https://umi.typedoc.trezoaplex.com/types/umi.Cluster.html), 현재 클러스터를 선택하는 `"current"`, 또는 모든 클러스터에 배포된 프로그램을 선택하는 `"all"`이 될 수 있습니다.
 
 ```ts
 // 현재 클러스터에서 프로그램 가져오기
@@ -73,7 +73,7 @@ umi.programs.get('myProgram', 'all');
 또한 `get` 메서드는 제네릭이며 `Program` 타입의 상위 집합을 반환할 수 있다는 점도 주목할 가치가 있습니다. 예를 들어, 해당 프로그램의 `availableGuards`를 저장하기 위해 `Program` 타입을 확장하는 `CandyGuardProgram` 타입이 있다고 가정해봅시다. 가져오는 프로그램이 해당 타입이어야 한다는 것을 알고 있다면, 타입 매개변수를 `CandyGuardProgram`으로 설정하여 `get` 메서드에 알려줄 수 있습니다.
 
 ```ts
-umi.programs.get<CandyGuardProgram>('mplCandyGuard');
+umi.programs.get<CandyGuardProgram>('tplCandyGuard');
 ```
 
 또한 `ProgramRepositoryInterface`는 프로그램이 저장소에 존재하는지 확인하는 데 사용할 수 있는 `has` 메서드와 저장소의 모든 프로그램을 검색하는 `all` 메서드를 제공합니다. 이 두 메서드 모두 `get` 메서드와 동일한 `ClusterFilter` 인수를 허용합니다.

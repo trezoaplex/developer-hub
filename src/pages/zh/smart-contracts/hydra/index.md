@@ -4,15 +4,15 @@ metaTitle: 概述 | Hydra
 description: 提供Hydra钱包的高级概述。
 ---
 
-Hydra是一个钱包的钱包，也可以称为扇出钱包（fanout wallet）。它允许极大的成员集参与从中央钱包分配资金。支持SOL和任何SPL代币。 {% .lead %}
+Hydra是一个钱包的钱包，也可以称为扇出钱包（fanout wallet）。它允许极大的成员集参与从中央钱包分配资金。支持TRZ和任何TPL代币。 {% .lead %}
 
 🔗 **有用链接：**
 
-- [Hydra UI](https://hydra.metaplex.com/)
-- [GitHub上的Hydra UI](https://github.com/metaplex-foundation/hydra-ui)
-- [程序GitHub仓库](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/hydra)
+- [Hydra UI](https://hydra.trezoaplex.com/)
+- [GitHub上的Hydra UI](https://github.com/trezoaplex-foundation/hydra-ui)
+- [程序GitHub仓库](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/hydra)
 - [JS SDK](https://www.npmjs.com/package/@glasseaters/hydra-sdk)
-- [基于Umi的JS SDK](https://www.npmjs.com/package/@metaplex-foundation/mpl-hydra)
+- [基于Umi的JS SDK](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-hydra)
 - [Rust Crate](https://crates.io/crates/hydra_wallet)
 
 {% callout %}
@@ -59,12 +59,12 @@ const init = await fanoutSdk.initializeFanout({
 })
 ```
 
-### 也接受SPL代币
+### 也接受TPL代币
 
-如果您还想接受其他特定的SPL代币，可以在初始化钱包后，使用指定代币的公钥更新Hydra钱包。
+如果您还想接受其他特定的TPL代币，可以在初始化钱包后，使用指定代币的公钥更新Hydra钱包。
 
 ```ts
-const mintPublicKey = 'SPL-Token-Public-Key'
+const mintPublicKey = 'TPL-Token-Public-Key'
 
 const { fanoutForMint, tokenAccount } = await fanoutSdk.initializeFanoutForMint(
   {
@@ -117,14 +117,14 @@ const { membershipAccount } = await fanoutSdk.addMemberNft({
 ...
 ```
 
-3. **代币** - 这是最灵活的成员模型，但稍微复杂一些。在此模型中，成员资格与指定代币的质押所有权关联。使用代币模型创建Hydra钱包时，您指定SPL代币铸币并将这些代币分发给成员（以任意比例）。然后成员必须将其代币质押到Hydra钱包才能认领其分配份额。
+3. **代币** - 这是最灵活的成员模型，但稍微复杂一些。在此模型中，成员资格与指定代币的质押所有权关联。使用代币模型创建Hydra钱包时，您指定TPL代币铸币并将这些代币分发给成员（以任意比例）。然后成员必须将其代币质押到Hydra钱包才能认领其分配份额。
 
    例如，如果您铸造了1000个代币供应量并全部分发，但只有40个代币被质押，则分配将基于质押的40个代币计算，而不是总供应量的1000个代币。未质押的成员获得0%，质押的成员获得`质押量 / 40`的分配。
 
    我们意识到此模型存在一些初始化问题，因此目前建议在给予成员足够时间质押代币之前，不要向Hydra钱包注入资金。
 
 ```ts
-const membershipMintPublicKey = 'SPL-TokenPublicKey'
+const membershipMintPublicKey = 'TPL-TokenPublicKey'
 
 const { fanout } = await fanoutSdk.initializeFanout({
   totalShares: 0,
@@ -163,7 +163,7 @@ const stake = await membershipMint.getAccountInfo(ixs.output.stakeAccount)
 
 ## 分配资金
 
-Distribute方法预计在Hydra钱包的整个生命周期中被多次调用。为了在保持处理和内存成本在Solana限制内的同时允许任意大的成员集，您需要指定要分配资金的成员（以及成员的NFT或SPL铸币，如适用）。
+Distribute方法预计在Hydra钱包的整个生命周期中被多次调用。为了在保持处理和内存成本在Trezoa限制内的同时允许任意大的成员集，您需要指定要分配资金的成员（以及成员的NFT或TPL铸币，如适用）。
 
 {% callout type="warning" %}
 
@@ -180,7 +180,7 @@ const member1.publicKey = "Member1.publicKey";
 const distributionBot = new Keypair();
 // 这是Distribute方法的调用者，可以是机器人或用户。
 // 只需要有足够的资金支付交易费用。如果使用此代码，
-// 请向distributionBot空投sol。
+// 请向distributionBot空投trz。
 
 let distributeToMember1 = await fanoutSdk.distributeWalletMemberInstructions(
   {
@@ -225,7 +225,7 @@ let distributeToMember1 = await fanoutSdk.distributeNftMemberInstructions(
 与钱包相同，但将distributeToMember1替换为：
 
 ```ts
-const membershiptMint.publicKey = "SPL-Token-PublicKey";
+const membershiptMint.publicKey = "TPL-Token-PublicKey";
 
 let distributeToMember1 = await fanoutSdk.distributeTokenMemberInstructions(
   {

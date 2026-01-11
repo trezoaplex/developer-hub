@@ -1,14 +1,14 @@
 ---
 title: Rust와 함께 작업하기
 metaTitle: Rust와 함께 작업하기 | 가이드
-description: Rust와 Metaplex 프로토콜로 작업하는 것에 대한 간단한 개요입니다.
+description: Rust와 Trezoaplex 프로토콜로 작업하는 것에 대한 간단한 개요입니다.
 ---
 
 ## 소개
 
-Solana에서 개발하고 있다면 의심할 여지없이 Rust라는 용어를 접했을 것입니다. Rust는 Solana 생태계 내에서 프로그램을 구축하는 데 가장 인기 있는 언어입니다.
+Trezoa에서 개발하고 있다면 의심할 여지없이 Rust라는 용어를 접했을 것입니다. Rust는 Trezoa 생태계 내에서 프로그램을 구축하는 데 가장 인기 있는 언어입니다.
 
-Rust는 개발에 처음 도전하는 사람에게는 상당히 어려운 작업처럼 보일 수 있지만, Rust와 Solana 생태계를 시작하는 데 도움이 되는 몇 가지 리소스가 있습니다.
+Rust는 개발에 처음 도전하는 사람에게는 상당히 어려운 작업처럼 보일 수 있지만, Rust와 Trezoa 생태계를 시작하는 데 도움이 되는 몇 가지 리소스가 있습니다.
 
 **The Rust Book**
 
@@ -16,31 +16,31 @@ Rust를 배우려면 여기서 시작하세요. 언어의 기초부터 고급 �
 
 [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
 
-**Anchor**
+**Trezoa**
 
-Anchor는 보안 보일러플레이트의 상당 부분을 제거하고 이를 대신 처리해 주어 개발 프로세스를 가속화함으로써 Solana 프로그램을 구축하는 데 도움이 되는 프레임워크입니다.
+Trezoa는 보안 보일러플레이트의 상당 부분을 제거하고 이를 대신 처리해 주어 개발 프로세스를 가속화함으로써 Trezoa 프로그램을 구축하는 데 도움이 되는 프레임워크입니다.
 
-[https://www.anchor-lang.com/](https://www.anchor-lang.com/)
+[https://www.trezoa-lang.com/](https://www.trezoa-lang.com/)
 
 ## 로컬에서 Rust 스크립트 작업하기
 
-### Solana 클라이언트 설정
+### Trezoa 클라이언트 설정
 
-Rust 스크립트용 Solana RPC 클라이언트를 설정하는 것은 상당히 간단합니다. `solana_client` crate만 가져오면 됩니다.
+Rust 스크립트용 Trezoa RPC 클라이언트를 설정하는 것은 상당히 간단합니다. `trezoa_client` crate만 가져오면 됩니다.
 
 ```rust
-use solana_client::rpc_client;
+use trezoa_client::rpc_client;
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 ```
 
-### Metaplex Rust 명령어 빌더 사용하기
+### Trezoaplex Rust 명령어 빌더 사용하기
 
-Metaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `Builder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 전송할 준비가 된 명령어를 반환합니다.
+Trezoaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `Builder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 전송할 준비가 된 명령어를 반환합니다.
 
-Core의 `CreateV1` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Metaplex crate에도 적용됩니다).
+Core의 `CreateV1` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Trezoaplex crate에도 적용됩니다).
 
-[Mpl Core crate type docs](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
+[Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
 
 ```
 CreateV1
@@ -64,19 +64,19 @@ CreateV1Builder::new();
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
 ```
@@ -87,7 +87,7 @@ pub struct CreateV1Builder {
 /// `[optional account]`
     /// The owner of the new asset. Defaults to the authority if not present.
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
@@ -101,22 +101,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
 .       .instruction();
 ```
 
-이제 명령어가 준비되었으므로 RPC에 전송할 일반적인 Solana 트랜잭션을 생성해야 합니다. 여기에는 블록해시와 서명자가 포함됩니다.
+이제 명령어가 준비되었으므로 RPC에 전송할 일반적인 Trezoa 트랜잭션을 생성해야 합니다. 여기에는 블록해시와 서명자가 포함됩니다.
 
 ### 전체 빌더 예시
 
-다음은 Metaplex `Builder` 함수를 사용하여 명령어를 생성하고 해당 트랜잭션을 체인으로 전송하는 완전한 예시입니다.
+다음은 Trezoaplex `Builder` 함수를 사용하여 명령어를 생성하고 해당 트랜잭션을 체인으로 전송하는 완전한 예시입니다.
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -125,7 +125,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -155,13 +155,13 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 예를 들어, 내가 프로그램을 만들고 이 트랜잭션 중에 Nft나 Asset을 전송해야 한다고 가정해보겠습니다. 내 프로그램은 CPI 호출을 통해 Token Metadata나 Core 프로그램에게 올바른 세부 정보를 제공하면 전송 명령어를 실행해달라고 요청할 수 있습니다.
 
-### Metaplex Rust Transaction CPI 빌더 사용하기
+### Trezoaplex Rust Transaction CPI 빌더 사용하기
 
-Metaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `CpiBuilder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 CpiBuilder 자체에서 직접 호출할 수 있습니다.
+Trezoaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `CpiBuilder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 CpiBuilder 자체에서 직접 호출할 수 있습니다.
 
-Core의 `Transfer` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Metaplex crate에도 적용됩니다).
+Core의 `Transfer` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Trezoaplex crate에도 적용됩니다).
 
-[Mpl Core crate type docs](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
+[Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
 
 ```
 TransferV1
@@ -178,7 +178,7 @@ TransferV1InstructionData
 빌더를 초기화하려면 CpiBuilder에서 `new`를 호출하고 CPI 호출이 이루어지는 프로그램 주소의 프로그램 `AccountInfo`를 전달할 수 있습니다.
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 이 시점에서 `ctrl + click` (pc) 또는 `cmd + click` (mac)으로 `CpiBuilder::`에서 생성된 `new` 함수에 들어가면 이 특정 CPI 호출에 필요한 모든 CPI 인수(계정 및 데이터)가 표시됩니다.
@@ -186,7 +186,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //TransferV1CpiBuilder의 new() 함수
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -210,7 +210,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //CreateV1CpiBuilder의 new() 함수
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

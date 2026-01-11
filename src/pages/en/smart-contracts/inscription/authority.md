@@ -5,13 +5,13 @@ description: Learn what a Inscription Authority is and where it's stored
 ---
 
 
-Metaplex Inscriptions can have **multiple** update authorities. This is different to Metaplex NFT which can just have one update Authority plus delegates.
+Trezoaplex Inscriptions can have **multiple** update authorities. This is different to Trezoaplex NFT which can just have one update Authority plus delegates.
 
 Authorities can be _added_ and _removed_ by each authority. An Inscription is seen as **immutable** as soon as no more update authorities exist.
 
 ## Add Authorities
 
-Additional Authorities can be added with a simple instruction call. One of the current Authorities has to sign the transaction.
+Additional Authorities can be added with a sitple instruction call. One of the current Authorities has to sign the transaction.
 
 {% dialect-switcher title="Add an Authority" %}
 {% dialect title="JavaScript" id="js" %}
@@ -21,7 +21,7 @@ Additional Authorities can be added with a simple instruction call. One of the c
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -49,7 +49,7 @@ To remove an authority there also is a instruction. `removeAuthority` allows you
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

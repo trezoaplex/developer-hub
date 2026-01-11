@@ -4,7 +4,7 @@ metaTitle: Overview | Amman
 description: Provides a high-level overview of Amman local validator.
 ---
 
-**A** **m** odern **man** datory toolbelt to help test solana SDK libraries and apps on a locally
+**A** **m** odern **man** datory toolbelt to help test trezoa SDK libraries and apps on a locally
 running validator. {% .lead %}
 
 {% quick-links %}

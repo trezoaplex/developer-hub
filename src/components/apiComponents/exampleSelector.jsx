@@ -14,9 +14,9 @@ const ApiExampleSelector = ({
 
   const { mainnetExamples, devnetExamples } = examples.reduce(
     (acc, example) => {
-      if (example?.chain === 'solanaMainnet') {
+      if (example?.chain === 'trezoaMainnet') {
         acc.mainnetExamples.push(example);
-      } else if (example?.chain === 'solanaDevnet') {
+      } else if (example?.chain === 'trezoaDevnet') {
         acc.devnetExamples.push(example);
       }
       return acc;
@@ -62,7 +62,7 @@ const ApiExampleSelector = ({
           >
             <option value="">-</option>
             {devnetExamples.length > 0 && (
-              <optgroup label="Solana Devnet">
+              <optgroup label="Trezoa Devnet">
                 {devnetExamples.map((example) => {
                   const originalIndex = examples.indexOf(example);
                   return (
@@ -74,7 +74,7 @@ const ApiExampleSelector = ({
               </optgroup>
             )}
             {mainnetExamples.length > 0 && (
-              <optgroup label="Solana Mainnet">
+              <optgroup label="Trezoa Mainnet">
                 {mainnetExamples.map((example) => {
                   const originalIndex = examples.indexOf(example);
                   return (

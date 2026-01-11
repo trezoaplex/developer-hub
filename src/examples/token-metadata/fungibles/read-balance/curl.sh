@@ -14,4 +14,4 @@ curl -X POST \
       }
     }
   }' \
-  https://api.devnet.solana.com
+  https://api.devnet.trezoa.com

@@ -103,7 +103,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetBurnMulti](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMulti.html)
+API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetBurnMulti](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMulti.html)
 
 {% /totem %}
 {% /dialect %}
@@ -116,7 +116,7 @@ API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functio
 - **Required Collection**: 필수 컬렉션의 민트 주소입니다.
 - **[Address]**: 소각할 자산(들)의 주소 배열입니다. 이들은 필수 컬렉션에 포함되어야 하며 민터의 소유여야 합니다.
 
-SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)를 참조하세요.
+SDK의 도움 없이 지시사항을 구성할 계획이라면, 이러한 민트 설정과 더 많은 것들을 지시사항 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#asseturn)를 참조하세요.
 
 {% dialect-switcher title="자산 소각 멀티 가드로 민팅" %}
 {% dialect title="JavaScript" id="js" %}
@@ -137,7 +137,7 @@ mintV1(umi, {
 });
 ```
 
-API 참조: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetBurnMultiMintArgs.html)
+API 참조: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetBurnMultiMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetBurnMultiMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

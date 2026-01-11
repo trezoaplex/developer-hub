@@ -4,7 +4,7 @@ metaTitle: ガードグループ | Core Candy Machine
 description: Core Candy Machineで複数のガードのグループを設定および使用する方法を説明します。
 ---
 
-[以前のページ](/ja/smart-contracts/core-candy-machine/guards)の一つで、ガードを紹介し、Candy Machineのアクセス制御を定義するためにそれらを使用しました。ガードを使用することで、例えばミント毎に1 SOLの支払いを追加し、特定の日付後にミントが開始されることを確保できることを見ました。しかし、第2の日付の後に2 SOLを請求することもしたい場合はどうでしょうか？特定のトークンホルダーに無料または割引価格でミントを許可したい場合はどうでしょうか？{% .lead %}
+[以前のページ](/ja/smart-contracts/core-candy-machine/guards)の一つで、ガードを紹介し、Candy Machineのアクセス制御を定義するためにそれらを使用しました。ガードを使用することで、例えばミント毎に1 TRZの支払いを追加し、特定の日付後にミントが開始されることを確保できることを見ました。しかし、第2の日付の後に2 TRZを請求することもしたい場合はどうでしょうか？特定のトークンホルダーに無料または割引価格でミントを許可したい場合はどうでしょうか？{% .lead %}
 
 それぞれが独自の要件を持つ複数のガードセットを定義できればどうでしょうか？その理由のために、私たちは**ガードグループ**を作成しました！
 
@@ -17,27 +17,27 @@ description: Core Candy Machineで複数のガードのグループを設定お�
 - **ラベル**: 固有のテキスト識別子。これは6文字を超えることはできません。
 - **ガード**: そのグループ内のすべての有効化されたガードの設定。これはCore Candy Machineに直接ガードを設定するのと同じように機能します。
 
-簡単な例を取ってみましょう。4時から5時まで1 SOLを請求し、その後5時からCore Candy Machineが消耗するまで2 SOLを請求したいとしましょう。Bot Taxガード経由でボットから保護されていることを確認しながらすべてを行います。ここでガードをどのように設定するかを示します：
+簡単な例を取ってみましょう。4時から5時まで1 TRZを請求し、その後5時からCore Candy Machineが消耗するまで2 TRZを請求したいとしましょう。Bot Taxガード経由でボットから保護されていることを確認しながらすべてを行います。ここでガードをどのように設定するかを示します：
 
 - グループ1:
   - **ラベル**: "early"
   - **ガード**:
-    - Sol Payment: 1 SOL
+    - Sol Payment: 1 TRZ
     - Start Date: 4 pm (簡単にするために実際の日付はここでは無視します)
     - End Date: 5 pm
-    - Bot Tax: 0.001 SOL
+    - Bot Tax: 0.001 TRZ
 - グループ2:
   - **ラベル**: "late"
   - **ガード**:
-    - Sol Payment: 2 SOL
+    - Sol Payment: 2 TRZ
     - Start Date: 5 pm
-    - Bot Tax: 0.001 SOL
+    - Bot Tax: 0.001 TRZ
 
 このようにして、カスタマイズされた2段階ミントプロセスを作成しました！
 
 今、誰かがCore Candy Machineからミントしようとするとき、**彼らはどのグループからミントしているかを明示的に私たちに伝える必要があります**。ミント時にグループラベルを求めることが重要な理由は：
 
-- 購入者が予期しないミント動作を経験しないことを保証します。最初のグループの終了日の最後に1 SOLでミントしようとしましたが、トランザクションが実行される頃にはその日付を過ぎているとします。グループラベルを求めなかった場合、トランザクションは成功し、1 SOLのみを請求されることを期待していたにも関わらず、2 SOLが請求されます。
+- 購入者が予期しないミント動作を経験しないことを保証します。最初のグループの終了日の最後に1 TRZでミントしようとしましたが、トランザクションが実行される頃にはその日付を過ぎているとします。グループラベルを求めなかった場合、トランザクションは成功し、1 TRZのみを請求されることを期待していたにも関わらず、2 TRZが請求されます。
 - 並行グループをサポートすることを可能にします。これについては後でこのページで詳しく説明します。
 
 {% diagram %}
@@ -100,7 +100,7 @@ description: Core Candy Machineで複数のガードのグループを設定お�
 Umiライブラリを使用して上記の例を実装する方法は以下のとおりです。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -108,18 +108,18 @@ await create(umi, {
     {
       label: 'early',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T16:00:00Z') }),
         endDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
-        botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+        botTax: some({ lamports: trz(0.001), lastInstruction: true }),
       },
     },
     {
       label: 'late',
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
-        botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+        botTax: some({ lamports: trz(0.001), lastInstruction: true }),
       },
     },
   ],
@@ -131,10 +131,10 @@ await create(umi, {
 
 したがって、設定が変更されていない場合でも、すべてのグループの設定を提供するようにしてください。既存の設定を上書きしないように、事前に最新のCandy Guardアカウントデータを取得したい場合があります。
 
-以下は「late」グループのSOL paymentガードを2 SOLの代わりに3 SOLに変更する例です。
+以下は「late」グループのTRZ paymentガードを2 TRZの代わりに3 TRZに変更する例です。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -144,25 +144,25 @@ await updateCandyGuard(umi, {
     {
       label: 'early',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T16:00:00Z') }),
         endDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
-        botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+        botTax: some({ lamports: trz(0.001), lastInstruction: true }),
       },
     },
     {
       label: 'late',
       guards: {
-        solPayment: some({ lamports: sol(3), destination: treasury }),
+        solPayment: some({ lamports: trz(3), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
-        botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+        botTax: some({ lamports: trz(0.001), lastInstruction: true }),
       },
     },
   ],
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [updateCandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [updateCandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -182,17 +182,17 @@ APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.
 これを説明するために、前のセクションの例を取って、**Bot Tax**ガードをデフォルトガードに移しましょう。
 
 - デフォルトガード:
-  - Bot Tax: 0.001 SOL
+  - Bot Tax: 0.001 TRZ
 - グループ1:
   - **ラベル**: "early"
   - **ガード**:
-    - Sol Payment: 1 SOL
+    - Sol Payment: 1 TRZ
     - Start Date: 4 pm
     - End Date: 5 pm
 - グループ2:
   - **ラベル**: "late"
   - **ガード**:
-    - Sol Payment: 2 SOL
+    - Sol Payment: 2 TRZ
     - Start Date: 5 pm
 
 ご覧のとおり、デフォルトガードはグループ内の繰り返しを避けるのに役立ちます。
@@ -252,18 +252,18 @@ APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.
 Umiライブラリでデフォルトガードを使用するには、Candy Machineを作成または更新するときに`groups`配列と組み合わせて`guards`属性を使用するだけです。例えば、上記で説明したガード設定を使用してCandy Machineを作成する方法は以下のとおりです。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
   },
   groups: [
     {
       label: 'early',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T16:00:00Z') }),
         endDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
       },
@@ -271,7 +271,7 @@ await create(umi, {
     {
       label: 'late',
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
         startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
       },
     },
@@ -279,7 +279,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -288,22 +288,22 @@ APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.
 
 ミント時にグループラベルを要求することの非常に興味深い利点の一つは、**特定の時間に複数の有効なグループを持つ**能力です。これにより、プログラムの曖昧さが排除され、購入者がどのグループからミントを試行したいかを選択できます。
 
-新しい例でこれを説明しましょう。「Innocent Bird」と呼ばれるアセットコレクションがあり、「Innocent Bird」アセットを保有している人に1 SOLの割引価格を提供し、他の人には2 SOLを請求したいとします。両方のグループが同時にミント開始できるようにしたい — たとえば4時 — そして両方のグループでボットから保護されたいとします。ガードをどのように設定するかは以下のとおりです：
+新しい例でこれを説明しましょう。「Innocent Bird」と呼ばれるアセットコレクションがあり、「Innocent Bird」アセットを保有している人に1 TRZの割引価格を提供し、他の人には2 TRZを請求したいとします。両方のグループが同時にミント開始できるようにしたい — たとえば4時 — そして両方のグループでボットから保護されたいとします。ガードをどのように設定するかは以下のとおりです：
 
 - デフォルトガード:
   - Start Date: 4 pm
-  - Bot Tax: 0.001 SOL
+  - Bot Tax: 0.001 TRZ
 - グループ1:
   - **ラベル**: "nft"
   - **ガード**:
-    - Sol Payment: 1 SOL
+    - Sol Payment: 1 TRZ
     - NFT Gate: "Innocent Bird" コレクション
 - グループ2:
   - **ラベル**: "public"
   - **ガード**:
-    - Sol Payment: 2 SOL
+    - Sol Payment: 2 TRZ
 
-ご覧のとおり、これらのガード設定では、両方のグループが同時にミントすることが可能です。NFTホルダーが「public」グループからのミントを決定した場合、全額の2 SOLを支払うことさえ可能です。しかし、可能であれば「nft」グループを選択することが彼らの最大の利益になります。
+ご覧のとおり、これらのガード設定では、両方のグループが同時にミントすることが可能です。NFTホルダーが「public」グループからのミントを決定した場合、全額の2 TRZを支払うことさえ可能です。しかし、可能であれば「nft」グループを選択することが彼らの最大の利益になります。
 
 {% dialect-switcher title="並行グループ付きCore Candy Machineの作成" %}
 {% dialect title="JavaScript" id="js" %}
@@ -311,19 +311,19 @@ APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.
 Umiライブラリ経由で上記で説明したガード設定を使用してCore Candy Machineを作成する方法は以下のとおりです。
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     startDate: some({ date: dateTime('2022-10-18T16:00:00Z') }),
   },
   groups: [
     {
       label: 'early',
       guards: {
-        solPayment: some({ amount: sol(1), destination: treasury }),
+        solPayment: some({ amount: trz(1), destination: treasury }),
         nftGate: some({
           requiredCollection: innocentBirdCollectionNft.publicKey,
         }),
@@ -332,14 +332,14 @@ await create(umi, {
     {
       label: 'late',
       guards: {
-        solPayment: some({ amount: sol(2), destination: treasury }),
+        solPayment: some({ amount: trz(2), destination: treasury }),
       },
     },
   ],
 }).sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

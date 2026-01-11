@@ -16,8 +16,8 @@ import clsx from 'clsx'
  * @example
  * <CopyWithContext
  *   sections={{
- *     imports: "import { create } from '@metaplex-foundation/mpl-core'",
- *     setup: "const umi = createUmi('https://api.devnet.solana.com')",
+ *     imports: "import { create } from '@trezoaplex-foundation/tpl-core'",
+ *     setup: "const umi = createUmi('https://api.devnet.trezoa.com')",
  *     main: "const asset = await create(umi, { ... })",
  *     output: "console.log('Created:', asset)"
  *   }}

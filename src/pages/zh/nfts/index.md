@@ -1,14 +1,14 @@
 ---
 title: NFT
-metaTitle: NFT | Metaplex
-description: 学习如何使用Metaplex Core在Solana上创建和管理NFT。
+metaTitle: NFT | Trezoaplex
+description: 学习如何使用Trezoaplex Core在Trezoa上创建和管理NFT。
 ---
 
-使用Metaplex Core在Solana上创建和管理NFT（非同质化代币）。 {% .lead %}
+使用Trezoaplex Core在Trezoa上创建和管理NFT（非同质化代币）。 {% .lead %}
 
 ## 概述
 
-非同质化代币（NFT）是代表艺术品、收藏品、游戏内物品等所有权的独特数字资产。Metaplex Core通过单账户设计降低成本并提高性能，为在Solana上创建和管理NFT提供了最新、最高效的方式。
+非同质化代币（NFT）是代表艺术品、收藏品、游戏内物品等所有权的独特数字资产。Trezoaplex Core通过单账户设计降低成本并提高性能，为在Trezoa上创建和管理NFT提供了最新、最高效的方式。
 
 ## 您可以做什么
 
@@ -25,7 +25,7 @@ description: 学习如何使用Metaplex Core在Solana上创建和管理NFT。
 在开始之前，请确保您具备：
 
 - 已安装Node.js 16或更高版本
-- 具有用于交易费用的SOL的Solana钱包
+- 具有用于交易费用的SOL的Trezoa钱包
 - JavaScript/TypeScript基础知识
 
 ## 快速开始
@@ -33,15 +33,15 @@ description: 学习如何使用Metaplex Core在Solana上创建和管理NFT。
 安装所需的包：
 
 ```bash
-npm install @metaplex-foundation/mpl-core @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+npm install @trezoaplex-foundation/tpl-core @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 ```
 
-然后按照[创建NFT](/zh/nfts/create-nft)指南使用Metaplex Core创建您的第一个NFT。
+然后按照[创建NFT](/zh/nfts/create-nft)指南使用Trezoaplex Core创建您的第一个NFT。
 
 ## 深入了解
 
 有关更高级的NFT功能，请参阅：
 
-- [Core文档](/zh/smart-contracts/core) - Metaplex Core完整文档
+- [Core文档](/zh/smart-contracts/core) - Trezoaplex Core完整文档
 - [Core插件](/zh/smart-contracts/core/plugins) - 使用插件扩展NFT功能
 - [Core收藏集](/zh/smart-contracts/core/collections) - 将NFT组织成收藏集

@@ -1,6 +1,6 @@
 ---
 title: 지갑
-metaTitle: 지갑 | Metaplex CLI
+metaTitle: 지갑 | Trezoaplex CLI
 description: 지갑 구성 관리
 ---
 
@@ -10,19 +10,19 @@ CLI에서 지갑 구성을 관리합니다. 다양한 용도로 지갑을 추가
 
 ```bash
 # 새 지갑 생성
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 
 # 기존 지갑 추가
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 
 # 모든 지갑 나열
-mplx config wallets list
+tplx config wallets list
 
 # 지갑 제거
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 
 # 활성 지갑 설정
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 ## 명령어
@@ -32,7 +32,7 @@ mplx config wallets set <name>
 새 지갑을 생성하고 구성에 추가합니다.
 
 ```bash
-mplx config wallets new --name <name>
+tplx config wallets new --name <name>
 ```
 
 #### 인수
@@ -44,7 +44,7 @@ mplx config wallets new --name <name>
 #### 예시
 
 ```bash
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 ```
 
 ### 지갑 추가
@@ -52,7 +52,7 @@ mplx config wallets new --name dev1
 기존 지갑을 구성에 추가합니다.
 
 ```bash
-mplx config wallets add <name> <keypairPath>
+tplx config wallets add <name> <keypairPath>
 ```
 
 #### 인수
@@ -65,7 +65,7 @@ mplx config wallets add <name> <keypairPath>
 #### 예시
 
 ```bash
-mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
+tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### 지갑 나열
@@ -73,7 +73,7 @@ mplx config wallets add dev1 ~/.config/solana/devnet/dev1.json
 구성된 모든 지갑을 표시합니다.
 
 ```bash
-mplx config wallets list
+tplx config wallets list
 ```
 
 #### 출력
@@ -97,7 +97,7 @@ Active: false
 구성에서 지갑을 제거합니다.
 
 ```bash
-mplx config wallets remove <name>
+tplx config wallets remove <name>
 ```
 
 #### 인수
@@ -109,7 +109,7 @@ mplx config wallets remove <name>
 #### 예시
 
 ```bash
-mplx config wallets remove dev2
+tplx config wallets remove dev2
 ```
 
 ### 활성 지갑 설정
@@ -117,7 +117,7 @@ mplx config wallets remove dev2
 구성에서 활성 지갑을 설정합니다.
 
 ```bash
-mplx config wallets set <name>
+tplx config wallets set <name>
 ```
 
 #### 인수
@@ -129,24 +129,24 @@ mplx config wallets set <name>
 #### 예시
 
 ```bash
-mplx config wallets set dev1
+tplx config wallets set dev1
 ```
 
 ## 구성 파일
 
-지갑은 `~/.mplx/config.json`의 구성 파일에 저장됩니다:
+지갑은 `~/.tplx/config.json`의 구성 파일에 저장됩니다:
 
 ```json
 {
   "wallets": {
     "dev1": {
       "publicKey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
-      "keypairPath": "~/.config/solana/devnet/dev1.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev1.json",
       "active": true
     },
     "dev2": {
       "publicKey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
-      "keypairPath": "~/.config/solana/devnet/dev2.json",
+      "keypairPath": "~/.config/trezoa/devnet/dev2.json",
       "active": false
     }
   }

@@ -122,7 +122,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPayment.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -135,7 +135,7 @@ Asset Payment 가드에는 다음 민팅 설정이 포함됩니다:
 - **Collection Address**: 지불에 사용되는 컬렉션의 주소입니다.
 - **Destination**: 모든 Asset을 받을 지갑의 주소입니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)를 참조하세요.
 
 {% dialect-switcher title="Asset Payment 가드를 사용한 Candy Machine 설정" %}
 {% dialect title="JavaScript" id="js" %}
@@ -157,7 +157,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

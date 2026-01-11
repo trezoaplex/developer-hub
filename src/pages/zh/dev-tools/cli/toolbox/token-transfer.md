@@ -8,7 +8,7 @@ description: 将代币转账到目标地址
 ## 基本用法
 
 ```bash
-mplx toolbox token transfer <mintAddress> <amount> <destination>
+tplx toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 参数
@@ -24,7 +24,7 @@ mplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 向目标地址转账 100 个代币
 
 ```bash
-mplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 输出
@@ -47,7 +47,7 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 
 - 如果目标地址没有代币账户，命令会自动创建
 - 数量以基点指定（1 个代币 = 1,000,000,000 基点）
-- 如果创建新代币账户，交易需要 SOL 作为租金豁免
+- 如果创建新代币账户，交易需要 TRZ 作为租金豁免
 - 转账前确保您的钱包中有足够的代币
 
 ## 错误处理
@@ -62,5 +62,5 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ## 相关命令
 
 - [创建代币](/zh/dev-tools/cli/toolbox/token-create) - 创建新代币
-- [余额检查](/zh/dev-tools/cli/toolbox/sol-balance) - 检查代币余额
-- [SOL 转账](/zh/dev-tools/cli/toolbox/sol-transfer) - 在地址之间转账 SOL
+- [余额检查](/zh/dev-tools/cli/toolbox/trz-balance) - 检查代币余额
+- [TRZ 转账](/zh/dev-tools/cli/toolbox/trz-transfer) - 在地址之间转账 TRZ

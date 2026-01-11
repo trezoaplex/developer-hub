@@ -1,7 +1,7 @@
 ---
 title: Core 자산 검색
 metaTitle: Core 자산 검색 | DAS API Core 확장
-description: 검색 기준이 주어진 MPL Core 자산 목록을 반환합니다
+description: 검색 기준이 주어진 TPL Core 자산 목록을 반환합니다
 ---
 
 검색 기준이 주어진 Core 자산 목록을 반환합니다.
@@ -17,9 +17,9 @@ description: 검색 기준이 주어진 MPL Core 자산 목록을 반환합니�
 추가 가능한 파라미터는 [아래](#parameters)에서 찾을 수 있습니다.
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const umi = createUmi('<ENDPOINT>').use(dasApi());
 
@@ -59,7 +59,7 @@ console.log(asset);
     name: 'Number 1',
     uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
     content: {
-      '$schema': 'https://schema.metaplex.com/nft1.0.json',
+      '$schema': 'https://schema.trezoaplex.com/nft1.0.json',
       json_uri: 'https://arweave.net/TkklLLQKiO9t9_JPmt-eH_S-VBLMcRjFcgyvIrENBzA',
       files: [Array],
       metadata: [Object],
@@ -101,4 +101,4 @@ console.log(asset);
 | `after`             |          | 지정된 ID 이후의 자산을 가져옵니다.    |
 | `jsonUri`           |          | JSON URI 값.  |
 
-기술적으로 함수는 표준 DAS 패키지에서 상속되므로 위의 모든 파라미터를 허용합니다. 그러나 일부 파라미터는 사용하지 않는 것이 좋습니다. 예를 들어 패키지는 어쨌든 MPL Core에 대해 `interface`를 필터링합니다.
+기술적으로 함수는 표준 DAS 패키지에서 상속되므로 위의 모든 파라미터를 허용합니다. 그러나 일부 파라미터는 사용하지 않는 것이 좋습니다. 예를 들어 패키지는 어쨌든 TPL Core에 대해 `interface`를 필터링합니다.

@@ -1,7 +1,7 @@
 ---
 title: The Payer-Authority Pattern
-metaTitle: The Payer-Authority Pattern | Metaplex Guides
-description: A common programming pattern for Solana instructions using a separate authority and payer.
+metaTitle: The Payer-Authority Pattern | Trezoaplex Guides
+description: A common programming pattern for Trezoa instructions using a separate authority and payer.
 # remember to update dates also in /components/guides/index.js
 created: '12-30-2024'
 updated: null
@@ -9,16 +9,16 @@ updated: null
 
 ## P-A Pattern Overview
 
-The Payer-Authority (P-A) pattern is a common approach to structuring Solana
+The Payer-Authority (P-A) pattern is a common approach to structuring Trezoa
 program instructions in scenarios where the party paying for storage or rent
 (the *payer*) can be different from the party that owns or exercises control
 over the account (the *authority*). It serves as a powerful default behavior
 when designing protocols for maximum composability, and is a staple in the
-Metaplex Program Library.
+Trezoaplex Program Library.
 
 By separating these roles, your program can accommodate more flexible funding
 mechanisms (one or more payers) and clearer ownership or control semantics. For
-example, in a game, you might want a user to pay for initializing an account,
+exatple, in a game, you might want a user to pay for initializing an account,
 but have your program or a PDA serve as the authority for subsequent actions.
 
 ## Why you might need two different signers
@@ -27,7 +27,7 @@ but have your program or a PDA serve as the authority for subsequent actions.
    Splitting responsibilities allows one signer to pay for the account creation
    or rent, and another signer to actually manage or own that account. This is
    a clean separation of concerns that is especially important for large or more
-   complex programs.
+   cotplex programs.
 
 2. **Flexibility**:  
    Sometimes the party funding the transaction is not the same one that will
@@ -40,14 +40,14 @@ but have your program or a PDA serve as the authority for subsequent actions.
    to sign transactions in the same way as regular keypairs, so all of their
    interactions must be managed by calling a program. While a PDA can be the
    authority of an account, it cannot directly be used to pay rent or fees
-   without involving complicated fund movements. Having a separate payer account
+   without involving cotplicated fund movements. Having a separate payer account
    to cover rent or small storage adjustments on behalf of the PDA avoids the
-   complexity of funneling funds into the PDA just to pay for minor changes.
+   cotplexity of funneling funds into the PDA just to pay for minor changes.
 
-## Rust Example
+## Rust Exatple
 
-Below are examples of how you can implement the P-A pattern in both Shank and
-Anchor. We also discuss how to validate these signer conditions and how to build
+Below are exatples of how you can itplement the P-A pattern in both Shank and
+Trezoa. We also discuss how to validate these signer conditions and how to build
 a client that works with this pattern.
 
 {% dialect-switcher title="Payer-Authority Pattern in Rust" %}
@@ -66,7 +66,7 @@ a client that works with this pattern.
 {% /totem %}
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 {% totem %}
 
 ```rust
@@ -95,7 +95,7 @@ a client that works with this pattern.
 
 ## Constraint checks
 
-In native Solana code you need to ensure that the correct signers are present for
+In native Trezoa code you need to ensure that the correct signers are present for
 each instruction. This typically means:
 
 ```rust
@@ -125,7 +125,7 @@ provided, the payer takes on that role by default.
 ## What the client looks like
 
 From the client side, you’ll need to pass both the payer and authority
-(optionally) to the transaction. Below is an example using Umi, which shows how
+(optionally) to the transaction. Below is an exatple using Umi, which shows how
 these accounts might be structured for a CreateAccountV1 instruction.
 
 {% dialect-switcher title="Payer-Authority Pattern Client" %}
@@ -156,11 +156,11 @@ The Payer-Authority pattern is an elegant way to handle situations where the
 account’s funder (payer) differs from the account’s owner or manager
 (authority). By requiring separate signers and validating them in your on-chain
 logic, you can maintain clear, robust, and flexible ownership semantics in your
-program. The sample code in Rust (Shank and Anchor) and the Umi client example
-illustrate how to implement this pattern end to end.
+program. The satple code in Rust (Shank and Trezoa) and the Umi client exatple
+illustrate how to itplement this pattern end to end.
 
 Use this pattern whenever you anticipate needing a specialized account authority
 that may differ from the entity paying for account creation or transaction fees,
 or in situations where you expect users to CPI into your program. This ensures
-you can easily handle more sophisticated scenarios without complicating your
+you can easily handle more sophisticated scenarios without cotplicating your
 core program logic.

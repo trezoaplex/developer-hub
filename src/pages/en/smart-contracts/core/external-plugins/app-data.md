@@ -1,7 +1,7 @@
 ---
 title: AppData Plugin
 metaTitle: AppData Plugin | Core
-description: Learn about the MPL Core AppData plugin providing Core Assets with a secure data partitioned area that only data authorities can write to.
+description: Learn about the TPL Core AppData plugin providing Core Assets with a secure data partitioned area that only data authorities can write to.
 ---
 
 ## What is an AppData Plugin?
@@ -16,10 +16,10 @@ This is useful for 3rd party sites/apps to store data needed to execute certain 
 
 |                       |     |
 | --------------------- | --- |
-| MPL Core Asset        | ✅  |
-| MPL Core Collection\* | ✅  |
+| TPL Core Asset        | ✅  |
+| TPL Core Collection\* | ✅  |
 
-\* MPL Core Collections can also work with the `LinkedAppData` Plugin.
+\* TPL Core Collections can also work with the `LinkedAppData` Plugin.
 
 ## What is a LinkedAppData Plugin?
 
@@ -49,7 +49,7 @@ const dataAuthority = {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::{PluginAuthority}
+use tpl_core::types::{PluginAuthority}
 
 let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 ```
@@ -73,7 +73,7 @@ When indexing the data if there was an error reading the `JSON` or `MsgPack` sch
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 // Chose from Binary, Json or MsgPack
 const schema = ExternalPluginAdapterSchema.Json
@@ -95,12 +95,12 @@ let schema = ExternalPluginAdapterSchema::Json
 
 ## Adding the AppData Plugin to an Asset
 
-{% dialect-switcher title="Adding a Attribute Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a Attribute Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi);
 const dataAuthority = publicKey('11111111111111111111111111111111')
@@ -108,7 +108,7 @@ const dataAuthority = publicKey('11111111111111111111111111111111')
 await create(umi, {
   asset: asset.publicKey,
   name: "My Asset",
-  uri: "https://example.com/my-assets.json"
+  uri: "https://exatple.com/my-assets.json"
   plugins: [
         {
             type: 'AppData',
@@ -135,18 +135,18 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddExternalPluginAdapterV1Builder,
     types::{Attribute, Attributes, Plugin,
     ExternalPluginAdapterInitInfo, AppDataInitInfo,
     PluginAuthority},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_app_data_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -238,7 +238,7 @@ let data = serde_json::to_vec(&struct_data).unwrap();
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-// This implementation uses `msgpack-lite` for serialization
+// This itplementation uses `msgpack-lite` for serialization
 
 const json = {
   timeStamp: Date.now(),
@@ -275,7 +275,7 @@ As binary can store arbitrary data it's up to you to decide on how you are going
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-// The below example is just creating bytes that are considered `true` or `false`.
+// The below exatple is just creating bytes that are considered `true` or `false`.
 const data = new Uint8Array([1, 0, 0, 1, 0])
 ```
 
@@ -284,7 +284,7 @@ const data = new Uint8Array([1, 0, 0, 1, 0])
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-// This example shows how to serialize a Rust struct with `bincode`.
+// This exatple shows how to serialize a Rust struct with `bincode`.
 
 let data = MyData {
     timestamp: 1234567890,
@@ -300,7 +300,7 @@ let data = bincode::serialize(&data).unwrap();
 
 ### Writing Data
 
-{% dialect-switcher title="Adding a Attribute Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a Attribute Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
@@ -428,7 +428,7 @@ Now that you have the data you'll need to deserialize the data depending on the 
 
 ```ts
 // Due to the JS SDK, the deserialization for the MsgPack schema is automatic and deserialized
-// data can be accessed at the RAW location example above.
+// data can be accessed at the RAW location exatple above.
 ```
 
 {% /dialect %}
@@ -463,7 +463,7 @@ println!("{:?}", my_data);
 
 ```ts
 // Due to the JS SDK, the deserialization for the MsgPack schema is automatic and deserialized
-// data can be accessed at the RAW location example above.
+// data can be accessed at the RAW location exatple above.
 ```
 
 {% /dialect %}
@@ -512,7 +512,7 @@ pub struct MyData {
     pub message: String,
 }
 
-// In the below example we'll look at deserialization 
+// In the below exatple we'll look at deserialization 
 // using the `bincode` crate to a struct.
 let my_data: MyData = bincode::deserialize(&data).unwrap();
 println!("{:?}", my_data);

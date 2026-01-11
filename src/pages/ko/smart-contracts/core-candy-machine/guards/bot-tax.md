@@ -70,7 +70,7 @@ Bot Tax 가드는 신중하게 사용하세요.
 {% node parent="lamports" y="-30" x="200" theme="transparent" %}
 If any other guard fails to validate
 
-charge this amount of SOL
+charge this amount of TRZ
 {% /node %}
 {% edge from="lastInstruction" to="mint-candy-guard" arrow="none" dashed=true %}
 
@@ -90,7 +90,7 @@ Instruction of the transaction minting will fail
 
 Bot Tax 가드에는 다음 설정이 포함됩니다:
 
-- **Lamports**: 잘못된 트랜잭션에 대해 청구할 SOL(또는 lamports) 금액입니다. 진정한 실수를 한 실제 사용자에게 영향을 주지 않도록 상당히 적은 금액을 설정하는 것을 권장합니다. 클라이언트 측 검증도 실제 사용자에게 미치는 영향을 줄이는 데 도움이 될 수 있습니다.
+- **Lamports**: 잘못된 트랜잭션에 대해 청구할 TRZ(또는 lamports) 금액입니다. 진정한 실수를 한 실제 사용자에게 영향을 주지 않도록 상당히 적은 금액을 설정하는 것을 권장합니다. 클라이언트 측 검증도 실제 사용자에게 미치는 영향을 줄이는 데 도움이 될 수 있습니다.
 - **Last Instruction**: 민팅 지시문이 트랜잭션의 마지막 지시문이 아닐 때 민팅을 금지하고 봇 세금을 청구할지 여부입니다. 봇으로부터 더 나은 보호를 위해 이를 `true`로 설정하는 것을 권장합니다.
 
 {% dialect-switcher title="Bot Tax 가드를 사용한 Candy Machine 설정" %}
@@ -102,14 +102,14 @@ create(umi, {
   // ...
   guards: {
     botTax: some({
-      lamports: sol(0.01),
+      lamports: trz(0.01),
       lastInstruction: true,
     }),
   },
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [BotTax](https://mpl-core-candy-machine.typedoc.metaplex.com/types/BotTax.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [BotTax](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/BotTax.html)
 
 {% /totem %}
 {% /dialect %}
@@ -120,7 +120,7 @@ config.json 파일의 가드 섹션에 이 객체를 추가하세요:
 
 ```json
 "botTax" : {
-    "value": SOL value,
+    "value": TRZ value,
     "lastInstruction": boolean
 }
 ```

@@ -17,7 +17,7 @@ description: 解释如何将项目加载到Candy Machine中。
 
 如果您的项目没有URI,则首先需要逐个上传其JSON元数据。这可以使用链下解决方案——例如AWS或您自己的服务器——或链上解决方案——例如Arweave或IPFS。
 
-您可以在此[Github仓库](https://github.com/metaplex-foundation/example-candy-machine-assets)中找到用于测试的示例资产。
+您可以在此[Github仓库](https://github.com/metaplex-foundation/exatple-candy-machine-assets)中找到用于测试的示例资产。
 
 幸运的是,我们的SDK可以帮助您。它们允许您上传JSON对象并检索其URI。
 
@@ -29,14 +29,14 @@ description: 解释如何将项目加载到Candy Machine中。
 Umi附带一个`uploader`接口,可用于将JSON数据上传到您选择的存储提供商。例如,这是您选择uploader接口的Irys实现的方式。
 
 ```ts
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 umi.use(irysUploader())
 ```
 
 然后,您可以使用`uploader`接口的`upload`和`uploadJson`方法上传您的资产及其JSON元数据。
 
 ```ts
-import { createGenericFileFromBrowserFile } from '@metaplex-foundation/umi'
+import { createGenericFileFromBrowserFile } from '@trezoaplex-foundation/umi'
 
 // 上传资产。
 const file = await createGenericFileFromBrowserFile(event.target.files[0])
@@ -50,7 +50,7 @@ const uri = await umi.uploader.uploadJson({
 })
 ```
 
-API参考:[UploaderInterface](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html), [createGenericFileFromBrowserFile](https://umi.typedoc.metaplex.com/functions/umi.createGenericFileFromBrowserFile.html)。
+API参考:[UploaderInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html), [createGenericFileFromBrowserFile](https://umi.typedoc.trezoaplex.com/functions/umi.createGenericFileFromBrowserFile.html)。
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -75,8 +75,8 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
   ],
 }).sendAndConfirm(umi)
 ```
@@ -88,14 +88,14 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: candyMachine.itemsLoaded,
   configLines: [
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
-    { name: 'My NFT #4', uri: 'https://example.com/nft4.json' },
-    { name: 'My NFT #5', uri: 'https://example.com/nft5.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
+    { name: 'My NFT #4', uri: 'https://exatple.com/nft4.json' },
+    { name: 'My NFT #5', uri: 'https://exatple.com/nft5.json' },
   ],
 }).sendAndConfirm(umi)
 ```
 
-API参考:[addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API参考:[addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -119,7 +119,7 @@ await create(umi, {
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 4,
-    prefixUri: 'https://example.com/nft',
+    prefixUri: 'https://exatple.com/nft',
     uriLength: 9,
     isSequential: false,
   }),
@@ -140,7 +140,7 @@ await addConfigLines(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API参考:[addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API参考:[addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -159,16 +159,16 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
   ],
 }).sendAndConfirm(umi)
 
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 1,
-  configLines: [{ name: 'My NFT #X', uri: 'https://example.com/nftX.json' }],
+  configLines: [{ name: 'My NFT #X', uri: 'https://exatple.com/nftX.json' }],
 }).sendAndConfirm(umi)
 
 candyMachine = await fetchCandyMachine(candyMachine.publicKey)
@@ -177,7 +177,7 @@ candyMachine.items[1].name // "My NFT #X"
 candyMachine.items[2].name // "My NFT #3"
 ```
 
-API参考:[addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API参考:[addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

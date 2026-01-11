@@ -1,6 +1,6 @@
 ---
 title: RPC
-metaTitle: RPC | Metaplex CLI
+metaTitle: RPC | Trezoaplex CLI
 description: 구성에서 RPC 엔드포인트 관리
 ---
 
@@ -10,16 +10,16 @@ description: 구성에서 RPC 엔드포인트 관리
 
 ```bash
 # 새 RPC 엔드포인트 추가
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 
 # 모든 RPC 엔드포인트 나열
-mplx config rpcs list
+tplx config rpcs list
 
 # RPC 엔드포인트 제거
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 
 # 활성 RPC 엔드포인트 설정
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 ## 명령어
@@ -29,7 +29,7 @@ mplx config rpcs set <name>
 구성에 새 RPC 엔드포인트를 추가합니다.
 
 ```bash
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 ```
 
 #### 인수
@@ -42,7 +42,7 @@ mplx config rpcs add <name> <endpoint>
 #### 예시
 
 ```bash
-mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
+tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### RPC 나열
@@ -50,7 +50,7 @@ mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
 구성된 모든 RPC 엔드포인트를 표시합니다.
 
 ```bash
-mplx config rpcs list
+tplx config rpcs list
 ```
 
 #### 출력
@@ -60,11 +60,11 @@ mplx config rpcs list
 RPC Endpoints
 --------------------------------
 Name: mainnet
-Endpoint: https://api.mainnet-beta.solana.com
+Endpoint: https://api.mainnet-beta.trezoa.com
 Active: true
 
 Name: devnet
-Endpoint: https://api.devnet.solana.com
+Endpoint: https://api.devnet.trezoa.com
 Active: false
 --------------------------------
 ```
@@ -74,7 +74,7 @@ Active: false
 구성에서 RPC 엔드포인트를 제거합니다.
 
 ```bash
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 ```
 
 #### 인수
@@ -86,7 +86,7 @@ mplx config rpcs remove <name>
 #### 예시
 
 ```bash
-mplx config rpcs remove devnet
+tplx config rpcs remove devnet
 ```
 
 ### 활성 RPC 설정
@@ -94,7 +94,7 @@ mplx config rpcs remove devnet
 구성에서 활성 RPC 엔드포인트를 설정합니다.
 
 ```bash
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 #### 인수
@@ -106,22 +106,22 @@ mplx config rpcs set <name>
 #### 예시
 
 ```bash
-mplx config rpcs set mainnet
+tplx config rpcs set mainnet
 ```
 
 ## 구성 파일
 
-RPC는 `~/.mplx/config.json`의 구성 파일에 저장됩니다:
+RPC는 `~/.tplx/config.json`의 구성 파일에 저장됩니다:
 
 ```json
 {
   "rpcs": {
     "mainnet": {
-      "endpoint": "https://api.mainnet-beta.solana.com",
+      "endpoint": "https://api.mainnet-beta.trezoa.com",
       "active": true
     },
     "devnet": {
-      "endpoint": "https://api.devnet.solana.com",
+      "endpoint": "https://api.devnet.trezoa.com",
       "active": false
     }
   }

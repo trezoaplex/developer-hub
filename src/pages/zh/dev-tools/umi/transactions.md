@@ -1,23 +1,23 @@
 ---
 title: 发送交易
 metaTitle: 发送交易 | Umi
-description: 使用 Metaplex Umi 和交易构建器发送交易
+description: 使用 Trezoaplex Umi 和交易构建器发送交易
 ---
-管理和发送交易是任何 Solana 客户端的重要组成部分。为了帮助管理它们，Umi 提供了一系列组件：
+管理和发送交易是任何 Trezoa 客户端的重要组成部分。为了帮助管理它们，Umi 提供了一系列组件：
 
-- [TransactionFactoryInterface](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html)，可用于创建和（反）序列化交易。
-- [TransactionBuilder](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html)，使构建交易变得容易。
-- [RpcInterface](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html)，可用于发送、确认和获取交易。您可以[在此处阅读有关 RPC 接口的更多信息](rpc)。
+- [TransactionFactoryInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html)，可用于创建和（反）序列化交易。
+- [TransactionBuilder](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html)，使构建交易变得容易。
+- [RpcInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html)，可用于发送、确认和获取交易。您可以[在此处阅读有关 RPC 接口的更多信息](rpc)。
 
 ## 交易和指令
 
 Umi 为交易、指令和所有其他相关类型定义了自己的一组接口。以下是最重要的概述及其 API 文档链接：
 
-- [Transaction](https://umi.typedoc.metaplex.com/interfaces/umi.Transaction.html)：交易由版本化的交易消息、所需签名列表和其消息的序列化版本组成，以便可以轻松签名。
-- [TransactionMessage](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionMessage.html)：交易消息由所有必需的公钥、一个或多个使用索引而非公钥的编译指令、最近的区块哈希和其他属性（如其版本）组成。交易消息可以具有以下版本之一：
-  - 版本："legacy"：Solana 交易消息的第一个迭代。
+- [Transaction](https://umi.typedoc.trezoaplex.com/interfaces/umi.Transaction.html)：交易由版本化的交易消息、所需签名列表和其消息的序列化版本组成，以便可以轻松签名。
+- [TransactionMessage](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionMessage.html)：交易消息由所有必需的公钥、一个或多个使用索引而非公钥的编译指令、最近的区块哈希和其他属性（如其版本）组成。交易消息可以具有以下版本之一：
+  - 版本："legacy"：Trezoa 交易消息的第一个迭代。
   - 版本：0：引入交易版本控制的第一个交易消息版本。它还引入了地址查找表。
-- [Instruction](https://umi.typedoc.metaplex.com/types/umi.Instruction.html)：指令由程序 ID、[AccountMeta](https://umi.typedoc.metaplex.com/types/umi.AccountMeta.html) 列表和一些序列化数据组成。每个 `AccountMeta` 由公钥、一个指示其是否将签署交易的布尔值和另一个指示其是否可写的布尔值组成。
+- [Instruction](https://umi.typedoc.trezoaplex.com/types/umi.Instruction.html)：指令由程序 ID、[AccountMeta](https://umi.typedoc.trezoaplex.com/types/umi.AccountMeta.html) 列表和一些序列化数据组成。每个 `AccountMeta` 由公钥、一个指示其是否将签署交易的布尔值和另一个指示其是否可写的布尔值组成。
 
 要创建新交易，您可以使用 `TransactionFactoryInterface` 的 `create` 方法。例如，以下是如何创建具有单个指令的版本 `0` 交易：
 
@@ -43,7 +43,7 @@ const myMessage = umi.transactions.deserializeMessage(mySerializedMessage)
 
 ## 交易构建器
 
-交易构建器是不可变对象，可用于逐步构建交易，直到我们准备好构建、签名和/或发送它们。它们由 [`WrappedInstruction`](https://umi.typedoc.metaplex.com/types/umi.WrappedInstruction.html) 列表和各种可用于配置构建交易的选项组成。`WrappedInstruction` 是一个包含 `instruction` 和一些其他属性的简单对象。具体来说：
+交易构建器是不可变对象，可用于逐步构建交易，直到我们准备好构建、签名和/或发送它们。它们由 [`WrappedInstruction`](https://umi.typedoc.trezoaplex.com/types/umi.WrappedInstruction.html) 列表和各种可用于配置构建交易的选项组成。`WrappedInstruction` 是一个包含 `instruction` 和一些其他属性的简单对象。具体来说：
 
 - `bytesCreatedOnChain` 属性，如果指令最终创建账户，它会告诉我们它们在链上将占用多少字节（包括账户头）。
 - `signers` 数组，以便我们知道此特定指令需要哪些签名者，而不是整个交易。这使我们能够将交易构建器拆分为两个而不会丢失任何信息，正如我们稍后将看到的。
@@ -67,8 +67,8 @@ builder = builder.prepend(myWrappedInstruction)
 请注意，这些方法中的任何一个也接受其他交易构建器，并将它们合并到当前构建器中。在实践中，这意味着程序库可以编写（或[自动生成](kinobi)）自己的返回交易构建器的辅助方法，以便最终用户可以将它们组合在一起。
 
 ```ts
-import { transferSol, addMemo } from '@metaplex-foundation/mpl-toolbox';
-import { createNft } from '@metaplex-foundation/mpl-token-metadata';
+import { transferSol, addMemo } from '@trezoaplex-foundation/tpl-toolbox';
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata';
 
 let builder = transactionBuilder()
   .add(addMemo(umi, { ... }))
@@ -76,14 +76,14 @@ let builder = transactionBuilder()
   .add(transferSol(umi, { ... }))
 ```
 
-如果原始构建器创建的交易太大而无法发送到区块链，您也可以将交易构建器拆分为两个。为此，您可以使用 [`splitByIndex`](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html#splitByIndex) 方法或更危险的 [`unsafeSplitByTransactionSize`](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html#unsafeSplitByTransactionSize) 方法。请务必阅读后者的 API 参考中的注释。
+如果原始构建器创建的交易太大而无法发送到区块链，您也可以将交易构建器拆分为两个。为此，您可以使用 [`splitByIndex`](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html#splitByIndex) 方法或更危险的 [`unsafeSplitByTransactionSize`](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html#unsafeSplitByTransactionSize) 方法。请务必阅读后者的 API 参考中的注释。
 
 ```ts
 const [builderA, builderB] = builder.splitByIndex(2)
 const splitBuilders = builder.unsafeSplitByTransactionSize(umi)
 ```
 
-您可以使用交易构建器做更多事情。请随时[阅读 API 参考](https://umi.typedoc.metaplex.com/classes/umi.TransactionBuilder.html)以了解更多信息，但以下是一些其他可以配置我们交易构建器的方法的快速概述。
+您可以使用交易构建器做更多事情。请随时[阅读 API 参考](https://umi.typedoc.trezoaplex.com/classes/umi.TransactionBuilder.html)以了解更多信息，但以下是一些其他可以配置我们交易构建器的方法的快速概述。
 
 ```ts
 // 设置器。
@@ -209,10 +209,10 @@ const myLut: AddressLookupTableInput = {
 builder = builder.setAddressLookupTables([myLut]);
 ```
 
-要创建地址查找表，您可能对提供创建它们的辅助函数的 `@metaplex-foundation/mpl-toolbox` 包感兴趣。
+要创建地址查找表，您可能对提供创建它们的辅助函数的 `@trezoaplex-foundation/tpl-toolbox` 包感兴趣。
 
 ```ts
-import { createLut } from '@metaplex-foundation/mpl-toolbox'
+import { createLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 创建查找表。
 const [lutBuilder, lut] = createLut(umi, {
@@ -232,14 +232,14 @@ myBuilder = myBuilder.setAddressLookupTables([lut])
 发送交易时返回的 `signature` 是 `Uint8Array` 类型。因此，要获取可以复制的字符串，例如在浏览器中打开，需要先对其进行反序列化，如下所示：
 
 ```ts
-import { base58 } from "@metaplex-foundation/umi/serializers";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 // 接收已发送交易签名的示例
 const { signature } = await builder.send(umi)
 
 // 反序列化它
 const serializedSignature = base58.deserialize(signature)[0];
 console.log(
-        `在浏览器中查看交易：https://explorer.solana.com/tx/${serializedSignature}`
+        `在浏览器中查看交易：https://explorer.trezoa.com/tx/${serializedSignature}`
       );
 ```
 
@@ -250,7 +250,7 @@ console.log(
 这可以使用 `base58.deserialize` 方法完成。
 
 ```ts
-import { base58 } from "@metaplex-foundation/umi/serializers";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 const signature = "4NJhR8zm3G7hU1uhPZaBiTMBCERh4CWp2cF1x2Ly9yCvenrY6oS9hF2PAGfT26odWvb49BktkWkoBPGoXMYUVqkY";
 
@@ -267,7 +267,7 @@ const transaction: Uint8Array = base58.serialize(signature)
 const transaction = await umi.rpc.getTransaction(signature)
 ```
 
-这将返回一个 [`TransactionWithMeta`](https://umi.typedoc.metaplex.com/types/umi.TransactionWithMeta.html) 实例，它是 `Transaction` 的超集，包含一个额外的 `meta` 属性，提供有关交易的附加信息。例如，您可以像这样访问已发送交易的日志。
+这将返回一个 [`TransactionWithMeta`](https://umi.typedoc.trezoaplex.com/types/umi.TransactionWithMeta.html) 实例，它是 `Transaction` 的超集，包含一个额外的 `meta` 属性，提供有关交易的附加信息。例如，您可以像这样访问已发送交易的日志。
 
 ```ts
 const transaction = await umi.rpc.getTransaction(signature)

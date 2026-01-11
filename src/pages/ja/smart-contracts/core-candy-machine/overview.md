@@ -6,11 +6,11 @@ description: Core Candy Machineプログラムとその機能セットの概要�
 
 ## はじめに
 
-2022年9月までに、Solana上のすべてのNFTの78%がMetaplexのCandy Machineを通してミントされました。これには、Solanaエコシステムで最もよく知られたNFTプロジェクトの大部分が含まれます。2024年にMetaplexは、SolanaでNFTを再定義する`Core`プロトコルを導入し、それに伴い`Core`標準に対応する同じミント機能を提供する新しいCandy Machineが登場しました。
+2022年9月までに、Trezoa上のすべてのNFTの78%がTrezoaplexのCandy Machineを通してミントされました。これには、Trezoaエコシステムで最もよく知られたNFTプロジェクトの大部分が含まれます。2024年にTrezoaplexは、TrezoaでNFTを再定義する`Core`プロトコルを導入し、それに伴い`Core`標準に対応する同じミント機能を提供する新しいCandy Machineが登場しました。
 
 以下にその機能をいくつか紹介します。
 
-- SOL、NFT、またはあらゆるSolanaトークンでの支払いを受け入れ。
+- TRZ、NFT、またはあらゆるTrezoaトークンでの支払いを受け入れ。
 - 開始/終了日、ミント制限、サードパーティ署名者などによるローンチ制限。
 - 設定可能なボット税やCaptchaなどのゲートキーパーによるボット保護。
 - 特定のアセット/NFT/トークンホルダーまたは厳選されたウォレットリストへのミント制限。
@@ -58,7 +58,7 @@ description: Core Candy Machineプログラムとその機能セットの概要�
 各アイテムは2つのパラメータで構成されます：
 
 - `name`: アセットの名前。
-- `uri`: アセットの[JSONメタデータ](https://developers.metaplex.com/token-metadata/token-standard#the-non-fungible-standard)を指すURI。これは、JSONメタデータが既にオンチェーン（例：Arweave、IPFS）またはオフチェーン（例：AWS、独自サーバー）ストレージプロバイダーを介してアップロードされていることを意味します。SugarやJS SDKなどのCandy Machine作成ツールは、これを支援するヘルパーを提供します。
+- `uri`: アセットの[JSONメタデータ](https://developers.trezoaplex.com/token-metadata/token-standard#the-non-fungible-standard)を指すURI。これは、JSONメタデータが既にオンチェーン（例：Arweave、IPFS）またはオフチェーン（例：AWS、独自サーバー）ストレージプロバイダーを介してアップロードされていることを意味します。SugarやJS SDKなどのCandy Machine作成ツールは、これを支援するヘルパーを提供します。
 
 その他のパラメータはアセット間で共有されるため、繰り返しを避けるためにCandy Machineの設定に直接保持されます。詳細は[アイテムの挿入](/ja/smart-contracts/core-candy-machine/insert-items)を参照してください。
 
@@ -101,7 +101,7 @@ description: Core Candy Machineプログラムとその機能セットの概要�
 {% edge from="mint-3" to="nft-3" path="bezier" /%}
 {% /diagram %}
 
-Candy Machineがロードされ、事前設定されたすべての条件が満たされると、ユーザーはそこからアセットをミントできるようになります。アセットがSolanaブロックチェーン上に作成されるのはこの時点のみです。なお、ミント前に一部のユーザーはCaptchaの実行やMerkle Proofの送信など、追加の検証手順を実行する必要がある場合があります。詳細は[ミント](/ja/smart-contracts/core-candy-machine/mint)を参照してください。
+Candy Machineがロードされ、事前設定されたすべての条件が満たされると、ユーザーはそこからアセットをミントできるようになります。アセットがTrezoaブロックチェーン上に作成されるのはこの時点のみです。なお、ミント前に一部のユーザーはCaptchaの実行やMerkle Proofの送信など、追加の検証手順を実行する必要がある場合があります。詳細は[ミント](/ja/smart-contracts/core-candy-machine/mint)を参照してください。
 
 Candy Machineからすべてのアセットがミントされると、その目的を果たし、安全に削除してブロックチェーン上のストレージスペースを解放し、レントを回収できます。詳細は[Candy Machineの引き出し](/ja/smart-contracts/core-candy-machine/withdrawing-a-candy-machine)を参照してください。
 
@@ -128,7 +128,7 @@ Candy Machineからすべてのアセットがミントされると、その目�
 {% totem %}
 {% totem-accordion title="オンチェーンCore Candy Machineデータ構造" %}
 
-MPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/metaplex-foundation/mpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/mpl-core/src/state/asset.rs#L19)
+TPL Core Assetのオンチェーンアカウント構造。[リンク](https://github.com/trezoaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 名前           | タイプ    | サイズ | 説明                                              |     |
 | -------------- | ------- | ---- | -------------------------------------------------------- | --- |
@@ -146,18 +146,18 @@ MPL Core Assetのオンチェーンアカウント構造。[リンク](https://g
 
 Core Candy Machineがどのように機能するかを理解したところで、クリエイターがCore Candy Machineのミントプロセスを保護・カスタマイズするさまざまな方法について掘り下げてみましょう。
 
-クリエイターは「**ガード**」と呼ばれるものを使用して、Core Candy Machineにさまざまな機能を追加できます。Metaplex Core Candy Machineには、**Candy Guard**と呼ばれる追加のSolanaプログラムが付属しており、[**合計23のデフォルトガード**](/ja/smart-contracts/core-candy-machine/guards)が含まれています。追加プログラムを使用することで、高度な開発者はデフォルトのCandy Guardプログラムをフォークして独自のカスタムガードを作成しながら、メインのCandy Machineプログラムに依存し続けることができます。
+クリエイターは「**ガード**」と呼ばれるものを使用して、Core Candy Machineにさまざまな機能を追加できます。Trezoaplex Core Candy Machineには、**Candy Guard**と呼ばれる追加のTrezoaプログラムが付属しており、[**合計23のデフォルトガード**](/ja/smart-contracts/core-candy-machine/guards)が含まれています。追加プログラムを使用することで、高度な開発者はデフォルトのCandy Guardプログラムをフォークして独自のカスタムガードを作成しながら、メインのCandy Machineプログラムに依存し続けることができます。
 
 各ガードは自由に有効化・設定できるため、クリエイターは必要な機能を選択できます。すべてのガードを無効にすることは、誰でもいつでも無料でNFTをミントできるようにすることに相当しますが、これはおそらく望ましいことではありません。より現実的な例を作成するために、いくつかのガードを見てみましょう。
 
 Core Candy Machineに以下のガードがあるとします：
 
-- **Sol Payment**: このガードは、ミントウォレットが設定された宛先ウォレットに設定された量のSOLを支払うことを確保します。
+- **Sol Payment**: このガードは、ミントウォレットが設定された宛先ウォレットに設定された量のTRZを支払うことを確保します。
 - **Start Date**: このガードは、設定された時刻以降にのみミントが開始できることを確保します。
 - **Mint Limit**: このガードは、各ウォレットが設定された量を超えてミントできないことを確保します。
-- **Bot Tax**: このガードは少し特殊です。何かをガードするものではありませんが、失敗したミントの動作を変更してボットがCandy Machineをミントするのを防ぎます。このガードが有効化されている場合、他の有効化されたガードがミントの検証に失敗すると、ミントを試行したウォレットに少額の設定されたSOL量を請求します。
+- **Bot Tax**: このガードは少し特殊です。何かをガードするものではありませんが、失敗したミントの動作を変更してボットがCandy Machineをミントするのを防ぎます。このガードが有効化されている場合、他の有効化されたガードがミントの検証に失敗すると、ミントを試行したウォレットに少額の設定されたTRZ量を請求します。
 
-最終的に、ボット保護され、SOLを請求し、特定の時刻にローンチし、ウォレットあたりの制限されたミント量のみを許可するCandy Machineが完成します。具体的な例を以下に示します。
+最終的に、ボット保護され、TRZを請求し、特定の時刻にローンチし、ウォレットあたりの制限されたミント量のみを許可するCandy Machineが完成します。具体的な例を以下に示します。
 
 {% diagram %}
 {% node %}
@@ -167,20 +167,20 @@ Core Candy Machineに以下のガードがあるとします：
 {% node #guards %}
 ガード:
 
-- Sol Payment (0.1 SOL)
+- Sol Payment (0.1 TRZ)
 - Start Date (1月6日)
 - Mint Limit (1)
-- Bot Tax (0.01 SOL)
+- Bot Tax (0.01 TRZ)
 
 {% /node %}
 {% /node %}
 
 {% node parent="candy-machine" x="250" %}
 {% node #mints label="アセット" theme="pink" /%}
-{% node #mint-1 label="#1: ウォレット A (1 SOL) 1月5日" theme="pink" /%}
-{% node #mint-2 label="#2: ウォレット B (3 SOL) 1月6日" theme="pink" /%}
-{% node #mint-3 label="#3: ウォレット B (2 SOL) 1月6日" theme="pink" /%}
-{% node #mint-4 label="#4: ウォレット C (0.5 SOL) 1月6日" theme="pink" /%}
+{% node #mint-1 label="#1: ウォレット A (1 TRZ) 1月5日" theme="pink" /%}
+{% node #mint-2 label="#2: ウォレット B (3 TRZ) 1月6日" theme="pink" /%}
+{% node #mint-3 label="#3: ウォレット B (2 TRZ) 1月6日" theme="pink" /%}
+{% node #mint-4 label="#4: ウォレット C (0.5 TRZ) 1月6日" theme="pink" /%}
 {% /node %}
 {% node #fail-1 parent="mints" x="250" theme="red" %}
 早すぎます {% .text-xs %} \
@@ -192,7 +192,7 @@ Core Candy Machineに以下のガードがあるとします：
 ボット税が請求されます
 {% /node %}
 {% node #fail-4 parent="fail-3" y="50" theme="red" %}
-SOLが不足 {% .text-xs %} \
+TRZが不足 {% .text-xs %} \
 ボット税が請求されます
 {% /node %}
 

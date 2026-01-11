@@ -6,8 +6,8 @@ import { Hero } from './Hero';
 
 export const shank = {
   name: 'Shank',
-  headline: 'IDL Extraction for Solana Programs',
-  description: 'Extract IDLs from Rust Solana program code using attribute macros',
+  headline: 'IDL Extraction for Trezoa Programs',
+  description: 'Extract IDLs from Rust Trezoa program code using attribute macros',
   path: 'dev-tools/shank',
   icon: <MapIcon />,
   navigationMenuCatergory: 'Dev Tools',
@@ -42,8 +42,8 @@ export const shank = {
   ],
   localizedNavigation: {
     en: {
-      headline: 'IDL Extraction for Solana Programs',
-      description: 'Extract IDLs from Rust Solana program code using attribute macros',
+      headline: 'IDL Extraction for Trezoa Programs',
+      description: 'Extract IDLs from Rust Trezoa program code using attribute macros',
       sections: {
         'Introduction': 'Introduction',
         'Reference': 'Reference'
@@ -55,8 +55,8 @@ export const shank = {
       }
     },
     ja: {
-      headline: 'SolanaプログラムのIDL抽出',
-      description: '属性マクロを使用してRust SolanaプログラムコードからIDLを抽出',
+      headline: 'TrezoaプログラムのIDL抽出',
+      description: '属性マクロを使用してRust TrezoaプログラムコードからIDLを抽出',
       sections: {
         'Introduction': '紹介',
         'Reference': 'リファレンス'
@@ -68,8 +68,8 @@ export const shank = {
       }
     },
     ko: {
-      headline: 'Solana 프로그램용 IDL 추출',
-      description: '속성 매크로를 사용하여 Rust Solana 프로그램 코드에서 IDL을 추출',
+      headline: 'Trezoa 프로그램용 IDL 추출',
+      description: '속성 매크로를 사용하여 Rust Trezoa 프로그램 코드에서 IDL을 추출',
       sections: {
         'Introduction': '소개',
         'Reference': '참조'
@@ -81,8 +81,8 @@ export const shank = {
       }
     },
     zh: {
-      headline: 'Solana程序IDL提取',
-      description: '使用属性宏从Rust Solana程序代码中提取IDL',
+      headline: 'Trezoa程序IDL提取',
+      description: '使用属性宏从Rust Trezoa程序代码中提取IDL',
       sections: {
         'Introduction': '简介',
         'Reference': '参考'

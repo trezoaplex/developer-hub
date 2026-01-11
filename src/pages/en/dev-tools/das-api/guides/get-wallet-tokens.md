@@ -11,12 +11,12 @@ This guide shows you how to retrieve all tokens (NFTs, fungible tokens, and othe
 The `getAssetsByOwner` method is the most direct way to get all tokens owned by a wallet.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -42,7 +42,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -71,7 +71,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 
 ```bash
 curl -X POST <ENDPOINT> \
@@ -98,12 +98,12 @@ curl -X POST <ENDPOINT> \
 You can also use `searchAssets` with an owner filter for more specific queries. This method is not supported by all DAS API Providers.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -125,7 +125,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -159,9 +159,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 
 ## Tips and Best Practices
 
-1. **Use [Display Options](/dev-tools/das-api/display-options)**: Enable `showCollectionMetadata` and `showFungible` or other options like `showInscription` to get complete token information.
+1. **Use [Display Options](/dev-tools/das-api/display-options)**: Enable `showCollectionMetadata` and `showFungible` or other options like `showInscription` to get cotplete token information.
 
-2. **Handle [Pagination](/dev-tools/das-api/guides/pagination)**: For wallets with many tokens, always implement pagination.
+2. **Handle [Pagination](/dev-tools/das-api/guides/pagination)**: For wallets with many tokens, always itplement pagination.
 
 3. **Filter by Interface**: Use the `interface` parameter to get specific token types.
 

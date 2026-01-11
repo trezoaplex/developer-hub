@@ -10,7 +10,7 @@ const productColors = {
   'bubblegum-v2': { bg: '#0ea5e9', text: '#000000' },
   umi: { bg: '#8b5cf6', text: '#FFFFFF' },
   'token-metadata': { bg: '#f59e0b', text: '#000000' },
-  'mpl-hybrid': { bg: '#ef4444', text: '#FFFFFF' },
+  'tpl-hybrid': { bg: '#ef4444', text: '#FFFFFF' },
   'das-api': { bg: '#14b8a6', text: '#000000' },
   cli: { bg: '#10b981', text: '#000000' },
   guides: { bg: '#22c55e', text: '#000000' },
@@ -20,8 +20,8 @@ const productColors = {
 export default async function handler(req, res) {
   try {
     // Get params from query (Node.js runtime)
-    const title = req.query.title || 'Metaplex Developer Hub'
-    const description = req.query.description || 'Build the future of digital assets on Solana'
+    const title = req.query.title || 'Trezoaplex Developer Hub'
+    const description = req.query.description || 'Build the future of digital assets on Trezoa'
     const product = req.query.product || ''
 
     // Get product color scheme
@@ -86,7 +86,7 @@ export default async function handler(req, res) {
               marginBottom: 48,
             }}
           >
-            {/* Metaplex Logo */}
+            {/* Trezoaplex Logo */}
             <img
               src={logoData}
               width={180}

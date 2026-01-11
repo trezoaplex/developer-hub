@@ -1,11 +1,11 @@
 ---
 title: 개요
-metaTitle: Metaplex Rule Sets | Token Auth Rules
-description: Metaplex Foundation이 관리하는 pNFT Rule Sets입니다.
+metaTitle: Trezoaplex Rule Sets | Token Auth Rules
+description: Trezoaplex Foundation이 관리하는 pNFT Rule Sets입니다.
 ---
-Metaplex Foundation은 pNFT를 위한 두 개의 Rule Sets를 관리합니다.
+Trezoaplex Foundation은 pNFT를 위한 두 개의 Rule Sets를 관리합니다.
 
-## Metaplex Foundation Rule Set
+## Trezoaplex Foundation Rule Set
 이 rule set은 마켓플레이스 로열티를 강제하지 않는 프로그램을 찾아서 차단하는 최선의 노력을 나타냅니다. 이 상태는 주기적으로 확인되며 포괄적인 창작자 로열티 강제를 계속하기 위해 업데이트가 수행됩니다.
 
 ### 주소:
@@ -20,7 +20,7 @@ Metaplex Foundation은 pNFT를 위한 두 개의 Rule Sets를 관리합니다.
 {
   "libVersion": 1,
   "owner": "ELskdHjzTQ6F4bBibhk4iqy63gSPs8ELec9HbfAaSDJk",
-  "ruleSetName": "Metaplex Foundation Rule Set",
+  "ruleSetName": "Trezoaplex Foundation Rule Set",
   "operations": {
     "Transfer:WalletToWallet": "Pass",
     "Transfer:Owner": "Pass",

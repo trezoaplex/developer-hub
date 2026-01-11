@@ -14,9 +14,9 @@ description: 여러 필터를 결합하여 특정 디지털 자산을 찾는 방
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -96,9 +96,9 @@ curl -X POST <ENDPOINT> \
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -173,9 +173,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
     const umi = createUmi(
@@ -183,7 +183,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
       ).use(dasApi());
 
     // 여러 조건으로 복잡한 검색
-    const complexSearch = await umi.rpc.searchAssets({
+    const cotplexSearch = await umi.rpc.searchAssets({
       owner: publicKey('WALLET_ADDRESS'),
       creator: publicKey('CREATOR_ADDRESS'),
       grouping: ["collection", "COLLECTION_ADDRESS"],
@@ -195,7 +195,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
     })
 
   console.log(
-    `복잡한 조건과 일치하는 ${complexSearch.items.length}개의 자산 발견`
+    `복잡한 조건과 일치하는 ${cotplexSearch.items.length}개의 자산 발견`
   );
 })();
 ```

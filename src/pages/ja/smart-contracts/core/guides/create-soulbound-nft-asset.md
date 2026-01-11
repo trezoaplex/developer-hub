@@ -1,17 +1,17 @@
 ---
-title: MPL Coreでソウルバウンド資産を作成
-metaTitle: MPL Coreでソウルバウンド資産 | Core Guides
-description: MPL Coreでソウルバウンド資産を作成するための選択肢と手順を解説します。
+title: TPL Coreでソウルバウンド資産を作成
+metaTitle: TPL Coreでソウルバウンド資産 | Core Guides
+description: TPL Coreでソウルバウンド資産を作成するための選択肢と手順を解説します。
 ---
 
 ソウルバウンドNFTは、特定のウォレットに恒久的に紐づけられ、他者へ譲渡できないNFTです。実績・資格・会員証など、特定のアイデンティティに結びつくべきものの表現に有用です。 {% .lead %}
 
 ## 概要
 
-このガイドでは、MPL CoreとUmi Frameworkを使ってソウルバウンド資産を作る方法を紹介します。TypeScriptで実装したい開発者にも、仕組みを理解したい方にも役立つよう、基本概念から実装までをカバーします。資産をソウルバウンド化する複数のアプローチを比較し、コレクション内で最初のソウルバウンドNFTを作る手順を示します。
+このガイドでは、TPL CoreとUmi Frameworkを使ってソウルバウンド資産を作る方法を紹介します。TypeScriptで実装したい開発者にも、仕組みを理解したい方にも役立つよう、基本概念から実装までをカバーします。資産をソウルバウンド化する複数のアプローチを比較し、コレクション内で最初のソウルバウンドNFTを作る手順を示します。
 
 
-MPL CoreでソウルバウンドNFTを作る主な方法は2つあります。
+TPL CoreでソウルバウンドNFTを作る主な方法は2つあります。
 
 ### 1. Permanent Freeze Delegateプラグイン
 - 資産を完全に非譲渡・非Burn化します
@@ -42,7 +42,7 @@ Permanent Freeze Delegateは、アセットを凍結して非譲渡にします�
     asset: assetSigner,
     collection: collection,
     name: "My Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: 'PermanentFreezeDelegate', // プラグインを追加
@@ -81,7 +81,7 @@ Permanent Freeze Delegateは、アセットを凍結して非譲渡にします�
 
 Oracleプラグインは、外部のオンチェーンOracleアカウントの値によりライフサイクルイベント（例: transfer）を承認/拒否します。ソウルバウンド化では、譲渡を常時拒否するOracleを使うことで「譲渡不可／Burn可能」を実現します。
 
-Metaplexが提供する[デフォルトOracle](/ja/smart-contracts/core/external-plugins/oracle#default-oracles-deployed-by-metaplex)を使えば、すぐに開始できます。
+Trezoaplexが提供する[デフォルトOracle](/ja/smart-contracts/core/external-plugins/oracle#default-oracles-deployed-by-trezoaplex)を使えば、すぐに開始できます。
 
 ```js
 const ORACLE_ACCOUNT = publicKey(
@@ -92,11 +92,11 @@ await create(umi, {
   asset: assetSigner,
   collection: collection,
   name: "My Soulbound Asset",
-  uri: "https://example.com/my-asset.json",
+  uri: "https://exatple.com/my-asset.json",
   plugins: [
     {
       type: "Oracle",
-      resultsOffset: { type: "Anchor" },
+      resultsOffset: { type: "Trezoa" },
       baseAddress: ORACLE_ACCOUNT,
       lifecycleChecks: { transfer: [CheckResult.CAN_REJECT] },
       baseAddressConfig: undefined,

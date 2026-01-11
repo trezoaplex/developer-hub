@@ -1,9 +1,9 @@
 ---
 title: シリアライザー
 metaTitle: シリアライザー | Umi
-description: Metaplex Umiのシリアライザーとデシリアライザー
+description: Trezoaplex Umiのシリアライザーとデシリアライザー
 ---
-ブロックチェーンにデータを送信する際も読み込む際も、シリアライゼーションはプロセスの重要な部分です。シリアライゼーションのロジックはプログラムによって異なることがあり、Borshシリアライゼーションがsolanaプログラムで最も人気のある選択肢ですが、唯一の選択肢ではありません。
+ブロックチェーンにデータを送信する際も読み込む際も、シリアライゼーションはプロセスの重要な部分です。シリアライゼーションのロジックはプログラムによって異なることがあり、Borshシリアライゼーションがtrezoaプログラムで最も人気のある選択肢ですが、唯一の選択肢ではありません。
 
 Umiは、独自のシリアライザーを構築できる柔軟で拡張可能なシリアライゼーションフレームワークを提供することでこれを支援します。具体的には、以下が含まれます：
 - `From`を`Uint8Array`にシリアライズし、`Uint8Array`を`To`（デフォルトは`From`）にデシリアライズできるオブジェクトを表すジェネリック`Serializer<From, To = From>`タイプ。
@@ -45,21 +45,21 @@ type Serializer<From, To extends From = From> = {
 
 ## シリアライザーの使用
 
-Umiフレームワークにバンドルされている`@metaplex-foundation/umi/serializers`サブモジュールから`Serializer`タイプとシリアライザー関連のすべてをインポートできます。また、フレームワークの残りの部分なしで使用したい場合は、スタンドアロンの`@metaplex-foundation/umi-serializers`ライブラリとしてインポートすることもできます。
+Umiフレームワークにバンドルされている`@trezoaplex-foundation/umi/serializers`サブモジュールから`Serializer`タイプとシリアライザー関連のすべてをインポートできます。また、フレームワークの残りの部分なしで使用したい場合は、スタンドアロンの`@trezoaplex-foundation/umi-serializers`ライブラリとしてインポートすることもできます。
 
 ```ts
 // Umiにバンドル。
-import { Serializer } from '@metaplex-foundation/umi/serializers';
+import { Serializer } from '@trezoaplex-foundation/umi/serializers';
 
 // スタンドアロンライブラリとして。
-import { Serializer } from '@metaplex-foundation/umi-serializers';
+import { Serializer } from '@trezoaplex-foundation/umi-serializers';
 ```
 
 インポートしたら、Umiが提供するすべての組み込みシリアライザーとヘルパーを使用できます。以下のセクションでそれぞれを詳しく見ていきますが、今のところ、それらがどのように機能するかを見るための簡単な例を見てみましょう。`name`属性（`string`タイプ）、`publicKey`属性（`PublicKey`タイプ）、`numbers`属性（`number[]`タイプ、各数値は`u32`整数）を含むさまざまな属性を持つ`MyObject`タイプがあったとしましょう。以下は、そのためのシリアライザーを作成する方法です。
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi';
-import { Serializer, struct, string, publicKey, array, u32 } from '@metaplex-foundation/umi/serializers';
+import { PublicKey } from '@trezoaplex-foundation/umi';
+import { Serializer, struct, string, publicKey, array, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 type MyObject = {
   name: string;
@@ -77,7 +77,7 @@ const mySerializer: Serializer<MyObject> = struct([
 提供された各シリアライザーは独自の引数を定義しますが（たとえば、`array`関数は最初の引数としてアイテムシリアライザーを必要とします）、そのほとんどは最後にオプションの`options`引数を持ち、シリアライザーの動作を調整するために使用できます。`options`引数内の属性はシリアライザーによって異なる場合がありますが、それらはすべて1つの共通属性を共有します：`description`。これを使用して、作成されたシリアライザーの特定の説明を提供できます。省略された場合、十分な説明が作成されることに注意してください。
 
 ```ts
-import { string } from '@metaplex-foundation/umi/serializers';
+import { string } from '@trezoaplex-foundation/umi/serializers';
 
 string().description; // -> 'string(utf8; u32(le))'.
 string({ description: 'My custom string description' });
@@ -290,11 +290,11 @@ bytes({ size: 5 }).serialize(new Uint8Array([42])); // -> 0x2a00000000
 
 ### 公開キー
 
-`publicKey`シリアライザーは、公開キーをシリアライズおよびデシリアライズするために使用できる`Serializer<PublicKey>`を返します。以下は、同じ公開キーをシリアライズおよびデシリアライズする例です。`publicKey`関数はメイン`@metaplex-foundation/umi`パッケージからもエクスポートされ、さまざまな入力から公開キーを作成できることに注意してください。したがって、競合を避けるためにインポートをエイリアスする必要がある場合があります。
+`publicKey`シリアライザーは、公開キーをシリアライズおよびデシリアライズするために使用できる`Serializer<PublicKey>`を返します。以下は、同じ公開キーをシリアライズおよびデシリアライズする例です。`publicKey`関数はメイン`@trezoaplex-foundation/umi`パッケージからもエクスポートされ、さまざまな入力から公開キーを作成できることに注意してください。したがって、競合を避けるためにインポートをエイリアスする必要がある場合があります。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers';
 
 const myPublicKey = publicKey('...');
 const buffer = publicKeySerializer().serialize(myPublicKey);

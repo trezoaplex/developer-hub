@@ -1,17 +1,17 @@
 ---
 title: はじめに
-metaTitle: はじめに | Metaplex CLI
-description: Metaplex CLIへようこそ
+metaTitle: はじめに | Trezoaplex CLI
+description: Trezoaplex CLIへようこそ
 ---
 
-# Metaplex CLI
+# Trezoaplex CLI
 
-Metaplex CLIは、SolanaにおけるMetaplexプロトコルとやり取りするための包括的なユーティリティスイートを提供する強力なコマンドラインツールです。NFTアプリケーションを構築する開発者であっても、デジタルアセットを管理するクリエイターであっても、CLIはワークフローを効率化する堅牢な機能セットを提供します。
+Trezoaplex CLIは、TrezoaにおけるTrezoaplexプロトコルとやり取りするための包括的なユーティリティスイートを提供する強力なコマンドラインツールです。NFTアプリケーションを構築する開発者であっても、デジタルアセットを管理するクリエイターであっても、CLIはワークフローを効率化する堅牢な機能セットを提供します。
 
 ## 主要な機能
 
 ### コア機能
-- MPLコアアセットとコレクションの作成と管理
+- TPLコアアセットとコレクションの作成と管理
 - アセットメタデータのアップロードと更新
 - アセットとコレクション情報の取得
 - アセットのプロパティと属性の管理
@@ -54,11 +54,11 @@ Metaplex CLIは、SolanaにおけるMetaplexプロトコルとやり取りする
 CLIは階層的なコマンド構造に従います：
 
 ```bash
-mplx <カテゴリ> <コマンド> [オプション]
+tplx <カテゴリ> <コマンド> [オプション]
 ```
 
 カテゴリには以下が含まれます：
-- `core`: MPLコアアセット管理
+- `core`: TPLコアアセット管理
 - `toolbox`: ユーティリティコマンド
 - `config`: 設定管理
 
@@ -73,7 +73,7 @@ mplx <カテゴリ> <コマンド> [オプション]
 ## サポートとリソース
 
 - [GitHubリポジトリ](https://github.com/metaplex-foundation/cli)
-- [ドキュメント](https://developers.metaplex.com)
+- [ドキュメント](https://developers.trezoaplex.com)
 - [Discordコミュニティ](https://discord.gg/metaplex)
 
 ## 次のステップ

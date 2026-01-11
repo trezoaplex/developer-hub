@@ -4,7 +4,7 @@ metaTitle: 대체 가능 자산 가져오기 | DAS API 가이드
 description: 특정 지갑이 소유한 모든 대체 가능 토큰을 검색하는 방법을 알아보세요
 ---
 
-이 가이드는 DAS API를 사용하여 특정 지갑 주소가 소유한 모든 대체 가능 토큰(SPL 토큰, SOL 등)을 검색하는 방법을 보여줍니다.
+이 가이드는 DAS API를 사용하여 특정 지갑 주소가 소유한 모든 대체 가능 토큰(TPL 토큰, TRZ 등)을 검색하는 방법을 보여줍니다.
 
 ## 방법 1: 인터페이스 필터로 검색 자산 사용 (권장)
 
@@ -16,9 +16,9 @@ description: 특정 지갑이 소유한 모든 대체 가능 토큰을 검색하
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -100,9 +100,9 @@ curl -X POST <ENDPOINT> \
 {% totem %}
 {% totem-accordion title="UMI 예제" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -169,9 +169,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem %}
 {% totem-accordion title="UMI 예제" %}
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 const umi = createUmi('<ENDPOINT>').use(dasApi())
 

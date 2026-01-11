@@ -5,18 +5,18 @@ description: Core NFTアセットやコレクションに、追加のアップ�
 updated: "06-19-2024"
 ---
 
-Update Delegateは「権限管理型（Authority Managed）」プラグインで、MPL Coreアセットの権限者が、アセットへアップデートデリゲートを割り当てられるようにします。
+Update Delegateは「権限管理型（Authority Managed）」プラグインで、TPL Coreアセットの権限者が、アセットへアップデートデリゲートを割り当てられるようにします。
 
 Update Delegateプラグインの用途:
 
-- MPL Coreアセット全体の更新/編集を、第三者に委任したい場合
+- TPL Coreアセット全体の更新/編集を、第三者に委任したい場合
 
 ## 対応状況
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -35,12 +35,12 @@ Update Delegateプラグインの用途:
 
 ## アセットへUpdate Delegateプラグインを追加
 
-{% dialect-switcher title="MPL CoreアセットへUpdate Delegateプラグインを追加" %}
+{% dialect-switcher title="TPL CoreアセットへUpdate Delegateプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('22222222222222222222222222222222')
@@ -60,16 +60,16 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{Plugin, UpdateDelegate},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_update_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

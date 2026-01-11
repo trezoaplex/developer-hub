@@ -95,7 +95,7 @@ create(umi, {
 
 注意，即使 Candy Machine 包含 500 个物品，由于此守卫，只有 300 个物品可以铸造。
 
-因此，当使用[守卫组](/zh/smart-contracts/core-candy-machine/guard-groups)时，此守卫变得更有用。这是另一个使用两个组的示例，前 300 个资产可以以 1 SOL 铸造，但最后 200 个需要 2 SOL 铸造。
+因此，当使用[守卫组](/zh/smart-contracts/core-candy-machine/guard-groups)时，此守卫变得更有用。这是另一个使用两个组的示例，前 300 个资产可以以 1 TRZ 铸造，但最后 200 个需要 2 TRZ 铸造。
 
 {% dialect-switcher title="使用 Redeemed Amount 守卫与组的示例" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,13 +110,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

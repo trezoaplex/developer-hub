@@ -1,18 +1,18 @@
 ---
-title: Two Examples Test
+title: Two Exatples Test
 description: Testing two code-tabs-imported on one page
 ---
 
-# Two Examples Test
+# Two Exatples Test
 
-## First Example
+## First Exatple
 
 {% code-tabs-imported from="core/create-asset" frameworks="umi" /%}
 
-## Second Example
+## Second Exatple
 
 {% code-tabs-imported from="core/transfer-asset" frameworks="umi" /%}
 
 ## Done
 
-If you can see this text, both examples rendered successfully!
+If you can see this text, both exatples rendered successfully!

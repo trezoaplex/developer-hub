@@ -1,7 +1,7 @@
 ---
 title: Plugins Overview
 metaTitle: Asset Plugins Overview | Core
-description: The new Metaplex Core digital asset standard provides new ways to interact with your Assets by the way of plugins. Plugins can be added to Assets to change behaviors or store data further enhancing NFTs and Digital Assets on the Solana blockchain.
+description: The new Trezoaplex Core digital asset standard provides new ways to interact with your Assets by the way of plugins. Plugins can be added to Assets to change behaviors or store data further enhancing NFTs and Digital Assets on the Trezoa blockchain.
 ---
 
 ## Lifecycles
@@ -40,7 +40,7 @@ The authority of owner managed plugins is automatically revoked when they are tr
 
 ### Authority Managed Plugins
 
-Authority managed plugins are plugins that the authority of the MPL Core Asset or Core Collection can add and update at any time.
+Authority managed plugins are plugins that the authority of the TPL Core Asset or Core Collection can add and update at any time.
 
 Authority manages plugins include but are not limited to:
 
@@ -70,14 +70,14 @@ Collections only have access to `Permanent Plugins` and `Authority Managed Plugi
 
 ## Plugin Priority
 
-If an MPL Core Asset and MPL Core Collection Asset both share the same plugin type then the Asset level plugin and its data will take precedence over the Collection level plugin.
+If an TPL Core Asset and TPL Core Collection Asset both share the same plugin type then the Asset level plugin and its data will take precedence over the Collection level plugin.
 
 This can be used in creative ways like setting royalties at different levels for a collection of assets.
 
 - Collection Asset has a Royalties Plugin assigned at 2%
-- A Super Rare MPL Core Asset within the collection has a Royalty Plugin assigned at 5%
+- A Super Rare TPL Core Asset within the collection has a Royalty Plugin assigned at 5%
 
-In the above case, regular MPL Core Asset sales from the collection will retain a 2% royalty while the Super Rare MPL Core Asset will retain a 5% royalty at sale because it has it's own Royalties Plugin that takes precedence over the Collection Asset Royalties Plugin.
+In the above case, regular TPL Core Asset sales from the collection will retain a 2% royalty while the Super Rare TPL Core Asset will retain a 5% royalty at sale because it has it's own Royalties Plugin that takes precedence over the Collection Asset Royalties Plugin.
 
 ## Plugin Table
 
@@ -95,7 +95,7 @@ In the above case, regular MPL Core Asset sales from the collection will retain 
 
 ## Plugins and Lifecycle Events
 
-Plugins in MPL Core have the ability to affect the outcome of certain lifecycle actions such as Create, Transfer, Burn, and Update.
+Plugins in TPL Core have the ability to affect the outcome of certain lifecycle actions such as Create, Transfer, Burn, and Update.
 
 Each plugin has the ability to to `reject`, `approve`, or `force approve` an action to a desired outcome.
 
@@ -123,7 +123,7 @@ Force approve is the first check made when checking a plugins validations. The p
 
 These plugins will take precedence with their actions over their non permanent counterparts and other plugins. 
 
-#### Example
+#### Exatple
 If you have an Asset frozen at Asset level with a Freeze Plugin while simultaneously have a **Permanent Burn** plugin on the Asset, even if the Asset is frozen the burn procedure called via the **Pernament Burn** plugin with still execute due to the `forceApprove` nature of permanent plugins.
 
 ### Create

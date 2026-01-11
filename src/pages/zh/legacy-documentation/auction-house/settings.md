@@ -22,7 +22,7 @@ description: 详细解释拍卖行设置。
 使用 JS SDK 时,拍卖行的权限将始终默认为用于创建拍卖行的钱包。您可以通过向 authority 属性提供有效的签名者来显式设置此权限。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const myCustomAuthority = Keypair.generate();
 const auctionHouseSettings = {
@@ -37,18 +37,18 @@ const auctionHouseSettings = {
 
 这些是可以在拍卖行上设置的特定于交易的设置。这些设置有助于定义用户如何与市场交互:
 
-1. `treasuryMint`: 这定义了要用作市场中交换货币的 SPL 代币的铸造账户。Solana 上的大多数市场通常使用 SOL 作为交换货币和交易资产。使用此设置,拍卖行的权限可以将任何 SPL 代币设置为在给定市场上用于买卖资产。
+1. `treasuryMint`: 这定义了要用作市场中交换货币的 TPL 代币的铸造账户。Trezoa 上的大多数市场通常使用 TRZ 作为交换货币和交易资产。使用此设置,拍卖行的权限可以将任何 TPL 代币设置为在给定市场上用于买卖资产。
 
 2. `sellerFeeBasisPoints`: 这定义了市场在给定市场上每个资产的每次销售中获得的二次销售版税。`250` 表示 `2.5%` 版税份额。
 
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-在此代码片段中,我们正在创建一个 spl 代币并将其设置为拍卖行的 `treasuryMint`。我们还使用 `sellerFeeBasisPoints` 设置市场版税。
+在此代码片段中,我们正在创建一个 tpl 代币并将其设置为拍卖行的 `treasuryMint`。我们还使用 `sellerFeeBasisPoints` 设置市场版税。
 
 ```tsx
-import { clusterApiUrl, Connection, Keypair } from "@solana/web3.js";
-import { Token, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { clusterApiUrl, Connection, Keypair } from "@trezoa/web3.js";
+import { Token, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 
 const myKeypair = Keypair.generate();
 const connection = new Connection(
@@ -70,7 +70,7 @@ const auctionHouseSettings = {
 
 拍卖行正常运作需要几个账户。一旦由拍卖行设置,权限可以根据自己的喜好重置和配置这些账户。
 
-有一些由拍卖行程序创建和控制的账户。这些账户是程序派生地址(PDA),您可以在[这里](https://solanacookbook.com/core-concepts/pdas.html)阅读更多相关内容。这些是可用于设置这些账户的两个设置:
+有一些由拍卖行程序创建和控制的账户。这些账户是程序派生地址(PDA),您可以在[这里](https://trezoacookbook.com/core-concepts/pdas.html)阅读更多相关内容。这些是可用于设置这些账户的两个设置:
 
 1. `auctionHouseFeeAccount`: 存储用于代表用户支付拍卖行相关交易的资金的费用账户的公钥。
 
@@ -88,7 +88,7 @@ const auctionHouseSettings = {
 以下代码片段构建了四个不同的密钥对,对应于上述讨论的四个账户并设置它们。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const feeAccount = Keypair.generate();
 const treasuryAccount = Keypair.generate();
@@ -129,7 +129,7 @@ const auctionHouseSettings = {
 
 ## 可以更改销售价格
 
-`canChangeSalePrice` 允许市场更改资产的销售价格,当用户有意免费列出资产或以 0 SOL(或任何其他 SPL 代币)列出时。通过以 0 SOL 列出资产,用户允许市场应用自定义匹配算法,以便为"免费"列出的资产找到最佳价格匹配。
+`canChangeSalePrice` 允许市场更改资产的销售价格,当用户有意免费列出资产或以 0 TRZ(或任何其他 TPL 代币)列出时。通过以 0 TRZ 列出资产,用户允许市场应用自定义匹配算法,以便为"免费"列出的资产找到最佳价格匹配。
 
 
 这里要注意的一个重要点是,只有在 `requireSignOff` 也设置为 `true` 时,才能将 `canChangeSalePrice` 设置为 `true`。这是因为在无需许可的列表和出价的情况下,自定义匹配是不可能的。拍卖行应该能够"签署"匹配的出价并执行资产的销售。
@@ -167,8 +167,8 @@ const auctionHouseSettings = {
 以下代码片段将 `hasAuctioneer` 设置为 `true`。它还将 `auctioneerAuthority` 指向生成的公钥,并设置 `auctioneerScopes` 以允许拍卖人代表拍卖行买卖和执行销售。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
-import { AuthorityScope } from '@metaplex-foundation/mpl-auction-house';
+import { Keypair } from "@trezoa/web3.js";
+import { AuthorityScope } from '@trezoaplex-foundation/tpl-auction-house';
 
 const newAuthority = Keypair.generate();
 const auctionHouseSettings = {

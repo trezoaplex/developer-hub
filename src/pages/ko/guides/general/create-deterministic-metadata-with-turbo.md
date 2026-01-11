@@ -7,11 +7,11 @@ created: '10-19-2024'
 updated: '10-19-2024'
 ---
 
-MPL-Hybrid 프로그램의 메타데이터 랜덤화 기능을 활용하려면, 오프체인 메타데이터 URI가 일관성 있고 순차적인 구조를 따라야 합니다. 이를 위해 Arweave의 [path manifest](https://cookbook.arweave.dev/concepts/manifests.html) 기능과 Turbo SDK를 사용할 것입니다. **이 가이드에서는 이를 설정하는 방법을 보여드립니다!**
+TPL-Hybrid 프로그램의 메타데이터 랜덤화 기능을 활용하려면, 오프체인 메타데이터 URI가 일관성 있고 순차적인 구조를 따라야 합니다. 이를 위해 Arweave의 [path manifest](https://cookbook.arweave.dev/concepts/manifests.html) 기능과 Turbo SDK를 사용할 것입니다. **이 가이드에서는 이를 설정하는 방법을 보여드립니다!**
 
 {% callout title="Turbo란 무엇인가요" %}
 
-Turbo는 Arweave에서 데이터의 자금 조달, 인덱싱, 전송을 간소화하는 초고처리량 Permaweb 서비스입니다. 신용카드나 직불카드를 통한 법정화폐 결제 옵션뿐만 아니라 ETH, SOL, AR과 같은 암호화폐 결제를 위한 그래픽 및 프로그래매틱 인터페이스를 제공합니다.
+Turbo는 Arweave에서 데이터의 자금 조달, 인덱싱, 전송을 간소화하는 초고처리량 Permaweb 서비스입니다. 신용카드나 직불카드를 통한 법정화폐 결제 옵션뿐만 아니라 ETH, TRZ, AR과 같은 암호화폐 결제를 위한 그래픽 및 프로그래매틱 인터페이스를 제공합니다.
 
 {% /callout %}
 
@@ -31,7 +31,7 @@ npm i @ardrive/turbo-sdk
 
 이 예시에서는 결정적인 방식으로 메타데이터를 업로드하는 방법을 보여드립니다. 이를 위해서는 시작하기 전에 모든 자산을 준비해야 합니다.
 
-메타데이터를 생성하려면 [이러한 방법 중 하나](/ko/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine#image-and-metadata-generators)를 사용하고 다음과 같이 0부터 시작하는 순차적 명명 규칙에 따라 메타데이터를 저장할 수 있습니다:
+메타데이터를 생성하려면 [이러한 방법 중 하나](/ko/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine#image-and-metadata-generators)를 사용하고 다음과 같이 0부터 시작하는 순차적 명명 규칙에 따라 메타데이터를 저장할 수 있습니다:
 
 ```
 metadata/
@@ -45,7 +45,7 @@ metadata/
 
 ## Turbo 설정하기
 
-Turbo는 여러 토큰과 체인과 호환되므로, 이 가이드에서는 Solana를 토큰으로 사용하도록 Turbo 인스턴스를 구성해야 합니다. `TurboFactory.authenticated()` 메서드를 호출하고 Solana 관련 구성 옵션을 전달하여 이를 수행합니다.
+Turbo는 여러 토큰과 체인과 호환되므로, 이 가이드에서는 Trezoa를 토큰으로 사용하도록 Turbo 인스턴스를 구성해야 합니다. `TurboFactory.authenticated()` 메서드를 호출하고 Trezoa 관련 구성 옵션을 전달하여 이를 수행합니다.
 
 ```javascript
 import { TurboFactory } from '@ardrive/turbo-sdk';
@@ -56,8 +56,8 @@ import secretKey from "/path/to/your/keypair.json";
 
 const turbo = TurboFactory.authenticated({
   privateKey: bs58.encode(Uint8Array.from(secretKey)),
-  token: 'solana',
-  gatewayUrl: `https://api.devnet.solana.com`,
+  token: 'trezoa',
+  gatewayUrl: `https://api.devnet.trezoa.com`,
   paymentServiceConfig: { url: "https://payment.ardrive.dev" },
   uploadServiceConfig: { url: "https://upload.ardrive.dev" },
 });
@@ -129,13 +129,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// 필요한 Winc가 0이면 파일을 업로드할 수 있는 충분한 잔액이 있습니다
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// 1 SOL의 Winc 가치를 계산합니다 (1 SOL = 1_000_000_000 Lamports)
+    /// 1 TRZ의 Winc 가치를 계산합니다 (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// 파일을 업로드하는 데 필요한 SOL 양을 계산합니다 (SOL로 반환)
+    /// 파일을 업로드하는 데 필요한 TRZ 양을 계산합니다 (TRZ로 반환)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// 램포트로 필요한 SOL 양을 반환합니다
+    /// 램포트로 필요한 TRZ 양을 반환합니다
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```
@@ -194,8 +194,8 @@ const metadataFolderPath = path.join(__dirname, './metadata');
         /// 1단계: Turbo 설정
         const turbo = TurboFactory.authenticated({
             privateKey: bs58.encode(Uint8Array.from(secretKey)),
-            token: 'solana',
-            gatewayUrl: `https://api.devnet.solana.com`,
+            token: 'trezoa',
+            gatewayUrl: `https://api.devnet.trezoa.com`,
             paymentServiceConfig: { url: "https://payment.ardrive.dev" },
             uploadServiceConfig: { url: "https://upload.ardrive.dev" },
         });
@@ -257,13 +257,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// 필요한 Winc가 0이면 파일을 업로드할 수 있는 충분한 잔액이 있습니다
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// 1 SOL의 Winc 가치를 계산합니다 (1 SOL = 1_000_000_000 Lamports)
+    /// 1 TRZ의 Winc 가치를 계산합니다 (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// 파일을 업로드하는 데 필요한 SOL 양을 계산합니다 (SOL로 반환)
+    /// 파일을 업로드하는 데 필요한 TRZ 양을 계산합니다 (TRZ로 반환)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// 램포트로 필요한 SOL 양을 반환합니다
+    /// 램포트로 필요한 TRZ 양을 반환합니다
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```

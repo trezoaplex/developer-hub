@@ -30,7 +30,7 @@ _在[这里](/zh/smart-contracts/core/plugins/freeze-delegate)了解更多_
 
 **Attribute 插件**是一个**权限管理的插件**，这意味着它需要权限的签名才能应用于资产。对于包含在集合中的资产，集合权限充当权限，因为资产的权限字段被集合地址占用。
 
-此插件允许**直接在资产上存储数据，作为链上属性或特征**。这些特征可以直接被链上程序访问，因为它们不像 mpl-program 那样存储在链下。
+此插件允许**直接在资产上存储数据，作为链上属性或特征**。这些特征可以直接被链上程序访问，因为它们不像 tpl-program 那样存储在链下。
 
 **此插件接受 AttributeList 字段**，它由键值对数组组成，键和值都是字符串。
 
@@ -60,9 +60,9 @@ _Stake 和 Unstake 函数都以不同方式使用之前介绍的插件_。
 
 ```json
 "dependencies": {
-    "@metaplex-foundation/mpl-core": "1.1.0-alpha.0",
-    "@metaplex-foundation/mpl-token-metadata": "^3.2.1",
-    "@metaplex-foundation/umi-bundle-defaults": "^0.9.1",
+    "@trezoaplex-foundation/tpl-core": "1.1.0-alpha.0",
+    "@trezoaplex-foundation/tpl-token-metadata": "^3.2.1",
+    "@trezoaplex-foundation/umi-bundle-defaults": "^0.9.1",
     "bs58": "^5.0.0",
     "typescript": "^5.4.5"
 }
@@ -71,23 +71,23 @@ _Stake 和 Unstake 函数都以不同方式使用之前介绍的插件_。
 这些包中的不同函数如下：
 
 ```typescript
-import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@metaplex-foundation/mpl-core'
-import { base58 } from '@metaplex-foundation/umi/serializers';
+import { createSignerFromKeypair, signerIdentity, publicKey, transactionBuilder, Transaction } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { addPlugin, updatePlugin, fetchAsset, removePlugin } from '@trezoaplex-foundation/tpl-core'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
 ```
 
 ### Umi 和 Core SDK 概述
 
 在本指南中，我们将使用 **Umi** 和 **Core SDK** 来创建所有必要的指令。
 
-**Umi 是一个用于构建和使用 Solana 程序 JavaScript 客户端的模块化框架**。它提供了一个零依赖库，定义了一组核心接口，使库能够独立于特定实现运行。
+**Umi 是一个用于构建和使用 Trezoa 程序 JavaScript 客户端的模块化框架**。它提供了一个零依赖库，定义了一组核心接口，使库能够独立于特定实现运行。
 
 _有关更多信息，您可以在[这里](/zh/dev-tools/umi/getting-started)找到概述_
 
 **此示例的基本 Umi 设置如下**：
 ```typescript
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 let keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(wallet));
 const myKeypairSigner = createSignerFromKeypair(umi, keypair);
@@ -115,12 +115,12 @@ umi.use(signerIdentity(myKeypairSigner));
    const tx = await createCollection(umi, {
        collection: collection,
        name: 'My Collection',
-       uri: 'https://example.com/my-collection.json',
+       uri: 'https://exatple.com/my-collection.json',
    }).sendAndConfirm(umi)
 
    // 从交易反序列化签名
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`\nCollection Created: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`\nCollection Created: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
@@ -140,7 +140,7 @@ umi.use(signerIdentity(myKeypairSigner));
    // 生成 Asset
    const tx = await create(umi, {
        name: 'My NFT',
-       uri: 'https://example.com/my-nft.json',
+       uri: 'https://exatple.com/my-nft.json',
        asset,
        collection: fetchedCollection,
    }).sendAndConfirm(umi)
@@ -148,14 +148,14 @@ umi.use(signerIdentity(myKeypairSigner));
 
    // 从交易反序列化签名
    const signature = base58.deserialize(tx.signature)[0];
-   console.log(`Asset added to the Collection: https://solana.fm/tx/${signature}?cluster=devnet-alpha`);
+   console.log(`Asset added to the Collection: https://trezoa.fm/tx/${signature}?cluster=devnet-alpha`);
 })();
 ```
 
 ### 质押指令
 
 这是完整的**质押指令**
-我们首先使用 mpl-core SDK 的 `fetchAsset(...)` 指令检索有关资产的信息，包括它是否有 attribute 插件，如果有，它包含哪些属性。
+我们首先使用 tpl-core SDK 的 `fetchAsset(...)` 指令检索有关资产的信息，包括它是否有 attribute 插件，如果有，它包含哪些属性。
 
 ```typescript
 const fetchedAsset = await fetchAsset(umi, asset);
@@ -340,7 +340,7 @@ tx = await transactionBuilder().add(
     }
 
     // 从交易反序列化签名
-    console.log(`Asset Staked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+    console.log(`Asset Staked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
@@ -531,10 +531,10 @@ tx = await transactionBuilder().add(
     })).buildAndSign(umi);
 
      // 从交易反序列化签名
-     console.log(`Asset Unstaked: https://solana.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
+     console.log(`Asset Unstaked: https://trezoa.fm/tx/${base58.deserialize(await umi.rpc.sendTransaction(tx))[0]}?cluster=devnet-alpha`);
 })();
 ```
 
 ## 结论
 
-恭喜！您现在已经具备为您的 NFT 集合创建质押解决方案的能力！如果您想了解更多关于 Core 和 Metaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。
+恭喜！您现在已经具备为您的 NFT 集合创建质押解决方案的能力！如果您想了解更多关于 Core 和 Trezoaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。

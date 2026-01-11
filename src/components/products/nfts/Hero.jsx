@@ -6,7 +6,7 @@ const codeProps = {
     { name: 'create-nft.js', isActive: true },
   ],
   language: 'javascript',
-  code: `import { create } from '@metaplex-foundation/mpl-core'
+  code: `import { create } from '@trezoaplex-foundation/tpl-core'
 
 await create(umi, {
   asset,

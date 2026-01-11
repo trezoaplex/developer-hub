@@ -1,7 +1,7 @@
 ---
 title: 'Freeze Token Payment ガード'
 metaTitle: 'Freeze Token Payment ガード | Core Candy Machine'
-description: "Core Candy Machine の 'Freeze Token Payment' ガードを使用すると、SPL Token をミント通貨として設定し、その価値を定義しつつ、購入されたCore NFT Asset を一定期間凍結することができます。"
+description: "Core Candy Machine の 'Freeze Token Payment' ガードを使用すると、TPL Token をミント通貨として設定し、その価値を定義しつつ、購入されたCore NFT Asset を一定期間凍結することができます。"
 ---
 
 ## 概要
@@ -81,7 +81,7 @@ _すべての Asset が解凍された場合。_
 Freeze Token Payment ガードには以下の設定が含まれます:
 
 - **Amount**: 支払者に請求するトークンの数。
-- **Mint**: 支払いに使用する SPL Token を定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用する TPL Token を定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを最終的に送信する関連トークンアカウントのアドレス。このアドレスは、**Mint** 属性と、これらのトークンを受け取るべき任意のウォレットのアドレスを使用して、Associated Token Address PDA を見つけることで取得できます。
 
 {% dialect-switcher title="Freeze Token Payment ガードを使用して Candy Machine を設定" %}
@@ -91,7 +91,7 @@ Freeze Token Payment ガードには以下の設定が含まれます:
 以下は、Freeze Token Payment ガードを使用して Candy Machine を作成する方法です。この例では、Umi の identity を宛先ウォレットとして使用しています。
 
 ```tsx
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -116,10 +116,10 @@ create(umi, {
 
 Freeze Token Payment ガードには以下のミント設定が含まれます:
 
-- **Mint**: 支払いに使用する SPL Token を定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用する TPL Token を定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを最終的に送信する関連トークンアカウントのアドレス。
 
-注意: SDK の助けを借りずに命令を構築する場合は、これらのミント設定とその他を命令引数と残りアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)を参照してください。
+注意: SDK の助けを借りずに命令を構築する場合は、これらのミント設定とその他を命令引数と残りアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment)を参照してください。
 
 {% dialect-switcher title="Freeze Token Payment ガードを使用して Candy Machine を設定" %}
 {% dialect title="JavaScript" id="js" %}
@@ -171,7 +171,7 @@ Freeze Escrow PDA アカウントは、以下のような複数のパラメー�
 この Freeze Escrow アカウントを初期化する際は、ガードのルート命令に以下の引数を提供する必要があります:
 
 - **Path** = `initialize`: ルート命令で実行するパスを選択します。
-- **Mint**: 支払いに使用する SPL Token を定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用する TPL Token を定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを最終的に送信する関連トークンアカウントのアドレス。
 - **Period**: 凍結期間が継続すべき秒数での時間。これは最大30日間(2,592,000秒)で、このガードを介してミントされた最初の凍結された Asset から開始されます。凍結期間は、Candy Machine が完売しなくても、凍結された Asset が最終的に解凍されることを保証する安全機構を提供します。
 - **Candy Guard Authority**: 署名者としての Candy Guard アカウントの権限。
@@ -346,7 +346,7 @@ Freeze Escrow 内のトークンはすべての Asset が解凍されるまで�
 凍結された Asset を解凍するには、ガードのルート命令に以下の引数を提供する必要があります:
 
 - **Path** = `thaw`: ルート命令で実行するパスを選択します。
-- **Mint**: 支払いに使用する SPL Token を定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用する TPL Token を定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを最終的に送信する関連トークンアカウントのアドレス。
 - **Asset Address**: 解凍する凍結された Asset のミントアドレス。
 - **Asset Owner**: 解凍する凍結された Asset の所有者のアドレス。
@@ -444,7 +444,7 @@ _パス: `unlockFunds`_
 資金のロックを解除するには、ガードのルート命令に以下の引数を提供する必要があります:
 
 - **Path** = `unlockFunds`: ルート命令で実行するパスを選択します。
-- **Mint**: 支払いに使用する SPL Token を定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用する TPL Token を定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを最終的に送信する関連トークンアカウントのアドレス。
 - **Candy Guard Authority**: 署名者としての Core Candy Guard アカウントの権限。
 
@@ -551,7 +551,7 @@ route(umi, {
 })
 ```
 
-API リファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API リファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}

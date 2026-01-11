@@ -23,8 +23,8 @@ description: Core NFTアセットやコレクションに、署名とメッセ�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 アセットはコレクションからAutographを継承します。
 
@@ -39,11 +39,11 @@ description: Core NFTアセットやコレクションに、署名とメッセ�
 
 ## アセットへautographプラグインを追加（コード例）
 
-{% dialect-switcher title="オーナーとしてMPL Coreアセットへautographプラグインを追加" %}
+{% dialect-switcher title="オーナーとしてTPL Coreアセットへautographプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -64,11 +64,11 @@ await addPlugin(umi, {
 
 ## アセットにオートグラフを1件追加（コード例）
 
-{% dialect-switcher title="MPL CoreアセットへAutographを追加" %}
+{% dialect-switcher title="TPL CoreアセットへAutographを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -97,12 +97,12 @@ await updatePlugin(umi, {
 
 ## アセットからオートグラフを削除（コード例）
 
-{% dialect-switcher title="MPL CoreアセットからAutographを削除" %}
+{% dialect-switcher title="TPL CoreアセットからAutographを削除" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -133,7 +133,7 @@ await updatePlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

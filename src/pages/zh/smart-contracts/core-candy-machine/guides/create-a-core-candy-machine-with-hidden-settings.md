@@ -23,10 +23,10 @@ description: 如何创建具有隐藏设置的 Core Candy Machine 以创建隐�
 
 您需要安装以下包以与 Core Candy Machine 交互：
 
-{% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore", "mpl-toolbox"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore", "tpl-toolbox"] type="npm" /%}
 
 ```ts
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core-candy-machine
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core-candy-machine
 ```
 
 ## 设置 umi
@@ -36,17 +36,17 @@ npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaple
 在设置 Umi 时，您可以创建新钱包进行测试，从文件系统导入钱包，甚至使用带有 UI/前端的 `walletAdapter`。
 在此示例中，我们将从包含密钥的 json 文件（wallet.json）创建密钥对。
 
-我们将使用 Solana Devnet 端点。
+我们将使用 Trezoa Devnet 端点。
 
 ```ts
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { generateSigner, some, none, createSignerFromKeypair, signerIdentity, transactionBuilder, dateTime } from "@metaplex-foundation/umi";
-import { mplCandyMachine as mplCoreCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine';
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { generateSigner, some, none, createSignerFromKeypair, signerIdentity, transactionBuilder, dateTime } from "@trezoaplex-foundation/umi";
+import { tplCandyMachine as tplCoreCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine';
 import * as fs from 'fs';
 
-// 我们将使用 Solana Devnet 作为端点，同时加载 `mplCoreCandyMachine()` 插件。
-const umi = createUmi("https://api.devnet.solana.com")
-            .use(mplCoreCandyMachine());
+// 我们将使用 Trezoa Devnet 作为端点，同时加载 `tplCoreCandyMachine()` 插件。
+const umi = createUmi("https://api.devnet.trezoa.com")
+            .use(tplCoreCandyMachine());
 
 // 让我们从包含密钥的钱包 json 文件创建密钥对，并基于创建的密钥对创建签名者
 const walletFile = fs.readFileSync('./wallet.json');
@@ -59,7 +59,7 @@ console.log("签名者: ", signer.publicKey);
 umi.use(signerIdentity(signer));
 ```
 
-您可以在[这里](https://developers.metaplex.com/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#setting-up-umi)找到有关设置 UMI 的更多详细信息
+您可以在[这里](https://developers.trezoaplex.com/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#setting-up-umi)找到有关设置 UMI 的更多详细信息
 
 ## 准备揭示数据
 
@@ -67,7 +67,7 @@ umi.use(signerIdentity(signer));
 此元数据将为每个资产上传，我们将使用生成的 URI
 
 请注意，您需要自己上传揭示数据。
-此过程默认可能不是确定性的。为了以确定性方式执行，您可以使用 [turbo](https://developers.metaplex.com/guides/general/create-deterministic-metadata-with-turbo)
+此过程默认可能不是确定性的。为了以确定性方式执行，您可以使用 [turbo](https://developers.trezoaplex.com/guides/general/create-deterministic-metadata-with-turbo)
 
 在此示例中，我们将使用包含五个资产的集合，因此我们的揭示数据将包含一个包含五个对象的数组，每个对象代表单个 NFT 的名称和 URI。
 
@@ -78,11 +78,11 @@ import crypto from 'crypto';
 
 // 我们资产的揭示数据，将在揭示过程中使用
 const revealData = [
-      { name: 'Nft #1', uri: 'http://example.com/1.json' },
-      { name: 'Nft #2', uri: 'http://example.com/2.json' },
-      { name: 'Nft #3', uri: 'http://example.com/3.json' },
-      { name: 'Nft #4', uri: 'http://example.com/4.json' },
-      { name: 'Nft #5', uri: 'http://example.com/5.json' },
+      { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+      { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+      { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
+      { name: 'Nft #4', uri: 'http://exatple.com/4.json' },
+      { name: 'Nft #5', uri: 'http://exatple.com/5.json' },
     ]
 
 let string = JSON.stringify(revealData)
@@ -92,12 +92,12 @@ let hash = crypto.createHash('sha256').update(string).digest()
 ## 创建集合
 
 现在让我们创建一个集合资产。
-为此，mpl-core 库提供了 `createCollection` 方法来帮助我们执行该操作
+为此，tpl-core 库提供了 `createCollection` 方法来帮助我们执行该操作
 
-您可以在[这里](https://developers.metaplex.com/core/collections)了解更多关于集合的信息
+您可以在[这里](https://developers.trezoaplex.com/core/collections)了解更多关于集合的信息
 
 ```ts
-import { createCollection, ruleSet } from '@metaplex-foundation/mpl-core';
+import { createCollection, ruleSet } from '@trezoaplex-foundation/tpl-core';
 
 const collectionMint = generateSigner(umi);
 
@@ -108,7 +108,7 @@ console.log("集合更新权限: ", collectionUpdateAuthority.publicKey);
 await createCollection(umi, {
     collection: collectionMint,
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     plugins: [
         {
             type: 'Royalties',
@@ -134,7 +134,7 @@ await createCollection(umi, {
 现在让我们获取创建的集合并打印其详细信息
 
 ```ts
-import { fetchCollection } from '@metaplex-foundation/mpl-core';
+import { fetchCollection } from '@trezoaplex-foundation/tpl-core';
 
 const collection = await fetchCollection(umi, collectionMint.publicKey);
 
@@ -145,14 +145,14 @@ console.log("集合详情: \n", collection);
 
 下一步是创建具有隐藏设置的 Core Candy Machine。
 
-为此，我们将使用 mpl-core-candy-machine 库的 `create` 方法，并使用来自 `revealData` 的占位符名称、URI 和预计算哈希设置 `hiddenSettings`
+为此，我们将使用 tpl-core-candy-machine 库的 `create` 方法，并使用来自 `revealData` 的占位符名称、URI 和预计算哈希设置 `hiddenSettings`
 
-更多关于 Core Candy Machine 创建和守卫的详细信息可以在[这里](https://developers.metaplex.com/core-candy-machine/create)找到。
+更多关于 Core Candy Machine 创建和守卫的详细信息可以在[这里](https://developers.trezoaplex.com/core-candy-machine/create)找到。
 
-此外，我们将配置 startDate 守卫，它决定铸造何时开始。这只是许多可用守卫中的一个，您可以在[这里](https://developers.metaplex.com/candy-machine/guards)找到所有可用守卫的列表。
+此外，我们将配置 startDate 守卫，它决定铸造何时开始。这只是许多可用守卫中的一个，您可以在[这里](https://developers.trezoaplex.com/candy-machine/guards)找到所有可用守卫的列表。
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine';
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 const candyMachine = generateSigner(umi);
 
@@ -164,7 +164,7 @@ const res = await create(umi, {
     configLineSettings: none(),
     hiddenSettings: some({
         name: 'My Hidden NFT Project',
-        uri: 'https://example.com/path/to/teaser.json',
+        uri: 'https://exatple.com/path/to/teaser.json',
         hash: hash,
     }),
     guards: {
@@ -175,10 +175,10 @@ let tx = await res.sendAndConfirm(umi);
 ```
 
 现在让我们获取创建的 candy machine 并打印其详细信息。
-为此，我们将使用 mpl-core-candy-machine 库的 `fetchCandyMachine` 方法
+为此，我们将使用 tpl-core-candy-machine 库的 `fetchCandyMachine` 方法
 
 ```ts
-import { fetchCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine';
+import { fetchCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 let candyMachineDetails = await fetchCandyMachine(umi, candyMachine.publicKey);
 
@@ -194,7 +194,7 @@ console.log("Candy Machine 详情: \n", candyMachineDetails);
 这些占位符元素将在揭示过程中更新
 
 ```ts
-import { mintV1 } from '@metaplex-foundation/mpl-core-candy-machine';
+import { mintV1 } from '@trezoaplex-foundation/tpl-core-candy-machine';
 
 const nftMint = [
     generateSigner(umi),

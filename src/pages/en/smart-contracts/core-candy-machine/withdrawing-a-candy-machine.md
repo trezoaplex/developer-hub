@@ -14,8 +14,8 @@ This operation is irreversible so only withdraw your Core Candy Machine when you
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { deleteCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine'
-import { publicKey } from '@metaplex-foundation/umi'
+import { deleteCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const candyMachineId = '11111111111111111111111111111111'
 

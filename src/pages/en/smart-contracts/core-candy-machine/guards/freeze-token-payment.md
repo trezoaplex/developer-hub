@@ -1,7 +1,7 @@
 ---
 title: 'Freeze Token Payment Guard'
 metaTitle: 'Freeze Token Payment Guard | Core Candy Machine'
-description: "The Core Candy Machine 'Freeze Token Payment' guard allows you to set an SPL Token as the currency of minting and its value while also freezing the minted Core NFT Assets upon purchase for a set duration of time."
+description: "The Core Candy Machine 'Freeze Token Payment' guard allows you to set an TPL Token as the currency of minting and its value while also freezing the minted Core NFT Assets upon purchase for a set duration of time."
 ---
 
 ## Overview
@@ -81,17 +81,17 @@ _When all Assets have been thawed._
 The Freeze Token Payment guard contains the following settings:
 
 - **Amount**: The number of tokens to charge the payer.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to. We can get this address by finding the Associated Token Address PDA using the **Mint** attribute and the address of any wallet that should receive these tokens.
 
 {% dialect-switcher title="Set up a Candy Machine using the Freeze Token Payment guard" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-Here’s how we can create a Candy Machine using the Freeze Token Payment guard. Note that, in this example, we’re using Umi's identity as the destination wallet.
+Here’s how we can create a Candy Machine using the Freeze Token Payment guard. Note that, in this exatple, we’re using Umi's identity as the destination wallet.
 
 ```tsx
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 
 create(umi, {
   // ...
@@ -116,10 +116,10 @@ create(umi, {
 
 The Freeze Token Payment guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#freezetokenpayment) for more details.
 
 {% dialect-switcher title="Set up a Candy Machine using the Freeze Token Payment Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -171,7 +171,7 @@ The Freeze Escrow PDA account will keep track of several parameters such as:
 When initializing this Freeze Escrow account, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `initialize`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **Period**: The amount of time in seconds that the Freeze Period should last. This can be a maximum of 30 days (2,592,000 seconds) and it will start from the very first Frozen Asset minted via this guard. The Freeze Period provides a safety mechanism to ensure Frozen Assets can eventually be thawed even if the Candy Machine never mints out.
 - **Candy Guard Authority**: The authority of the Candy Guard account as a Signer.
@@ -311,7 +311,7 @@ Owner: Candy Machine Core Program {% .whitespace-nowrap %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Core Candy Guard authority.
+In the exatple below, we initialize the Freeze Escrow account with a maximum Freeze Period of 15 days and we use the current identity as the Core Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -346,7 +346,7 @@ Note that since the tokens in the Freeze Escrow are not transferrable until all 
 To thaw a Frozen Asset, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `thaw`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **Asset Address**: The mint address of the Frozen Asset to thaw.
 - **Asset Owner**: The address of the owner of the Frozen Asset to thaw.
@@ -414,7 +414,7 @@ Candy Machine Guard Program {% .whitespace-nowrap %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we thaw a Frozen Asset that belongs to the current identity.
+In the exatple below, we thaw a Frozen Asset that belongs to the current identity.
 
 ```ts
 route(umi, {
@@ -444,7 +444,7 @@ Once all Frozen Assets have been thawed, the treasury can unlock the funds from 
 To unlock the funds, we must provide the following arguments to the route instruction of the guard:
 
 - **Path** = `unlockFunds`: Selects the path to execute in the route instruction.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to eventually send the tokens to.
 - **Candy Guard Authority**: The authority of the Core Candy Guard account as a Signer.
 
@@ -537,7 +537,7 @@ the Freeze Escrow Account
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-In the example below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
+In the exatple below, we unlock the funds from the Freeze Escrow account using the current identity as the Candy Guard authority.
 
 ```ts
 route(umi, {
@@ -551,7 +551,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://mpl-core-candy-machine.typedoc.metaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
+API References: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [freezeTokenPaymentRouteArgsUnlockFunds](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/FreezeTokenPaymentRouteArgsUnlockFunds.html)
 
 {% /totem %}
 {% /dialect %}
@@ -580,11 +580,11 @@ When using multiple Freeze Token Payment guards within various [Guard Groups](/s
 
 The Freeze Escrow account is a PDA derived from a Destination address. This means that if **multiple Freeze Token Payment guards** are configured to use the **same Destination address**, they will all **share the same Freeze Escrow account**.
 
-Therefore, they will also share the same Freeze Period and all funds will be collected by the same escrow account. This also means, we only need to call the `initialize` route instruction once per configured Destination address.This implies that the route instruction is only required once per the configured Destination address.  Same applies for `unlockFunds`. To `thaw` you can use whichever label you like provided that those shared the same escrow account.
+Therefore, they will also share the same Freeze Period and all funds will be collected by the same escrow account. This also means, we only need to call the `initialize` route instruction once per configured Destination address.This itplies that the route instruction is only required once per the configured Destination address.  Same applies for `unlockFunds`. To `thaw` you can use whichever label you like provided that those shared the same escrow account.
 
 It is also possible to use multiple Freeze Token Payment guards with different Destination addresses. In this case, each Freeze Token Payment guard will have its own Freeze Escrow account and its own Freeze Period.
 
-The example below illustrates a Candy Machine with three Freeze Token Payment guards in three groups such that:
+The exatple below illustrates a Candy Machine with three Freeze Token Payment guards in three groups such that:
 
 - Groups 1 and 2 share the same Destination address and therefore the same Freeze Escrow account.
 - Group 3 has its own Destination address and therefore its own Freeze Escrow account.

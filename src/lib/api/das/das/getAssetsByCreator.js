@@ -82,7 +82,7 @@ const getAssetsByCreator = {
         },
       },
     ],
-    examples: null,
+    exatples: null,
   }
   
   export default getAssetsByCreator

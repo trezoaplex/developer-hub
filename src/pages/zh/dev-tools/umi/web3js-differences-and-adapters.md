@@ -1,23 +1,23 @@
 ---
-title: '@solana/web3.js 差异和适配器'
-metaTitle: 'Umi - @solana/web3.js 差异和适配器'
-description: '使 Metaplex Umi 与 Solana web3js 配合工作的差异和适配器。'
+title: '@trezoa/web3.js 差异和适配器'
+metaTitle: 'Umi - @trezoa/web3.js 差异和适配器'
+description: '使 Trezoaplex Umi 与 Trezoa web3js 配合工作的差异和适配器。'
 ---
 
-`@solana/web3.js` 库目前在 Solana 生态系统中广泛使用，并为 `Publickeys`、`Transactions`、`Instructions` 等定义了自己的类型。
+`@trezoa/web3.js` 库目前在 Trezoa 生态系统中广泛使用，并为 `Publickeys`、`Transactions`、`Instructions` 等定义了自己的类型。
 
-在创建 `Umi` 时，我们希望摆脱 `@solana/web3.js` 中定义的基于类的类型。不幸的是，这意味着虽然具有相同或相似的导入名称，但 `@solana/web3.js` 的所有类型并不都与 `Umi` 提供的类型兼容，反之亦然。
+在创建 `Umi` 时，我们希望摆脱 `@trezoa/web3.js` 中定义的基于类的类型。不幸的是，这意味着虽然具有相同或相似的导入名称，但 `@trezoa/web3.js` 的所有类型并不都与 `Umi` 提供的类型兼容，反之亦然。
 
-为了解决这个问题，`Umi` 提供了一组适配器，允许将类型与其 `Web3.js` 对应物相互解析，它们可以在 [`@metaplex-foundation/umi-web3js-adapters`](https://www.npmjs.com/package/@metaplex-foundation/umi-web3js-adapters) 包中找到。
+为了解决这个问题，`Umi` 提供了一组适配器，允许将类型与其 `Web3.js` 对应物相互解析，它们可以在 [`@trezoaplex-foundation/umi-web3js-adapters`](https://www.npmjs.com/package/@trezoaplex-foundation/umi-web3js-adapters) 包中找到。
 
 ## 必需的包和导入
 
 `umi-web3js-adapters` 包包含在 Umi 和 Web3.js 类型之间转换所需的所有辅助方法。
 
-虽然在安装 `@metaplex-foundation/umi` 包时已经包含了它，但您也可以使用以下命令单独安装：
+虽然在安装 `@trezoaplex-foundation/umi` 包时已经包含了它，但您也可以使用以下命令单独安装：
 
 ```
-npm i @metaplex-foundation/umi-web3js-adapters
+npm i @trezoaplex-foundation/umi-web3js-adapters
 ```
 
 **以下是您可以访问的导入：**
@@ -36,7 +36,7 @@ import {
   fromWeb3JsTransaction, toWeb3JsTransaction,
   // 消息
   fromWeb3JsMessage, toWeb3JsMessage, toWeb3JsMessageFromInput
-} from '@metaplex-foundation/umi-web3js-adapters';
+} from '@trezoaplex-foundation/umi-web3js-adapters';
 ```
 
 ## 公钥
@@ -45,7 +45,7 @@ import {
 
 ### Umi
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // 生成新的 Umi 公钥
 const umiPublicKey = publicKey("11111111111111111111111111111111");
@@ -53,7 +53,7 @@ const umiPublicKey = publicKey("11111111111111111111111111111111");
 
 ### Web3Js
 ```ts
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 // 生成新的 Web3Js 公钥
 const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111");
@@ -63,8 +63,8 @@ const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111"
 
 ### 从 Web3Js 到 Umi
 ```ts
-import { PublicKey } from '@solana/web3.js';
-import { fromWeb3JsPublicKey } from '@metaplex-foundation/umi-web3js-adapters';
+import { PublicKey } from '@trezoa/web3.js';
+import { fromWeb3JsPublicKey } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的公钥
 const web3jsPublickey = new PublicKey("1111111111111111111111111111111111111111");
@@ -75,8 +75,8 @@ const umiPublicKey = fromWeb3JsPublicKey(web3jsPublickey);
 
 ### 从 Umi 到 Web3Js
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { toWeb3JsPublicKey } from '@metaplex-foundation/umi-web3js-adapters';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { toWeb3JsPublicKey } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的公钥
 const umiPublicKey = publicKey("11111111111111111111111111111111");
@@ -87,15 +87,15 @@ const web3jsPublickey = toWeb3JsPublicKey(umiPublicKey);
 
 ## 密钥对
 
-生成密钥对是 Web3Js 和 Umi 差异增加的地方。使用 **Web3Js**，您可以简单地使用 `Keypair.generate()`，但是在 **Umi** 中，您首先需要创建一个 Umi 实例，您将在大多数 Umi 和 Metaplex 相关操作中使用它。
+生成密钥对是 Web3Js 和 Umi 差异增加的地方。使用 **Web3Js**，您可以简单地使用 `Keypair.generate()`，但是在 **Umi** 中，您首先需要创建一个 Umi 实例，您将在大多数 Umi 和 Trezoaplex 相关操作中使用它。
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { generateSigner, createSignerFromKeypair } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { generateSigner, createSignerFromKeypair } from '@trezoaplex-foundation/umi'
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 生成新的 Umi 密钥对
 const umiKeypair = generateSigner(umi)
@@ -106,7 +106,7 @@ const umiKeypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(walletFil
 
 ### Web3Js
 ```ts
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 
 // 生成新的 Web3Js 密钥对
 const web3jsKeypair = Keypair.generate();
@@ -119,12 +119,12 @@ const web3jsKeypair = Keypair.fromSecretKey(new Uint8Array(walletFile));
 
 ### 从 Umi 到 Web3Js
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { generateSigner } from '@metaplex-foundation/umi'
-import { toWeb3JsKeypair } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { toWeb3JsKeypair } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 生成新的密钥对
 const umiKeypair = generateSigner(umi)
@@ -135,8 +135,8 @@ const web3jsKeypair = toWeb3JsKeypair(umiKeypair);
 
 ### 从 Web3Js 到 Umi
 ```ts
-import { Keypair } from '@solana/web3.js';
-import { fromWeb3JsKeypair } from '@metaplex-foundation/umi-web3js-adapters';
+import { Keypair } from '@trezoa/web3.js';
+import { fromWeb3JsKeypair } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的密钥对
 const web3jsKeypair = Keypair.generate();
@@ -153,11 +153,11 @@ const umiKeypair = fromWeb3JsKeypair(web3jsKeypair);
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新指令（如 core nft 转移）
 // get instructions 将给您一个指令数组
@@ -166,7 +166,7 @@ const umiInstructions = transferSol(umi, {...TransferParams}).getInstructions();
 
 ### Web3Js
 ```ts
-import { SystemProgram } from '@solana/web3.js';
+import { SystemProgram } from '@trezoa/web3.js';
 
 // 创建新指令（如 lamport 转移）
 const web3jsInstruction = SystemProgram.transfer({...TransferParams})
@@ -176,12 +176,12 @@ const web3jsInstruction = SystemProgram.transfer({...TransferParams})
 
 ### 从 Umi 到 Web3Js
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
-import { toWeb3JsInstruction } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
+import { toWeb3JsInstruction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新指令（如 core nft 转移）
 const umiInstruction = transferSol(umi, {...TransferParams}).getInstructions();
@@ -192,11 +192,11 @@ const web3jsInstruction = umiInstruction.map(toWeb3JsInstruction);
 
 ### 从 Web3Js 到 Umi
 ```ts
-import { SystemProgram } from '@solana/web3.js';
-import { fromWeb3JsInstruction } from '@metaplex-foundation/umi-web3js-adapters';
+import { SystemProgram } from '@trezoa/web3.js';
+import { fromWeb3JsInstruction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 // 创建新指令（如 lamport 转移）
 const web3jsInstruction = SystemProgram.transfer({...TransferParams})
@@ -207,20 +207,20 @@ const umiInstruction = fromWeb3JsInstruction(web3jsInstruction);
 
 ## 交易
 
-Solana 运行时支持两种交易版本：
+Trezoa 运行时支持两种交易版本：
 - 旧版交易：较旧的交易格式，没有额外优势
 - 0 / 版本化交易：添加了对地址查找表的支持
 
-**注意**：如果您不熟悉版本化交易的概念，请在[此处](https://solana.com/en/docs/advanced/versions)阅读更多信息
+**注意**：如果您不熟悉版本化交易的概念，请在[此处](https://trezoa.com/en/docs/advanced/versions)阅读更多信息
 
 对于 `umi` 和 `umi-web3js-adapters`，我们添加了对两种交易类型的支持！
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新的 Umi 旧版交易
 const umiTransaction = transferSol(umi, {...TransferParams}).useLegacyVersion();
@@ -231,7 +231,7 @@ const umiVersionedTransaction = transferSol(umi, {...TransferParams}).useV0().bu
 
 ### Web3Js
 ```ts
-import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
+import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
 
 // 创建新的 Web3Js 旧版交易
 const web3jsTransaction = new Transaction().add(SystemProgram.transfer({...TransferParams}));
@@ -255,12 +255,12 @@ const web3jsVersionedTransaction = new VersionedTransaction(messageV0);
 
 ### 从 Umi 到 Web3Js
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox';
-import { toWeb3JsLegacyTransaction, toWeb3JsTransaction } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox';
+import { toWeb3JsLegacyTransaction, toWeb3JsTransaction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新的旧版交易
 const umiTransaction = transferSol(umi, {...TransferParams}).useLegacyVersion();
@@ -279,8 +279,8 @@ const web3jsVersionedTransaction = toWeb3JsTransaction(umiVersionedTransaction);
 
 ### 从 Web3Js 到 Umi
 ```ts
-import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
-import { fromWeb3JsLegacyTransaction, fromWeb3JsTransaction } from '@metaplex-foundation/umi-web3js-adapters';
+import { Transaction, VersionedTransaction, TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
+import { fromWeb3JsLegacyTransaction, fromWeb3JsTransaction } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 创建新的旧版交易
 const web3jsTransaction = new Transaction().add(SystemProgram.transfer({...TransferParams}));
@@ -304,11 +304,11 @@ const umiVersionedTransaction = fromWeb3JsTransaction(web3jsVersionedTransaction
 
 ### Umi
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { transfer, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { transfer, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新的 Umi 消息
 const blockhash = await umi.rpc.getLatestBlockhash()
@@ -327,7 +327,7 @@ const umiMessage = umiVersionedTransaction.message
 
 ### Web3Js
 ```ts
-import { TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@solana/web3.js';
+import { TransactionMessage, Connection, clusterApiUrl, SystemProgram } from '@trezoa/web3.js';
 
 // 创建新的 Web3Js 消息
 const connection = new Connection(clusterApiUrl("devnet"));
@@ -347,11 +347,11 @@ const Web3JsMessage = new TransactionMessage({
 
 ### 从 Umi 到 Web3Js
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { toWeb3JMessage } from '@metaplex-foundation/umi-web3js-adapters';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { toWeb3JMessage } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 生成新的 Umi 实例
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 // 创建新的版本化交易
 const umiMessage = umi.transactions.create({...createParams}).message;
@@ -362,8 +362,8 @@ const web3jsMessage = toWeb3JMessage(umiMessage);
 
 ### 从 Web3Js 到 Umi
 ```ts
-import { TransactionMessage } from '@solana/web3.js';
-import { fromWeb3JMessage } from '@metaplex-foundation/umi-web3js-adapters';
+import { TransactionMessage } from '@trezoa/web3.js';
+import { fromWeb3JMessage } from '@trezoaplex-foundation/umi-web3js-adapters';
 
 // 创建新的版本化交易
 const Web3JsMessage = new TransactionMessage({...createMessageParams}).compileToV0Message();

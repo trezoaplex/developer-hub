@@ -9,16 +9,16 @@ import { Hero } from './Hero';
 export const tokenMetadata = {
   name: 'Token Metadata',
   headline: 'Digital ownership standard',
-  description: 'Create tokens and NFTs with the SPL Token Program',
+  description: 'Create tokens and NFTs with the TPL Token Program',
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/token-metadata',
   icon: <EllipsisHorizontalCircleIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-token-metadata',
+  github: 'https://github.com/trezoaplex-foundation/tpl-token-metadata',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/token-metadata', component: Hero }],
   protocolFees: {
     create: {
-      solana: '0.01 SOL',
+      trezoa: '0.01 TRZ',
       payer: 'Collector',
       notes: 'Paid by the minter, which is typically individual collectors minting new drops. Alternatively creators may consider using Core (next gen NFTs) for maximum composability and lower mint costs, or Bubblegum (compressed NFTs). Includes all instructions that "create" an NFT including ones that create print editions.',
     },
@@ -67,7 +67,7 @@ export const tokenMetadata = {
             { title: 'Locking Assets', href: '/smart-contracts/token-metadata/lock' },
             { title: 'Programmable NFTs (pNFTs)', href: '/smart-contracts/token-metadata/pnfts' },
             { title: 'NFT Escrow', href: '/smart-contracts/token-metadata/escrow' },
-            { title: 'SPL Token-2022', href: '/smart-contracts/token-metadata/token-2022' },
+            { title: 'TPL Token-2022', href: '/smart-contracts/token-metadata/token-2022' },
           ],
         },
       ],
@@ -89,11 +89,11 @@ export const tokenMetadata = {
             },
             {
               title: 'Create a claim based airdrop using Gumdrop',
-              href: '/guides/general/spl-token-claim-airdrop-using-gumdrop',
+              href: '/guides/general/tpl-token-claim-airdrop-using-gumdrop',
             },
             {
               title: 'Token Claimer (Airdrop) Smart Contract',
-              href: '/smart-contracts/token-metadata/guides/anchor/token-claimer-smart-contract',
+              href: '/smart-contracts/token-metadata/guides/trezoa/token-claimer-smart-contract',
             },
           ],
         },
@@ -110,7 +110,7 @@ export const tokenMetadata = {
     },
     {
       ...referencesSection('smart-contracts/token-metadata'),
-      href: `https://mpl-token-metadata-js-docs.vercel.app/`,
+      href: `https://tpl-token-metadata-js-docs.vercel.app/`,
       target: '_blank',
     },
 
@@ -118,7 +118,7 @@ export const tokenMetadata = {
   localizedNavigation: {
     en: {
       headline: 'Digital ownership standard',
-      description: 'Create tokens and NFTs with the SPL Token Program',
+      description: 'Create tokens and NFTs with the TPL Token Program',
       sections: {
         'Introduction': 'Introduction',
         'Features': 'Features',
@@ -143,7 +143,7 @@ export const tokenMetadata = {
         'Locking Assets': 'Locking Assets',
         'Programmable NFTs (pNFTs)': 'Programmable NFTs (pNFTs)',
         'NFT Escrow': 'NFT Escrow',
-        'SPL Token-2022': 'SPL Token-2022',
+        'TPL Token-2022': 'TPL Token-2022',
         'Get Mints by Collection': 'Get Mints by Collection',
         'Create a claim based airdrop using Gumdrop': 'Create a claim based airdrop using Gumdrop',
         'Token Claimer (Airdrop) Smart Contract': 'Token Claimer (Airdrop) Smart Contract',
@@ -152,7 +152,7 @@ export const tokenMetadata = {
     },
     ja: {
       headline: 'デジタル所有権標準',
-      description: 'SPL Token ProgramでトークンとNFTを作成',
+      description: 'TPL Token ProgramでトークンとNFTを作成',
       sections: {
         'Introduction': '紹介',
         'Features': '機能',
@@ -177,7 +177,7 @@ export const tokenMetadata = {
         'Locking Assets': 'アセットのロック',
         'Programmable NFTs (pNFTs)': 'プログラマブルNFT（pNFT）',
         'NFT Escrow': 'NFTエスクロー',
-        'SPL Token-2022': 'SPL Token-2022',
+        'TPL Token-2022': 'TPL Token-2022',
         'Get Mints by Collection': 'コレクションでMintを取得',
         'Create a claim based airdrop using Gumdrop': 'Gumdropを使用したクレームベースのエアドロップを作成',
         'Token Claimer (Airdrop) Smart Contract': 'トークンクレーマー（エアドロップ）スマートコントラクト',
@@ -186,7 +186,7 @@ export const tokenMetadata = {
     },
     ko: {
       headline: '디지털 소유권 표준',
-      description: 'SPL Token Program으로 토큰과 NFT를 생성',
+      description: 'TPL Token Program으로 토큰과 NFT를 생성',
       sections: {
         'Introduction': '소개',
         'Features': '기능',
@@ -211,7 +211,7 @@ export const tokenMetadata = {
         'Locking Assets': '에셋 잠금',
         'Programmable NFTs (pNFTs)': '프로그래밍 가능한 NFT (pNFT)',
         'NFT Escrow': 'NFT 에스크로',
-        'SPL Token-2022': 'SPL Token-2022',
+        'TPL Token-2022': 'TPL Token-2022',
         'Get Mints by Collection': '컬렉션으로 민트 가져오기',
         'Create a claim based airdrop using Gumdrop': 'Gumdrop을 사용한 클레임 기반 에어드롭 생성',
         'Token Claimer (Airdrop) Smart Contract': '토큰 클레이머 (에어드롭) 스마트 컨트랙트',
@@ -220,7 +220,7 @@ export const tokenMetadata = {
     },
     zh: {
       headline: '数字所有权标准',
-      description: '使用SPL Token程序创建代币和NFT',
+      description: '使用TPL Token程序创建代币和NFT',
       sections: {
         'Introduction': '简介',
         'Features': '功能',
@@ -245,7 +245,7 @@ export const tokenMetadata = {
         'Locking Assets': '锁定资产',
         'Programmable NFTs (pNFTs)': '可编程NFT（pNFT）',
         'NFT Escrow': 'NFT托管',
-        'SPL Token-2022': 'SPL Token-2022',
+        'TPL Token-2022': 'TPL Token-2022',
         'Get Mints by Collection': '按合集获取Mint',
         'Create a claim based airdrop using Gumdrop': '使用Gumdrop创建基于领取的空投',
         'Token Claimer (Airdrop) Smart Contract': '代币领取器（空投）智能合约',

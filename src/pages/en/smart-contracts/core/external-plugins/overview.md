@@ -1,7 +1,7 @@
 ---
 title: External Plugins
 metaTitle: External Plugins | Core
-description: Learn about the MPL Core External Plugins and their functionality.
+description: Learn about the TPL Core External Plugins and their functionality.
 ---
 
 ## What are External Plugins?
@@ -45,6 +45,6 @@ The Data Authority of an External Plugin is the only authority allowed to write 
 
 ### Oracle Plugin
 
-The Oracle Plugin is designed for simplicity in a web 2.0-3.0 workflow. The Oracle Plugin can access onchain Oracle accounts external from the MPL Core Asset that can reject the use of lifecycle events set by the authority. The external Oracle Account can also be updated at any time to change the authorization behavior of the lifecycle events, making for a dynamic experience.
+The Oracle Plugin is designed for sitplicity in a web 2.0-3.0 workflow. The Oracle Plugin can access onchain Oracle accounts external from the TPL Core Asset that can reject the use of lifecycle events set by the authority. The external Oracle Account can also be updated at any time to change the authorization behavior of the lifecycle events, making for a dynamic experience.
 
 You can read more about the Oracle Plugin [here](/smart-contracts/core//external-plugins/oracle).

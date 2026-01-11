@@ -1,26 +1,26 @@
 ---
 title: Burn Asset
-metaTitle: Burn Asset | Metaplex CLI
-description: Burn MPL Core Assets using the Metaplex CLI
+metaTitle: Burn Asset | Trezoaplex CLI
+description: Burn TPL Core Assets using the Trezoaplex CLI
 ---
 
-The `mplx core asset burn` command allows you to permanently destroy MPL Core Assets and reclaim rent fees. You can burn a single asset or multiple assets at once using a JSON list file.
+The `tplx core asset burn` command allows you to permanently destroy TPL Core Assets and reclaim rent fees. You can burn a single asset or multiple assets at once using a JSON list file.
 
 ## Basic Usage
 
 ### Burn Single Asset
 ```bash
-mplx core asset burn <assetId>
+tplx core asset burn <assetId>
 ```
 
 ### Burn Asset from Collection
 ```bash
-mplx core asset burn <assetId> --collection <collectionId>
+tplx core asset burn <assetId> --collection <collectionId>
 ```
 
 ### Burn Multiple Assets
 ```bash
-mplx core asset burn --list ./assets-to-burn.json
+tplx core asset burn --list ./assets-to-burn.json
 ```
 
 ## Arguments
@@ -40,7 +40,7 @@ mplx core asset burn --list ./assets-to-burn.json
 
 | Flag | Description |
 |------|-------------|
-| `-c, --config <value>` | Path to config file. Default is `~/.config/mplx/config.json` |
+| `-c, --config <value>` | Path to config file. Default is `~/.config/tplx/config.json` |
 | `-k, --keypair <value>` | Path to keypair file or ledger (e.g., `usb://ledger?key=0`) |
 | `-p, --payer <value>` | Path to payer keypair file or ledger |
 | `-r, --rpc <value>` | RPC URL for the cluster |
@@ -48,16 +48,16 @@ mplx core asset burn --list ./assets-to-burn.json
 | `--json` | Format output as JSON |
 | `--log-level <option>` | Logging level: `debug`, `warn`, `error`, `info`, or `trace` (default: `info`) |
 
-## Examples
+## Exatples
 
 ### Burn a Single Asset
 ```bash
-mplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ### Burn an Asset from a Collection
 ```bash
-mplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 ### Burn Multiple Assets from a List
@@ -71,13 +71,13 @@ Create a JSON file `assets-to-burn.json`:
 
 Then run:
 ```bash
-mplx core asset burn --list ./assets-to-burn.json
+tplx core asset burn --list ./assets-to-burn.json
 ```
 
 ## Notes
 
 - **Warning**: Burning is permanent and cannot be reversed
 - You must be the owner of the asset to burn it
-- When you burn an asset, most of the rent SOL is returned to the owner
-- A small amount (~0.00089784 SOL) remains to prevent account reuse
+- When you burn an asset, most of the rent TRZ is returned to the owner
+- A small amount (~0.00089784 TRZ) remains to prevent account reuse
 - Use the `--collection` flag when burning assets that belong to a collection

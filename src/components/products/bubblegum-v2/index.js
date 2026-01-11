@@ -14,17 +14,17 @@ export const bubblegumv2 = {
   path: 'smart-contracts/bubblegum-v2',
   navigationMenuCatergory: 'Smart Contracts',
   icon: <FolderIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-bubblegum',
+  github: 'https://github.com/trezoaplex-foundation/tpl-bubblegum',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/bubblegum-v2', component: Hero }],
   protocolFees: {
     create: {
-      solana: '0.00009 SOL',
+      trezoa: '0.00009 TRZ',
       payer: 'Minter',
       notes: 'Paid by the minter.',
     },
     transfer: {
-      solana: '0.000006 SOL',
+      trezoa: '0.000006 TRZ',
       payer: 'Collector',
       notes: 'Paid by the owner.',
     },
@@ -37,7 +37,7 @@ export const bubblegumv2 = {
           title: 'Introduction',
           links: [
             { title: 'Overview', href: '/smart-contracts/bubblegum-v2' },
-            { title: 'Metaplex DAS API RPCs', href: '/rpc-providers' },
+            { title: 'Trezoaplex DAS API RPCs', href: '/rpc-providers' },
             { title: 'FAQ', href: '/smart-contracts/bubblegum-v2/faq' },
           ],
         },
@@ -99,7 +99,7 @@ export const bubblegumv2 = {
     // },
     {
       ...referencesSection('smart-contracts/bubblegum-v2'),
-      href: 'https://mpl-bubblegum.typedoc.metaplex.com/',
+      href: 'https://tpl-bubblegum.typedoc.trezoaplex.com/',
       target: '_blank'
     },
   ],
@@ -134,10 +134,10 @@ export const bubblegumv2 = {
 
       // Bubblegum-specific terms - inline for easy editing
       // To change these, edit right here in this file!
-      'Metaplex DAS API RPCs': {
-        ja: 'Metaplex DAS API RPC',
-        ko: 'Metaplex DAS API RPC',
-        zh: 'Metaplex DAS API RPC'
+      'Trezoaplex DAS API RPCs': {
+        ja: 'Trezoaplex DAS API RPC',
+        ko: 'Trezoaplex DAS API RPC',
+        zh: 'Trezoaplex DAS API RPC'
       },
       'Creating Bubblegum Trees': {
         ja: 'Bubblegumツリーの作成',

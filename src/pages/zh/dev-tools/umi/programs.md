@@ -1,9 +1,9 @@
 ---
 title: 注册程序
 metaTitle: 注册程序 | Umi
-description: 向 Metaplex Umi 注册程序
+description: 向 Trezoaplex Umi 注册程序
 ---
-为了创建与 Solana 程序交互的客户端，了解您的集群中哪些程序可用以及它们在哪个地址非常重要。Umi 提供了一个 `ProgramRepositoryInterface`，作为您客户端的一个大型程序注册表。
+为了创建与 Trezoa 程序交互的客户端，了解您的集群中哪些程序可用以及它们在哪个地址非常重要。Umi 提供了一个 `ProgramRepositoryInterface`，作为您客户端的一个大型程序注册表。
 
 这也允许我们：
 - 从其他库注册程序。
@@ -13,7 +13,7 @@ description: 向 Metaplex Umi 注册程序
 
 ## 定义程序
 
-Umi 提供了一个 `Program` 类型来表示 Solana 程序。它包含程序的名称、公钥以及一些可用于解析其错误和它部署到哪个集群的函数。
+Umi 提供了一个 `Program` 类型来表示 Trezoa 程序。它包含程序的名称、公钥以及一些可用于解析其错误和它部署到哪个集群的函数。
 
 ```ts
 export type Program = {
@@ -25,7 +25,7 @@ export type Program = {
 };
 ```
 
-您可以[通过其 API 参考了解有关 `Program` 类型属性的更多信息](https://umi.typedoc.metaplex.com/types/umi.Program.html)，但请注意 `name` 属性应该是唯一的，并且按照惯例应该使用驼峰命名格式。为了避免与其他组织发生冲突，建议使用对您组织唯一的命名空间作为程序名称的前缀。例如，Metaplex 程序以 `mpl` 为前缀：`mplTokenMetadata` 或 `mplCandyMachine`。
+您可以[通过其 API 参考了解有关 `Program` 类型属性的更多信息](https://umi.typedoc.trezoaplex.com/types/umi.Program.html)，但请注意 `name` 属性应该是唯一的，并且按照惯例应该使用驼峰命名格式。为了避免与其他组织发生冲突，建议使用对您组织唯一的命名空间作为程序名称的前缀。例如，Trezoaplex 程序以 `tpl` 为前缀：`tplTokenMetadata` 或 `tplCandyMachine`。
 
 ## 添加程序
 
@@ -53,9 +53,9 @@ const myProgram = umi.programs.get('myProgram');
 const myProgram = umi.programs.get(publicKey('...'));
 ```
 
-默认情况下，`get` 方法只会返回部署到当前集群的程序——即 `isOnCluster` 方法对当前集群返回 `true`。只能通过接受 [`ClusterFilter`](https://umi.typedoc.metaplex.com/types/umi.ClusterFilter.html) 的第二个参数指定不同的集群。
+默认情况下，`get` 方法只会返回部署到当前集群的程序——即 `isOnCluster` 方法对当前集群返回 `true`。只能通过接受 [`ClusterFilter`](https://umi.typedoc.trezoaplex.com/types/umi.ClusterFilter.html) 的第二个参数指定不同的集群。
 
-`ClusterFilter` 可以是显式的 [`Cluster`](https://umi.typedoc.metaplex.com/types/umi.Cluster.html)、`"current"` 以选择当前集群，或 `"all"` 以选择部署到任何集群的程序。
+`ClusterFilter` 可以是显式的 [`Cluster`](https://umi.typedoc.trezoaplex.com/types/umi.Cluster.html)、`"current"` 以选择当前集群，或 `"all"` 以选择部署到任何集群的程序。
 
 ```ts
 // 获取当前集群上的程序。
@@ -73,7 +73,7 @@ umi.programs.get('myProgram', 'all');
 还值得注意的是，`get` 方法是泛型的，可以返回 `Program` 类型的超集。例如，假设您有一个 `CandyGuardProgram` 类型扩展 `Program` 类型以存储该程序上的 `availableGuards`。然后，如果您知道要获取的程序应该是该类型，您可以通过将其类型参数设置为 `CandyGuardProgram` 来告诉 `get` 方法。
 
 ```ts
-umi.programs.get<CandyGuardProgram>('mplCandyGuard');
+umi.programs.get<CandyGuardProgram>('tplCandyGuard');
 ```
 
 此外，`ProgramRepositoryInterface` 提供了一个 `has` 方法来检查程序是否存在于仓库中，以及一个 `all` 方法来检索仓库中的所有程序。这两个方法都接受与 `get` 方法相同的 `ClusterFilter` 参数。

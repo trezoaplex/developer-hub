@@ -1,13 +1,13 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/digital-asset-standard-api
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+// npm install @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/digital-asset-standard-api
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize Umi with a DAS-enabled RPC endpoint
-const umi = createUmi('https://api.devnet.solana.com').use(dasApi())
+const umi = createUmi('https://api.devnet.trezoa.com').use(dasApi())
 
 // The address of the NFT you want to fetch
 const assetAddress = publicKey('YOUR_NFT_ADDRESS')

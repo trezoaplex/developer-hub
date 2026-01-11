@@ -93,7 +93,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[AddressGate](https://mpl-candy-machine.typedoc.metaplex.com/types/AddressGate.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[AddressGate](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AddressGate.html)
 
 
 {% /totem %}

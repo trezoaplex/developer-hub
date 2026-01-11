@@ -31,9 +31,9 @@ Here’s how you can create a Candy Machine using a brand new Collection NFT via
 import {
   createNft,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 
 // Create the Collection NFT.
 const collectionMint = generateSigner(umi)
@@ -41,7 +41,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: umi.identity,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -79,16 +79,16 @@ await create(umi, {
 As mentioned above, this operation will also take care of creating and associating a new Candy Guard account with the created Candy Machine. That’s because a Candy Machine without a Candy Guard is not very useful and you’ll want to do that most of the time. Still, if you’d like to disable that behaviour, you may use the `createCandyMachineV2` method instead.
 
 ```tsx
-import { createCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { createCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await createCandyMachineV2(umi, {
   // ...
 }).sendAndConfirm(umi)
 ```
 
-In these examples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` function.
+In these exatples, we only focused on the required parameters but you may want to check out the following API References to see what you can do with this `create` function.
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html).
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -114,20 +114,20 @@ Finally, it stores all items inserted in the Candy Machine and whether or not th
 
 Note that this last section is purposely not deserialised on the program but our SDKs parse all that data for you in a human-friendly format.
 
-For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core#account).
+For more detailed information about the Candy Machine account, check out the [program’s API References](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account).
 
 {% dialect-switcher title="Inside Candy Machine accounts" %}
 {% dialect title="JavaScript" id="js" %}
 
-The best way to check how Candy Machines are modelled in the Umi library is by checking [the API References of the `CandyMachine` account](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyMachine.html). You may also want to check out the [API References of the `candyGuard` account](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html) since one is automatically created for each candy machine when using the `create` function.
+The best way to check how Candy Machines are modelled in the Umi library is by checking [the API References of the `CandyMachine` account](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyMachine.html). You may also want to check out the [API References of the `candyGuard` account](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html) since one is automatically created for each candy machine when using the `create` function.
 
-Here’s a small code example showcasing some of the Candy Machine attributes.
+Here’s a small code exatple showcasing some of the Candy Machine attributes.
 
 ```tsx
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -147,7 +147,7 @@ candyMachine.items[0].minted // Whether the first item has been minted.
 
 ## Fetch Candy Machines
 
-To fetch an existing Candy Machine, you simply need to provide its address and our SDKs will take care of parsing the account data for you.
+To fetch an existing Candy Machine, you sitply need to provide its address and our SDKs will take care of parsing the account data for you.
 
 {% dialect-switcher title="Fetch Candy Machines" %}
 {% dialect title="JavaScript" id="js" %}
@@ -155,17 +155,17 @@ To fetch an existing Candy Machine, you simply need to provide its address and o
 Here’s how you can fetch a Candy Machine using its address and its associated Candy Guard account if any.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, publicKey('...'))
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 ```
 
-API References: [fetchCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html).
+API References: [fetchCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -183,11 +183,11 @@ Once a Candy Machine is created, you can update most of its settings later on, a
 Here’s how you can update the authority of a Candy Machine using the Umi library. Note that, in most cases, you'll want to update the authority of the associated Candy Guard account as well.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   setCandyMachineAuthority,
   setCandyGuardAuthority,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newAuthority = generateSigner(umi)
 await setCandyMachineAuthority(umi, {
@@ -208,8 +208,8 @@ await setCandyMachineAuthority(umi, {
 Whilst you’d probably never want to update the `mintAuthority` directly since it would override the associated Candy Guard account, this is how you’d do it.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { setMintAuthority } from '@metaplex-foundation/mpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newMintAuthority = generateSigner(umi)
 await setMintAuthority(umi, {
@@ -219,7 +219,7 @@ await setMintAuthority(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [setCandyMachineAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setMintAuthority.html).
+API References: [setCandyMachineAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setMintAuthority.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -233,14 +233,14 @@ Note that once the first NFT has been minted, these attributes can no longer be 
 {% dialect-switcher title="Update the NFT data of a Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
-Here’s an example of updating some of the shared NFT data on a Candy Machine.
+Here’s an exatple of updating some of the shared NFT data on a Candy Machine.
 
 ```tsx
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -254,7 +254,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html).
+API References: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -268,11 +268,11 @@ Note that, if you candy machine is using an old account version, this instructio
 {% dialect-switcher title="Update the Token Standard of a Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
-Here's an example of updating the token standard and rule set on a Candy Machine using Umi.
+Here's an exatple of updating the token standard and rule set on a Candy Machine using Umi.
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -286,8 +286,8 @@ await setTokenStandard(umi, {
 Note that if your candy machine is using account version `V1`, you will need to explicitly set the `collectionAuthorityRecord` account as it uses the legacy collection delegate authority record account.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   // ...
@@ -300,7 +300,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html).
+API References: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -329,8 +329,8 @@ await setCollectionV2(umi, {
 Note that if your candy machine is using account version `V1`, you will need to explicitly set the `collectionDelegateRecord` account as it uses the legacy collection delegate authority record account.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   // ...
@@ -343,7 +343,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html).
+API References: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -361,13 +361,13 @@ The item settings of a Candy Machine can also be updated but there are some limi
 {% dialect-switcher title="Update the item settings of a Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
-The following example shows how to update the Config Line Settings of a Candy Machine using the Umi library. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
+The following exatple shows how to update the Config Line Settings of a Candy Machine using the Umi library. The same can be done with Hidden Settings and the Items Available attribute (when using Hidden Settings).
 
 ```ts
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -387,7 +387,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html).
+API References: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -405,7 +405,7 @@ You may delete a Candy Machine account and/or its associated Candy Guard account
 import {
   deleteCandyMachine,
   deleteCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 await deleteCandyMachine(umi, {
   candyMachine: candyMachine.publicKey,
@@ -416,7 +416,7 @@ await deleteCandyGuard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [deleteCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyGuard.html).
+API References: [deleteCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyGuard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}

@@ -7,14 +7,14 @@ description: 了解如何使用 Bubblegum 插件创建可用于压缩 NFT 的集
 `Bubblegum` 插件是一个`权限管理`插件，允许您创建可用于压缩 NFT 的集合。
 
 
-此插件只能用于 `MPL Core 集合`。
+此插件只能用于 `TPL Core 集合`。
 
 ## 适用于
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core 资产      | ❌  |
-| MPL Core 集合 | ✅  |
+| TPL Core 资产      | ❌  |
+| TPL Core 集合 | ✅  |
 
 ## 参数
 
@@ -28,17 +28,17 @@ description: 了解如何使用 Bubblegum 插件创建可用于压缩 NFT 的集
 ```ts
 import {
   createCollection,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   generateSigner,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const collectionSigner = generateSigner(umi);
 
 await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-nft.json",
+    uri: "https://exatple.com/my-nft.json",
     plugins: [
       {
         type: "BubblegumV2",
@@ -59,7 +59,7 @@ await createCollection(umi, {
 ```ts
 import {
   addCollectionPlugin,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

@@ -6,14 +6,14 @@ description: Bubblegumプラグインを使って、圧縮NFT向けに使用で�
 
 `Bubblegum`プラグインは「権限管理型（Authority Managed）」プラグインで、圧縮NFTで利用できるコレクションを作成できます。
 
-このプラグインは`MPL Core Collections`でのみ使用できます。
+このプラグインは`TPL Core Collections`でのみ使用できます。
 
 ## 対応状況
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -25,15 +25,15 @@ description: Bubblegumプラグインを使って、圧縮NFT向けに使用で�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createCollection } from '@metaplex-foundation/mpl-core'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/tpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'BubblegumV2',
@@ -51,7 +51,7 @@ await createCollection(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

@@ -1,13 +1,13 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/digital-asset-standard-api
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+// npm install @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/digital-asset-standard-api
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize Umi with a DAS-enabled RPC endpoint
-const umi = createUmi('https://api.devnet.solana.com').use(dasApi())
+const umi = createUmi('https://api.devnet.trezoa.com').use(dasApi())
 
 // The mint address of the token you want to fetch
 const mintAddress = publicKey('YOUR_TOKEN_MINT_ADDRESS')

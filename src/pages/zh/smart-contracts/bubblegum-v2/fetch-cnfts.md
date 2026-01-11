@@ -6,34 +6,34 @@ description: 了解如何在Bubblegum上获取压缩NFT。
 
 如[概述](/zh/smart-contracts/bubblegum#read-api)页面所述，压缩NFT不像普通NFT那样存储在链上账户中，而是记录在创建和更新它们的交易中。{% .lead %}
 
-因此，创建了一个特殊的索引器来便于检索压缩NFT。这些索引数据通过Solana RPC方法的扩展提供，我们称之为**Metaplex DAS API**。实际上，DAS API允许我们获取任何**数字资产**。这可以是压缩NFT、普通NFT，甚至是同质化资产。
+因此，创建了一个特殊的索引器来便于检索压缩NFT。这些索引数据通过Trezoa RPC方法的扩展提供，我们称之为**Trezoaplex DAS API**。实际上，DAS API允许我们获取任何**数字资产**。这可以是压缩NFT、普通NFT，甚至是同质化资产。
 
-由于并非所有RPC都支持DAS API，如果您计划使用压缩NFT，则需要仔细选择RPC提供商。请注意，我们在[专门页面](/zh/rpc-providers)中维护了所有支持Metaplex DAS API的RPC列表。
+由于并非所有RPC都支持DAS API，如果您计划使用压缩NFT，则需要仔细选择RPC提供商。请注意，我们在[专门页面](/zh/rpc-providers)中维护了所有支持Trezoaplex DAS API的RPC列表。
 
-在本页中，我们将学习如何使用Metaplex DAS API获取压缩NFT。
+在本页中，我们将学习如何使用Trezoaplex DAS API获取压缩NFT。
 
-## 安装Metaplex DAS API SDK
+## 安装Trezoaplex DAS API SDK
 
-选择支持Metaplex DAS API的RPC提供商后，您可以简单地发送特殊的RPC方法来获取压缩NFT。但是，我们的SDK通过提供辅助方法，提供了更方便的方式来开始使用DAS API。按照以下说明使用我们的SDK开始使用Metaplex DAS API。
+选择支持Trezoaplex DAS API的RPC提供商后，您可以简单地发送特殊的RPC方法来获取压缩NFT。但是，我们的SDK通过提供辅助方法，提供了更方便的方式来开始使用DAS API。按照以下说明使用我们的SDK开始使用Trezoaplex DAS API。
 
 {% totem %}
 
-{% dialect-switcher title="开始使用Metaplex DAS API" %}
+{% dialect-switcher title="开始使用Trezoaplex DAS API" %}
 {% dialect title="JavaScript" id="js" %}
 
 {% totem-prose %}
-使用Umi时，Metaplex DAS API插件会自动安装在`mplBubblegum`插件中。所以您已经准备好了！
+使用Umi时，Trezoaplex DAS API插件会自动安装在`tplBubblegum`插件中。所以您已经准备好了！
 
-如果您想在_不_导入整个`mplBubblegum`插件的情况下使用DAS API插件，可以直接安装Metaplex DAS API插件：
+如果您想在_不_导入整个`tplBubblegum`插件的情况下使用DAS API插件，可以直接安装Trezoaplex DAS API插件：
 
 ```sh
-npm install @metaplex-foundation/digital-asset-standard-api
+npm install @trezoaplex-foundation/digital-asset-standard-api
 ```
 
 之后，将库注册到您的Umi实例：
 
 ```ts
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 umi.use(dasApi());
 ```
@@ -44,7 +44,7 @@ umi.use(dasApi());
 
 {% totem-prose %}
 
-您可以在其[代码库](https://github.com/metaplex-foundation/digital-asset-standard-api)中找到有关Metaplex DAS API可用方法的更多信息。
+您可以在其[代码库](https://github.com/metaplex-foundation/digital-asset-standard-api)中找到有关Trezoaplex DAS API可用方法的更多信息。
 
 {% /totem-prose %}
 {% /totem %}
@@ -62,7 +62,7 @@ umi.use(dasApi());
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { findLeafAssetIdPda } from '@metaplex-foundation/mpl-bubblegum'
+import { findLeafAssetIdPda } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const [assetId, bump] = await findLeafAssetIdPda(umi, {
   merkleTree,

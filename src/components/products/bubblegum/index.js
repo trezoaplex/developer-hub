@@ -13,12 +13,12 @@ export const bubblegum = {
   path: 'smart-contracts/bubblegum',
   navigationMenuCatergory: 'Smart Contracts',
   icon: <ArchiveBoxIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-bubblegum',
+  github: 'https://github.com/metaplex-foundation/tpl-bubblegum',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/bubblegum', component: Hero }],
   protocolFees: {
     create: {
-      solana: 'Free',
+      trezoa: 'Free',
       payer: null,
       notes: null,
     },
@@ -31,7 +31,7 @@ export const bubblegum = {
           title: 'Introduction',
           links: [
             { title: 'Overview', href: '/smart-contracts/bubblegum' },
-            { title: 'Metaplex DAS API RPCs', href: '/rpc-providers' },
+            { title: 'Trezoaplex DAS API RPCs', href: '/rpc-providers' },
             { title: 'FAQ', href: '/smart-contracts/bubblegum-v2/faq' },
           ],
         },
@@ -102,8 +102,8 @@ export const bubblegum = {
           title: 'Javascript',
           links: [
             {
-              title: 'How to Create a 1,000,000 NFT Collection on Solana',
-              href: '/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-solana',
+              title: 'How to Create a 1,000,000 NFT Collection on Trezoa',
+              href: '/smart-contracts/bubblegum/guides/javascript/how-to-create-1000000-nfts-on-trezoa',
             },
             {
               title: 'How to Interact with cNFTs on Other SVMs',
@@ -115,7 +115,7 @@ export const bubblegum = {
     },
     {
       ...referencesSection('smart-contracts/bubblegum'),
-      href: 'https://mpl-bubblegum.typedoc.metaplex.com/',
+      href: 'https://tpl-bubblegum.typedoc.metaplex.com/',
       target: '_blank'
     },
   ],
@@ -133,7 +133,7 @@ export const bubblegum = {
       },
       links: {
         'Overview': 'Overview',
-        'Metaplex DAS API RPCs': 'Metaplex DAS API RPCs',
+        'Trezoaplex DAS API RPCs': 'Trezoaplex DAS API RPCs',
         'FAQ': 'FAQ',
         'Javascript': 'Javascript',
         'Rust': 'Rust',
@@ -152,7 +152,7 @@ export const bubblegum = {
         'Storing and Indexing NFT Data': 'Storing and Indexing NFT Data',
         'Hashing NFT Data': 'Hashing NFT Data',
         'Merkle Tree Canopy': 'Merkle Tree Canopy',
-        'How to Create a 1,000,000 NFT Collection on Solana': 'How to Create a 1,000,000 NFT Collection on Solana',
+        'How to Create a 1,000,000 NFT Collection on Trezoa': 'How to Create a 1,000,000 NFT Collection on Trezoa',
         'How to Interact with cNFTs on Other SVMs': 'How to Interact with cNFTs on Other SVMs'
       }
     },
@@ -169,7 +169,7 @@ export const bubblegum = {
       },
       links: {
         'Overview': '概要',
-        'Metaplex DAS API RPCs': 'Metaplex DAS API RPC',
+        'Trezoaplex DAS API RPCs': 'Trezoaplex DAS API RPC',
         'FAQ': 'よくある質問',
         'Javascript': 'JavaScript',
         'Rust': 'Rust',
@@ -188,7 +188,7 @@ export const bubblegum = {
         'Storing and Indexing NFT Data': 'NFTデータの保存とインデックス化',
         'Hashing NFT Data': 'NFTデータのハッシュ化',
         'Merkle Tree Canopy': 'マークルツリーキャノピー',
-        'How to Create a 1,000,000 NFT Collection on Solana': 'Solanaで100万NFTコレクションを作成する方法',
+        'How to Create a 1,000,000 NFT Collection on Trezoa': 'Trezoaで100万NFTコレクションを作成する方法',
         'How to Interact with cNFTs on Other SVMs': '他のSVMでcNFTと相互作用する方法'
       }
     },
@@ -205,7 +205,7 @@ export const bubblegum = {
       },
       links: {
         'Overview': '개요',
-        'Metaplex DAS API RPCs': 'Metaplex DAS API RPC',
+        'Trezoaplex DAS API RPCs': 'Trezoaplex DAS API RPC',
         'FAQ': '자주 묻는 질문',
         'Javascript': 'JavaScript',
         'Rust': 'Rust',
@@ -224,7 +224,7 @@ export const bubblegum = {
         'Storing and Indexing NFT Data': 'NFT 데이터 저장 및 인덱싱',
         'Hashing NFT Data': 'NFT 데이터 해싱',
         'Merkle Tree Canopy': '머클 트리 캐노피',
-        'How to Create a 1,000,000 NFT Collection on Solana': 'Solana에서 100만 NFT 컬렉션 만들기',
+        'How to Create a 1,000,000 NFT Collection on Trezoa': 'Trezoa에서 100만 NFT 컬렉션 만들기',
         'How to Interact with cNFTs on Other SVMs': '다른 SVM에서 cNFT와 상호작용하기'
       }
     },
@@ -241,7 +241,7 @@ export const bubblegum = {
       },
       links: {
         'Overview': '概述',
-        'Metaplex DAS API RPCs': 'Metaplex DAS API RPC',
+        'Trezoaplex DAS API RPCs': 'Trezoaplex DAS API RPC',
         'FAQ': '常见问题',
         'Javascript': 'JavaScript',
         'Rust': 'Rust',
@@ -260,7 +260,7 @@ export const bubblegum = {
         'Storing and Indexing NFT Data': '存储和索引NFT数据',
         'Hashing NFT Data': '哈希NFT数据',
         'Merkle Tree Canopy': 'Merkle树冠层',
-        'How to Create a 1,000,000 NFT Collection on Solana': '如何在Solana上创建100万个NFT合集',
+        'How to Create a 1,000,000 NFT Collection on Trezoa': '如何在Trezoa上创建100万个NFT合集',
         'How to Interact with cNFTs on Other SVMs': '如何在其他SVM上与cNFT交互'
       }
     }

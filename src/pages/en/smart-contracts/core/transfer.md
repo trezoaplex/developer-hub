@@ -1,10 +1,10 @@
 ---
 title: Transferring Assets
 metaTitle: Transferring Assets | Core
-description: Learn how to transfer Core NFT Assets between wallets using Metaplex packages.
+description: Learn how to transfer Core NFT Assets between wallets using Trezoaplex packages.
 ---
 
-The owner of a Core Asset can transfer ownership to another account by using the `transfer` instruction to the MPL Core program.
+The owner of a Core Asset can transfer ownership to another account by using the `transfer` instruction to the TPL Core program.
 
 {% totem %}
 {% totem-accordion title="Technical Instruction Details" %}
@@ -12,16 +12,16 @@ The owner of a Core Asset can transfer ownership to another account by using the
 
 | Account       | Description                                     |
 | ------------- | ----------------------------------------------- |
-| asset         | The address of the MPL Core Asset.              |
+| asset         | The address of the TPL Core Asset.              |
 | collection    | The collection to which the Core Asset belongs. |
 | authority     | The owner or delegate of the asset.             |
 | payer         | The account paying for the storage fees.        |
 | newOwner      | The new owner to which to transfer the asset.   |
 | systemProgram | The System Program account.                     |
-| logWrapper    | The SPL Noop Program.                           |
+| logWrapper    | The TPL Noop Program.                           |
 
 Some of the accounts may be abstracted out and/or optional in our sdks for ease of use.
-A full detailed look at the on chain instruction it can be viewed on [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L139).
+A full detailed look at the on chain instruction it can be viewed on [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L139).
 {% /totem-accordion %}
 {% /totem %}
 
@@ -31,8 +31,8 @@ A full detailed look at the on chain instruction it can be viewed on [Github](ht
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -47,13 +47,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -98,8 +98,8 @@ If you are transferring an Asset which has a collection you will need to pass th
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -114,13 +114,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

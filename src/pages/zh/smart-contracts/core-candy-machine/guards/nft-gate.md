@@ -102,7 +102,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html)、[NftGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftGate.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[NftGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftGate.html)
 
 {% /totem %}
 {% /dialect %}
@@ -115,7 +115,7 @@ NFT Gate 守卫包含以下铸造设置：
 - **Mint**：用于证明付款人拥有来自必需 collection 的 NFT 的 NFT 铸造地址。
 - **Token Account**（可选）：您可以选择显式提供将 NFT 与其所有者链接的代币账户。默认情况下，将使用付款人的关联代币账户。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftgate)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftgate)。
 
 {% dialect-switcher title="使用 NFT Gate 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -132,7 +132,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html)、[NftGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftGateMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html)、[NftGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

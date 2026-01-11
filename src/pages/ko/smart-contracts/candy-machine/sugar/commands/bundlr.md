@@ -18,4 +18,4 @@ sugar bundlr balance
 sugar bundlr withdraw
 ```
 
-인출이 끝나면 Bundlr Network에서 사용 가능한 자금이 Solana 주소로 전송됩니다.
+인출이 끝나면 Bundlr Network에서 사용 가능한 자금이 Trezoa 주소로 전송됩니다.

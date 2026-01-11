@@ -10,14 +10,14 @@ Inscription 계정이 [초기화](initialize)되면 해당 메타데이터를 �
 
 ## inscription 메타데이터 가져오기
 
-두 inscription 유형 모두 메타데이터 계정을 사용합니다. 이 계정에는 예를 들어 `inscriptionRank`, `associatedInscriptions`, `updateAuthorities` 및 [기타](https://mpl-inscription.typedoc.metaplex.com/types/InscriptionMetadata.html) 정보가 포함됩니다. 메타데이터는 다음과 같이 가져올 수 있습니다:
+두 inscription 유형 모두 메타데이터 계정을 사용합니다. 이 계정에는 예를 들어 `inscriptionRank`, `associatedInscriptions`, `updateAuthorities` 및 [기타](https://tpl-inscription.typedoc.trezoaplex.com/types/InscriptionMetadata.html) 정보가 포함됩니다. 메타데이터는 다음과 같이 가져올 수 있습니다:
 
 {% dialect-switcher title="Inscription 메타데이터 가져오기" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await safeFetchInscriptionMetadataFromSeeds(
   umi,
@@ -42,7 +42,7 @@ console.log(inscriptionMetadataAccount)
 {% totem %}
 
 ```ts
-import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const mintInscription = await safeFetchMintInscriptionFromSeeds(umi, {
   mint,
@@ -74,7 +74,7 @@ NFT에 첨부되지 않은 Inscription 데이터를 읽으려면 다른 함수�
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 ```js
-import { fetchInscription } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscription = fetchInscription(umi, inscriptionAddress)
 ```
@@ -94,7 +94,7 @@ const inscription = fetchInscription(umi, inscriptionAddress)
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys: Pda[]
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {
@@ -108,7 +108,7 @@ shards.forEach((shard) => {
   numInscriptions = Math.max(numInscriptions, rank)
 })
 
-console.log(`현재 ${numInscriptions}개의 Metaplex Inscription이 있습니다`)
+console.log(`현재 ${numInscriptions}개의 Trezoaplex Inscription이 있습니다`)
 ```
 
 {% /totem %}

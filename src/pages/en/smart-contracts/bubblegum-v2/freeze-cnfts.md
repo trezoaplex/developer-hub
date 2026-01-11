@@ -17,7 +17,7 @@ To freeze a Compressed NFT that has been delegated to a leaf delegate before, we
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -35,7 +35,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -61,7 +61,7 @@ To freeze a Compressed NFT, we can use the `delegateAndFreezeV2` instruction. Th
 import {
   getAssetWithProof,
   delegateAndFreezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // newLeafDelegate should be a publicKey that will be able to thaw the cNFT later.
 
@@ -88,7 +88,7 @@ To thaw a Compressed NFT, we can use the `thawV2` instruction. This instruction 
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 // delegateAuthority should be a Signer that has been approved as a delegate authority for the cNFT.
@@ -110,7 +110,7 @@ If the cNFT has been delegated to a permanent freeze delegate, we can thaw it li
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await thawV2(umi, {
@@ -134,7 +134,7 @@ To thaw and revoke a Delegate Authority at the same time, we can use the `thawAn
 import {
   getAssetWithProof,
   thawAndRevokeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // delegateAuthority should be a Signer that has been approved as a delegate authority for the cNFT.
 const assetWithProof = await getAssetWithProof(umi, assetId);
@@ -148,7 +148,7 @@ await thawAndRevokeV2(umi, {
 {% /dialect-switcher %}
 
 ## Make a cNFT Soulbound
-To make a cNFT Soulbound the cNFT has to be part of a [mpl-core collection](/smart-contracts/core/collections) with the [`permanentFreezeDelegate`](/smart-contracts/core/plugins/permanent-freeze-delegate) Plugin. Using the `setNonTransferableV2` instruction, we can make the cNFT non-transferable.
+To make a cNFT Soulbound the cNFT has to be part of a [tpl-core collection](/smart-contracts/core/collections) with the [`permanentFreezeDelegate`](/smart-contracts/core/plugins/permanent-freeze-delegate) Plugin. Using the `setNonTransferableV2` instruction, we can make the cNFT non-transferable.
 
 {% dialect-switcher title="Make a cNFT Soulbound" %}
 {% dialect title="JavaScript" id="js" %}
@@ -157,7 +157,7 @@ To make a cNFT Soulbound the cNFT has to be part of a [mpl-core collection](/sma
 import {
   getAssetWithProof,
   setNonTransferableV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 

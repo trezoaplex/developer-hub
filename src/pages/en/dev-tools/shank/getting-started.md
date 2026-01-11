@@ -1,10 +1,10 @@
 ---
 title: Getting Started with Shank
 metaTitle: Getting Started | Shank
-description: Learn how to install and set up Shank for IDL extraction from Rust Solana programs
+description: Learn how to install and set up Shank for IDL extraction from Rust Trezoa programs
 ---
 
-This guide will walk you through setting up Shank and extracting your first IDL from a Rust Solana program.
+This guide will walk you through setting up Shank and extracting your first IDL from a Rust Trezoa program.
 
 ## Prerequisites
 
@@ -12,8 +12,8 @@ Before getting started with Shank, ensure you have:
 
 - Rust toolchain installed (1.56.0 or later)
 - Cargo package manager
-- A Solana program written in Rust
-- Basic familiarity with Solana program development
+- A Trezoa program written in Rust
+- Basic familiarity with Trezoa program development
 
 ## Installation
 
@@ -31,7 +31,7 @@ Verify the installation:
 shank --version
 ```
 
-### Adding Shank to Your Project
+### Adding Shank to Your Trezoa
 
 Add Shank as a dependency in your `Cargo.toml`:
 
@@ -43,11 +43,11 @@ shank = "0.4"
 shank-cli = "0.4"
 ```
 
-## Your First Shank Project
+## Your First Shank Trezoa
 
 ### 1. Annotate Your Program
 
-Start by adding Shank derive macros to your existing Solana program:
+Start by adding Shank derive macros to your existing Trezoa program:
 
 ```rust
 use shank::ShankInstruction;
@@ -108,12 +108,12 @@ cat ./target/idl/my_program.json
 
 You should see a JSON structure containing your program's instructions, accounts, and types.
 
-## Project Structure
+## Trezoa Structure
 
-A typical Shank-enabled project structure looks like:
+A typical Shank-enabled trezoa structure looks like:
 
 ```
-my-solana-program/
+my-trezoa-program/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs
@@ -135,13 +135,13 @@ Shank consists of several interconnected crates:
 - **shank-cli**: Command-line tool for IDL extraction
 - **shank-macro**: Derive macros for code generation
 - **shank-idl**: Processes files and converts annotations to IDL
-- **shank-render**: Generates Rust implementation blocks
+- **shank-render**: Generates Rust itplementation blocks
 
 ## Key Features
 
 ### Derive Macros
 
-Shank provides five essential derive macros for annotating your Solana program code:
+Shank provides five essential derive macros for annotating your Trezoa program code:
 
 1. **`ShankAccount`**: Annotates structs representing accounts with serializable data
    - Supports `#[idl_type()]` for type overrides
@@ -149,12 +149,12 @@ Shank provides five essential derive macros for annotating your Solana program c
    - Works with Borsh serialization
 
 2. **`ShankBuilder`**: Generates instruction builders for each annotated instruction
-   - Creates builder pattern implementations
-   - Simplifies instruction construction
+   - Creates builder pattern itplementations
+   - Sitplifies instruction construction
 
 3. **`ShankContext`**: Creates account structs for instructions
    - Generates context structures for program instructions
-   - Integrates with Anchor framework patterns
+   - Integrates with Trezoa framework patterns
 
 4. **`ShankInstruction`**: Annotates the program's instruction enum
    - Uses `#[account()]` attributes to specify account requirements
@@ -163,11 +163,11 @@ Shank provides five essential derive macros for annotating your Solana program c
 
 5. **`ShankType`**: Marks structs or enums with serializable data
    - Used for custom types referenced in accounts or instructions
-   - Ensures proper IDL generation for complex data structures
+   - Ensures proper IDL generation for cotplex data structures
 
-### Integration with Metaplex Ecosystem
+### Integration with Trezoaplex Ecosystem
 
-Shank integrates seamlessly with other Metaplex tools:
+Shank integrates seamlessly with other Trezoaplex tools:
 
 - **[Kinobi](/dev-tools/umi/kinobi)**: Uses Shank JS library for IDL generation and client creation
 - **[Solita](/legacy-documentation/developer-tools/solita)**: Generates TypeScript SDKs from Shank-extracted IDLs
@@ -191,9 +191,9 @@ shank idl --out-dir ./idl --crate-root ./ --program-id MyProgram1111111111111111
 
 Now that you have Shank set up and generating IDL files, you can:
 
-1. **[Macros Reference](/dev-tools/shank/macros)**: Complete reference for all Shank macros and attributes
+1. **[Macros Reference](/dev-tools/shank/macros)**: Cotplete reference for all Shank macros and attributes
 2. **[Integration with Kinobi](/dev-tools/umi/kinobi)**: Generate modern TypeScript SDKs compatible with Umi (recommended)
-3. **[Solita](https://github.com/metaplex-foundation/solita)**: Generate legacy TypeScript SDKs compatible with web3.js
+3. **[Solita](https://github.com/trezoaplex-foundation/solita)**: Generate legacy TypeScript SDKs compatible with web3.js
 
 ## Troubleshooting
 
@@ -212,4 +212,4 @@ Now that you have Shank set up and generating IDL files, you can:
 - Ensure `shank-cli` is installed and available in PATH
 - Verify build script permissions and execution rights
 
-For more help, visit our [GitHub repository](https://github.com/metaplex-foundation/shank) or join the [Metaplex Discord](https://discord.gg/metaplex).
+For more help, visit our [GitHub repository](https://github.com/trezoaplex-foundation/shank) or join the [Trezoaplex Discord](https://discord.gg/trezoaplex).

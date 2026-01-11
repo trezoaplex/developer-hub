@@ -6,11 +6,11 @@ import { buildProductTranslations } from '@/config/navigation-translations'
 export const tokens = {
   name: 'Tokens',
   headline: 'Fungible Tokens',
-  description: 'Create and manage fungible tokens on Solana.',
+  description: 'Create and manage fungible tokens on Trezoa.',
   navigationMenuCatergory: undefined,
   path: 'tokens',
   icon: <SparklesIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-token-metadata',
+  github: 'https://github.com/metaplex-foundation/tpl-token-metadata',
   className: 'accent-amber',
   heroes: [{ path: '/tokens', component: Hero }],
   sections: [
@@ -73,9 +73,9 @@ export const tokens = {
       zh: '同质化代币'
     },
     descriptionTranslations: {
-      ja: 'Solana上で代替可能トークンを作成・管理します。',
-      ko: 'Solana에서 대체 가능 토큰을 생성하고 관리합니다.',
-      zh: '在Solana上创建和管理同质化代币。'
+      ja: 'Trezoa上で代替可能トークンを作成・管理します。',
+      ko: 'Trezoa에서 대체 가능 토큰을 생성하고 관리합니다.',
+      zh: '在Trezoa上创建和管理同质化代币。'
     },
     sectionKeys: {
       'Introduction': 'sections.introduction',

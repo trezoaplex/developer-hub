@@ -1,14 +1,14 @@
 ---
 title: addBlockerプラグイン
 metaTitle: addBlockerプラグイン | Core Plugins
-description: Metaplex Coreを使って、Core NFTアセットおよびコレクションへの追加プラグインの追加をブロックする方法を学びます。
+description: Trezoaplex Coreを使って、Core NFTアセットおよびコレクションへの追加プラグインの追加をブロックする方法を学びます。
 ---
 
 `addBlocker`プラグインは「権限管理型（Authority Managed）」プラグインで、追加の権限管理型プラグインを新たに追加することを禁止します。つまり、将来必要になりうるプラグインは、`addBlocker`を有効にする前にすべて追加しておく必要があります。新機能として登場したプラグインも後からは追加できません。追加できるのはアップデート権限のみです。
 
 ただし、例外として、アセットのユーザー管理型プラグイン（例: Transfer DelegateやFreeze Delegate）は、`addBlocker`追加後も追加可能です。
 
-このプラグインは`MPL Core Asset`と`MPL Core Collection`の両方で使用できます。
+このプラグインは`TPL Core Asset`と`TPL Core Collection`の両方で使用できます。
 
 [Royalties](/ja/smart-contracts/core/plugins/royalties)など他プラグイン同様、コレクションに割り当てるとアセットにも影響します。したがって、コレクションに追加した場合は、そのコレクション内のアセットへも新規プラグインを追加できなくなります。
 
@@ -16,8 +16,8 @@ description: Metaplex Coreを使って、Core NFTアセットおよびコレク�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -25,11 +25,11 @@ description: Metaplex Coreを使って、Core NFTアセットおよびコレク�
 
 ## アセットへaddBlockerプラグインを追加（コード例）
 
-{% dialect-switcher title="MPL CoreアセットへaddBlockerプラグインを追加" %}
+{% dialect-switcher title="TPL CoreアセットへaddBlockerプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -48,7 +48,7 @@ await addPlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

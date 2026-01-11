@@ -4,7 +4,7 @@ metaTitle: Overview | Bubblegum V2
 description: Provides a high-level overview of Bubblegum V2 and compressed NFTs.
 ---
 
-Bubblegum V2 is the latest iteration of the Metaplex Protocol program for creating and interacting with compressed NFTs (cNFTs) on Solana. Built for large-scale operations, Bubblegum V2 preserves all the benefits of the original Bubblegum while introducing powerful new features. Compressed NFTs make it possible to scale the creation of NFTs to new orders of magnitude by rethinking the way we store data onchain. {% .lead %}
+Bubblegum V2 is the latest iteration of the Trezoaplex Protocol program for creating and interacting with compressed NFTs (cNFTs) on Trezoa. Built for large-scale operations, Bubblegum V2 preserves all the benefits of the original Bubblegum while introducing powerful new features. Compressed NFTs make it possible to scale the creation of NFTs to new orders of magnitude by rethinking the way we store data onchain. {% .lead %}
 
 {% callout %}
 Please note that certain Bubblegum V2 instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
@@ -14,7 +14,7 @@ Please note that certain Bubblegum V2 instructions will require protocol fees. P
 
 {% quick-link title="Getting Started" icon="InboxArrowDown" href="/smart-contracts/bubblegum-v2/sdk" description="Find the language or library of your choice and get started with compressed NFTs." /%}
 
-{% quick-link title="API reference" icon="CodeBracketSquare" href="https://mpl-bubblegum.typedoc.metaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
+{% quick-link title="API reference" icon="CodeBracketSquare" href="https://tpl-bubblegum.typedoc.trezoaplex.com/" target="_blank" description="Looking for something specific? Have a peak at our API References and find your answer." /%}
 
 {% /quick-links %}
 
@@ -22,13 +22,13 @@ Please note that certain Bubblegum V2 instructions will require protocol fees. P
 
 Bubblegum V2 builds on the foundation of the original Bubblegum program while introducing several powerful new features:
 
-- **Freeze and Thaw Functionality**: Two types of freeze/thaw are available: 1) cNFT owners can delegate freeze authority to a leaf delegate for asset-level control, providing flexibility for various use cases such as preventing transfers during specific events or implementing vesting mechanics.  2) If the `PermanentFreezeDelegate` plugin is enabled on collection creation, project creators can freeze and thaw cNFTs via the permanent freeze delegate for collection-wide control
-- **MPL-Core Collections Integration**: Bubblegum V2 NFTs can now be added to MPL-Core collections instead of being limited to token metadata collections, allowing for greater flexibility and integration with the broader Metaplex ecosystem.
-- **Royalty Enforcement**: Since Bubblegum V2 is using [MPL-Core](/smart-contracts/core) Collections, it is possible to enforce royalties on cNFTs e.g. using a `ProgramDenyList`.
+- **Freeze and Thaw Functionality**: Two types of freeze/thaw are available: 1) cNFT owners can delegate freeze authority to a leaf delegate for asset-level control, providing flexibility for various use cases such as preventing transfers during specific events or itplementing vesting mechanics.  2) If the `PermanentFreezeDelegate` plugin is enabled on collection creation, project creators can freeze and thaw cNFTs via the permanent freeze delegate for collection-wide control
+- **TPL-Core Collections Integration**: Bubblegum V2 NFTs can now be added to TPL-Core collections instead of being limited to token metadata collections, allowing for greater flexibility and integration with the broader Trezoaplex ecosystem.
+- **Royalty Enforcement**: Since Bubblegum V2 is using [TPL-Core](/smart-contracts/core) Collections, it is possible to enforce royalties on cNFTs e.g. using a `ProgramDenyList`.
 - **Soulbound NFTs**: cNFTs can now be made soulbound (non-transferrable), permanently binding them to their owner's wallet. This is perfect for credentials, proof of attendance, identity verification, and more. It requires the `PermanentFreezeDelegate` plugin to be enabled when creating the collection.
 - **Allow Permanent Transfer**: The permanent transfer delegate can now transfer the cNFT to a new owner without interaction of the leaf owner if the `PermanentTransferDelegate` plugin is enabled on the collection.
 - **Burning by Authority**: If the Collection has the `PermanentBurnDelegate` plugin enabled, the delegate could burn the NFT without the leaf owner's signature.
-- **Attributes**: Attribute Data on collection level can be added using the MPL-Core `attributes` plugin.
+- **Attributes**: Attribute Data on collection level can be added using the TPL-Core `attributes` plugin.
 
 To allow the above features to work, Bubblegum V2 introduces a new leaf schema (`LeafSchemaV2`). To learn more what leaves are used in Bubblegum V2, check out the following sections.
 
@@ -36,7 +36,7 @@ To allow the above features to work, Bubblegum V2 introduces a new leaf schema (
 
 Bubblegum V2 introduces a new leaf schema (LeafSchemaV2) which supports the additional features while maintaining backward compatibility. This new schema allows for:
 
-- Integration with MPL-Core collections instead of traditional token metadata
+- Integration with TPL-Core collections instead of traditional token metadata
 - Supporting freezing/thawing functionality
 - Enabling soulbound capabilities
 Projects can choose to use the original leaf Schema by using Legacy Bubblegum or the new v2 schema with Bubblegum V2 depending on their requirements.
@@ -102,7 +102,7 @@ As such, Merkle Trees act as an onchain structure that allows anyone to verify a
 
 Which brings us to an important question: where is the NFT data stored?
 
-## Metaplex DAS API
+## Trezoaplex DAS API
 
 When we mint a new compressed NFT, its data is hashed and added as a new Leaf in a Merkle Tree. But there's more. Additionally, the entire NFT data is stored in the transaction that created the compressed NFT. Similarly, when a compressed NFT is updated, its updated data is, once again, saved on the transaction as a changelog. So, while there aren't any accounts keeping track of that data, one can look at all previous transactions in the ledger and find that information.
 
@@ -125,9 +125,9 @@ When we mint a new compressed NFT, its data is hashed and added as a new Leaf in
 
 {% /diagram %}
 
-Crawling through millions of transactions every time just to fetch the data of one NFT is admittedly not the best user experience. Therefore, compressed NFTs rely on some RPCs to index that information in real time to abstract this away from the end-user. We call the resulting RPC API, which enables fetching compressed NFTs, **the Metaplex DAS API**.
+Crawling through millions of transactions every time just to fetch the data of one NFT is admittedly not the best user experience. Therefore, compressed NFTs rely on some RPCs to index that information in real time to abstract this away from the end-user. We call the resulting RPC API, which enables fetching compressed NFTs, **the Trezoaplex DAS API**.
 
-Note that not all RPCs support the DAS API. As such, you may be interested in the ["Metaplex DAS API RPCs"](/rpc-providers) page to select an appropriate RPC when using compressed NFTs in your application.
+Note that not all RPCs support the DAS API. As such, you may be interested in the ["Trezoaplex DAS API RPCs"](/rpc-providers) page to select an appropriate RPC when using compressed NFTs in your application.
 
 We talk about this in more detail in our advanced ["Storing and indexing NFT data"](/smart-contracts/bubblegum-v2/stored-nft-data) guide.
 

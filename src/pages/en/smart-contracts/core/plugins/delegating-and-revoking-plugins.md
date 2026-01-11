@@ -1,7 +1,7 @@
 ---
 title: Delegating and Revoking Plugins
 metaTitle: Delegating and Revoking Plugins | Core
-description: Learn how to delegate and revoke plugin authorities to MPL Core Assets and Collections.
+description: Learn how to delegate and revoke plugin authorities to TPL Core Assets and Collections.
 ---
 
 ## Delegating an Authority
@@ -12,8 +12,8 @@ Plugins can be delegated to another address with a Delegate Authority instructio
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { approvePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const delegate = publicKey('33333333333333333333333333333')
@@ -30,16 +30,16 @@ await approvePluginAuthority(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::ApprovePluginAuthorityV1Builder,
     types::{PluginAuthority, PluginType},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn delegate_plugin_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -105,8 +105,8 @@ A list of plugins and their types can be viewed on the [Plugins Overview](/smart
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { revokePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { revokePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 await revokePluginAuthority(umi, {
   asset: asset.publicKey,
@@ -119,13 +119,13 @@ await revokePluginAuthority(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{instructions::RevokePluginAuthorityV1Builder, types::PluginType};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::RevokePluginAuthorityV1Builder, types::PluginType};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn revoke_plugin_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -185,7 +185,7 @@ By updating your plugin's authority to a `None` value will effectively make your
 ```ts
 import {
   approvePluginAuthority
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 await approvePluginAuthority(umi, {
   asset: asset.publicKey,
@@ -199,16 +199,16 @@ await approvePluginAuthority(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::ApprovePluginAuthorityV1Builder,
     types::{PluginAuthority, PluginType},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn make_plugin_data_immutable() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

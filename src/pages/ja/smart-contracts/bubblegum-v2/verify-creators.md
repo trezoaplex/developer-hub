@@ -14,7 +14,7 @@ description: Bubblegumで作成者の検証と検証解除を行う方法を学�
 
 Bubblegumプログラムは、検証しようとしている作成者によって署名される必要がある**verifyCreatorV2**命令を提供します。作成者は既に圧縮NFTの**作成者**配列の一部である必要があります。まだ配列の一部でない場合は、最初に[`updateMetadataV2`](/ja/smart-contracts/bubblegum-v2/update-cnfts)命令を使用して**作成者**配列に作成者を追加してください。
 
-さらに、この命令はBubblegumツリー上のリーフを置き換えるため、圧縮NFTの整合性を検証するためにより多くのパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[次のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)でドキュメント化されています。幸いなことに、Metaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
+さらに、この命令はBubblegumツリー上のリーフを置き換えるため、圧縮NFTの整合性を検証するためにより多くのパラメータを提供する必要があります。これらのパラメータはリーフを変更するすべての命令に共通であるため、[次のFAQ](/ja/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)でドキュメント化されています。幸いなことに、Trezoaplex DAS APIを使用してこれらのパラメータを自動的に取得するヘルパーメソッドを使用できます。
 
 {% dialect-switcher title="圧縮NFTの作成者の検証" %}
 {% dialect title="JavaScript" id="js" %}
@@ -25,11 +25,11 @@ import {
   getAssetWithProof,
   verifyCreatorV2,
   MetadataArgsV2Args
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 import {
   unwrapOption,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 const collectionOption = unwrapOption(assetWithProof.metadata.collection);
@@ -66,11 +66,11 @@ import {
   getAssetWithProof,
   unverifyCreatorV2,
   MetadataArgsV2Args
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 import {
   unwrapOption,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const assetWithProof = await getAssetWithProof(umi, assetId, {truncateCanopy: true});
 const metadata: MetadataArgsV2Args = {

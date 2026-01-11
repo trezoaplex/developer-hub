@@ -1,7 +1,7 @@
 ---
-title: Metaplex 프로그램에 CPI하는 방법
-metaTitle: Metaplex 프로그램에 CPI하는 방법 | 가이드
-description: 각 Metaplex 프로그램에 CPI를 수행할 때 Metaplex가 어떻게 일관된 경험을 제공하는지에 대한 개요입니다.
+title: Trezoaplex 프로그램에 CPI하는 방법
+metaTitle: Trezoaplex 프로그램에 CPI하는 방법 | 가이드
+description: 각 Trezoaplex 프로그램에 CPI를 수행할 때 Trezoaplex가 어떻게 일관된 경험을 제공하는지에 대한 개요입니다.
 ---
 
 ## 소개
@@ -12,13 +12,13 @@ CPI(Cross Program Invocation)는 한 프로그램이 다른 프로그램의 명�
 
 예를 들어, 내가 프로그램을 만들고 이 트랜잭션 중에 NFT나 Asset을 전송해야 한다고 가정해보겠습니다. 내 프로그램은 CPI 호출을 통해 Token Metadata나 Core 프로그램에게 올바른 세부 정보를 제공하면 전송 명령어를 실행해달라고 요청할 수 있습니다.
 
-## Metaplex Rust Transaction CPI 빌더 사용하기
+## Trezoaplex Rust Transaction CPI 빌더 사용하기
 
-Metaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `CpiBuilder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 `CpiBuilder` 자체에서 직접 호출할 수 있습니다.
+Trezoaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할 수 있는 해당 명령어의 `CpiBuilder` 버전도 함께 제공됩니다. 이는 엄청난 양의 코드를 추상화해주고 `CpiBuilder` 자체에서 직접 호출할 수 있습니다.
 
-Core의 `Transfer` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Metaplex crate에도 적용됩니다).
+Core의 `Transfer` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Trezoaplex crate에도 적용됩니다).
 
-[MPL Core crate type docs](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
+[TPL Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
 
 ```
 TransferV1
@@ -35,7 +35,7 @@ TransferV1InstructionData
 빌더를 초기화하려면 `CpiBuilder`에서 `new`를 호출하고 CPI 호출이 이루어지는 프로그램 주소의 프로그램 `AccountInfo`를 전달할 수 있습니다.
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 이 시점에서 `ctrl + click` (PC) 또는 `cmd + click` (Mac)으로 `CpiBuilder::`에서 생성된 `new` 함수에 들어가면 이 특정 CPI 호출에 필요한 모든 CPI 인수(계정 및 데이터)가 표시됩니다.
@@ -43,7 +43,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //TransferV1CpiBuilder의 new() 함수
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -67,7 +67,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //CreateV1CpiBuilder의 new() 함수
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

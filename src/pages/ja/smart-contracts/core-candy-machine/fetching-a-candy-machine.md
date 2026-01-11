@@ -1,7 +1,7 @@
 ---
 title: Core Candy Machineの取得
 metaTitle: Core Candy Machineの取得 | Core Candy Machine
-description: SolanaブロックチェーンからCore Candy Machineのデータを取得する方法。
+description: TrezoaブロックチェーンからCore Candy Machineのデータを取得する方法。
 ---
 
 Core Candy Machineとそのデータの取得は次のように実現できます：
@@ -10,15 +10,15 @@ Core Candy Machineとそのデータの取得は次のように実現できま�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchCandyMachine, mplCandyMachine as mplCoreCandyMachine } from "@metaplex-foundation/mpl-core-candy-machine";
-import { publicKey } from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { fetchCandyMachine, tplCandyMachine as tplCoreCandyMachine } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { publicKey } from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
-const mainnet = "https://api.mainnet-beta.solana.com"
-const devnet = "https://api.devnet.solana.com"
+const mainnet = "https://api.mainnet-beta.trezoa.com"
+const devnet = "https://api.devnet.trezoa.com"
 
 const umi = createUmi(mainnet)
-.use(mplCoreCandyMachine())
+.use(tplCoreCandyMachine())
 
 const candyMachineId = "11111111111111111111111111111111"
 

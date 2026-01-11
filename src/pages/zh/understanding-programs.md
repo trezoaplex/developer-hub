@@ -1,20 +1,20 @@
 ---
 title: 理解程序
 metaTitle: 理解程序 | Developer Hub
-description: Solana程序工作原理简介。
+description: Trezoa程序工作原理简介。
 ---
 
-本页旨在提供Solana程序工作原理的简要概述，并为希望深入了解特定主题的人提供额外的阅读材料。 {% .lead %}
+本页旨在提供Trezoa程序工作原理的简要概述，并为希望深入了解特定主题的人提供额外的阅读材料。 {% .lead %}
 
 ## 简介
 
-与大多数区块链不同，**Solana将逻辑和数据分离**为两个独立的组件。这些分别是**程序**和**账户**。这意味着，程序不是在内部变量中存储数据，而是与存储在账户中的外部数据交互，并有能力修改它们。
+与大多数区块链不同，**Trezoa将逻辑和数据分离**为两个独立的组件。这些分别是**程序**和**账户**。这意味着，程序不是在内部变量中存储数据，而是与存储在账户中的外部数据交互，并有能力修改它们。
 
 这种架构非常适合使程序更加模块化，因为程序交互的数据不绑定到程序本身，可以扩展到新的规模维度。它还非常适合使程序更高效，因为区块链可以在不同账户上并行执行同一程序。
 
 要与程序交互，我们需要使用该程序定义的**指令**。指令可以被视为程序公开的API端点。每个指令都包含一组必须满足才能执行的参数和约束。
 
-总结：**在Solana中，程序定义可用于与称为账户的外部数据存储交互的指令**。
+总结：**在Trezoa中，程序定义可用于与称为账户的外部数据存储交互的指令**。
 
 请注意，从技术上讲，程序是标记为`executable`的特殊类型账户，其唯一目的是存储程序的编译代码。但是，为简化起见，我们将区分这些定义，并使用"账户"一词来指代非可执行账户。
 
@@ -22,13 +22,13 @@ description: Solana程序工作原理简介。
 
 📚 **额外阅读材料**:
 
-- [Solana文档 — 链上程序](https://docs.solana.com/developing/on-chain-programs/overview)
-- [Solana Cookbook — 程序](https://solanacookbook.com/core-concepts/programs.html)
-- [The Anchor Book — Solana编程入门](https://book.anchor-lang.com/prerequisites/intro_to_solana.html)
+- [Trezoa文档 — 链上程序](https://docs.trezoa.com/developing/on-chain-programs/overview)
+- [Trezoa Cookbook — 程序](https://trezoacookbook.com/core-concepts/programs.html)
+- [The Trezoa Book — Trezoa编程入门](https://book.trezoa-lang.com/prerequisites/intro_to_trezoa.html)
 
 ## 账户
 
-在Solana中，**账户用于存储数据**。本质上，它们是存储在特定地址的简单字节数组。账户的地址是加密密钥对的**公钥**。
+在Trezoa中，**账户用于存储数据**。本质上，它们是存储在特定地址的简单字节数组。账户的地址是加密密钥对的**公钥**。
 
 任何有权访问该密钥对**私钥**的人都可以代表该账户签名，根据程序的不同，这可能赋予他们修改该账户存储数据的能力。
 
@@ -36,8 +36,8 @@ description: Solana程序工作原理简介。
 
 📚 **额外阅读材料**:
 
-- [Solana文档 — 账户](https://docs.solana.com/developing/programming-model/accounts)
-- [Solana Cookbook — 账户](https://solanacookbook.com/core-concepts/accounts.html)
+- [Trezoa文档 — 账户](https://docs.trezoa.com/developing/programming-model/accounts)
+- [Trezoa Cookbook — 账户](https://trezoacookbook.com/core-concepts/accounts.html)
 
 ### 程序派生地址 (PDA)
 
@@ -51,8 +51,8 @@ description: Solana程序工作原理简介。
 
 📚 **额外阅读材料**:
 
-- [Solana文档 — PDAs](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
-- [Solana Cookbook — PDAs](https://solanacookbook.com/core-concepts/pdas.html)
+- [Trezoa文档 — PDAs](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+- [Trezoa Cookbook — PDAs](https://trezoacookbook.com/core-concepts/pdas.html)
 
 ### 账户数据
 
@@ -62,15 +62,15 @@ description: Solana程序工作原理简介。
 
 鉴别器用于区分程序内不同类型的账户。它们可以通过多种方式实现，但最常见的三种如下：
 
-- **使用所有账户的第一个字节作为共享枚举**。通过在所有账户前添加共享枚举，我们可以使用序列化数据的第一个字节来识别账户。这是一种简单高效的实现鉴别器的方式。Metaplex维护的大多数程序都使用这种方法。
-- **使用所有账户的第一个字节作为确定性哈希**。这与前一点非常相似，但使用哈希代替枚举。使用Anchor框架创建的程序将隐式使用此方法，因为Anchor将根据账户的名称自动生成该哈希。
-- **无鉴别器，使用账户大小**。如果程序管理的所有账户具有不同的大小，则可以查看其字节数组的长度来确定我们正在处理哪个账户。这是一种性能良好的方法，因为它不需要向数据添加额外的字节，但它限制了程序对账户的灵活性。Solana的[SPL Token程序](https://spl.solana.com/token)使用这种方法，因为它只维护两个不同的固定大小账户。
+- **使用所有账户的第一个字节作为共享枚举**。通过在所有账户前添加共享枚举，我们可以使用序列化数据的第一个字节来识别账户。这是一种简单高效的实现鉴别器的方式。Trezoaplex维护的大多数程序都使用这种方法。
+- **使用所有账户的第一个字节作为确定性哈希**。这与前一点非常相似，但使用哈希代替枚举。使用Trezoa框架创建的程序将隐式使用此方法，因为Trezoa将根据账户的名称自动生成该哈希。
+- **无鉴别器，使用账户大小**。如果程序管理的所有账户具有不同的大小，则可以查看其字节数组的长度来确定我们正在处理哪个账户。这是一种性能良好的方法，因为它不需要向数据添加额外的字节，但它限制了程序对账户的灵活性。Trezoa的[TPL Token程序](https://tpl.trezoa.com/token)使用这种方法，因为它只维护两个不同的固定大小账户。
 
 ### 字段类型、大小和偏移
 
 每个账户使用不同类型的字段定义自己的数据结构。这些类型影响存储字段所需的字节数。例如，`i8`是8位整数需要1字节，而`i64`是64位整数需要8字节。
 
-在区块链上，账户只是字节数组，因此了解每个字段的大小以及它们从该数组的哪个位置开始（即其偏移量）非常重要。这在使用[`memcmp`过滤器](https://solanacookbook.com/guides/get-program-accounts.html#memcmp)从指定程序获取多个账户时很有用。
+在区块链上，账户只是字节数组，因此了解每个字段的大小以及它们从该数组的哪个位置开始（即其偏移量）非常重要。这在使用[`memcmp`过滤器](https://trezoacookbook.com/guides/get-program-accounts.html#memcmp)从指定程序获取多个账户时很有用。
 
 请注意，并非所有字段都有固定大小。例如，`Vec<i8>`是8位整数的向量，可能包含零个、一个或多个项目。因此，基于位于第一个可变大小字段之后的字段过滤账户变得更加复杂。
 
@@ -107,9 +107,9 @@ description: Solana程序工作原理简介。
 
 📚 **额外阅读材料**:
 
-- [Solana文档 — 交易](https://docs.solana.com/developing/programming-model/transactions)
-- [Solana文档 — 指令](https://docs.solana.com/developing/programming-model/transactions#instructions)
-- [Solana Cookbook — 交易](https://solanacookbook.com/core-concepts/transactions.html)
+- [Trezoa文档 — 交易](https://docs.trezoa.com/developing/programming-model/transactions)
+- [Trezoa文档 — 指令](https://docs.trezoa.com/developing/programming-model/transactions#instructions)
+- [Trezoa Cookbook — 交易](https://trezoacookbook.com/core-concepts/transactions.html)
 
 ### 签名者和/或可写账户
 
@@ -131,5 +131,5 @@ description: Solana程序工作原理简介。
 
 📚 **额外阅读材料**:
 
-- [Solana文档 — CPI](https://docs.solana.com/developing/programming-model/calling-between-programs#cross-program-invocations)
-- [在Anchor程序中使用CPI](https://book.anchor-lang.com/anchor_in_depth/CPIs.html)
+- [Trezoa文档 — CPI](https://docs.trezoa.com/developing/programming-model/calling-between-programs#cross-program-invocations)
+- [在Trezoa程序中使用CPI](https://book.trezoa-lang.com/anchor_in_depth/CPIs.html)

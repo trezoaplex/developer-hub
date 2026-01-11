@@ -25,7 +25,7 @@ description: "バイヤーエスクローアカウントの管理方法を説明
 以下は、特定のAuction Houseのバイヤーエスクローアカウントの残高を取得するコードスニペットです。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const buyerBalance = await metaplex
     .auctionHouse()
@@ -50,7 +50,7 @@ const buyerBalance = await metaplex
 Auction Houseのバイヤーのウォレットからバイヤーエスクローアカウントに資金を転送する方法を見てみましょう。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const depositResponse = await metaplex
     .auctionHouse()
@@ -79,7 +79,7 @@ Auction Houseは、ユーザーが資金を返却したい場合や入札をキ�
 特定のAuction Houseのバイヤーエスクローウォレットからバイヤーのウォレットに資金を引き出す方法を見てみましょう。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const withdrawResponse = await metaplex
     .auctionHouse()

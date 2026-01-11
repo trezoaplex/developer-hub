@@ -1,7 +1,7 @@
 ---
 title: 직렬화 해제
 metaTitle: 직렬화 해제 | Core
-description: Metaplex Core 패키지를 사용하여 자산 계정, 컬렉션 계정 및 플러그인의 직렬화 해제에 대해 알아보세요.
+description: Trezoaplex Core 패키지를 사용하여 자산 계정, 컬렉션 계정 및 플러그인의 직렬화 해제에 대해 알아보세요.
 ---
 
 Core의 디지털 자산은 기본 자산 데이터와 플러그인을 모두 포함하는 정확히 **하나의 온체인 계정**으로 구성됩니다.
@@ -37,7 +37,7 @@ console.log({ assetData })
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -49,7 +49,7 @@ println!("assetV1: {:?}", asset_v1);
 ```
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 ```rust
 let asset = ctx.accounts.asset;
 
@@ -93,7 +93,7 @@ console.log({ assetData })
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -106,7 +106,7 @@ println!("collection_V1: {:?}", collection_v1);
 
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 
 ```rust
 let collection = ctx.accounts.collection;

@@ -1,12 +1,12 @@
 ---
-title: Metaplex Rust SDK
-metaTitle: Metaplex Rust SDK | ガイド
-description: Metaplex Rust SDKの簡単な概要。
+title: Trezoaplex Rust SDK
+metaTitle: Trezoaplex Rust SDK | ガイド
+description: Trezoaplex Rust SDKの簡単な概要。
 ---
 
 ## はじめに
 
-Metaplexは、私たちのプログラムのほとんどにRust SDKを提供しており、一貫性があり予測可能な出力と機能を持ち、私たちの製品を扱う開発者の統合時間の改善につながります。
+Trezoaplexは、私たちのプログラムのほとんどにRust SDKを提供しており、一貫性があり予測可能な出力と機能を持ち、私たちの製品を扱う開発者の統合時間の改善につながります。
 
 ## モジュール
 
@@ -21,17 +21,17 @@ Core Rust SDKは、いくつかのモジュールに整理されています：
 
 **accounts**モジュールは、オンチェーンアカウント構造に基づいて生成されます。これらは、RAWプログラム生成を使用しているか、Anchorなどのフレームワークを使用しているかに基づいて、多数の異なる方法を使用してデシリアライズできます。
 
-これらは`<crate_name>::accounts`からアクセスできます。`mpl-core`の場合、次のようにアカウントにアクセスできます：
+これらは`<crate_name>::accounts`からアクセスできます。`tpl-core`の場合、次のようにアカウントにアクセスできます：
 
 ```rust
-mpl_core::accounts
+tpl_core::accounts
 ```
 
 ### 命令
 
 各SDKには**instructions**モジュールが付属しており、ニーズに応じてボイラープレートの多くを取り除く、指定されたプログラムから提供される命令の複数のバージョンが付属しています。
 
-以下の例は、`mpl-core`クレートから来るすべての`CreateV1`命令を示しています。
+以下の例は、`tpl-core`クレートから来るすべての`CreateV1`命令を示しています。
 
 ```
 CreateV1
@@ -43,20 +43,20 @@ CreateV1InstructionArgs
 CreateV1InstructionData
 ```
 
-これらは`<crate_name>::instructions`からアクセスできます。`mpl-core`の場合、次のようにアカウントにアクセスできます：
+これらは`<crate_name>::instructions`からアクセスできます。`tpl-core`の場合、次のようにアカウントにアクセスできます：
 
 ```rust
-mpl_core::instructions
+tpl_core::instructions
 ```
 
 ### 型
 
-各Metaplex Rust SDKには**types**モジュールが付属しており、初期のaccountsモジュール構造体にない可能性のあるすべての必要な追加型を提供します。
+各Trezoaplex Rust SDKには**types**モジュールが付属しており、初期のaccountsモジュール構造体にない可能性のあるすべての必要な追加型を提供します。
 
-これらは`<crate_name>::types`からアクセスできます。`mpl-core`の場合、次のようにアカウントにアクセスできます：
+これらは`<crate_name>::types`からアクセスできます。`tpl-core`の場合、次のようにアカウントにアクセスできます：
 
 ```rust
-mpl_core::types
+tpl_core::types
 ```
 
 ### エラー
@@ -65,14 +65,14 @@ mpl_core::types
 
 ## 命令ビルダー
 
-Metaplex Rust SDKには、現在インポートできる各命令の2つの**Builder**バージョンも付属しています。これにより大量のコードが抽象化され、送信準備の整った命令が返されます。
+Trezoaplex Rust SDKには、現在インポートできる各命令の2つの**Builder**バージョンも付属しています。これにより大量のコードが抽象化され、送信準備の整った命令が返されます。
 
 これらには以下が含まれます：
 
 - Builder
 - CpiBuilder
 
-[mpl-Coreクレートドキュメント](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)の`CreateV1`の場合、これらの命令が現在利用可能です。
+[tpl-Coreクレートドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の`CreateV1`の場合、これらの命令が現在利用可能です。
 
 ```
 CreateV1
@@ -100,19 +100,19 @@ CreateV1Builder::new();
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 ```
 
@@ -124,7 +124,7 @@ pub struct CreateV1Builder {
 /// `[optional account]`
     /// 新しいアセットの所有者。存在しない場合はオーソリティにデフォルト設定されます。
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
@@ -138,22 +138,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 ```
 
-命令が準備できたので、RPCに送信する通常のSolanaトランザクションを作成する必要があります。これにはブロックハッシュと署名者が含まれます。
+命令が準備できたので、RPCに送信する通常のTrezoaトランザクションを作成する必要があります。これにはブロックハッシュと署名者が含まれます。
 
 ### 完全なBuilderの例
 
-これは、Metaplex `Builder`関数を使用して命令を作成し、そのトランザクションをチェーンに送信する完全な例です。
+これは、Trezoaplex `Builder`関数を使用して命令を作成し、そのトランザクションをチェーンに送信する完全な例です。
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -162,7 +162,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -183,8 +183,8 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 ### CpiBuilder
 
-`CpiBuilder`命令は、独自のプログラムからMetaplexプログラムから命令を呼び出して実行したい場合に使用するよう設計されています。
+`CpiBuilder`命令は、独自のプログラムからTrezoaplexプログラムから命令を呼び出して実行したい場合に使用するよう設計されています。
 
 `CpiBuilders`について議論する完全な別のガイドがあり、こちらで見ることができます：
 
-[Metaplexプログラムへのメンテナンス](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)
+[Trezoaplexプログラムへのメンテナンス](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)

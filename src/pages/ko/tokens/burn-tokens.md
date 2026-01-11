@@ -1,12 +1,12 @@
 ---
 title: 대체 가능 토큰 소각하기
-metaTitle: Solana에서 대체 가능 토큰을 소각하는 방법 | 토큰
-description: JavaScript와 Umi를 사용하여 Solana에서 대체 가능 SPL 토큰을 소각하는 방법을 알아보세요
+metaTitle: Trezoa에서 대체 가능 토큰을 소각하는 방법 | 토큰
+description: JavaScript와 Umi를 사용하여 Trezoa에서 대체 가능 TPL 토큰을 소각하는 방법을 알아보세요
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-대체 가능 토큰을 소각하여 Solana 블록체인에서 유통에서 영구적으로 제거합니다. {% .lead %}
+대체 가능 토큰을 소각하여 Trezoa 블록체인에서 유통에서 영구적으로 제거합니다. {% .lead %}
 
 ## 토큰 소각하기
 

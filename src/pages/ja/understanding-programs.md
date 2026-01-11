@@ -1,20 +1,20 @@
 ---
 title: プログラムの理解
 metaTitle: プログラムの理解 | Developer Hub
-description: Solanaでプログラムがどのように動作するかの簡単な概要。
+description: Trezoaでプログラムがどのように動作するかの簡単な概要。
 ---
 
-このページは、Solanaでプログラムがどのように動作するかの簡単な概要を提供し、特定の主題について詳しく学びたい方のための追加の読み物を提供することを目的としています。 {% .lead %}
+このページは、Trezoaでプログラムがどのように動作するかの簡単な概要を提供し、特定の主題について詳しく学びたい方のための追加の読み物を提供することを目的としています。 {% .lead %}
 
 ## イントロダクション
 
-ほとんどのブロックチェーンとは異なり、**Solanaはロジックとデータを**2つの別々のコンポーネントに分離しています。これらは、それぞれ**プログラム**と**アカウント**です。つまり、内部的に変数内にデータを保存する代わりに、プログラムはアカウントに保存された外部データと相互作用し、それらを変更する能力を持ちます。
+ほとんどのブロックチェーンとは異なり、**Trezoaはロジックとデータを**2つの別々のコンポーネントに分離しています。これらは、それぞれ**プログラム**と**アカウント**です。つまり、内部的に変数内にデータを保存する代わりに、プログラムはアカウントに保存された外部データと相互作用し、それらを変更する能力を持ちます。
 
 このアーキテクチャは、プログラムが相互作用するデータがプログラム自体に束縛されず、新たな規模の次元にスケールできるため、プログラムをよりモジュラーにするのに優れています。また、ブロックチェーンが同じプログラムを異なるアカウントで並列実行することを可能にするため、プログラムをより高性能にするのにも優れています。
 
 プログラムと相互作用するには、そのプログラムによって定義された**インストラクション**を使用する必要があります。インストラクションは、プログラムによって公開されるAPIエンドポイントと考えることができます。各インストラクションには、実行するために満たす必要のある一連のパラメータと制約が含まれています。
 
-要約すると：**Solanaでは、プログラムがアカウントと呼ばれる外部データストアと相互作用するために使用できるインストラクションを定義します**。
+要約すると：**Trezoaでは、プログラムがアカウントと呼ばれる外部データストアと相互作用するために使用できるインストラクションを定義します**。
 
 技術的には、プログラムは`executable`としてマークされた特別な種類のアカウントであり、その全目的はプログラムのコンパイルされたコードを保存することであることに注意してください。ただし、簡素化のために、これらの定義を区別し、非実行可能アカウントを指すために「アカウント」という用語を使用します。
 
@@ -22,13 +22,13 @@ description: Solanaでプログラムがどのように動作するかの簡単�
 
 📚 **追加の読み物**:
 
-- [Solana Documentation — On-chain Programs](https://docs.solana.com/developing/on-chain-programs/overview)
-- [Solana Cookbook — Programs](https://solanacookbook.com/core-concepts/programs.html)
-- [The Anchor Book — Intro to Programming on Solana](https://book.anchor-lang.com/prerequisites/intro_to_solana.html)
+- [Trezoa Documentation — On-chain Programs](https://docs.trezoa.com/developing/on-chain-programs/overview)
+- [Trezoa Cookbook — Programs](https://trezoacookbook.com/core-concepts/programs.html)
+- [The Trezoa Book — Intro to Programming on Trezoa](https://book.trezoa-lang.com/prerequisites/intro_to_trezoa.html)
 
 ## アカウント
 
-Solanaでは、**アカウントはデータを保存するために使用されます**。本質的に、それらは特定のアドレスに保存されたシンプルなバイト配列です。アカウントのアドレスは、暗号鍵ペアの**公開鍵**です。
+Trezoaでは、**アカウントはデータを保存するために使用されます**。本質的に、それらは特定のアドレスに保存されたシンプルなバイト配列です。アカウントのアドレスは、暗号鍵ペアの**公開鍵**です。
 
 その鍵ペアの**秘密鍵**にアクセスできる人は誰でも、そのアカウントに代わって署名することができ、プログラムによっては、そのアカウントに保存されたデータを変更する能力を与える場合があります。
 
@@ -36,8 +36,8 @@ Solanaでは、**アカウントはデータを保存するために使用され
 
 📚 **追加の読み物**:
 
-- [Solana Documentation — Accounts](https://docs.solana.com/developing/programming-model/accounts)
-- [Solana Cookbook — Accounts](https://solanacookbook.com/core-concepts/accounts.html)
+- [Trezoa Documentation — Accounts](https://docs.trezoa.com/developing/programming-model/accounts)
+- [Trezoa Cookbook — Accounts](https://trezoacookbook.com/core-concepts/accounts.html)
 
 ### Program Derived Addresses (PDA)
 
@@ -51,8 +51,8 @@ Solanaでは、**アカウントはデータを保存するために使用され
 
 📚 **追加の読み物**:
 
-- [Solana Documentation — PDAs](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
-- [Solana Cookbook — PDAs](https://solanacookbook.com/core-concepts/pdas.html)
+- [Trezoa Documentation — PDAs](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+- [Trezoa Cookbook — PDAs](https://trezoacookbook.com/core-concepts/pdas.html)
 
 ### アカウントデータ
 
@@ -62,15 +62,15 @@ Solanaでは、**アカウントはデータを保存するために使用され
 
 ディスクリミネータは、プログラム内の異なるタイプのアカウントを区別するために使用されます。多くの方法で実装できますが、最も一般的な3つを以下に示します：
 
-- **すべてのアカウントの最初のバイトとして共有Enumを使用**。すべてのアカウントに共有Enumを接頭辞として付けることで、シリアル化されたデータの最初のバイトを使用してアカウントを識別できます。これはシンプルで効率的なディスクリミネータの実装方法です。Metaplexによって維持されているプログラムのほとんどはこのアプローチを使用します。
-- **すべてのアカウントの最初のバイトとして決定論的ハッシュを使用**。これは前のポイントと非常に似ていますが、Enumの代わりにハッシュを使用します。Anchorフレームワークを使用して作成されたプログラムは、AnchorがアカウントのBezogen名に基づいてそのハッシュを自動的に生成するため、このアプローチを暗黙的に使用することになります。
-- **ディスクリミネータなし、アカウントのサイズを使用**。プログラムが管理するすべてのアカウントが異なるサイズを持つ場合、そのバイト配列の長さを調べて、どのアカウントを扱っているかを判断できます。これは、データに余分なバイトを追加する必要がないため、パフォーマンスが良いアプローチですが、プログラムがアカウントでどれだけ柔軟であるかを制限します。Solanaの[SPL Token Program](https://spl.solana.com/token)は、2つの異なる固定サイズのアカウントしか維持しないため、このアプローチを使用します。
+- **すべてのアカウントの最初のバイトとして共有Enumを使用**。すべてのアカウントに共有Enumを接頭辞として付けることで、シリアル化されたデータの最初のバイトを使用してアカウントを識別できます。これはシンプルで効率的なディスクリミネータの実装方法です。Trezoaplexによって維持されているプログラムのほとんどはこのアプローチを使用します。
+- **すべてのアカウントの最初のバイトとして決定論的ハッシュを使用**。これは前のポイントと非常に似ていますが、Enumの代わりにハッシュを使用します。Trezoaフレームワークを使用して作成されたプログラムは、TrezoaがアカウントのBezogen名に基づいてそのハッシュを自動的に生成するため、このアプローチを暗黙的に使用することになります。
+- **ディスクリミネータなし、アカウントのサイズを使用**。プログラムが管理するすべてのアカウントが異なるサイズを持つ場合、そのバイト配列の長さを調べて、どのアカウントを扱っているかを判断できます。これは、データに余分なバイトを追加する必要がないため、パフォーマンスが良いアプローチですが、プログラムがアカウントでどれだけ柔軟であるかを制限します。Trezoaの[TPL Token Program](https://tpl.trezoa.com/token)は、2つの異なる固定サイズのアカウントしか維持しないため、このアプローチを使用します。
 
 ### フィールドタイプ、サイズ、オフセット
 
 各アカウントは、異なるタイプのフィールドを使用して独自のデータ構造を定義します。これらのタイプは、フィールドを保存するために必要なバイト数に影響します。たとえば、`i8`は1バイトを必要とする8ビット整数であり、`i64`は8バイトを必要とする64ビット整数です。
 
-ブロックチェーンでは、アカウントは単なるバイト配列なので、各フィールドのサイズとこの配列のどこから開始するか（つまり、そのオフセット）を理解することが重要です。これは、[`memcmp`フィルターを使用して](https://solanacookbook.com/guides/get-program-accounts.html#memcmp)指定されたプログラムから複数のアカウントを取得する際に役立ちます。
+ブロックチェーンでは、アカウントは単なるバイト配列なので、各フィールドのサイズとこの配列のどこから開始するか（つまり、そのオフセット）を理解することが重要です。これは、[`memcmp`フィルターを使用して](https://trezoacookbook.com/guides/get-program-accounts.html#memcmp)指定されたプログラムから複数のアカウントを取得する際に役立ちます。
 
 すべてのフィールドが固定サイズを持つわけではないことに注意してください。たとえば、`Vec<i8>`は8ビット整数のベクターであり、なし、1つ、または多くのアイテムを含む場合があります。そのため、最初の可変サイズフィールドの後に位置するフィールドに基づいてアカウントをフィルタリングすることがはるかに複雑になります。
 
@@ -107,9 +107,9 @@ Metadataアカウントを例に取りましょう。
 
 📚 **追加の読み物**:
 
-- [Solana Documentation — Transactions](https://docs.solana.com/developing/programming-model/transactions)
-- [Solana Documentation — Instructions](https://docs.solana.com/developing/programming-model/transactions#instructions)
-- [Solana Cookbook — Transactions](https://solanacookbook.com/core-concepts/transactions.html)
+- [Trezoa Documentation — Transactions](https://docs.trezoa.com/developing/programming-model/transactions)
+- [Trezoa Documentation — Instructions](https://docs.trezoa.com/developing/programming-model/transactions#instructions)
+- [Trezoa Cookbook — Transactions](https://trezoacookbook.com/core-concepts/transactions.html)
 
 ### 署名者および/または書き込み可能アカウント
 
@@ -131,5 +131,5 @@ Cross-Program Invocationsにより、プログラムは自分のインストラ�
 
 📚 **追加の読み物**:
 
-- [Solana Documentation — CPI](https://docs.solana.com/developing/programming-model/calling-between-programs#cross-program-invocations)
-- [Using CPIs with Anchor Programs](https://book.anchor-lang.com/anchor_in_depth/CPIs.html)
+- [Trezoa Documentation — CPI](https://docs.trezoa.com/developing/programming-model/calling-between-programs#cross-program-invocations)
+- [Using CPIs with Trezoa Programs](https://book.trezoa-lang.com/anchor_in_depth/CPIs.html)

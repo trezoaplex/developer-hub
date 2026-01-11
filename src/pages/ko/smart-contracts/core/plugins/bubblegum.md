@@ -6,14 +6,14 @@ description: Bubblegum 플러그인을 사용하여 압축 NFT에 사용할 수 
 
 `Bubblegum` 플러그인은 압축 NFT에 사용할 수 있는 컬렉션을 생성할 수 있도록 하는 `권한 관리` 플러그인입니다.
 
-이 플러그인은 `MPL Core 컬렉션`에서만 사용할 수 있습니다.
+이 플러그인은 `TPL Core 컬렉션`에서만 사용할 수 있습니다.
 
 ## 호환성
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## 인수
 
@@ -27,17 +27,17 @@ description: Bubblegum 플러그인을 사용하여 압축 NFT에 사용할 수 
 ```ts
 import {
   createCollection,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   generateSigner,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 
 const collectionSigner = generateSigner(umi);
 
 await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-nft.json",
+    uri: "https://exatple.com/my-nft.json",
     plugins: [
       {
         type: "BubblegumV2",
@@ -58,7 +58,7 @@ await createCollection(umi, {
 ```ts
 import {
   addCollectionPlugin,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

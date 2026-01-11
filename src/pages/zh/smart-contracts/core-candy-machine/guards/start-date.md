@@ -74,7 +74,7 @@ description: "Core Candy Machine '开始日期' 守卫决定了 Candy Machine �
 {% totem %}
 
 ```ts
-import { dateTime } from "@metaplex-foundation/umi";
+import { dateTime } from "@trezoaplex-foundation/umi";
 
 create(umi, {
   // ...
@@ -84,7 +84,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [StartDate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/StartDate.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [StartDate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/StartDate.html)
 
 {% /totem %}
 {% /dialect %}

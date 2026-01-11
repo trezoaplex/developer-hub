@@ -1,16 +1,16 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/mpl-token-metadata @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+// npm install @trezoaplex-foundation/tpl-token-metadata @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import {
   fetchDigitalAsset,
-  mplTokenMetadata
-} from '@metaplex-foundation/mpl-token-metadata'
+  tplTokenMetadata
+} from '@trezoaplex-foundation/tpl-token-metadata'
 // [/IMPORTS]
 
 // [SETUP]
 // Initialize Umi with your RPC endpoint
-const umi = createUmi('https://api.devnet.solana.com').use(mplTokenMetadata())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplTokenMetadata())
 
 // The mint address of the token you want to fetch
 const mintAddress = publicKey('YOUR_TOKEN_MINT_ADDRESS')

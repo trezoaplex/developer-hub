@@ -1,16 +1,16 @@
 ---
-title: 如何使用 Anchor 创建 Core NFT Asset
-metaTitle: 如何使用 Anchor 创建 Core NFT Asset | Core 指南
-description: 学习如何使用 Anchor 和 Metaplex Core 在 Solana 上创建 Core NFT Asset！
+title: 如何使用 Trezoa 创建 Core NFT Asset
+metaTitle: 如何使用 Trezoa 创建 Core NFT Asset | Core 指南
+description: 学习如何使用 Trezoa 和 Trezoaplex Core 在 Trezoa 上创建 Core NFT Asset！
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-本指南将演示使用 `mpl-core` Rust SDK crate 通过 **Anchor** 框架在 **Solana** 程序中通过 CPI 创建 **Core NFT Asset**。
+本指南将演示使用 `tpl-core` Rust SDK crate 通过 **Trezoa** 框架在 **Trezoa** 程序中通过 CPI 创建 **Core NFT Asset**。
 
 {% callout title="什么是 Core？" %}
 
-**Core** 使用单账户设计，与其他方案相比降低了铸造成本并改善了 Solana 网络负载。它还具有灵活的插件系统，允许开发者修改资产的行为和功能。
+**Core** 使用单账户设计，与其他方案相比降低了铸造成本并改善了 Trezoa 网络负载。它还具有灵活的插件系统，允许开发者修改资产的行为和功能。
 
 {% /callout %}
 
@@ -18,18 +18,18 @@ updated: '06-18-2024'
 
 {% callout title="什么是 Asset？" %}
 
-与现有的 Asset 程序（如 Solana 的 Token 程序）不同，Metaplex Core 和 Core NFT Assets（有时称为 Core NFT Assets）不依赖多个账户，如关联代币账户。相反，Core NFT Assets 将钱包和"mint"账户之间的关系存储在资产本身中。
+与现有的 Asset 程序（如 Trezoa 的 Token 程序）不同，Trezoaplex Core 和 Core NFT Assets（有时称为 Core NFT Assets）不依赖多个账户，如关联代币账户。相反，Core NFT Assets 将钱包和"mint"账户之间的关系存储在资产本身中。
 
 {% /callout %}
 
 ## 前提条件
 
 - 您选择的代码编辑器（推荐带有 **Rust Analyzer 插件**的 **Visual Studio Code**）
-- Anchor **0.30.1** 或更高版本。
+- Trezoa **0.30.1** 或更高版本。
 
 ## 初始设置
 
-在本指南中，我们将使用 **Anchor**，采用单文件方法，所有必要的宏都可以在 `lib.rs` 文件中找到：
+在本指南中，我们将使用 **Trezoa**，采用单文件方法，所有必要的宏都可以在 `lib.rs` 文件中找到：
 - `declare_id`：指定程序的链上地址。
 - `#[program]`：指定包含程序指令逻辑的模块。
 - `#[derive(Accounts)]`：应用于结构体以指示指令所需的账户列表。
@@ -39,24 +39,24 @@ updated: '06-18-2024'
 
 ### 初始化程序
 
-首先使用 `avm`（Anchor Version Manager）初始化一个新项目（可选）。要初始化它，在终端中运行以下命令：
+首先使用 `avm`（Trezoa Version Manager）初始化一个新项目（可选）。要初始化它，在终端中运行以下命令：
 
 ```
-anchor init create-core-asset-example
+trezoa init create-core-asset-exatple
 ```
 
 ### 所需 Crates
 
-在本指南中，我们将使用启用了 `anchor` 功能的 `mpl_core` crate。要安装它，首先导航到 `create-core-asset-example` 目录：
+在本指南中，我们将使用启用了 `trezoa` 功能的 `tpl_core` crate。要安装它，首先导航到 `create-core-asset-exatple` 目录：
 
 ```
-cd create-core-asset-example
+cd create-core-asset-exatple
 ```
 
 然后运行以下命令：
 
 ```
-cargo add mpl-core --features anchor
+cargo add tpl-core --features trezoa
 ```
 
 ## 程序
@@ -68,8 +68,8 @@ cargo add mpl-core --features anchor
 ```rust
 use anchor_lang::prelude::*;
 
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     accounts::BaseCollectionV1,
     instructions::CreateV2CpiBuilder,
 };
@@ -82,7 +82,7 @@ pub struct CreateAssetArgs {
 }
 
 #[program]
-pub mod create_core_asset_example {
+pub mod create_core_asset_exatple {
     use super::*;
 
     pub fn create_core_asset(ctx: Context<CreateAsset>, args: CreateAssetArgs) -> Result<()> {
@@ -99,7 +99,7 @@ pub struct CreateAsset<'info> {
 
 ### 创建 Args 结构
 
-为了保持函数的组织性并避免过多参数造成的混乱，标准做法是通过结构化格式传递所有输入。这通过定义一个参数结构（`CreateAssetArgs`）并派生 `AnchorDeserialize` 和 `AnchorSerialize` 来实现，这允许结构体使用 NBOR 序列化为二进制格式，并使其可被 **Anchor** 读取。
+为了保持函数的组织性并避免过多参数造成的混乱，标准做法是通过结构化格式传递所有输入。这通过定义一个参数结构（`CreateAssetArgs`）并派生 `AnchorDeserialize` 和 `AnchorSerialize` 来实现，这允许结构体使用 NBOR 序列化为二进制格式，并使其可被 **Trezoa** 读取。
 
 ```rust
 #[derive(AnchorDeserialize, AnchorSerialize)]
@@ -111,7 +111,7 @@ pub struct CreateAssetArgs {
 
 在这个 `CreateAssetArgs` 结构中，**name** 和 **uri** 字段作为输入提供，它们将作为用于创建 **Core NFT Asset** 的 `CreateV2CpiBuilder` 指令的参数。
 
-**注意**：由于这是一个专注于 Anchor 的指南，我们不会在这里介绍如何创建 Uri。如果您不确定如何操作，请参考[此示例](/zh/smart-contracts/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#creating-the-metadata-for-the-asset)
+**注意**：由于这是一个专注于 Trezoa 的指南，我们不会在这里介绍如何创建 Uri。如果您不确定如何操作，请参考[此示例](/zh/smart-contracts/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript#creating-the-metadata-for-the-asset)
 
 ### 创建 Account 结构
 
@@ -140,14 +140,14 @@ pub struct CreateAsset<'info> {
     pub authority: Option<Signer<'info>>,
     #[account(mut)]
     pub payer: Signer<'info>,
-    /// CHECK: this account will be checked by the mpl_core program
+    /// CHECK: this account will be checked by the tpl_core program
     pub owner: Option<UncheckedAccount<'info>>,
-    /// CHECK: this account will be checked by the mpl_core program
+    /// CHECK: this account will be checked by the tpl_core program
     pub update_authority: Option<UncheckedAccount<'info>>,
     pub system_program: Program<'info, System>,
-    #[account(address = MPL_CORE_ID)]
+    #[account(address = TPL_CORE_ID)]
     /// CHECK: this account is checked by the address constraint
-    pub mpl_core_program: UncheckedAccount<'info>,
+    pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -193,7 +193,7 @@ pub fn create_core_asset(ctx: Context<CreateAsset>, args: CreateAssetArgs) -> Re
     None => None,
   };
 
-  CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+  CreateV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.asset.to_account_info())
     .collection(collection.as_ref())
     .authority(authority.as_ref())
@@ -211,7 +211,7 @@ pub fn create_core_asset(ctx: Context<CreateAsset>, args: CreateAssetArgs) -> Re
 
 在这个函数中，`CreateAsset` 结构中定义的账户使用 `ctx.accounts` 访问。在将这些账户传递给 `CreateV2CpiBuilder` 程序指令之前，需要使用 `.to_account_info()` 方法将它们转换为原始数据形式。
 
-这种转换是必要的，因为构建器需要账户以这种格式与 Solana 运行时正确交互。
+这种转换是必要的，因为构建器需要账户以这种格式与 Trezoa 运行时正确交互。
 
 `CreateAsset` 结构中的一些账户是 `optional` 的，这意味着它们的值可能是 `Some(account)` 或 `None`。为了在将这些可选账户传递给构建器之前处理它们，我们使用 match 语句来检查账户是存在（Some）还是不存在（None），并根据此检查，如果账户存在则将其绑定为 `Some(account.to_account_info())`，如果不存在则绑定为 `None`。如下所示：
 
@@ -226,7 +226,7 @@ let collection = match &ctx.accounts.collection {
 
 准备好所有必要的账户后，我们将它们传递给 `CreateV2CpiBuilder` 并使用 `.invoke()` 执行指令，如果需要使用签名者种子则使用 `.invoke_signed()`。
 
-有关 Metaplex CPI Builder 工作原理的更多详细信息，您可以参考此[文档](/zh/guides/rust/how-to-cpi-into-a-metaplex-program#using-metaplex-rust-transaction-cpi-builders)
+有关 Trezoaplex CPI Builder 工作原理的更多详细信息，您可以参考此[文档](/zh/guides/rust/how-to-cpi-into-a-trezoaplex-program#using-trezoaplex-rust-transaction-cpi-builders)
 
 ### 附加操作
 
@@ -235,7 +235,7 @@ let collection = match &ctx.accounts.collection {
 首先，让我们添加所有额外必要的导入：
 
 ```rust
-use mpl_core::types::{
+use tpl_core::types::{
     Plugin, FreezeDelegate, PluginAuthority,
     ExternalPluginAdapterInitInfo, AppDataInitInfo,
     ExternalPluginAdapterSchema
@@ -270,7 +270,7 @@ external_plugin_adapters.push(
 最后，让我们像这样将这些插件集成到 `CreateV2CpiBuilder` 程序指令中：
 
 ```rust
-CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+CreateV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
   .asset(&ctx.accounts.asset.to_account_info())
   .collection(collection.as_ref())
   .authority(authority.as_ref())
@@ -292,32 +292,32 @@ CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
 我们现在已经到达创建 Core Collection 指南的"测试"部分。但在测试我们构建的程序之前，我们需要编译工作区。使用以下命令构建所有内容，使其准备好进行部署和测试：
 
 ```
-anchor build
+trezoa build
 ```
 
-构建后，我们应该部署程序以便我们可以用脚本访问它。我们可以在 `anchor.toml` 文件中设置要部署程序的集群，然后使用以下命令：
+构建后，我们应该部署程序以便我们可以用脚本访问它。我们可以在 `trezoa.toml` 文件中设置要部署程序的集群，然后使用以下命令：
 
 ```
-anchor deploy
+trezoa deploy
 ```
 
-最后我们准备好测试程序，但之前，我们需要在 tests 文件夹中编辑 `create-core-asset-example.ts`。
+最后我们准备好测试程序，但之前，我们需要在 tests 文件夹中编辑 `create-core-asset-exatple.ts`。
 
 ### 导入和模板
 
 以下是测试所需的所有导入和一般模板。
 
 ```ts
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
-import { CreateCoreAssetExample } from "../target/types/create_core_asset_example";
-import { Keypair, SystemProgram } from "@solana/web3.js";
-import { MPL_CORE_PROGRAM_ID } from "@metaplex-foundation/mpl-core";
+import * as trezoa from "@coral-xyz/trezoa";
+import { Program } from "@coral-xyz/trezoa";
+import { CreateCoreAssetExatple } from "../target/types/create_core_asset_exatple";
+import { Keypair, SystemProgram } from "@trezoa/web3.js";
+import { TPL_CORE_PROGRAM_ID } from "@trezoaplex-foundation/tpl-core";
 
-describe("create-core-asset-example", () => {
-  anchor.setProvider(anchor.AnchorProvider.env());
-  const wallet = anchor.Wallet.local();
-  const program = anchor.workspace.CreateCoreAssetExample as Program<CreateCoreAssetExample>;
+describe("create-core-asset-exatple", () => {
+  trezoa.setProvider(trezoa.AnchorProvider.env());
+  const wallet = trezoa.Wallet.local();
+  const program = trezoa.workspace.CreateCoreAssetExatple as Program<CreateCoreAssetExatple>;
 
   let asset = Keypair.generate();
 
@@ -336,7 +336,7 @@ it("Create Asset", async () => {
 
   let createAssetArgs = {
     name: 'My Asset',
-    uri: 'https://example.com/my-asset.json',
+    uri: 'https://exatple.com/my-asset.json',
   };
 
   const createAssetTx = await program.methods.createCoreAsset(createAssetArgs)
@@ -348,7 +348,7 @@ it("Create Asset", async () => {
       owner: null,
       updateAuthority: null,
       systemProgram: SystemProgram.programId,
-      mplCoreProgram: MPL_CORE_PROGRAM_ID
+      tplCoreProgram: TPL_CORE_PROGRAM_ID
     })
     .signers([asset, wallet.payer])
     .rpc();
@@ -374,7 +374,7 @@ await program.methods.createCoreAsset(createAssetArgs)
   owner: null,
   updateAuthority: null,
   systemProgram: SystemProgram.programId,
-  mplCoreProgram: MPL_CORE_PROGRAM_ID
+  tplCoreProgram: TPL_CORE_PROGRAM_ID
 })
 ```
 

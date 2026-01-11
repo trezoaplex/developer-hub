@@ -14,8 +14,8 @@ description: 特定のコレクションに属するすべてのデジタルア�
 {% totem-accordion title="UMI例" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
 const umi = createUmi('<ENDPOINT>').use(dasApi())

@@ -6,7 +6,7 @@ export const genesis = {
   name: 'Genesis',
   headline: 'Token Launch Platform',
   description:
-    'A smart contract for launching tokens on Solana via launch pools and presales.',
+    'A smart contract for launching tokens on Trezoa via launch pools and presales.',
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/genesis',
   icon: <SparklesIcon />,
@@ -16,29 +16,29 @@ export const genesis = {
   protocolFees: {
     launchPool: {
       deposit: {
-        solana: '2%',
+        trezoa: '2%',
         payer: 'User',
         notes: 'Fee applied to deposits into Launch Pools.',
       },
       withdraw: {
-        solana: '2%',
+        trezoa: '2%',
         payer: 'User',
         notes: 'Fee applied to withdrawals from Launch Pools during the deposit period.',
       },
       graduation: {
-        solana: '5%',
+        trezoa: '5%',
         payer: 'Launch Pool',
         notes: 'Fee applied to total deposits at the end of the Deposit Period.',
       },
     },
     presale: {
       deposit: {
-        solana: '2%',
+        trezoa: '2%',
         payer: 'User',
         notes: 'Fee applied to deposits into Presales.',
       },
       graduation: {
-        solana: '5%',
+        trezoa: '5%',
         payer: 'Presale',
         notes: 'Fee applied to total deposits at the end of the Deposit Period.',
       },
@@ -110,7 +110,7 @@ export const genesis = {
   localizedNavigation: {
     en: {
       headline: 'Token Launch Platform',
-      description: 'A smart contract for launching tokens on Solana via launch pools and presales.',
+      description: 'A smart contract for launching tokens on Trezoa via launch pools and presales.',
       sections: {
         'Introduction': 'Introduction',
         'SDK': 'SDK',
@@ -129,7 +129,7 @@ export const genesis = {
     },
     ja: {
       headline: 'トークンローンチプラットフォーム',
-      description: 'ローンチプールとプレセールを通じてSolana上でトークンをローンチするためのスマートコントラクト',
+      description: 'ローンチプールとプレセールを通じてTrezoa上でトークンをローンチするためのスマートコントラクト',
       sections: {
         'Introduction': '紹介',
         'SDK': 'SDK',
@@ -148,7 +148,7 @@ export const genesis = {
     },
     ko: {
       headline: '토큰 런치 플랫폼',
-      description: '런치 풀과 프리세일을 통해 Solana에서 토큰을 런치하기 위한 스마트 컨트랙트',
+      description: '런치 풀과 프리세일을 통해 Trezoa에서 토큰을 런치하기 위한 스마트 컨트랙트',
       sections: {
         'Introduction': '소개',
         'SDK': 'SDK',
@@ -167,7 +167,7 @@ export const genesis = {
     },
     zh: {
       headline: '代币发行平台',
-      description: '用于通过发行池和定价销售在Solana上发行代币的智能合约',
+      description: '用于通过发行池和定价销售在Trezoa上发行代币的智能合约',
       sections: {
         'Introduction': '简介',
         'SDK': 'SDK',

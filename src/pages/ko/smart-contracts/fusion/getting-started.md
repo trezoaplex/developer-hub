@@ -1,12 +1,12 @@
 ---
 title: 시작하기
 metaTitle: 시작하기 | Fusion
-description: Metaplex Fusion 사용 방법.
+description: Trezoaplex Fusion 사용 방법.
 ---
 
 ## Fusion이란 무엇인가요?
 
-Fusion은 합성 가능한 NFT에 대한 Metaplex의 해답입니다. Fusion은 프로젝트, 아티스트, 또는 컬렉터가 완전히 동적인 NFT를 생성할 수 있게 해주는 여러 Metaplex 프로그램의 구성체입니다. 계약 수준에서 Fusion은 NFT의 온체인 추적 및 규칙 기반 합성/분해 작업을 관리하는 Trifle에 의해 구동됩니다.
+Fusion은 합성 가능한 NFT에 대한 Trezoaplex의 해답입니다. Fusion은 프로젝트, 아티스트, 또는 컬렉터가 완전히 동적인 NFT를 생성할 수 있게 해주는 여러 Trezoaplex 프로그램의 구성체입니다. 계약 수준에서 Fusion은 NFT의 온체인 추적 및 규칙 기반 합성/분해 작업을 관리하는 Trifle에 의해 구동됩니다.
 
 ## 설정 단계
 

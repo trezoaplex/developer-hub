@@ -1,7 +1,7 @@
 ---
 title: Core JS SDK v1.0
 metaTitle: Core JS SDK v1.0 | Core
-description: Metaplex Core JS SDK v1.0의 새로운 기능은 무엇인가요?
+description: Trezoaplex Core JS SDK v1.0의 새로운 기능은 무엇인가요?
 ---
 
 ## V1 마일스톤!
@@ -20,7 +20,7 @@ description: Metaplex Core JS SDK v1.0의 새로운 기능은 무엇인가요?
 await createV1(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       plugin: createPluginV2({
@@ -39,7 +39,7 @@ await createV1(umi, {
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     { type: 'Attributes', attributeList: [{ key: 'key', value: 'value' }] },
   ],
@@ -84,7 +84,7 @@ const asset = publicKey('11111111111111111111111111111111')
 await updateV1(umi, {
   asset, // publicKey를 받음
   newName: 'New Asset Name',
-  newUri: 'https://example.com/new-uri',
+  newUri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -96,7 +96,7 @@ const asset = await fetchAssetV1(umi, asset)
 await update(umi, {
   asset, // 전체 자산 객체를 받음.
   name: 'New Asset Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 

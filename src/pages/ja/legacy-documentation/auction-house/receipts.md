@@ -17,7 +17,7 @@ description: Auction Houseレシートの生成方法について説明します
 
 さらに、キャンセルされたリスティングとビッドの場合、`CancelListingReceipt`と`CancelBidReceipt`命令を呼び出す必要があります。これら2つの命令を呼び出すと、`ListingReceipt`と`BidReceipt`アカウントの`canceled_at`フィールドが埋められます。
 
-> レシートは標準のgetProgramAccountsデータフローを使用して取得できますが、公式の推奨事項は、SolanaのAccountsDBプラグインを使用して生成されたレシートをインデックス化および追跡することです。
+> レシートは標準のgetProgramAccountsデータフローを使用して取得できますが、公式の推奨事項は、TrezoaのAccountsDBプラグインを使用して生成されたレシートをインデックス化および追跡することです。
 
 上記の各関数にレシートを印刷するために導入できる2つのフィールドがあります：
 

@@ -8,7 +8,7 @@ description: 了解更多关于 Token Metadata 上的可编程 NFT（即 pNFTs�
 
 ## 不再绕过 Token Metadata
 
-由于 Token Metadata 程序构建在 SPL Token 程序之上，任何所有者或 spl-token 委托都可以直接与 SPL Token 程序交互，并在转移和销毁等关键操作上绕过 Token Metadata 程序。虽然这在程序之间创建了良好的可组合性模式，但这也意味着 Token Metadata 程序无法代表创作者强制执行任何规则。
+由于 Token Metadata 程序构建在 TPL Token 程序之上，任何所有者或 tpl-token 委托都可以直接与 TPL Token 程序交互，并在转移和销毁等关键操作上绕过 Token Metadata 程序。虽然这在程序之间创建了良好的可组合性模式，但这也意味着 Token Metadata 程序无法代表创作者强制执行任何规则。
 
 为什么这可能是问题的一个很好的例子是 Token Metadata 无法强制执行二次销售版税。尽管版税百分比存储在 **Metadata** 账户上，但执行转移的用户或程序可以决定是否要遵守它。我们在[下面的部分](#用例版税强制执行)中详细讨论了这一点以及 pNFTs 如何解决这个问题。
 
@@ -16,9 +16,9 @@ description: 了解更多关于 Token Metadata 上的可编程 NFT（即 pNFTs�
 
 可编程 NFT 的工作方式如下：
 
-- **pNFT 的 Token 账户在 SPL Token 程序上始终是冻结的**，无论 pNFT 是否被委托。这确保没有人可以通过直接与 SPL Token 程序交互来绕过 Token Metadata 程序。
-- 每当在 pNFT 的 Token 账户上执行操作时，Token Metadata 程序会**解冻账户、执行操作，然后再次冻结账户**。所有这些都在同一指令中**原子性地**发生。这样，所有可以在 SPL Token 程序上进行的操作对 pNFTs 仍然可用，但它们始终通过 Token Metadata 程序执行。
-- 当在 pNFT 上设置 [Token 委托](/zh/smart-contracts/token-metadata/delegates#token-delegates) 时，信息存储在 **Token Record** 账户中。由于 pNFTs 在 SPL Token 程序上始终是冻结的，Token Record 账户负责跟踪 pNFT 是否真正被锁定。
+- **pNFT 的 Token 账户在 TPL Token 程序上始终是冻结的**，无论 pNFT 是否被委托。这确保没有人可以通过直接与 TPL Token 程序交互来绕过 Token Metadata 程序。
+- 每当在 pNFT 的 Token 账户上执行操作时，Token Metadata 程序会**解冻账户、执行操作，然后再次冻结账户**。所有这些都在同一指令中**原子性地**发生。这样，所有可以在 TPL Token 程序上进行的操作对 pNFTs 仍然可用，但它们始终通过 Token Metadata 程序执行。
+- 当在 pNFT 上设置 [Token 委托](/zh/smart-contracts/token-metadata/delegates#token-delegates) 时，信息存储在 **Token Record** 账户中。由于 pNFTs 在 TPL Token 程序上始终是冻结的，Token Record 账户负责跟踪 pNFT 是否真正被锁定。
 - 因为每个影响 pNFT 的操作都必须通过 Token Metadata 程序，我们创建了一个瓶颈，允许我们为这些操作强制执行授权规则。这些规则在由 **Token Auth Rules** 程序管理的 **Rule Set** 账户中定义。
 
 本质上，这赋予了 pNFTs 以下能力：
@@ -30,7 +30,7 @@ description: 了解更多关于 Token Metadata 上的可编程 NFT（即 pNFTs�
 
 ## 更精细的委托
 
-由于所有 pNFTs 操作都必须通过 Token Metadata 程序，它可以在 spl-token 委托之上创建一个新的委托系统。一个更精细的系统，允许 pNFT 所有者选择他们想要委托给第三方的操作。
+由于所有 pNFTs 操作都必须通过 Token Metadata 程序，它可以在 tpl-token 委托之上创建一个新的委托系统。一个更精细的系统，允许 pNFT 所有者选择他们想要委托给第三方的操作。
 
 这个新委托系统的信息存储在一个特殊的 **Token Record** PDA 上，该 PDA 从 pNFT 的 Mint 和 Token 账户派生。当新的委托权限被分配给 pNFT 时，Token Metadata 程序会在 Token 账户和 Token Record 账户上同步该信息。
 
@@ -123,9 +123,9 @@ const ruleSet = unwrapOptionRecursively(assetWithToken.metadata.programmableConf
 
 ### Authorization Rules 程序
 
-如果您的 pNFT 资产上设置了 `ruleSet`，您需要传入 **Authorization Rules Program ID** 以便验证 `ruleSet`。有两种方法可以获取此 ID，一种是从 `mpl-token-auth-rules` npm 包获取，另一种是手动粘贴 ID。
+如果您的 pNFT 资产上设置了 `ruleSet`，您需要传入 **Authorization Rules Program ID** 以便验证 `ruleSet`。有两种方法可以获取此 ID，一种是从 `tpl-token-auth-rules` npm 包获取，另一种是手动粘贴 ID。
 
-#### mpl-token-auth-rules
+#### tpl-token-auth-rules
 
 ```ts
 const authorizationRulesProgram = getMplTokenAuthRulesProgramId(umi)
@@ -147,7 +147,7 @@ const = authorizationData: { payload: ... },
 
 ## 在任何操作上强制执行规则
 
-可编程 NFT 最重要的功能之一是它们能够在任何影响它们的操作上强制执行一组规则。整个授权层由另一个名为 [Token Auth Rules](/zh/smart-contracts/token-auth-rules) 的 Metaplex 程序提供。虽然该程序用于使 pNFTs 可编程，但它是一个通用程序，可用于为任何用例创建和验证授权规则。
+可编程 NFT 最重要的功能之一是它们能够在任何影响它们的操作上强制执行一组规则。整个授权层由另一个名为 [Token Auth Rules](/zh/smart-contracts/token-auth-rules) 的 Trezoaplex 程序提供。虽然该程序用于使 pNFTs 可编程，但它是一个通用程序，可用于为任何用例创建和验证授权规则。
 
 对于 pNFTs，支持以下操作：
 
@@ -229,7 +229,7 @@ const = authorizationData: { payload: ... },
 
 现在我们对 pNFTs 有了更好的理解，让我们看一个可以用 PNFTs 解决的具体用例：版税强制执行。
 
-如上所述，没有 pNFTs，任何人都可以通过直接与 SPL Token 程序交互来绕过存储在 **Metadata** 账户上的版税百分比。这意味着创作者必须依赖与其资产交互的用户和程序的善意。
+如上所述，没有 pNFTs，任何人都可以通过直接与 TPL Token 程序交互来绕过存储在 **Metadata** 账户上的版税百分比。这意味着创作者必须依赖与其资产交互的用户和程序的善意。
 
 然而，使用 pNFTs，创作者可以设计一个 **Rule Set**，确保**不强制执行版税的程序被禁止在其资产上执行转移**。他们可以使用规则组合来创建允许列表或拒绝列表，具体取决于他们的需求。
 

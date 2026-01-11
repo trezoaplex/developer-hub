@@ -1,6 +1,6 @@
 ---
 title: RPCs
-metaTitle: RPCs | Metaplex CLI
+metaTitle: RPCs | Trezoaplex CLI
 description: 設定内のRPCエンドポイントの管理
 ---
 
@@ -10,16 +10,16 @@ description: 設定内のRPCエンドポイントの管理
 
 ```bash
 # 新しいRPCエンドポイントを追加
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 
 # すべてのRPCエンドポイントをリスト表示
-mplx config rpcs list
+tplx config rpcs list
 
 # RPCエンドポイントを削除
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 
 # アクティブなRPCエンドポイントを設定
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 ## コマンド
@@ -29,7 +29,7 @@ mplx config rpcs set <name>
 設定に新しいRPCエンドポイントを追加します。
 
 ```bash
-mplx config rpcs add <name> <endpoint>
+tplx config rpcs add <name> <endpoint>
 ```
 
 #### 引数
@@ -42,7 +42,7 @@ mplx config rpcs add <name> <endpoint>
 #### 例
 
 ```bash
-mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
+tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### RPCをリスト表示
@@ -50,7 +50,7 @@ mplx config rpcs add mainnet https://api.mainnet-beta.solana.com
 設定されたすべてのRPCエンドポイントを表示します。
 
 ```bash
-mplx config rpcs list
+tplx config rpcs list
 ```
 
 #### 出力
@@ -60,11 +60,11 @@ mplx config rpcs list
 RPC Endpoints
 --------------------------------
 Name: mainnet
-Endpoint: https://api.mainnet-beta.solana.com
+Endpoint: https://api.mainnet-beta.trezoa.com
 Active: true
 
 Name: devnet
-Endpoint: https://api.devnet.solana.com
+Endpoint: https://api.devnet.trezoa.com
 Active: false
 --------------------------------
 ```
@@ -74,7 +74,7 @@ Active: false
 設定からRPCエンドポイントを削除します。
 
 ```bash
-mplx config rpcs remove <name>
+tplx config rpcs remove <name>
 ```
 
 #### 引数
@@ -86,7 +86,7 @@ mplx config rpcs remove <name>
 #### 例
 
 ```bash
-mplx config rpcs remove devnet
+tplx config rpcs remove devnet
 ```
 
 ### アクティブなRPCを設定
@@ -94,7 +94,7 @@ mplx config rpcs remove devnet
 設定のアクティブなRPCエンドポイントを設定します。
 
 ```bash
-mplx config rpcs set <name>
+tplx config rpcs set <name>
 ```
 
 #### 引数
@@ -106,22 +106,22 @@ mplx config rpcs set <name>
 #### 例
 
 ```bash
-mplx config rpcs set mainnet
+tplx config rpcs set mainnet
 ```
 
 ## 設定ファイル
 
-RPCは`~/.mplx/config.json`の設定ファイルに保存されます：
+RPCは`~/.tplx/config.json`の設定ファイルに保存されます：
 
 ```json
 {
   "rpcs": {
     "mainnet": {
-      "endpoint": "https://api.mainnet-beta.solana.com",
+      "endpoint": "https://api.mainnet-beta.trezoa.com",
       "active": true
     },
     "devnet": {
-      "endpoint": "https://api.devnet.solana.com",
+      "endpoint": "https://api.devnet.trezoa.com",
       "active": false
     }
   }

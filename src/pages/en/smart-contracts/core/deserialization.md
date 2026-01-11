@@ -1,7 +1,7 @@
 ---
 title: Deserialization
 metaTitle: Deserialization | Core
-description: Learn about the deserialization of Asset accounts, Collection accounts and plugins using the Metaplex Core packages.
+description: Learn about the deserialization of Asset accounts, Collection accounts and plugins using the Trezoaplex Core packages.
 ---
 
 Digital assets on Core are composed of exactly **one onchain account** that contains both the base asset data and the plugin.
@@ -37,7 +37,7 @@ console.log({ assetData })
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -49,7 +49,7 @@ println!("assetV1: {:?}", asset_v1);
 ```
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 ```rust
 let asset = ctx.accounts.asset;
 
@@ -93,7 +93,7 @@ console.log({ assetData })
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
 let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -106,7 +106,7 @@ println!("collection_V1: {:?}", collection_v1);
 
 {% /dialect %}
 
-{% dialect title="Anchor" id="anchor" %}
+{% dialect title="Trezoa" id="trezoa" %}
 
 ```rust
 let collection = ctx.accounts.collection;
@@ -137,10 +137,10 @@ const assetV1 = await fetchAsset(
   publicKey('11111111111111111111111111111111')
 )
 
-// Example of saving just the deserialized data of the Attributes Plugin
+// Exatple of saving just the deserialized data of the Attributes Plugin
 let attributes_plugin = assetV1.attributes
 
-// Example of saving just the deserialized data of the Royalties Plugin
+// Exatple of saving just the deserialized data of the Royalties Plugin
 let royalties_plugin = assetV1.royalties
 ```
 
@@ -149,11 +149,11 @@ let royalties_plugin = assetV1.royalties
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-// Example of using the AccountInfo of Core Asset account to deserialize an Attributes plugin stored on the asset.
+// Exatple of using the AccountInfo of Core Asset account to deserialize an Attributes plugin stored on the asset.
 let attributes_plugin =
     fetch_plugin::<BaseAssetV1, Attributes>(&account_info, PluginType::Attributes).unwrap();
 
-// // Example of using the AccountInfo of Core Collection account to deserialize an Attributes plugin stored on the asset.
+// // Exatple of using the AccountInfo of Core Collection account to deserialize an Attributes plugin stored on the asset.
 let royalties_plugin =
     fetch_plugin::<BaseCollectionV1, Royalties>(&account_info, PluginType::Royalties).unwrap();
 ```

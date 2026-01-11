@@ -1,10 +1,10 @@
 ---
 title: Core DAS API 확장
 metaTitle: 메서드 | Core DAS API 확장
-description: MPL Core용 디지털 자산 표준 API 확장
+description: TPL Core용 디지털 자산 표준 API 확장
 ---
 
-일반 DAS SDK 외에도 [MPL Core](/ko/smart-contracts/core)용 확장이 생성되어 MPL Core SDK와 함께 사용할 수 있는 올바른 타입을 직접 반환합니다. 또한 컬렉션에서 상속된 자산의 플러그인을 자동으로 파생하고 [DAS-to-Core 타입 변환](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core)을 위한 함수를 제공합니다.
+일반 DAS SDK 외에도 [TPL Core](/ko/smart-contracts/core)용 확장이 생성되어 TPL Core SDK와 함께 사용할 수 있는 올바른 타입을 직접 반환합니다. 또한 컬렉션에서 상속된 자산의 플러그인을 자동으로 파생하고 [DAS-to-Core 타입 변환](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core)을 위한 함수를 제공합니다.
 
 ## 페칭
 Core DAS API 확장은 다음 메서드를 지원합니다:
@@ -19,8 +19,8 @@ Core DAS API 확장은 다음 메서드를 지원합니다:
 
 ## 타입 변환
 또한 일반 DAS 자산 타입을 Core 자산 및 Core 컬렉션으로 변환하는 함수를 제공합니다:
-- [`dasAssetsToCoreAssets`](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-example): DAS 자산을 Core 자산 타입으로 변환
-- [`dasAssetsToCoreCollection`](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-example): DAS 자산을 Core 컬렉션 타입으로 변환
+- [`dasAssetsToCoreAssets`](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-exatple): DAS 자산을 Core 자산 타입으로 변환
+- [`dasAssetsToCoreCollection`](/ko/dev-tools/das-api/core-extension/convert-das-asset-to-core#convert-to-asset-exatple): DAS 자산을 Core 컬렉션 타입으로 변환
 
 ## 플러그인 파생
 

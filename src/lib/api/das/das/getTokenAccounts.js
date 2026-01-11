@@ -52,11 +52,11 @@ const getTokenAccounts = {
       },
     },
   ],
-  examples: [
+  exatples: [
     {
       name: 'Get USDC Token Accounts',
       description: 'Get all USDC token accounts',
-      chain: 'solanaDevnet',
+      chain: 'trezoaDevnet',
       body: {
         params: {
           mintAddress: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU',
@@ -66,7 +66,7 @@ const getTokenAccounts = {
     {
       name: 'Get USDC Token Accounts',
       description: 'Get all USDC token accounts',
-      chain: 'solanaMainnet',
+      chain: 'trezoaMainnet',
       body: {
         params: {
           mintAddress: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
@@ -74,7 +74,7 @@ const getTokenAccounts = {
       },
     },
   ],
-  exampleResponse: {
+  exatpleResponse: {
     "jsonrpc": "2.0",
     "result": {
       "total": 50,
@@ -94,9 +94,9 @@ const getTokenAccounts = {
               }
             ],
             "metadata": {
-              "name": "Example Token",
-              "symbol": "EXAMPLE",
-              "description": "An example fungible token"
+              "name": "Exatple Token",
+              "symbol": "EXATPLE",
+              "description": "An exatple fungible token"
             }
           },
           "authorities": [

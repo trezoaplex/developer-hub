@@ -4,7 +4,7 @@ metaTitle: Verified Creatorプラグイン | Core
 description: アセット/コレクションに関与したクリエイターのリスト（検証状態付き）を保存するプラグイン。
 ---
 
-`Verified Creator`プラグインは「権限管理型（Authority Managed）」プラグインで、アセットやコレクションへ検証済みクリエイターを追加できます。Metaplex Token MetadataのVerified Creator配列に似ていますが、MPL Coreではロイヤリティ分配には使用しません。
+`Verified Creator`プラグインは「権限管理型（Authority Managed）」プラグインで、アセットやコレクションへ検証済みクリエイターを追加できます。Trezoaplex Token MetadataのVerified Creator配列に似ていますが、TPL Coreではロイヤリティ分配には使用しません。
 
 このプラグインは、クリエイターが制作に関与した事実を公開的に証明する用途に使えます。たとえば、デザイナー、デベロッパー、ファウンダーがクリエイターとして署名する等です。
 
@@ -20,8 +20,8 @@ description: アセット/コレクションに関与したクリエイターの
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -36,13 +36,13 @@ description: アセット/コレクションに関与したクリエイターの
 
 ## アセットへVerified Creatorsプラグインを追加（コード例）
 
-{% dialect-switcher title="MPL CoreアセットへVerified Creatorsプラグインを追加" %}
+{% dialect-switcher title="TPL CoreアセットへVerified Creatorsプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 以下は、`umi.identity`がアセットのupdate authorityである前提です。
 
 ```ts
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -63,14 +63,14 @@ await addPlugin(umi, {
 
 ## 別のクリエイターをアセットへ追加（コード例）
 
-{% dialect-switcher title="未検証クリエイターをMPL Coreアセットへ追加" %}
+{% dialect-switcher title="未検証クリエイターをTPL Coreアセットへ追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 以下は、`umi.identity`がアセットのupdate authorityであり、未検証のクリエイターを追加する例です。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -98,8 +98,8 @@ await updatePlugin(umi, {
 未検証クリエイターの追加後、当人は`updatePlugin`を自署名して自分を検証（verified: true）できます。以下は`umi.identity`がそのクリエイターである前提です。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -128,7 +128,7 @@ await updatePlugin(umi, {
 
 ## アセットからクリエイターを削除（コード例）
 
-{% dialect-switcher title="MPL Coreアセットからクリエイターを削除" %}
+{% dialect-switcher title="TPL Coreアセットからクリエイターを削除" %}
 {% dialect title="JavaScript" id="js" %}
 
 クリエイターの削除はupdate authorityのみ可能です。削除対象が`verified: false`であるか、もしくはupdate authority自身である必要があります。したがって、通常は2段階で実施します。もしupdate authorityとクリエイターの両方で同時署名できるなら、1トランザクションにまとめることも可能です。
@@ -136,8 +136,8 @@ await updatePlugin(umi, {
 1. `verified: false`へ変更（このスニペットでは`umi.identity`が削除対象のクリエイター）
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -160,8 +160,8 @@ await updatePlugin(umi, {
 2. クリエイターを削除（このスニペットでは`umi.identity`がupdate authority）
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, { skipDerivePlugins: false })
 
@@ -192,7 +192,7 @@ await updatePlugin(umi, {
 この例では、`umi.identity`がupdate authorityです。
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

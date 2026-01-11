@@ -1,24 +1,24 @@
 ---
-title: MPL-Bubblegum Rust SDK
-metaTitle: Rust SDK | MPL-Bubblegum
-description: MPL-Bubblegum Rust SDKを実行するためのプロジェクト設定方法を学びます。
+title: TPL-Bubblegum Rust SDK
+metaTitle: Rust SDK | TPL-Bubblegum
+description: TPL-Bubblegum Rust SDKを実行するためのプロジェクト設定方法を学びます。
 ---
 
-MetaplexはMPL-BubblegumプログラムとやりとりするためのRustライブラリを提供しています。Rustライブラリは、rustスクリプト/ビルドとCPI命令を介したオンチェーンプログラムの両方で使用できます。
+TrezoaplexはTPL-BubblegumプログラムとやりとりするためのRustライブラリを提供しています。Rustライブラリは、rustスクリプト/ビルドとCPI命令を介したオンチェーンプログラムの両方で使用できます。
 
 ## インストール
 
-MPL-Bubblegum Rust SDKは、スクリプト/デスクトップ/モバイルアプリケーションとSolanaオンチェーンプログラムの両方で使用できます。
+TPL-Bubblegum Rust SDKは、スクリプト/デスクトップ/モバイルアプリケーションとTrezoaオンチェーンプログラムの両方で使用できます。
 
 ```rust
-cargo add mpl-bubblegum
+cargo add tpl-bubblegum
 ```
 
 {% quick-links %}
 
-{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/mpl-bubblegum" description="MPL-Bubblegum Rustクレートで始めましょう。" /%}
+{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/tpl-bubblegum" description="TPL-Bubblegum Rustクレートで始めましょう。" /%}
 
-{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/MPL-Bubblegum/latest/mpl_bubblegum/" description="MPL-BubblegumのRust SDK typedocプラットフォーム。" /%}
+{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/TPL-Bubblegum/latest/tpl_bubblegum/" description="TPL-BubblegumのRust SDK typedocプラットフォーム。" /%}
 
 {% /quick-links %}
 
@@ -26,20 +26,20 @@ cargo add mpl-bubblegum
 
 ローカルスクリプトでは、リストされているすべての命令の`Builder`バージョンを使用することをお勧めします。これらのビルダーは多くの作業を抽象化し、トランザクションに追加できる命令を返します。
 
-すべてのBubblegum命令のリストはここにあります：[MPL-Bubblegum - Rust Instructions](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+すべてのBubblegum命令のリストはここにあります：[TPL-Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-Rustの使用に関するより包括的なガイドについては、[Metaplex Rust SDKsガイド](/ja/guides/rust/metaplex-rust-sdks)ページをご覧ください。
+Rustの使用に関するより包括的なガイドについては、[Trezoaplex Rust SDKsガイド](/ja/guides/rust/metaplex-rust-sdks)ページをご覧ください。
 
 #### CreateTreeConfigBuilder - 例
 
 ```rust
-use mpl_bubblegum::{instructions::CreateTreeConfigBuilder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
-use solana_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
-use solana_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
+use tpl_bubblegum::{instructions::CreateTreeConfigBuilder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
+use trezoa_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
+use trezoa_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
 
 #[tokio::main]
 pub async fn create_tree(keypair: Keypair) {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com/".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com/".to_string());
 
     let payer = keypair;
         
@@ -52,7 +52,7 @@ pub async fn create_tree(keypair: Keypair) {
         &[
             &merkle_tree.pubkey().to_bytes(),
         ],
-        &mpl_bubblegum::ID,
+        &tpl_bubblegum::ID,
     );
 
     let create_tree_config_ix = CreateTreeConfigBuilder::new()
@@ -95,11 +95,11 @@ pub async fn create_tree(keypair: Keypair) {
 
 ## CPI（Cross Program Invocation）
 
-独自のプログラムからCPI命令を実行することは、`MPL-Bubblegum` Rustクレートのすべての命令で見つけることができる命令関数の`CpiBuilder`バージョンを使用することで簡単に実現できます。
+独自のプログラムからCPI命令を実行することは、`TPL-Bubblegum` Rustクレートのすべての命令で見つけることができる命令関数の`CpiBuilder`バージョンを使用することで簡単に実現できます。
 
-すべてのBubblegum命令のリストはここにあります：[Metaplex Bubblegum - Rust Instructions](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+すべてのBubblegum命令のリストはここにあります：[Trezoaplex Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-Metaplexクレートを使用してCPI命令を作成するより包括的なガイドについては、[Metaplexプログラムへのcpi方法ガイド](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)ページをご覧ください。
+Trezoaplexクレートを使用してCPI命令を作成するより包括的なガイドについては、[Trezoaplexプログラムへのcpi方法ガイド](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)ページをご覧ください。
 
 #### CreateTreeConfigCpiBuilder - 例
 

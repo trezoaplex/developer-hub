@@ -13,7 +13,7 @@ import { guides } from './guides';
 import { hydra } from './hydra';
 import { inscription } from './inscription';
 import { legacyDocumentation } from './legacyDocumentation';
-import { mplHybrid } from './mpl-hybrid';
+import { tplHybrid } from './tpl-hybrid';
 import { nfts } from './nfts';
 import { shank } from './shank';
 import { sugar } from './sugar';
@@ -38,7 +38,7 @@ export const products = [
   bubblegumv2,
   coreCandyMachine,
   candyMachine,
-  mplHybrid,
+  tplHybrid,
   tokenAuthRules,
   fusion,
   genesis,

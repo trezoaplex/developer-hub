@@ -1,7 +1,7 @@
 ---
 title: 토큰 출시하기
 metaTitle: 토큰 출시하기 | 토큰
-description: Solana에서 Genesis Launch Pools를 사용하여 토큰을 출시하는 전체 가이드입니다.
+description: Trezoa에서 Genesis Launch Pools를 사용하여 토큰을 출시하는 전체 가이드입니다.
 ---
 
 [Genesis](/ko/smart-contracts/genesis) Launch Pools를 사용하여 토큰을 출시합니다. 사용자는 설정한 기간 동안 SOL을 예치하고, 총 예치금에서 자신의 지분 비율에 따라 토큰을 받습니다. {% .lead %}
@@ -31,7 +31,7 @@ Launch Pool 토큰 출시에는 세 가지 단계가 있습니다:
 mkdir my-token-launch
 cd my-token-launch
 npm init -y
-npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-toolbox
+npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-toolbox
 ```
 
 ## 전체 출시 스크립트
@@ -39,13 +39,13 @@ npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foun
 아래는 완전하고 실행 가능한 스크립트입니다. 각 섹션에는 설명하는 주석이 있습니다. 이 스크립트를 **한 번** 실행하여 출시를 설정합니다.
 
 {% callout type="warning" title="키페어 필요" %}
-트랜잭션에 서명하려면 머신에 Solana 키페어 파일이 필요합니다. 이것은 일반적으로 `~/.config/solana/id.json`에 있는 Solana CLI 지갑입니다. 스크립트의 `walletFile` 경로를 키페어 파일을 가리키도록 업데이트하세요. 이 지갑에 트랜잭션 수수료를 위한 SOL이 있는지 확인하세요.
+트랜잭션에 서명하려면 머신에 Trezoa 키페어 파일이 필요합니다. 이것은 일반적으로 `~/.config/trezoa/id.json`에 있는 Trezoa CLI 지갑입니다. 스크립트의 `walletFile` 경로를 키페어 파일을 가리키도록 업데이트하세요. 이 지갑에 트랜잭션 수수료를 위한 SOL이 있는지 확인하세요.
 {% /callout %}
 
 `launch.ts`라는 파일을 만듭니다:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   initializeV2,
@@ -56,19 +56,19 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
   // ============================================
   // 설정: 연결 및 지갑 구성
   // ============================================
 
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // 머신의 파일에서 지갑 키페어 로드
-  // 이것은 일반적으로 ~/.config/solana/id.json에 있는 Solana CLI 지갑입니다
+  // 이것은 일반적으로 ~/.config/trezoa/id.json에 있는 Trezoa CLI 지갑입니다
   // 또는 액세스할 수 있는 모든 키페어 파일 사용
   const walletFile = '/path/to/your/keypair.json'; // <-- 이 경로 업데이트
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
@@ -82,7 +82,7 @@ async function main() {
   // 토큰 세부 정보
   const TOKEN_NAME = 'My Token';
   const TOKEN_SYMBOL = 'MTK';
-  const TOKEN_URI = 'https://example.com/metadata.json'; // 메타데이터 JSON URL
+  const TOKEN_URI = 'https://exatple.com/metadata.json'; // 메타데이터 JSON URL
   const TOTAL_SUPPLY = 1_000_000_000_000n; // 1조 토큰 (필요에 따라 조정)
 
   // 타이밍 (현재부터 초 단위)
@@ -269,17 +269,17 @@ npx ts-node launch.ts
 예치 기간이 끝나면 수집된 SOL을 잠금 해제 버킷으로 이동하기 위해 **전환**을 실행해야 합니다. `transition.ts`라는 파일을 만듭니다:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   transitionV2,
   WRAPPED_SOL_MINT,
-} from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // 지갑 키페어 로드 (출시에 사용한 것과 동일한 지갑)
@@ -343,15 +343,15 @@ userTokens = (userDeposit / totalDeposits) * totalTokenSupply
 사용자는 프론트엔드 또는 이 스크립트를 사용하여 청구할 수 있습니다 (`claim.ts` 생성):
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   claimLaunchPoolV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // 사용자의 지갑 키페어 로드 (SOL을 예치한 사람)
@@ -391,16 +391,16 @@ main().catch(console.error);
 `revoke.ts` 생성:
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
   genesis,
   revokeMintAuthorityV2,
   revokeFreezeAuthorityV2,
-} from '@metaplex-foundation/genesis';
-import { publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
   // 지갑 키페어 로드 (출시에 사용한 것과 동일한 지갑)

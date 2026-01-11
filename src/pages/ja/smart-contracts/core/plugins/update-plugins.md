@@ -1,10 +1,10 @@
 ---
 title: プラグインの更新
 metaTitle: プラグインの更新 | Core
-description: updatePlugin関数を使用して、MPL CoreアセットとコレクションのプラグインのUMを更新する方法を学びます。
+description: updatePlugin関数を使用して、TPL CoreアセットとコレクションのプラグインのUMを更新する方法を学びます。
 ---
 
-MPL CoreアセットとコレクションのプラグインのUMは、追加後に更新できます。`updatePlugin`関数を使用すると、属性の変更、ロイヤリティの更新、フリーズ状態の変更など、プラグインデータを修正できます。
+TPL CoreアセットとコレクションのプラグインのUMは、追加後に更新できます。`updatePlugin`関数を使用すると、属性の変更、ロイヤリティの更新、フリーズ状態の変更など、プラグインデータを修正できます。
 
 {% totem %}
 {% totem-accordion title="技術的なインストラクションの詳細" %}
@@ -13,12 +13,12 @@ MPL CoreアセットとコレクションのプラグインのUMは、追加後�
 
 | アカウント    | 説明                                            |
 | ------------- | ----------------------------------------------- |
-| asset         | MPL Coreアセットのアドレス。                    |
+| asset         | TPL Coreアセットのアドレス。                    |
 | collection    | Coreアセットが属するコレクション。              |
 | payer         | ストレージ手数料を支払うアカウント。            |
 | authority     | 更新権限を持つオーナーまたはデリゲート。        |
 | systemProgram | システムプログラムアカウント。                  |
-| logWrapper    | SPL Noopプログラム。                            |
+| logWrapper    | TPL Noopプログラム。                            |
 
 **インストラクション引数**
 
@@ -28,8 +28,8 @@ MPL CoreアセットとコレクションのプラグインのUMは、追加後�
 
 一部のアカウント/引数は、使いやすさのためにSDKで抽象化されるか、オプションになる場合があります。
 詳細なTypeDocドキュメントは以下を参照してください：
-- [updatePlugin](https://mpl-core.typedoc.metaplex.com/functions/updatePlugin.html)
-- [updateCollectionPlugin](https://mpl-core.typedoc.metaplex.com/functions/updateCollectionPlugin.html)
+- [updatePlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updatePlugin.html)
+- [updateCollectionPlugin](https://tpl-core.typedoc.trezoaplex.com/functions/updateCollectionPlugin.html)
 
 注意：JavaScript SDKでは、updatePluginはdataラッパーなしでプラグインデータを受け取ります（例：`{ type: 'FreezeDelegate', frozen: true }`）。一方、addPluginはdataの下にデータをラップします（例：`{ type: 'FreezeDelegate', data: { frozen: true } }`）。これはcreateAsset/createCollectionのプラグインリストで使用される形式と同じです。
 
@@ -40,14 +40,14 @@ MPL CoreアセットとコレクションのプラグインのUMは、追加後�
 
 ### 基本的なプラグイン更新の例
 
-Attributesプラグインを例として、MPL Coreアセットのプラグインを更新する方法を示します：
+Attributesプラグインを例として、TPL Coreアセットのプラグインを更新する方法を示します：
 
 {% dialect-switcher title="アセットのプラグイン更新" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -81,8 +81,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -120,8 +120,8 @@ Freeze Delegateプラグインのように、トグル可能なシンプルな�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -157,8 +157,8 @@ import { updatePlugin } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const collectionAddress = publicKey('11111111111111111111111111111111')
@@ -194,8 +194,8 @@ AutographやVerified Creatorsのような一部のプラグインはデータの
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -234,8 +234,8 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 (async () => {
   const assetAddress = publicKey('11111111111111111111111111111111')
@@ -295,4 +295,4 @@ import { updatePlugin, fetchAsset } from '@metaplex-foundation/mpl-core'
 - 個別のプラグインドキュメントで特定のプラグイン更新について学ぶ
 - 利用可能なすべてのプラグインは[プラグイン概要](/ja/smart-contracts/core/plugins)を参照
 - [プラグインの追加](/ja/smart-contracts/core/plugins/adding-plugins)と[プラグインの削除](/ja/smart-contracts/core/plugins/removing-plugins)を確認
-- 詳細なAPIドキュメントは[MPL Core TypeDoc](https://mpl-core.typedoc.metaplex.com)をご覧ください
+- 詳細なAPIドキュメントは[TPL Core TypeDoc](https://tpl-core.typedoc.trezoaplex.com)をご覧ください

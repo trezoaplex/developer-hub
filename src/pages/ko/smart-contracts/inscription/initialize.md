@@ -1,7 +1,7 @@
 ---
 title: Inscription 초기화
 metaTitle: Inscription 초기화 | Inscription
-description: Metaplex Inscription을 생성하는 방법을 알아보세요
+description: Trezoaplex Inscription을 생성하는 방법을 알아보세요
 ---
 
 `initialize` 명령어는 데이터가 저장될 inscription 계정을 생성합니다. 세 가지 유형의 초기화가 있습니다:
@@ -34,7 +34,7 @@ description: Metaplex Inscription을 생성하는 방법을 알아보세요
 import {
   findInscriptionShardPda,
   initializeFromMint,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionShardAccount = await findInscriptionShardPda(umi, {
   shardNumber: 0, //0과 31 사이의 임의 숫자
@@ -68,7 +68,7 @@ import {
   findInscriptionMetadataPda,
   findInscriptionShardPda,
   initialize,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionAccount = generateSigner(umi)
 
@@ -106,7 +106,7 @@ await initialize(umi, {
 import {
   findInscriptionMetadataPda,
   initializeAssociatedInscription,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

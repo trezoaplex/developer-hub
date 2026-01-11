@@ -1,21 +1,21 @@
 ---
 title: 토큰 생성
-metaTitle: 토큰 생성 | Metaplex CLI
-description: Solana에서 새 대체 가능 토큰 생성
+metaTitle: 토큰 생성 | Trezoaplex CLI
+description: Trezoa에서 새 대체 가능 토큰 생성
 ---
 
-`mplx toolbox token create` 명령어를 사용하면 Solana에서 새로운 대체 가능 토큰을 생성할 수 있습니다. 대화형 마법사를 사용하거나 필요한 모든 정보를 직접 제공하는 두 가지 방법으로 토큰을 생성할 수 있습니다.
+`tplx toolbox token create` 명령어를 사용하면 Trezoa에서 새로운 대체 가능 토큰을 생성할 수 있습니다. 대화형 마법사를 사용하거나 필요한 모든 정보를 직접 제공하는 두 가지 방법으로 토큰을 생성할 수 있습니다.
 
 ## 기본 사용법
 
 ### 대화형 마법사
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ### 직접 생성
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## 옵션
@@ -35,12 +35,12 @@ mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 
 ### 기본 정보로 토큰 생성
 ```bash
-mplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### 모든 옵션으로 토큰 생성
 ```bash
-mplx toolbox token create \
+tplx toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -51,7 +51,7 @@ mplx toolbox token create \
 
 ### 마법사를 사용하여 토큰 생성
 ```bash
-mplx toolbox token create --wizard
+tplx toolbox token create --wizard
 ```
 
 ## 출력

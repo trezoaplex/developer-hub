@@ -9,21 +9,21 @@ When executed Amman will look for the configuration `.ammanrc.js` in the project
 The config should be a JavaScript module exporting 'validator' with any of the below
 properties:
 
-- **killRunningValidators**: if true will kill any solana-test-validators currently running on the system.
+- **killRunningValidators**: if true will kill any trezoa-test-validators currently running on the system.
 - **programs**: bpf programs which should be loaded into the test validator
 - **accountsCluster**: default cluster to clone remote accounts from
 - **accounts**: array of remote accounts to load into the test validator
 - **jsonRpcUrl**: the URL at which the test validator should listen for JSON RPC requests
 - **websocketUrl**: for the RPC websocket
-- **ledgerDir**: where the solana test validator writes the ledger
+- **ledgerDir**: where the trezoa test validator writes the ledger
 - **resetLedger**: if true the ledger is reset to genesis at startup
 - **verifyFees**: if true the validator is not considered fully started up until it charges transaction fees
 
-## Example Configs
+## Exatple Configs
 
 ### Validator/Relay/Storage Config with Defaults
 
-Below is an example config with all values set to the defaults except for an added
+Below is an exatple config with all values set to the defaults except for an added
 program and a `relay` and `storage` config.
 
 A _amman-explorer relay_ is launched automatically with the validator unless it is running in a
@@ -34,7 +34,7 @@ A _mock storage_ is launched only if a `storage` config is provided. In case a s
 is already running on the known _storage port_, it is killed first.
 
 ```js
-import { LOCALHOST, tmpLedgerDir } from '@metaplex-foundation/amman'
+import { LOCALHOST, tmpLedgerDir } from '@trezoaplex-foundation/amman'
 
 module.exports = {
   validator: {
@@ -43,7 +43,7 @@ module.exports = {
       {
         label: 'Token Metadata Program',
         programId: programIds.metadata,
-        deployPath: localDeployPath('mpl_token_metadata'),
+        deployPath: localDeployPath('tpl_token_metadata'),
       },
     ],
     jsonRpcUrl: LOCALHOST,
@@ -74,7 +74,7 @@ Amman can pull both accounts and programs for local use and testing from the clu
 module.exports = {
   validator: {
     // By default Amman will pull the account data from the accountsCluster (can be overridden on a per account basis)
-    accountsCluster: 'https://api.metaplex.solana.com',
+    accountsCluster: 'https://api.metaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -99,7 +99,7 @@ module.exports = {
 ### Deactivating Test Validator Features
 
 For the different clusters like _devnet_ some features are disabled. By default the locally
-running solana-test-validator does not disable any features and thus behaves differently than
+running trezoa-test-validator does not disable any features and thus behaves differently than
 the provided clusters.
 
 In order to run tests in a scenario that is closer to how they would run against a specific
@@ -131,5 +131,5 @@ module.exports = {
 
 #### Resources
 
-- [test validator runtime features](https://docs.solana.com/developing/test-validator#appendix-ii-runtime-features)
-- [runtime new features](https://docs.solana.com/developing/programming-model/runtime#new-features)
+- [test validator runtime features](https://docs.trezoa.com/developing/test-validator#appendix-ii-runtime-features)
+- [runtime new features](https://docs.trezoa.com/developing/programming-model/runtime#new-features)

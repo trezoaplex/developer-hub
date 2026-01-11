@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API リファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [Allocation](https://mpl-core-candy-machine.typedoc.metaplex.com/types/Allocation.html)
+API リファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Allocation](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/Allocation.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ Allocation ガードには以下のミント設定が含まれます：
 
 - **ID**: このガードの一意の識別子。
 
-注: SDK を使用せずに命令を構築する予定がある場合は、これらのミント設定をさらに命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
+注: SDK を使用せずに命令を構築する予定がある場合は、これらのミント設定をさらに命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy Guard のプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#allocation)を参照してください。
 
 {% dialect-switcher title="Allocation ガードを使用したミント" %}
 {% dialect title="JavaScript" id="js" %}
@@ -244,7 +244,7 @@ route(umi, {
 })
 ```
 
-API リファレンス: [route](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/route.html), [AllocationRouteArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AllocationRouteArgs.html)
+API リファレンス: [route](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllocationRouteArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AllocationRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -263,7 +263,7 @@ _Sugar は現在 route 命令をサポートしていません。_
 ```js
 import {
   safeFetchAllocationTrackerFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allocationTracker = await safeFetchAllocationTrackerFromSeeds(umi, {
   id: 1, // ガード設定で設定した allocation id

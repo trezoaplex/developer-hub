@@ -58,14 +58,14 @@ console.log("\nThis are all the ticket-related data: ", ticketData.attributes);
 ## 실제 작업해보기: 프로그램
 
 ### 전제 조건 및 설정
-간단함을 위해 Anchor를 사용하여 모든 필요한 매크로를 `lib.rs` 파일에서 찾을 수 있는 모노파일 접근 방식을 활용합니다:
+간단함을 위해 Trezoa를 사용하여 모든 필요한 매크로를 `lib.rs` 파일에서 찾을 수 있는 모노파일 접근 방식을 활용합니다:
 
 - `declare_id`: 프로그램의 온체인 주소를 지정합니다.
 - `#[program]`: 프로그램의 인스트럭션 로직을 포함하는 모듈을 지정합니다.
 - `#[derive(Accounts)]`: 인스트럭션에 필요한 계정 목록을 나타내기 위해 구조체에 적용됩니다.
 - `#[account]`: 프로그램에 특정한 사용자 정의 계정 유형을 생성하기 위해 구조체에 적용됩니다.
 
-**참고**: 다음 예제를 따라가면서 Solana 프로그램을 빌드하고 배포하는 온라인 도구인 Solana Playground에서 열 수 있습니다: [Solana Playground](https://beta.solpg.io/669fef20cffcf4b13384d277).
+**참고**: 다음 예제를 따라가면서 Trezoa 프로그램을 빌드하고 배포하는 온라인 도구인 Trezoa Playground에서 열 수 있습니다: [Trezoa Playground](https://beta.solpg.io/669fef20cffcf4b13384d277).
 
 스타일 선택으로, 모든 인스트럭션의 계정 구조체에서 `Signer`와 `Payer`를 분리합니다. 종종 같은 계정이 둘 다에 사용되지만 `Signer`가 PDA인 경우에는 계정 생성에 대해 지불할 수 없으므로 두 개의 다른 필드가 필요한 표준 절차입니다. 이 분리가 우리 인스트럭션에는 엄격히 필요하지 않지만 좋은 관행으로 간주됩니다.
 
@@ -73,10 +73,10 @@ console.log("\nThis are all the ticket-related data: ", ticketData.attributes);
 
 ### 의존성 및 임포트
 
-이 예제에서는 주로 anchor 기능이 활성화된 `mpl_core` 크레이트를 사용합니다:
+이 예제에서는 주로 trezoa 기능이 활성화된 `tpl_core` 크레이트를 사용합니다:
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] }
+tpl-core = { version = "x.x.x", features = ["trezoa"] }
 ```
 
 사용되는 의존성은 다음과 같습니다:
@@ -84,8 +84,8 @@ mpl-core = { version = "x.x.x", features = ["anchor"] }
 ```rust
 use anchor_lang::prelude::*;
 
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     fetch_external_plugin_adapter_data_info,
     fetch_plugin,
     instructions::{
@@ -136,7 +136,7 @@ pub struct Manager {
     pub bump: u8,
 }
 
-impl Space for Manager {
+itpl Space for Manager {
     const INIT_SPACE: usize = 8 + 1;
 }
 ```
@@ -171,9 +171,9 @@ pub struct CreateEvent<'info> {
    #[account(mut)]
    pub event: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -240,7 +240,7 @@ pub fn create_event(ctx: Context<CreateEvent>, args: CreateEventArgs) -> Result<
     );
 
     // 티켓을 보관할 컬렉션 생성
-    CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .collection(&ctx.accounts.event.to_account_info())
     .update_authority(Some(&ctx.accounts.manager.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -278,9 +278,9 @@ pub struct CreateTicket<'info> {
    #[account(mut)]
    pub ticket: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -406,7 +406,7 @@ pub fn create_ticket(ctx: Context<CreateTicket>, args: CreateTicketArgs) -> Resu
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
     // 티켓 생성
-    CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -452,9 +452,9 @@ pub struct ScanTicket<'info> {
    )]
    pub event: Account<'info, BaseCollectionV1>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>,
+   pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -483,7 +483,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let data: Vec<u8> = "Scanned".as_bytes().to_vec();
 
-    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -494,7 +494,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
-    UpdatePluginV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    UpdatePluginV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -509,4 +509,4 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
 ## 결론
 
-축하합니다! 이제 Appdata 플러그인을 사용하여 티켓팅 솔루션을 생성할 수 있는 장비를 갖추었습니다. Core와 Metaplex에 대해 더 자세히 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.
+축하합니다! 이제 Appdata 플러그인을 사용하여 티켓팅 솔루션을 생성할 수 있는 장비를 갖추었습니다. Core와 Trezoaplex에 대해 더 자세히 알고 싶다면 [개발자 허브](/ko/smart-contracts/core/getting-started)를 확인하세요.

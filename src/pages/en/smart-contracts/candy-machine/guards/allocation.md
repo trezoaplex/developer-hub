@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [Allocation](https://mpl-candy-machine.typedoc.metaplex.com/types/Allocation.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Allocation](https://tpl-candy-machine.typedoc.trezoaplex.com/types/Allocation.html)
 
 {% /totem %}
 {% /dialect %}
@@ -124,7 +124,7 @@ The Allocation guard contains the following Mint Settings:
 
 - **ID**: A unique identifier for this guard.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#allocation) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#allocation) for more details.
 
 {% dialect-switcher title="Mint with the Allocation Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -244,7 +244,7 @@ route(umi, {
 })
 ```
 
-API References: [route](https://mpl-candy-machine.typedoc.metaplex.com/functions/route.html), [AllocationRouteArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/AllocationRouteArgs.html)
+API References: [route](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/route.html), [AllocationRouteArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/AllocationRouteArgs.html)
 
 {% /totem %}
 {% /dialect %}

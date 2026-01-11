@@ -1,22 +1,22 @@
 ---
 title: 자산 서명 실행
 metaTitle: 실행 및 자산 서명자 | Core
-description: MPL Core 자산이 Execute 명령어를 사용하여 명령어와 트랜잭션에 서명하는 방법을 알아보세요.
+description: TPL Core 자산이 Execute 명령어를 사용하여 명령어와 트랜잭션에 서명하는 방법을 알아보세요.
 ---
 
-MPL Core Execute 명령어는 MPL Core 자산에 **자산 서명자**의 개념을 도입합니다.
+TPL Core Execute 명령어는 TPL Core 자산에 **자산 서명자**의 개념을 도입합니다.
 
-이러한 **자산 서명자**는 자산 자체를 대신하여 서명자 역할을 하며, 이를 통해 MPL Core 자산이 다음을 수행할 수 있게 됩니다:
+이러한 **자산 서명자**는 자산 자체를 대신하여 서명자 역할을 하며, 이를 통해 TPL Core 자산이 다음을 수행할 수 있게 됩니다:
 
-- Solana 및 SPL 토큰을 전송합니다.
+- Trezoa 및 TPL 토큰을 전송합니다.
 - 다른 계정의 권한이 됩니다.
 - 트랜잭션/명령어/CPI 서명이 필요한 `assetSignerPda`에 할당된 다른 작업 및 검증을 수행합니다.
 
-MPL Core 자산은 블록체인에 트랜잭션/CPI를 서명하고 제출할 수 있는 능력을 가지고 있습니다. 이는 Core 자산에게 `assetSigner` 형태의 자체 지갑을 효과적으로 제공합니다.
+TPL Core 자산은 블록체인에 트랜잭션/CPI를 서명하고 제출할 수 있는 능력을 가지고 있습니다. 이는 Core 자산에게 `assetSigner` 형태의 자체 지갑을 효과적으로 제공합니다.
 
 ## 자산 서명자 PDA
 
-자산은 이제 `assetSignerPda` 계정/주소에 액세스할 수 있으며, 이를 통해 MPL Core 프로그램의 `execute` 명령어가 전송된 추가 명령어를 통과시켜 `assetSignerPda`로 CPI 명령어에 서명할 수 있습니다.
+자산은 이제 `assetSignerPda` 계정/주소에 액세스할 수 있으며, 이를 통해 TPL Core 프로그램의 `execute` 명령어가 전송된 추가 명령어를 통과시켜 `assetSignerPda`로 CPI 명령어에 서명할 수 있습니다.
 
 이를 통해 `assetSignerPda` 계정이 현재 자산 소유자를 대신하여 계정 명령어를 효과적으로 소유하고 실행할 수 있습니다.
 
@@ -34,7 +34,7 @@ const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
 ### 개요
 
-`execute` 명령어를 통해 사용자는 Core 자산을 전달하고 MPL Core 프로그램의 `execute` 명령어가 온체인에서 실행될 때 AssetSigner에 의해 서명될 통과 명령어들을 전달할 수 있습니다.
+`execute` 명령어를 통해 사용자는 Core 자산을 전달하고 TPL Core 프로그램의 `execute` 명령어가 온체인에서 실행될 때 AssetSigner에 의해 서명될 통과 명령어들을 전달할 수 있습니다.
 
 `execute` 명령어와 그 인수에 대한 개요입니다.
 
@@ -56,7 +56,7 @@ const executeIx = await execute(umi, {
 ### 검증
 
 {% callout title="assetSignerPda 검증" %}
-MPL Core Execute 명령어는 **현재 자산 소유자**도 트랜잭션에 서명했는지 검증합니다. 이는 현재 자산 소유자만이 `execute` 명령어와 함께 `assetSignerPda`를 사용하여 트랜잭션을 실행할 수 있도록 보장합니다.
+TPL Core Execute 명령어는 **현재 자산 소유자**도 트랜잭션에 서명했는지 검증합니다. 이는 현재 자산 소유자만이 `execute` 명령어와 함께 `assetSignerPda`를 사용하여 트랜잭션을 실행할 수 있도록 보장합니다.
 {% /callout %}
 
 ### Execute 작업 제어
@@ -73,9 +73,9 @@ Freeze Execute Plugin이 활성화되고 `frozen: true`로 설정되면, execute
 
 ## 예제
 
-### 자산 서명자로부터 SOL 전송
+### 자산 서명자로부터 TRZ 전송
 
-다음 예제에서는 `assetSignerPda`로 전송된 SOL을 우리가 선택한 목적지로 전송합니다.
+다음 예제에서는 `assetSignerPda`로 전송된 TRZ을 우리가 선택한 목적지로 전송합니다.
 
 ```js
 import {
@@ -83,9 +83,9 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox'
-import { publickey, createNoopSigner, sol } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey, createNoopSigner, trz } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -97,10 +97,10 @@ const collection =
     ? await fetchCollection(umi, asset.updateAuthority.address)
     : undefined
 
-// 자산 서명자가 계정에 1 SOL의 잔액을 가지고 있음.
+// 자산 서명자가 계정에 1 TRZ의 잔액을 가지고 있음.
 const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// SOL을 전송하고자 하는 목적지 계정.
+// TRZ을 전송하고자 하는 목적지 계정.
 const destination = publickey('2222222222222222222222222222222222')
 
 // 표준 `transferSol()` transactionBuilder.
@@ -110,7 +110,7 @@ const transferSolIx = transferSol(umi, {
   // 목적지 주소
   destination,
   // 전송하고자 하는 금액
-  amount: sol(0.5),
+  amount: trz(0.5),
 })
 
 // `execute` 명령어를 호출하고 체인에 전송.
@@ -126,9 +126,9 @@ const res = await execute(umi, {
 console.log({ res })
 ```
 
-### 자산 서명자로부터 SPL 토큰 전송
+### 자산 서명자로부터 TPL 토큰 전송
 
-다음 예제에서는 `assetSignerPda` 계정에서 목적지로 SPL 토큰 잔액의 일부를 전송합니다.
+다음 예제에서는 `assetSignerPda` 계정에서 목적지로 TPL 토큰 잔액의 일부를 전송합니다.
 
 이 예제는 기본 지갑 주소에 대한 파생 토큰 계정에 관한 모범 사례를 기반으로 합니다. 토큰이 `assetSignerPda` 주소를 기반으로 올바르게 파생된 토큰 계정에 있지 않다면 이 예제를 조정해야 합니다.
 
@@ -138,12 +138,12 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 import {
   transferTokens,
   findAssociatedTokenPda,
-} from '@metaplex-foundation/mpl-toolbox'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -160,7 +160,7 @@ const splTokenMint = publickey('2222222222222222222222222222222222')
 // 자산 서명자가 토큰 잔액을 가지고 있음.
 const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// SOL을 전송하고자 하는 목적지 지갑.
+// TRZ을 전송하고자 하는 목적지 지갑.
 const destinationWallet = publickey('3333333333333333333333333333333')
 
 // 표준 `transferTokens()` transactionBuilder.
@@ -203,8 +203,8 @@ import {
   fetchCollection,
   findAssetSignerPda,
   transfer,
-} from '@metaplex-foundation/mpl-core'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 // 전송하고자 하는 자산.
 const assetId = publickey('11111111111111111111111111111111')
@@ -220,10 +220,10 @@ const collection =
 const sourceAssetId = publickey('2222222222222222222222222222222222')
 // 소스 자산 객체.
 const sourceAsset = fetchAsset(umi, sourceAssetId)
-// 자산 서명자가 계정에 1 SOL의 잔액을 가지고 있음.
+// 자산 서명자가 계정에 1 TRZ의 잔액을 가지고 있음.
 const sourceAssetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
-// SOL을 전송하고자 하는 목적지 계정.
+// TRZ을 전송하고자 하는 목적지 계정.
 const destinationAssetId = publickey('33333333333333333333333333333333')
 // 자산을 전송하고자 하는 목적지 자산 서명자.
 const destinationAssetSignerPda = findAssetSignerPda(umi, {

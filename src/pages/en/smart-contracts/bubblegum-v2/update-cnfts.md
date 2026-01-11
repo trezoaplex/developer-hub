@@ -4,7 +4,7 @@ metaTitle: Updating Compressed NFTs | Bubblegum V2
 description: Learn how to update compressed NFTs on Bubblegum.
 ---
 
-The **updateMetadataV2** instruction can be used to modify the metadata of a Compressed NFT. The Merkle root is updated to reflect the propagated hash of the data, and RPC providers who conform to the [Metaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api) will update their index of the cNFTs.
+The **updateMetadataV2** instruction can be used to modify the metadata of a Compressed NFT. The Merkle root is updated to reflect the propagated hash of the data, and RPC providers who conform to the [Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api) will update their index of the cNFTs.
 
 The metadata can be updated by one of two authorities, depending on if the compressed NFT is a verified item in a collection.
 
@@ -43,8 +43,8 @@ import {
   getAssetWithProof,
   updateMetadataV2,
   UpdateArgsArgs,
-} from '@metaplex-foundation/mpl-bubblegum'
-import { some } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-bubblegum'
+import { some } from '@trezoaplex-foundation/umi'
 
 // Use the helper to fetch the asset and proof.
 const assetWithProof = await getAssetWithProof(umi, assetId, {
@@ -54,7 +54,7 @@ const assetWithProof = await getAssetWithProof(umi, assetId, {
 // Then we can use it to update metadata for the NFT.
 const updateArgs: UpdateArgsArgs = {
   name: some('New name'),
-  uri: some('https://updated-example.com/my-nft.json'),
+  uri: some('https://updated-exatple.com/my-nft.json'),
 }
 await updateMetadataV2(umi, {
   ...assetWithProof,

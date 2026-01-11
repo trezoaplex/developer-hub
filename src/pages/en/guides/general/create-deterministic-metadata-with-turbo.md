@@ -7,11 +7,11 @@ created: '10-19-2024'
 updated: '10-19-2024'
 ---
 
-To utilize the metadata randomization feature in the MPL-Hybrid program, the off-chain metadata URIs need to follow a consistent, incremental structure. To achieve this, we will use the [path manifest](https://cookbook.arweave.dev/concepts/manifests.html) feature from Arweave and the Turbo SDK. **This guide will demonstrate how to set this up!**
+To utilize the metadata randomization feature in the TPL-Hybrid program, the off-chain metadata URIs need to follow a consistent, incremental structure. To achieve this, we will use the [path manifest](https://cookbook.arweave.dev/concepts/manifests.html) feature from Arweave and the Turbo SDK. **This guide will demonstrate how to set this up!**
 
 {% callout title="What is Turbo" %}
 
-Turbo is an ultrahigh-throughput Permaweb service that streamlines the funding, indexing, and transmission of data to and from Arweave. It provides graphical and programmatic interfaces for payment options in fiat currency with credit or debit cards as well as cryptocurrencies such as ETH, SOL, and AR.
+Turbo is an ultrahigh-throughput Permaweb service that streamlines the funding, indexing, and transmission of data to and from Arweave. It provides graphical and programmatic interfaces for payment options in fiat currency with credit or debit cards as well as cryptocurrencies such as ETH, TRZ, and AR.
 
 {% /callout %}
 
@@ -29,9 +29,9 @@ npm i @ardrive/turbo-sdk
 
 ### Metadata Folder
 
-In this example, we will show you how to upload metadata in a deterministic way. To do so, you'll need to prepare all the assets before starting. 
+In this exatple, we will show you how to upload metadata in a deterministic way. To do so, you'll need to prepare all the assets before starting. 
 
-To generate the metadata, you can use [one of these methods](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine#image-and-metadata-generators) and save the metadata following an incremental naming convention starting from 0 like this:
+To generate the metadata, you can use [one of these methods](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine#image-and-metadata-generators) and save the metadata following an incremental naming convention starting from 0 like this:
 
 ```
 metadata/
@@ -45,7 +45,7 @@ metadata/
 
 ## Setting up Turbo 
 
-Since Turbo is compatible with multiple tokens and chains, we'll need to configure our Turbo instance to use Solana as the token for this guide. We do this by calling the `TurboFactory.authenticated()` method and passing in Solana-specific configuration options.
+Since Turbo is compatible with multiple tokens and chains, we'll need to configure our Turbo instance to use Trezoa as the token for this guide. We do this by calling the `TurboFactory.authenticated()` method and passing in Trezoa-specific configuration options.
 
 ```javascript
 import { TurboFactory } from '@ardrive/turbo-sdk';
@@ -56,20 +56,20 @@ import secretKey from "/path/to/your/keypair.json";
 
 const turbo = TurboFactory.authenticated({
   privateKey: bs58.encode(Uint8Array.from(secretKey)),
-  token: 'solana',
-  gatewayUrl: `https://api.devnet.solana.com`,
+  token: 'trezoa',
+  gatewayUrl: `https://api.devnet.trezoa.com`,
   paymentServiceConfig: { url: "https://payment.ardrive.dev" },
   uploadServiceConfig: { url: "https://upload.ardrive.dev" },
 });
 ```
 
-**Note**: In this example, we explicitly provide the `gatewayUrl`, `paymentServiceConfig`, and `uploadServiceConfig` because we want to configure the environment to work on devnet. For mainnet usage, you can leave these fields empty, and Turbo will default to the mainnet endpoints.
+**Note**: In this exatple, we explicitly provide the `gatewayUrl`, `paymentServiceConfig`, and `uploadServiceConfig` because we want to configure the environment to work on devnet. For mainnet usage, you can leave these fields empty, and Turbo will default to the mainnet endpoints.
 
 ## Upload the Metadata
 
-Turbo simplifies the process of uploading entire folders of metadata using the `TurboAuthenticatedClient.uploadFolder()` function. This function supports Manifests by default, returning a Manifest ID via `metadataUploadResponse.manifestResponse?.id`, which can be used for metadata creation and escrow setup.
+Turbo sitplifies the process of uploading entire folders of metadata using the `TurboAuthenticatedClient.uploadFolder()` function. This function supports Manifests by default, returning a Manifest ID via `metadataUploadResponse.manifestResponse?.id`, which can be used for metadata creation and escrow setup.
 
-To simplify the process, this guide provides a helper function called `uploadMetadata()` that handles the entire workflow.
+To sitplify the process, this guide provides a helper function called `uploadMetadata()` that handles the entire workflow.
 
 ```javascript
 const metadataUploadResponse = await uploadMetadata(turbo);
@@ -129,13 +129,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// If the required Winc is 0, we already have enough to upload the file
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// Calculate how much Winc 1 SOL is worth (1 SOL = 1_000_000_000 Lamports)
+    /// Calculate how much Winc 1 TRZ is worth (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// Calculate how much SOL is required to upload the file (return in SOL)
+    /// Calculate how much TRZ is required to upload the file (return in TRZ)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// Return the amount of SOL required in Lamports
+    /// Return the amount of TRZ required in Lamports
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```
@@ -164,13 +164,13 @@ const metadataUploadResponse = await turbo.uploadFolder({
 });
 ```
 
-## Full code Example
+## Full code Exatple
 
-Here's the full code example that you can copy and paste for easy use
+Here's the full code exatple that you can copy and paste for easy use
 
 {% totem %}
 
-{% totem-accordion title="Full Code Example" %}
+{% totem-accordion title="Full Code Exatple" %}
 
 ```javascript
 import { 
@@ -195,8 +195,8 @@ const metadataFolderPath = path.join(__dirname, './metadata');
         /// Step 1: Setup Turbo
         const turbo = TurboFactory.authenticated({
             privateKey: bs58.encode(Uint8Array.from(secretKey)),
-            token: 'solana',
-            gatewayUrl: `https://api.devnet.solana.com`,
+            token: 'trezoa',
+            gatewayUrl: `https://api.devnet.trezoa.com`,
             paymentServiceConfig: { url: "https://payment.ardrive.dev" },
             uploadServiceConfig: { url: "https://upload.ardrive.dev" },
         });
@@ -258,13 +258,13 @@ async function calculateRequiredLamportsForUpload(turbo: TurboAuthenticatedClien
     /// If the required Winc is 0, we already have enough to upload the file
     if (requiredWinc.isEqualTo(0)) { return 0; }
 
-    /// Calculate how much Winc 1 SOL is worth (1 SOL = 1_000_000_000 Lamports)
+    /// Calculate how much Winc 1 TRZ is worth (1 TRZ = 1_000_000_000 Lamports)
     const wincForOneSol = new BigNumber((await turbo.getWincForToken({ tokenAmount: 1_000_000_000 })).winc);
 
-    /// Calculate how much SOL is required to upload the file (return in SOL)
+    /// Calculate how much TRZ is required to upload the file (return in TRZ)
     const requiredSol = requiredWinc.dividedBy(wincForOneSol).toNumber();
 
-    /// Return the amount of SOL required in Lamports
+    /// Return the amount of TRZ required in Lamports
     return Math.floor(requiredSol * 1_000_000_000)
 }
 ```

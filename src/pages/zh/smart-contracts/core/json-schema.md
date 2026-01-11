@@ -1,17 +1,17 @@
 ---
 title: JSON Schema
 metaTitle: JSON Schema | Core
-description: 了解 Metaplex Core 资产的链下 JSON schema 结构和要求。
+description: 了解 Trezoaplex Core 资产的链下 JSON schema 结构和要求。
 ---
 
-Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准类似。然而，由于更多数据可以使用插件存储在资产本身的链上，一些数据如属性也可以额外存储在链上。
+Trezoaplex Core 资产的链下 JSON 元数据与 Trezoaplex Token Metadata 标准类似。然而，由于更多数据可以使用插件存储在资产本身的链上，一些数据如属性也可以额外存储在链上。
 
 ## Schema 示例
 
 以下是不同已知 NFT 类型的示例。重要的是要注意，所有这些不同类型也可以使用 `image`、`animation_url` 和 `properties` 字段成为单个 Asset 的一部分。所有不同的字段在 [JSON Schema 字段](#json-schema-字段)部分有进一步描述。
 
 
-{% totem title="示例" id="schema-examples" %}
+{% totem title="示例" id="schema-exatples" %}
 
 {% totem-accordion title="图片" %}
 
@@ -21,7 +21,7 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
   "image": "https://arweave.net/swS5eZNrKGtuu5ebdqotzPny4OBoM4wHneZ_Ld17ZU8?ext=png",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -52,12 +52,12 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
 {
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
-  "image": "https://arweave.net/example",
-  "external_url": "https://example.com",
+  "image": "https://arweave.net/exatple",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
-        "uri": "https://arweave.net/example",
+        "uri": "https://arweave.net/exatple",
         "type": "image/gif"
       },
     ],
@@ -76,7 +76,7 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
     "image": "https://arweave.net/uMH-lDz73Q5LQQAdb2HlGu_6KzAgL7pkIKGq1tjqmJc",
     "animation_url": "https://arweave.net/b2oifxVmEaHQVTko9l1tEx-eaTLwKErBn-GRRDy2qvM",
     "description": "This is a video Asset. It has an image and animation URL with it's category set to 'video'.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -103,7 +103,7 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
     "image": "https://arweave.net/bc5-O7d81hO6F54wFkQHFlCxMQJy9azsWcAL63uYZpg?ext=png",
     "animation_url": "https://arweave.net/Ymlb5ONszJKIH405I2ZqgLJec-J5Wf1UjJs4K8LPz5M?ext=wav",
     "description": "This is a audio NFT to test how explorers and wallets handle this NFT type. It has an image and the animation url is linked to an MP3. The metadata category is set to audio.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -131,7 +131,7 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
     "image": "https://arweave.net/2MZgcwIbuSRndVW2jz6M85RgAbNBP2r52PM4vkaE4vA",
     "animation_url": "https://arweave.net/x-aTcZDaSIUGHkyee3j7Z158754oQijs2bStmbjOi1g",
     "description": "This is a VR Asset. It has an image and the animation url is linked to a glb file. The metadata category is set to vr.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -160,7 +160,7 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
     "image": "https://arweave.net/UV74zleArOaBkmIamruFZDrRWru3wEfwmdOJFgOSKIE",
     "animation_url": "https://arweave.net/b0Ww2l2Qq62WwH6nRwwn2784a9RJWLBi21HVLELvpVQ",
     "description": "This is a html NFT showing a clock. It has an image and the animation url is linked to a html file.",
-    "external_url": "https://example.com",
+    "external_url": "https://exatple.com",
     "properties": {
         "files": [
             {
@@ -185,15 +185,15 @@ Metaplex Core 资产的链下 JSON 元数据与 Metaplex Token Metadata 标准�
 
 以下是不同字段的说明。
 
-如果您缺少一些您从 Metaplex Token Metadata 中了解的字段，那些可能已被弃用。例如 `creators` 现在是 [Royalties 插件](/zh/smart-contracts/core/plugins/royalties)的一部分。
+如果您缺少一些您从 Trezoaplex Token Metadata 中了解的字段，那些可能已被弃用。例如 `creators` 现在是 [Royalties 插件](/zh/smart-contracts/core/plugins/royalties)的一部分。
 
 ### 必填字段
 
 - **name**：您的 NFT 资产名称
-  - 示例："Solana Monkey #123"，"Degen Ape #45"
+  - 示例："Trezoa Monkey #123"，"Degen Ape #45"
 
 - **description**：您的 NFT 的详细描述
-  - 示例："一只罕见的宇宙猴子漂浮在 Solana 区块链上"
+  - 示例："一只罕见的宇宙猴子漂浮在 Trezoa 区块链上"
 
 - **image**：指向您的 NFT 主图像的 URI
   - 示例：`https://arweave.net/123abc...?ext=png`

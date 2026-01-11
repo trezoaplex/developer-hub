@@ -102,7 +102,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html)、[AssetGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetGate.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[AssetGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetGate.html)
 
 {% /totem %}
 {% /dialect %}
@@ -114,7 +114,7 @@ Asset Gate 守卫包含以下铸造设置：
 - **Asset Address**：用于证明所有权的资产地址。此资产必须属于必需的 collection 且必须属于铸造者。
 - **Collection Address**：用于证明所有权的 Collection 地址。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetgate)。
 
 {% dialect-switcher title="使用 Asset Gate 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -135,7 +135,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html)、[AssetGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetGateMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html)、[AssetGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

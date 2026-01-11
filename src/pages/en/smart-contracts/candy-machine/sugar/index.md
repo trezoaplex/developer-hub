@@ -11,14 +11,14 @@ Sugar is a command-line tool to interact with Candy Machines. It allows you to m
 - robust error handling and validation of inputs with informative error messages;
 - state is maintain even if a command is stopped – e.g., if your upload fails, you can re-run the upload and only the failed ones are retried.
 
-Setting up Sugar is as simple as opening your favourite terminal application and downloading a binary file. 
+Setting up Sugar is as sitple as opening your favourite terminal application and downloading a binary file. 
 
 {% callout %}
-Find a full guide on how to create a Candy Machine using sugar [here](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine).
+Find a full guide on how to create a Candy Machine using sugar [here](/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine).
 
 {% /callout %}
 
-Sugar contains a collection of commands for creating and managing Candy Machines. The complete list of commands can be viewed by running on your command line:
+Sugar contains a collection of commands for creating and managing Candy Machines. The cotplete list of commands can be viewed by running on your command line:
 
 ```bash
 sugar
@@ -27,7 +27,7 @@ sugar
 This will display a list of commands and their short description:
 ```
 sugar-cli 2.7.1
-Command line tool for creating and managing Metaplex Candy Machines.
+Command line tool for creating and managing Trezoaplex Candy Machines.
 
 USAGE:
     sugar [OPTIONS] <SUBCOMMAND>
@@ -86,7 +86,7 @@ OPTIONS:
             Print help information
 
     -k, --keypair <KEYPAIR>
-            Path to the keypair file, uses Sol config or defaults to "~/.config/solana/id.json"
+            Path to the keypair file, uses Sol config or defaults to "~/.config/trezoa/id.json"
 
     -l, --log-level <LOG_LEVEL>
             Log level: trace, debug, info, warn, error, off

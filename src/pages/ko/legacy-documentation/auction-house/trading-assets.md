@@ -20,9 +20,9 @@ Auction House에 자산을 목록에 게시하는 것부터 시작하겠습니�
 
 자산 판매자는 자산을 목록에 게시하는 가격에 따라 두 가지 유형의 목록을 만들 수 있습니다:
 
-1. **0보다 큰 가격으로 목록 게시**: 사용자가 0 SOL(또는 다른 SPL-token)보다 큰 가격으로 자산을 목록에 게시하는 경우. 이 경우 판매자의 지갑이 서명자여야 하므로 이 지갑이어야 합니다
+1. **0보다 큰 가격으로 목록 게시**: 사용자가 0 TRZ(또는 다른 TPL-token)보다 큰 가격으로 자산을 목록에 게시하는 경우. 이 경우 판매자의 지갑이 서명자여야 하므로 이 지갑이어야 합니다
 
-2. **0 가격으로 목록 게시**: 사용자가 0 SOL(또는 다른 SPL-token)에 자산을 목록에 게시하는 경우. 이 경우 [Auction House 설정 페이지](settings)에서 논의한 `canChangeSalePrice` 옵션이 `true`로 설정되면 권한이 판매자를 대신하여 서명할 수 있습니다. 이런 일이 발생하면 Auction House는 판매자를 대신하여 0이 아닌 일치하는 입찰을 찾습니다. 자산은 판매자가 서명자로 행동하는 경우에만 0 가격으로 목록에 게시하고 판매할 수 있습니다. 권한 또는 판매자 중 하나만 서명해야 합니다.
+2. **0 가격으로 목록 게시**: 사용자가 0 TRZ(또는 다른 TPL-token)에 자산을 목록에 게시하는 경우. 이 경우 [Auction House 설정 페이지](settings)에서 논의한 `canChangeSalePrice` 옵션이 `true`로 설정되면 권한이 판매자를 대신하여 서명할 수 있습니다. 이런 일이 발생하면 Auction House는 판매자를 대신하여 0이 아닌 일치하는 입찰을 찾습니다. 자산은 판매자가 서명자로 행동하는 경우에만 0 가격으로 목록에 게시하고 판매할 수 있습니다. 권한 또는 판매자 중 하나만 서명해야 합니다.
 
 목록에 게시되는 토큰 유형에 따라 판매 주문을 만들 때 목록에 게시할 토큰 수도 지정할 수 있습니다:
 
@@ -35,11 +35,11 @@ Auction House에 자산을 목록에 게시하는 것부터 시작하겠습니�
 
 Auction House에서 목록 또는 판매 주문을 만드는 예를 살펴보겠습니다.
 
-다음 코드 스니펫에서는 총 5 SOL의 가격으로 3개의 DUST 토큰(대체 가능한 토큰)에 대한 판매 주문을 만듭니다. 여기서 중요한 것은 NFT에 대한 판매 주문을 만드는 경우 토큰이 기본값인 1개이므로 목록에 게시할 토큰 수를 지정할 필요가 없다는 것입니다. 다른 양을 지정하면 오류가 발생합니다.
+다음 코드 스니펫에서는 총 5 TRZ의 가격으로 3개의 DUST 토큰(대체 가능한 토큰)에 대한 판매 주문을 만듭니다. 여기서 중요한 것은 NFT에 대한 판매 주문을 만드는 경우 토큰이 기본값인 1개이므로 목록에 게시할 토큰 수를 지정할 필요가 없다는 것입니다. 다른 양을 지정하면 오류가 발생합니다.
 
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         auctionHouse,                              // 이 목록과 관련된 Auction House의 모델
@@ -67,7 +67,7 @@ await metaplex
 
 판매 주문의 경우와 마찬가지로 구매 주문도 목록에 게시된 자산 유형에 따라 입찰할 토큰 수를 지정할 수 있습니다:
 
-1. **부분 구매 주문**: 대체 가능한 자산을 목록에 게시할 때 1개 이상의 토큰을 목록에 게시하는 경우에 대해 논의했습니다. 그러한 판매 주문이 존재하는 경우 사용자는 목록에 게시된 토큰의 일부만 구매하기 위해 입찰하거나 부분 구매 주문을 만들 수 있습니다. 예를 들어: Alice가 `3 DUST` 토큰을 `5 SOL`에 목록에 게시한 경우 Alice는 `2 SOL`에 `2 DUST` 토큰을 구매하기 위해 입찰할 수 있습니다. 즉, 사용자는 판매 주문의 `token_size`보다 작은 해당 자산의 구매 주문을 만들 수 있습니다.
+1. **부분 구매 주문**: 대체 가능한 자산을 목록에 게시할 때 1개 이상의 토큰을 목록에 게시하는 경우에 대해 논의했습니다. 그러한 판매 주문이 존재하는 경우 사용자는 목록에 게시된 토큰의 일부만 구매하기 위해 입찰하거나 부분 구매 주문을 만들 수 있습니다. 예를 들어: Alice가 `3 DUST` 토큰을 `5 TRZ`에 목록에 게시한 경우 Alice는 `2 TRZ`에 `2 DUST` 토큰을 구매하기 위해 입찰할 수 있습니다. 즉, 사용자는 판매 주문의 `token_size`보다 작은 해당 자산의 구매 주문을 만들 수 있습니다.
 
 2. **완전 구매 주문**: 이것은 구매자가 판매 주문에 목록에 게시된 모든 토큰을 구매하기 위해 입찰을 만드는 경우입니다. 판매 주문당 1개의 토큰만 목록에 게시할 수 있는 비대체 가능한 자산(NFT)의 경우 완전 구매 주문이 생성됩니다. 완전 구매 주문은 대체 가능한 토큰의 경우에도 만들 수 있습니다.
 
@@ -76,12 +76,12 @@ await metaplex
 
 Auction House에서 입찰 또는 구매 주문을 만드는 예를 살펴보겠습니다.
 
-다음 코드 스니펫에서는 총 5 SOL의 가격으로 3개의 DUST 토큰(대체 가능한 토큰)에 대한 구매 주문을 만듭니다. 여기서 중요한 것은 NFT에 대한 판매 주문을 만드는 경우 토큰이 기본값인 1개이므로 목록에 게시할 토큰 수를 지정할 필요가 없다는 것입니다. 다른 양을 지정하면 오류가 발생합니다.
+다음 코드 스니펫에서는 총 5 TRZ의 가격으로 3개의 DUST 토큰(대체 가능한 토큰)에 대한 구매 주문을 만듭니다. 여기서 중요한 것은 NFT에 대한 판매 주문을 만드는 경우 토큰이 기본값인 1개이므로 목록에 게시할 토큰 수를 지정할 필요가 없다는 것입니다. 다른 양을 지정하면 오류가 발생합니다.
 
 이것은 판매자 계정과 토큰 계정을 지정하고 있기 때문에 비공개 입찰의 예입니다. 입찰을 만드는 동안 둘 중 하나가 지정되지 않으면 입찰이 공개됩니다.
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         auctionHouse,                              // 이 목록과 관련된 Auction House의 모델
@@ -118,11 +118,11 @@ await metaplex
 다음은 목록에 게시된 자산에 관심이 있는 사용자가 자산을 직접 구매하는 예입니다.
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 다음 페이지에서 목록을 가져오는 방법을 살펴볼 것입니다
 
-const directBuyResponse = await metaplex
+const directBuyResponse = await trezoaplex
     .auctionHouse()
     .buy({
         auctionHouse,                   // 입찰을 만들고 판매를 실행할 Auction House
@@ -147,11 +147,11 @@ const directBuyResponse = await metaplex
 다음은 자산에 대한 입찰에 관심이 있는 사용자가 자산을 직접 판매하는 예입니다.
 
 ```tsx
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...}) // 다음 페이지에서 입찰을 가져오는 방법을 살펴볼 것입니다
 
-const directSellResponse = await metaplex
+const directSellResponse = await trezoaplex
     .auctionHouse()
     .sell({
         auctionHouse,                              // 목록을 만들고 판매를 실행할 Auction House
@@ -177,15 +177,15 @@ const directSellResponse = await metaplex
 다음은 독립적인 판매 실행의 예입니다.
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 다음 페이지에서 목록을 가져오는 방법을 살펴볼 것입니다
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 다음 페이지에서 입찰을 가져오는 방법을 살펴볼 것입니다
 
-const executeSaleResponse = await metaplex
+const executeSaleResponse = await trezoaplex
     .auctionHouse()
     .executeSale({
         auctionHouse,                   // 입찰을 만들고 판매를 실행할 Auction House
@@ -213,16 +213,16 @@ const executeSaleResponse = await metaplex
 다음은 JS SDK를 사용하여 입찰과 목록을 취소하는 예입니다.
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 다음 페이지에서 목록을 가져오는 방법을 살펴볼 것입니다
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 다음 페이지에서 입찰을 가져오는 방법을 살펴볼 것입니다
 
 // 입찰 취소
-const cancelBidResponse = await metaplex
+const cancelBidResponse = await trezoaplex
     .auctionHouse()
     .cancelBid({
         auctionHouse,            // 입찰을 취소할 Auction House
@@ -230,7 +230,7 @@ const cancelBidResponse = await metaplex
     });
 
 // 목록 취소
-const cancelListingResponse = await metaplex
+const cancelListingResponse = await trezoaplex
     .auctionHouse()
     .cancelListing({
         auctionHouse,            // 목록을 취소할 Auction House

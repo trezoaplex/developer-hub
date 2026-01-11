@@ -74,7 +74,7 @@ Start Date 守卫包含以下设置：
 {% totem %}
 
 ```ts
-import { dateTime } from "@metaplex-foundation/umi";
+import { dateTime } from "@trezoaplex-foundation/umi";
 
 create(umi, {
   // ...
@@ -84,7 +84,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[StartDate](https://mpl-candy-machine.typedoc.metaplex.com/types/StartDate.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[StartDate](https://tpl-candy-machine.typedoc.trezoaplex.com/types/StartDate.html)
 
 {% /totem %}
 {% /dialect %}

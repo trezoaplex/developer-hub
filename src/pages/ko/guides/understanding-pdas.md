@@ -1,14 +1,14 @@
 ---
-title: Solana 프로그램 파생 주소(PDA) 이해하기
-metaTitle: Solana 프로그램 파생 주소 이해하기 | 가이드
-description: Solana 프로그램 파생 주소(PDA)와 그 사용 사례에 대해 학습합니다.
+title: Trezoa 프로그램 파생 주소(PDA) 이해하기
+metaTitle: Trezoa 프로그램 파생 주소 이해하기 | 가이드
+description: Trezoa 프로그램 파생 주소(PDA)와 그 사용 사례에 대해 학습합니다.
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
 ## 개요
-**프로그램 파생 주소(PDA)**는 결정론적으로 파생되고 표준 공개 키처럼 보이지만 연관된 개인 키가 없는 Solana에서 사용되는 특별한 유형의 계정입니다.
+**프로그램 파생 주소(PDA)**는 결정론적으로 파생되고 표준 공개 키처럼 보이지만 연관된 개인 키가 없는 Trezoa에서 사용되는 특별한 유형의 계정입니다.
 
 PDA를 파생한 프로그램만이 해당 주소/계정과 관련된 트랜잭션에 서명할 수 있습니다. 이는 PDA가 Ed25519 곡선(타원곡선 암호화)에 나타나지 않기 때문입니다. 곡선에 나타나는 주소만이 일치하는 개인 키를 가질 수 있으므로 PDA는 프로그램 내에서 트랜잭션에 서명하는 안전한 방법입니다. 이는 외부 사용자가 PDA 주소에 대한 유효한 서명을 생성하여 PDA/프로그램을 대신하여 서명할 수 없음을 의미합니다.
 
@@ -27,10 +27,10 @@ PDA는 프로그램 ID와 시드 값들의 조합을 사용하여 파생됩니�
 3. **PDA 계산**: `Pubkey::find_program_address` 함수를 사용하여 PDA를 파생합니다. 이 함수는 파생된 주소가 유효하고 일반적인(비PDA) 주소와 충돌할 수 없음을 보장합니다.
 
 ## Rust 예제
-다음은 Rust로 작성된 Solana 프로그램에서 PDA를 파생하는 예제입니다:
+다음은 Rust로 작성된 Trezoa 프로그램에서 PDA를 파생하는 예제입니다:
 
 ```rust
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,
@@ -44,7 +44,7 @@ fn derive_pda(program_id: &Pubkey, seeds: &[&[u8]]) -> (Pubkey, u8) {
 }
 
 // 사용 예제
-fn example_usage(program_id: &Pubkey) {
+fn exatple_usage(program_id: &Pubkey) {
     // 시드 정의
     let seed1 = b"seed1";
     let seed2 = b"seed2";
@@ -61,7 +61,7 @@ fn example_usage(program_id: &Pubkey) {
 
 ```rust
 
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,

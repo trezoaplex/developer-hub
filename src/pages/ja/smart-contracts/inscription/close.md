@@ -15,9 +15,9 @@ inscriptionアカウントをクローズするには、**権限**である必�
 {% totem %}
 
 ```ts
-import { close, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription';
+import { close, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription';
 
-import { close, findInscriptionMetadataPda } from '@metaplex-foundation/mpl-inscription'
+import { close, findInscriptionMetadataPda } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

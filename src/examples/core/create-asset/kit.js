@@ -11,7 +11,7 @@ const client = createClient()
 // Create a new NFT asset
 const asset = await create({
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 })
 // [/MAIN]
 

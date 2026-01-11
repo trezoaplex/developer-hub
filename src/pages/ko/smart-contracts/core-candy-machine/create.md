@@ -18,8 +18,8 @@ Core Candy Machine 자산을 컬렉션(신규 또는 기존)으로 생성하려�
 
 ```ts
 // Create the Candy Machine.
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachine = generateSigner(umi)
 
@@ -169,7 +169,7 @@ sellerFeeBasisPoints: number
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 
 sellerFeeBasisPoints: percentageAmount(5)
 ```
@@ -219,7 +219,7 @@ Config Line Settings는 Core Candy Machine에 자산 데이터를 추가하는 �
 
 자산의 이름과 URI 접두사를 Core Candy Machine에 저장함으로써 저장해야 하는 데이터가 상당히 줄어듭니다. 모든 단일 자산에 대해 동일한 이름과 URI를 저장하지 않기 때문입니다.
 
-예를 들어, 모든 자산이 `Example Asset #1`부터 `Example Asset #1000`까지의 동일한 명명 구조를 가진다면, 일반적으로 `Example Asset #` 문자열을 1000번 저장해야 하여 15,000바이트를 차지합니다.
+예를 들어, 모든 자산이 `Exatple Asset #1`부터 `Exatple Asset #1000`까지의 동일한 명명 구조를 가진다면, 일반적으로 `Exatple Asset #` 문자열을 1000번 저장해야 하여 15,000바이트를 차지합니다.
 
 이름의 접두사를 Core Candy Machine에 저장하고 Core Candy Machine이 생성된 인덱스 번호를 문자열에 추가하도록 하면 임대 비용에서 이 15,000바이트를 절약할 수 있습니다.
 
@@ -245,7 +245,7 @@ ConfigLineSettings = {
 
 이는 NFT의 이름 접두사를 저장하고 민팅 시 이름 끝에 민팅된 인덱스를 추가합니다.
 
-자산의 이름 구조가 `Example Asset #1`이라면 접두사는 `Example Asset #`이 됩니다. 민팅 시 Core Candy Machine이 문자열 끝에 인덱스를 첨부합니다.
+자산의 이름 구조가 `Exatple Asset #1`이라면 접두사는 `Exatple Asset #`이 됩니다. 민팅 시 Core Candy Machine이 문자열 끝에 인덱스를 첨부합니다.
 
 #### nameLength
 
@@ -253,7 +253,7 @@ ConfigLineSettings = {
 
 예를 들어...
 - `1000`개의 아이템을 포함하는 candy machine
-- 각 아이템의 이름은 `Example Asset #X`이며 X는 1부터 시작하는 아이템의 인덱스
+- 각 아이템의 이름은 `Exatple Asset #X`이며 X는 1부터 시작하는 아이템의 인덱스
 
 ...의 경우 저장해야 할 19개의 문자가 필요합니다. "My NFT Project #"에 15개 문자와 가장 큰 숫자인 "1000"에 4개 문자입니다. `prefixName`을 사용할 때 `nameLength`는 대신 4로 줄일 수 있습니다.
 
@@ -261,7 +261,7 @@ ConfigLineSettings = {
 
 가변 식별 ID를 제외한 메타데이터의 기본 URI입니다.
 
-자산의 메타데이터 URI가 `https://example.com/metadata/0.json`이라면 기본 메타데이터 URI는 `https://example.com/metadata/`가 됩니다.
+자산의 메타데이터 URI가 `https://exatple.com/metadata/0.json`이라면 기본 메타데이터 URI는 `https://exatple.com/metadata/`가 됩니다.
 
 #### uriLength
 
@@ -285,7 +285,7 @@ ConfigLineSettings = {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -297,9 +297,9 @@ const createIx = await create(umi, {
   collectionUpdateAuthority: umi.identity,
   itemsAvailable: 5000,
   configLineSettings: some({
-    prefixName: 'Example Asset #',
+    prefixName: 'Exatple Asset #',
     nameLength: 15,
-    prefixUri: 'https://example.com/metadata/',
+    prefixUri: 'https://exatple.com/metadata/',
     uriLength: 29,
     isSequential: false,
   }),
@@ -353,9 +353,9 @@ Hidden Settings가 활성화된 상태에서 민팅된 모든 자산에 나타�
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -373,15 +373,15 @@ console.log(hash)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 import crypto from "crypto";
 
 const candyMachine = generateSigner(umi)
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -395,7 +395,7 @@ const createIx = await create(umi, {
   itemsAvailable: 5000,
   hiddenSettings: {
     name: "Hidden Asset",
-    uri: "https://example.com/hidden-asset.json",
+    uri: "https://exatple.com/hidden-asset.json",
     hash,
   }
 })
@@ -420,7 +420,7 @@ await createIx.sendAndConfirm(umi)
 <!-- Umi 라이브러리를 사용하여 가드를 활성화하려면 `create` 함수에 `guards` 속성을 제공하고 활성화하려는 모든 가드의 설정을 전달하기만 하면 됩니다. `none()`으로 설정되거나 제공되지 않은 가드는 비활성화됩니다. -->
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
@@ -435,7 +435,7 @@ const createIx = await create(umi, {
 await createIx.sendAndConfirm(umi)
 ```
 
-API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

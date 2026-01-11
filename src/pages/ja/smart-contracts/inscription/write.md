@@ -11,7 +11,7 @@ inscriptionアカウントを[初期化](initialize)した後、データを書�
 {% totem %}
 
 ```js
-import { writeData } from '@metaplex-foundation/mpl-inscription';
+import { writeData } from '@trezoaplex-foundation/tpl-inscription';
 
 await writeData(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -36,7 +36,7 @@ await writeData(umi, {
 {% totem %}
 
 ```js
-import { allocate } from '@metaplex-foundation/mpl-inscription';
+import { allocate } from '@trezoaplex-foundation/tpl-inscription';
 const fs = require('fs');
 
 // 画像ファイルを開いて、生バイトを取得します。

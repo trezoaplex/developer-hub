@@ -1,7 +1,7 @@
 ---
 title: Freeze Delegate
 metaTitle: Freeze Delegate Plugin | Core
-description: Learn about the MPL Core Asset Freeze Delegate Plugin. The 'Freeze Delegate' can freeze the Core NFT Asset which will block lifecycle events such as transfer, and burn.
+description: Learn about the TPL Core Asset Freeze Delegate Plugin. The 'Freeze Delegate' can freeze the Core NFT Asset which will block lifecycle events such as transfer, and burn.
 ---
 
 ## Overview
@@ -22,8 +22,8 @@ The Freeze Plugin will work in areas such as:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## Arguments
 
@@ -37,12 +37,12 @@ The Freeze Plugin will work in areas such as:
 
 The `addPlugin` command adds the Freeze Delegate Plugin to an Asset. This plugin allows the Asset to be frozen, preventing transfers and burns.
 
-{% dialect-switcher title="Adding a Freeze Plugin to an MPL Core Asset" %}
+{% dialect-switcher title="Adding a Freeze Plugin to an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 
@@ -56,7 +56,7 @@ await addPlugin(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -69,16 +69,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -120,8 +120,8 @@ The `approvePluginAuthority` command delegates the freeze authority to a differe
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { approvePluginAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { approvePluginAuthority } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 const delegateAddress = publicKey('22222222222222222222222222222222')
@@ -137,7 +137,7 @@ await approvePluginAuthority(umi, {
 
 {% dialect title="Rust CPI" id="rust-cpi" %}
 ```rust
-ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -150,16 +150,16 @@ ApprovePluginAuthorityV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% /dialect %}
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::ApprovePluginAuthorityV1Builder,
     types::{PluginAuthority, PluginType},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn approve_plugin_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let new_authority = Keypair::new();
@@ -207,12 +207,12 @@ The Freeze Delegate Plugin can be updated to change the frozen state of the asse
 
 The `freezeAsset` command freezes an Asset, preventing it from being transferred or burned. This is useful for escrowless staking or marketplace listings.
 
-{% dialect-switcher title="Freeze an MPL Core Asset" %}
+{% dialect-switcher title="Freeze an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { freezeAsset, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { freezeAsset, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const assetAccount = await fetchAsset(umi, assetAddress)
@@ -244,16 +244,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -295,12 +295,12 @@ pub async fn update_freeze_delegate_plugin() {
 
 The `thawAsset` command unfreezes a frozen Asset, restoring its ability to be transferred and burned.
 
-{% dialect-switcher title="Thaw an MPL Core Asset" %}
+{% dialect-switcher title="Thaw an TPL Core Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { thawAsset, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { thawAsset, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = publicKey('11111111111111111111111111111111')
 const assetAccount = await fetchAsset(umi, assetAddress)
@@ -331,16 +331,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 
 {% dialect title="Rust" id="rust" %}
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeDelegate, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn thaw_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

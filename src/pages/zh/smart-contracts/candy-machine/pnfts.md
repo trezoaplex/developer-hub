@@ -16,7 +16,7 @@ Candy Machine Core 程序添加了一个名为 `initializeV2` 的新指令。此
 
 另外，请注意，根据您选择的代币标准，可能需要一些可选账户。例如，可以提供 `ruleSet` 账户以将特定规则集分配给所有铸造的可编程 NFT。如果未提供 `ruleSet` 账户，它将使用 Collection NFT 的规则集（如果有）。否则，铸造的可编程 NFT 将不会分配任何规则集。另一方面，在铸造常规 NFT 时，`ruleSet` 账户将被忽略。
 
-此外，`collectionDelegateRecord` 账户现在应该引用 Token Metadata 中的新 [Metadata Delegate Record](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)。
+此外，`collectionDelegateRecord` 账户现在应该引用 Token Metadata 中的新 [Metadata Delegate Record](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)。
 
 您可能想阅读本文档的"[创建 Candy Machine](/zh/smart-contracts/candy-machine/manage#create-candy-machines)"部分以获取更多详细信息，但以下是如何使用我们的 SDK 创建铸造可编程 NFT 的新 Candy Machine 的一些示例。
 
@@ -24,9 +24,9 @@ Candy Machine Core 程序添加了一个名为 `initializeV2` 的新指令。此
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -34,7 +34,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -49,8 +49,8 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -60,7 +60,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)
+API 参考：[setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -73,7 +73,7 @@ API 参考：[setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/f
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setCollectionV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { setCollectionV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   candyMachine: candyMachine.publicKey,
@@ -84,7 +84,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 参考：[setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)
+API 参考：[setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -99,9 +99,9 @@ Candy Machine Core 和 Candy Guard 程序的 `mint` 指令已更新以支持铸�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -117,7 +117,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -134,5 +134,5 @@ API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/m
 您可能会发现以下关于可编程 NFT 和 Candy Machine 的资源很有用：
 
 - [可编程 NFT 指南](/zh/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core 程序](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard 程序](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core 程序](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard 程序](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

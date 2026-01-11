@@ -13,12 +13,12 @@ This guide shows you how to analyze collection statistics, distribution, and own
 Get fundamental statistics about a collection including total assets, ownership distribution. Be creative with the results and use the data to build your own insights.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -69,7 +69,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -140,7 +140,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 
 ## Tips and Best Practices
 
-1. **[Use pagination](/dev-tools/das-api/guides/pagination)** for large collections to get complete data
+1. **[Use pagination](/dev-tools/das-api/guides/pagination)** for large collections to get cotplete data
 2. **Cache results** to improve performance for frequent queries
 3. **Handle edge cases** like missing metadata or attributes
 4. **Normalize data** for consistent analysis across collections

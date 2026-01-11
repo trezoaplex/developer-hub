@@ -1,12 +1,12 @@
 ---
-title: AnchorでCoreコレクションを作成する方法
-metaTitle: AnchorでCoreコレクションを作成する方法 | Core Guides
-description: Metaplex CoreのRust SDK（mpl-core）を用い、Anchor経由のCPIでCoreコレクションを作成します。
+title: TrezoaでCoreコレクションを作成する方法
+metaTitle: TrezoaでCoreコレクションを作成する方法 | Core Guides
+description: Trezoaplex CoreのRust SDK（tpl-core）を用い、Trezoa経由のCPIでCoreコレクションを作成します。
 created: '08-21-2024'
 updated: '08-21-2024'
 ---
 
-このガイドでは、`mpl-core`クレートを用い、AnchorプログラムからCPIでCoreのコレクション資産を作成する手順を示します。
+このガイドでは、`tpl-core`クレートを用い、TrezoaプログラムからCPIでCoreのコレクション資産を作成する手順を示します。
 
 {% callout title="Coreとは？" %}
 Coreは単一アカウント設計で、ミントコストやネットワーク負荷を削減します。柔軟なプラグインシステムで資産の振る舞いを拡張できます。
@@ -18,20 +18,20 @@ Coreは単一アカウント設計で、ミントコストやネットワーク�
 
 ## 前提
 - エディタ（VS Code + Rust Analyzer推奨）
-- Anchor 0.30.1以上
+- Trezoa 0.30.1以上
 
 ## 初期設定
 単一ファイル（lib.rs）で進めます。
 
 ### プロジェクト作成（任意）
 ```
-anchor init create-core-collection-example
+trezoa init create-core-collection-exatple
 ```
 
 ### 依存クレート
 ```
-cd create-core-collection-example
-cargo add mpl-core --features anchor
+cd create-core-collection-exatple
+cargo add tpl-core --features trezoa
 ```
 
 ## プログラム
@@ -39,7 +39,7 @@ cargo add mpl-core --features anchor
 ### インポートと雛形
 ```rust
 use anchor_lang::prelude::*;
-use mpl_core::{ ID as MPL_CORE_ID, instructions::CreateCollectionV2CpiBuilder };
+use tpl_core::{ ID as TPL_CORE_ID, instructions::CreateCollectionV2CpiBuilder };
 
 declare_id!("C9PLf3qMCVqtUCJtEBy8NCcseNp3KTZwFJxAtDdN1bto");
 
@@ -47,7 +47,7 @@ declare_id!("C9PLf3qMCVqtUCJtEBy8NCcseNp3KTZwFJxAtDdN1bto");
 pub struct CreateCollectionArgs {}
 
 #[program]
-pub mod create_core_collection_example {
+pub mod create_core_collection_exatple {
     use super::*;
     pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollectionArgs) -> Result<()> {
         Ok(())
@@ -70,14 +70,14 @@ pub struct CreateCollectionArgs { name: String, uri: String }
 pub struct CreateCollection<'info> {
     #[account(mut)]
     pub collection: Signer<'info>,
-    /// CHECK: mpl_core側で検証
+    /// CHECK: tpl_core側で検証
     pub update_authority: Option<UncheckedAccount<'info>>,
     #[account(mut)]
     pub payer: Signer<'info>,
     pub system_program: Program<'info, System>,
-    #[account(address = MPL_CORE_ID)]
+    #[account(address = TPL_CORE_ID)]
     /// CHECK: アドレス制約で検証
-    pub mpl_core_program: UncheckedAccount<'info>,
+    pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -89,7 +89,7 @@ pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollec
       None => None,
   };
 
-  CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+  CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
       .collection(&ctx.accounts.collection.to_account_info())
       .payer(&ctx.accounts.payer.to_account_info())
       .update_authority(update_authority.as_ref())
@@ -107,20 +107,20 @@ pub fn create_core_collection(ctx: Context<CreateCollection>, args: CreateCollec
 
 ビルド/デプロイ:
 ```
-anchor build
-anchor deploy
+trezoa build
+trezoa deploy
 ```
 
 テスト雛形と呼び出し例（accountsPartialでoptionalをnullに）:
 ```ts
-let createCollectionArgs = { name: 'My Collection', uri: 'https://example.com/my-collection.json' }
+let createCollectionArgs = { name: 'My Collection', uri: 'https://exatple.com/my-collection.json' }
 await program.methods.createCoreCollection(createCollectionArgs)
   .accountsPartial({
     collection: collection.publicKey,
     payer: wallet.publicKey,
     updateAuthority: null,
     systemProgram: SystemProgram.programId,
-    mplCoreProgram: MPL_CORE_PROGRAM_ID
+    tplCoreProgram: TPL_CORE_PROGRAM_ID
   })
   .signers([collection, wallet.payer])
   .rpc()

@@ -1,12 +1,12 @@
 ---
 title: ファンジブルトークンを転送する
-metaTitle: Solanaでファンジブルトークンを転送する方法 | トークン
-description: JavaScriptとUmiを使用してSolana上でウォレット間でファンジブルSPLトークンを転送する方法を学びます
+metaTitle: Trezoaでファンジブルトークンを転送する方法 | トークン
+description: JavaScriptとUmiを使用してTrezoa上でウォレット間でファンジブルSPLトークンを転送する方法を学びます
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Solanaブロックチェーン上でウォレット間でファンジブルトークン（SPLトークン）を転送します。 {% .lead %}
+Trezoaブロックチェーン上でウォレット間でファンジブルトークン（SPLトークン）を転送します。 {% .lead %}
 
 ## トークンを転送する
 

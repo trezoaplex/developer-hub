@@ -8,7 +8,7 @@ description: Token MetadataのプログラマブルNFT（pNFT）について詳�
 
 ## Token Metadataのバイパスの廃止
 
-Token MetadataプログラムはSPL Tokenプログラムの上に構築されているため、任意の所有者またはspl-token委任がSPL Tokenプログラムと直接やり取りし、転送やバーンなどの重要な操作でToken Metadataプログラムをバイパスできます。これはプログラム間の優れた構成可能性パターンを作成しますが、Token Metadataプログラムが作成者の代わりにルールを強制できないことも意味します。
+Token MetadataプログラムはTPL Tokenプログラムの上に構築されているため、任意の所有者またはtpl-token委任がTPL Tokenプログラムと直接やり取りし、転送やバーンなどの重要な操作でToken Metadataプログラムをバイパスできます。これはプログラム間の優れた構成可能性パターンを作成しますが、Token Metadataプログラムが作成者の代わりにルールを強制できないことも意味します。
 
 これが問題となる良い例は、Token Metadataがセカンダリセールのロイヤルティを強制できないことです。ロイヤルティの割合が**Metadata**アカウントに保存されていても、転送を実行するユーザーまたはプログラムがそれを尊重するかどうかを決定するのは彼ら次第です。これについて、およびpNFTがこの問題をどのように解決するかについては、[以下のセクション](#use-case-royalty-enforcement)で詳しく説明します。
 
@@ -16,9 +16,9 @@ Token MetadataプログラムはSPL Tokenプログラムの上に構築されて
 
 プログラマブルNFTは以下のように動作します：
 
-- **pNFTのTokenアカウントは、pNFTが委任されているかどうかに関係なく、SPL Tokenプログラムで常にフリーズされています**。これにより、誰もSPL Tokenプログラムと直接やり取りしてToken Metadataプログラムをバイパスできないことが保証されます。
-- pNFTのTokenアカウントで操作が実行されるたびに、Token Metadataプログラムは**アカウントを解凍し、操作を実行し、再度アカウントをフリーズします**。これはすべて同じ命令で**アトミック**に発生します。このようにして、SPL Tokenプログラムで実行可能なすべての操作はpNFTでも利用できますが、常にToken Metadataプログラムを通じて実行されます。
-- [Token委任](/ja/smart-contracts/token-metadata/delegates#token-delegates)がpNFTに設定されると、情報は**Token Record**アカウントに保存されます。pNFTはSPL Tokenプログラムで常にフリーズされているため、pNFTが実際にロックされているかどうかを追跡するのはToken Recordアカウントの責任です。
+- **pNFTのTokenアカウントは、pNFTが委任されているかどうかに関係なく、TPL Tokenプログラムで常にフリーズされています**。これにより、誰もTPL Tokenプログラムと直接やり取りしてToken Metadataプログラムをバイパスできないことが保証されます。
+- pNFTのTokenアカウントで操作が実行されるたびに、Token Metadataプログラムは**アカウントを解凍し、操作を実行し、再度アカウントをフリーズします**。これはすべて同じ命令で**アトミック**に発生します。このようにして、TPL Tokenプログラムで実行可能なすべての操作はpNFTでも利用できますが、常にToken Metadataプログラムを通じて実行されます。
+- [Token委任](/ja/smart-contracts/token-metadata/delegates#token-delegates)がpNFTに設定されると、情報は**Token Record**アカウントに保存されます。pNFTはTPL Tokenプログラムで常にフリーズされているため、pNFTが実際にロックされているかどうかを追跡するのはToken Recordアカウントの責任です。
 - pNFTに影響を与えるすべての単一操作がToken Metadataプログラムを通過する必要があるため、これらの操作に認証ルールを強制できるボトルネックが作成されました。これらのルールは、**Token Auth Rules**プログラムによって管理される**Rule Set**アカウントで定義されます。
 
 本質的に、これによりpNFTは以下の能力を持ちます：
@@ -30,7 +30,7 @@ Token MetadataプログラムはSPL Tokenプログラムの上に構築されて
 
 ## より細かい委任
 
-すべてのpNFT操作がToken Metadataプログラムを通過する必要があるため、spl-token委任の上に新しい委任システムを作成できます。これはより細かく、pNFT所有者がサードパーティに委任したい操作を選択できるようにします。
+すべてのpNFT操作がToken Metadataプログラムを通過する必要があるため、tpl-token委任の上に新しい委任システムを作成できます。これはより細かく、pNFT所有者がサードパーティに委任したい操作を選択できるようにします。
 
 この新しい委任システムの情報は、pNFTのMintアカウントとTokenアカウントの両方から派生する特別な**Token Record** PDAに保存されます。新しい委任権限がpNFTに割り当てられると、Token MetadataプログラムはTokenアカウントとToken Recordアカウントの両方でその情報を同期します。
 
@@ -104,7 +104,7 @@ const assetWithToken = await fetchDigitalAssetWithAssociatedToken(
 代替として、`findTokenRecordPda`関数を使用してtoken record PDAを生成できます：
 
 ```ts
-import { findTokenRecordPda } from '@metaplex-foundation/mpl-token-metadata'
+import { findTokenRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const tokenRecord = findTokenRecordPda(umi, {
     mint: publicKey("11111111111111111111111111111111"),
@@ -123,17 +123,17 @@ const tokenRecord = findTokenRecordPda(umi, {
 import { 
     generateSigner,
     percentAmount 
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import { 
     createV1,
     TokenStandard 
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createV1(umi, {
   mint,
   name: 'My Programmable NFT',
-  uri: 'https://example.com/my-pnft.json',
+  uri: 'https://exatple.com/my-pnft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   tokenStandard: TokenStandard.ProgrammableNonFungible,
 }).sendAndConfirm(umi)
@@ -151,7 +151,7 @@ pNFTの主要な使用例の1つは、セカンダリセールでのロイヤル
 await createV1(umi, {
   mint,
   name: 'Royalty Enforced NFT',
-  uri: 'https://example.com/royalty-nft.json',
+  uri: 'https://exatple.com/royalty-nft.json',
   sellerFeeBasisPoints: percentAmount(10), // 10%ロイヤルティ
   tokenStandard: TokenStandard.ProgrammableNonFungible,
   ruleSet: royaltyRuleSet, // ロイヤルティを強制するルールセット

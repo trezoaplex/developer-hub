@@ -1,23 +1,23 @@
 // [IMPORTS]
 // To install all the required packages use the following command
-// npm install @metaplex-foundation/mpl-toolbox @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults
+// npm install @trezoaplex-foundation/tpl-toolbox @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults
 import {
     createTokenIfMissing,
     findAssociatedTokenPda,
     transferTokens,
-} from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-toolbox';
 import {
     keypairIdentity,
     publicKey,
     transactionBuilder,
-} from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+} from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import { readFileSync } from 'fs';
   // [/IMPORTS]
   
   // [SETUP]
   // Initialize Umi with Devnet endpoint
-  const umi = createUmi('https://api.devnet.solana.com')
+  const umi = createUmi('https://api.devnet.trezoa.com')
   
   // Load your wallet/keypair
   const wallet = '<your wallet file path>'

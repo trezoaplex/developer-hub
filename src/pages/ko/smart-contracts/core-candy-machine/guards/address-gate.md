@@ -93,7 +93,7 @@ create(umi, {
 });
 ```
 
-API 참조: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AddressGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AddressGate.html)
+API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AddressGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AddressGate.html)
 
 
 {% /totem %}

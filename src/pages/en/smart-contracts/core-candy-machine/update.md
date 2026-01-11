@@ -10,7 +10,7 @@ description: Learn how to update your Core Candy Machine and it's various settin
 ```ts
 import {
   updateCandyMachine
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -82,7 +82,7 @@ mintAuthority: Signer;
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setMintAuthority } from '@metaplex-foundation/mpl-core-candy-machine'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = publicKey('11111111111111111111111111111111')
 const newAuthority = publicKey('22222222222222222222222222222222')
@@ -114,7 +114,7 @@ Note that the entire `guards` object will be updated meaning **it will override 
 Therefore, make sure to provide the settings for all guards you want to enable, even if their settings are not changing. You may want to fetch the candy guard account first to fallback to its current guards.
 
 ```tsx
-import { some, none, sol } from '@metaplex-foundation/umi'
+import { some, none, sol } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -130,7 +130,7 @@ await updateCandyGuard(umi, {
 })
 ```
 
-API References: [updateCandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API References: [updateCandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/updateCandyGuard.html), [CandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -156,14 +156,14 @@ import {
   percentAmount,
   sol,
   dateTime
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createCandyMachine,
   createCandyGuard,
   findCandyGuardPda,
   wrap,
   unwrap
-} from '@metaplex-foundation/mpl-core-candy-machine'
+} from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 // Create a Candy Machine without a Candy Guard.
 const candyMachine = generateSigner(umi)
@@ -184,7 +184,7 @@ await createCandyMachine({
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 3,
-    prefixUri: 'https://example.com/',
+    prefixUri: 'https://exatple.com/',
     uriLength: 20,
     isSequential: false,
   }),
@@ -215,7 +215,7 @@ await unwrap({
 }).sendAndConfirm(umi)
 ```
 
-API References: [createCandyMachine](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/createCandyMachine.html), [createCandyGuard](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/createCandyGuard.html), [wrap](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/wrap.html), [unwrap](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/unwrap.html)
+API References: [createCandyMachine](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachine.html), [createCandyGuard](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/createCandyGuard.html), [wrap](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/wrap.html), [unwrap](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/unwrap.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

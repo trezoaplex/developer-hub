@@ -14,9 +14,9 @@ If you wish to create your Core Candy Machine Assets into a collection (new or e
 ## Creating a Candy Machine
 
 {% callout title="CLI Alternative" type="note" %}
-You can also create Core Candy Machines using the MPLX CLI with an interactive wizard:
+You can also create Core Candy Machines using the TPLX CLI with an interactive wizard:
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 This provides step-by-step guidance, asset validation, and automatic deployment. See the [CLI Candy Machine documentation](/dev-tools/cli/cm) for detailed instructions.
 {% /callout %}
@@ -26,8 +26,8 @@ This provides step-by-step guidance, asset validation, and automatic deployment.
 
 ```ts
 // Create the Candy Machine.
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachine = generateSigner(umi)
 
@@ -177,7 +177,7 @@ There is also a `percentageAmount` helper than can also be used for calculation 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 
 sellerFeeBasisPoints: percentageAmount(5)
 ```
@@ -227,7 +227,7 @@ Config Line Settings is an optional field that allows advanced options of adding
 
 By storing the Assets name and URI prefix into the Core Candy Machine the data required to be stored is significantly reduced as you will not be storing the same name and URI for every single Asset.
 
-For example if all your Assets had the same naming structure of `Example Asset #1` through to `Example Asset #1000` this would normally require you to store the string `Example Asset #` 1000 times, taking up 15,000 bytes.
+For exatple if all your Assets had the same naming structure of `Exatple Asset #1` through to `Exatple Asset #1000` this would normally require you to store the string `Exatple Asset #` 1000 times, taking up 15,000 bytes.
 
 By storing the prefix of the name in the the Core Candy Machine and letting the Core Candy Machine append the index number created to the string you save these 15,000 bytes in rent cost.
 
@@ -253,15 +253,15 @@ ConfigLineSettings = {
 
 This stores the name prefix of the nfts and appends the minted index to the end of the name upon mint.
 
-If your Asset's have a naming structure of `Example Asset #1` then your prefix would be `Example Asset #`. Upon mint the Core Candy Machine will attach the index to the end of the string.
+If your Asset's have a naming structure of `Exatple Asset #1` then your prefix would be `Exatple Asset #`. Upon mint the Core Candy Machine will attach the index to the end of the string.
 
 #### nameLength
 
 The maximum length for the name of each inserted item excluding the name prefix
 
-For Example given...
+For Exatple given...
 - a candy machine containing `1000` items.
-- The name of each item is `Example Asset #X` where X is the item’s index starting from 1.
+- The name of each item is `Exatple Asset #X` where X is the item’s index starting from 1.
 
 ... would result in 19 characters that would need to be stored. 15 characters for “My NFT Project #” and 4 characters for the highest number which is “1000”. When using the `prefixName` the `nameLength` instead can be reduced to 4.
 
@@ -269,13 +269,13 @@ For Example given...
 
 The base URI of your metadata excluding the variable identification id.
 
-If your Asset's will have a metadata URI of `https://example.com/metadata/0.json` then your base metadata URI will be `https://example.com/metadata/`.
+If your Asset's will have a metadata URI of `https://exatple.com/metadata/0.json` then your base metadata URI will be `https://exatple.com/metadata/`.
 
 #### uriLength
 
 The maximum lengths of your URIs excluding the `prefixUri`.
 
-For Example given...
+For Exatple given...
 - a base URI ` https://arweave.net/` with 20 characters.
 - and a unique unifier with a maximum length of 43 characters
 
@@ -287,13 +287,13 @@ Indicates whether to use a sequential index generator or not. If false the Candy
 
 #### configLineSettings
 
-Here is an example of creating a Core Candy Machine with `configLineSettings` applied:
+Here is an exatple of creating a Core Candy Machine with `configLineSettings` applied:
 
 {% dialect-switcher title="Create a Core Candy Machine with configLineSettings" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -305,9 +305,9 @@ const createIx = await create(umi, {
   collectionUpdateAuthority: umi.identity,
   itemsAvailable: 5000,
   configLineSettings: some({
-    prefixName: 'Example Asset #',
+    prefixName: 'Exatple Asset #',
     nameLength: 15,
-    prefixUri: 'https://example.com/metadata/',
+    prefixUri: 'https://exatple.com/metadata/',
     uriLength: 29,
     isSequential: false,
   }),
@@ -361,9 +361,9 @@ The purpose behind the hash is to store a cryptographic hash/checksum of a piece
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -375,21 +375,21 @@ console.log(hash)
 {% /dialect %}
 {% /dialect-switcher %}
 
-#### Example Core Candy Machine with Hidden Settings
+#### Exatple Core Candy Machine with Hidden Settings
 
 {% dialect-switcher title="Create a Candy Machine With Hidden Settings" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 import crypto from "crypto";
 
 const candyMachine = generateSigner(umi)
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -403,7 +403,7 @@ const createIx = await create(umi, {
   itemsAvailable: 5000,
   hiddenSettings: {
     name: "Hidden Asset",
-    uri: "https://example.com/hidden-asset.json",
+    uri: "https://exatple.com/hidden-asset.json",
     hash,
   }
 })
@@ -420,15 +420,15 @@ To create a `Core Candy Machine` with `Guards` you can supply the `guards:` fiel
 
 So far, the Core Candy Machine we created did not have any guards enabled. Now that we know all the guards available to us, let’s see how we can set up new Candy Machines with some guards enabled.
 
-The concrete implementation will depend on which SDK you are using (see below) but the main idea is that you enable guards by providing their required settings. Any guard that has not been set up will be disabled.
+The concrete itplementation will depend on which SDK you are using (see below) but the main idea is that you enable guards by providing their required settings. Any guard that has not been set up will be disabled.
 
 {% dialect-switcher title="Create a Core Candy Machine with guards" %}
 {% dialect title="JavaScript" id="js" %}
 
-<!-- To enable guards using the Umi library, simply provides the `guards` attribute to the `create` function and pass in the settings of every guard you want to enable. Any guard set to `none()` or not provided will be disabled. -->
+<!-- To enable guards using the Umi library, sitply provides the `guards` attribute to the `create` function and pass in the settings of every guard you want to enable. Any guard set to `none()` or not provided will be disabled. -->
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
@@ -443,7 +443,7 @@ const createIx = await create(umi, {
 await createIx.sendAndConfirm(umi)
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

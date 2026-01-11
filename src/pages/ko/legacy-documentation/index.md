@@ -8,7 +8,7 @@ description: 더 이상 사용되지 않거나 더 이상 사용되지 않을 �
 
 {% quick-links %}
 
-{% quick-link title="Auction House" icon="BookOpen" href="/ko/legacy-documentation/auction-house" description="사용자가 Solana 블록체인 내에서 자산을 교환할 수 있습니다." /%}
+{% quick-link title="Auction House" icon="BookOpen" href="/ko/legacy-documentation/auction-house" description="사용자가 Trezoa 블록체인 내에서 자산을 교환할 수 있습니다." /%}
 
 {% quick-link title="Fixed Price Sale" icon="BookOpen" href="/ko/legacy-documentation/fixed-price-sale" description="단일 마스터 에디션에서 프린트 에디션을 발행하여 고정 가격으로 NFT를 판매합니다." /%}
 

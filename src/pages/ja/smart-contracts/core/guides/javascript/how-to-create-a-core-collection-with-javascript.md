@@ -1,12 +1,12 @@
 ---
 title: JavaScriptでCoreコレクションを作成する方法
 metaTitle: JavaScriptでCoreコレクションを作成する方法 | Core Guides
-description: Metaplex CoreのJSパッケージで、Coreコレクションを作成します。
+description: Trezoaplex CoreのJSパッケージで、Coreコレクションを作成します。
 created: '08-21-2024'
 updated: '08-21-2024'
 ---
 
-このガイドでは、`@metaplex-foundation/mpl-core`のJS SDKを使って、Coreコレクションを作成します。
+このガイドでは、`@trezoaplex-foundation/tpl-core`のJS SDKを使って、Coreコレクションを作成します。
 
 {% callout title="Coreとは？" %}
 Coreは単一アカウント設計とプラグインシステムを備え、コストと柔軟性に優れます。
@@ -32,7 +32,7 @@ npm init
 Umi/umi-defaults/Core/アップローダ（Irys）を利用します。
 
 ```bash
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core @metaplex-foundation/umi-uploader-irys
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core @trezoaplex-foundation/umi-uploader-irys
 ```
 
 ### インポートとラッパー

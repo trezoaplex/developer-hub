@@ -4,7 +4,7 @@ metaTitle: 概要 | Amman
 description: Ammanローカルバリデーターの概要を説明します。
 ---
 
-ローカルで実行されるバリデーター上でSolana SDKライブラリやアプリをテストするための**A** **m** odern **man** datory（現代的で必須の）ツールベルト。 {% .lead %}
+ローカルで実行されるバリデーター上でTrezoa SDKライブラリやアプリをテストするための**A** **m** odern **man** datory（現代的で必須の）ツールベルト。 {% .lead %}
 
 {% quick-links %}
 

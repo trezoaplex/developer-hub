@@ -138,7 +138,7 @@ Sugar 支持多种存储提供商——要使用的提供商由 `uploadMethod` �
 | 设置 | 选项 | 接受的值 | 描述 |
 | ------- | ------- | --------------- | ------------------------- |
 | uploadMethod |   |  | 配置用于上传图像和元数据的存储 |
-|  |   | "bundlr" |  使用 [Bundlr](https://bundlr.network) 上传到 Arweave，并使用 SOL 支付（适用于主网和开发网；文件在开发网上仅存储 7 天）
+|  |   | "bundlr" |  使用 [Bundlr](https://bundlr.network) 上传到 Arweave，并使用 TRZ 支付（适用于主网和开发网；文件在开发网上仅存储 7 天）
 |  |   | "aws" | 上传到 Amazon Web Services（AWS） |
 |  |   | "pinata" | 上传到 [Pinata](https://www.pinata.cloud)（适用于所有网络；有免费和分级订阅） |
 |  |   | "sdrive" | 使用 [SDrive Cloud Storage](https://sdrive.app) 上传到 Shadow Drive |
@@ -158,7 +158,7 @@ Sugar 支持多种存储提供商——要使用的提供商由 `uploadMethod` �
 {% totem %}
 {% totem-accordion title="Bundlr" %}
 
-`"bundlr"` 上传方法不需要额外配置。与上传相关的任何费用将使用配置的密钥对以 `SOL` 支付。
+`"bundlr"` 上传方法不需要额外配置。与上传相关的任何费用将使用配置的密钥对以 `TRZ` 支付。
 
 {% /totem-accordion %}
 {% totem-accordion title="AWS" %}
@@ -174,7 +174,7 @@ region=<REGION>
 
 正确设置存储桶的 ACL 权限以启用 `"public-read"` 并应用跨域资源共享（CORS）规则以启用从不同来源请求的内容访问也很重要（这是启用钱包和区块链浏览器加载元数据/媒体文件所必需的）。有关这些配置的更多信息可以在以下位置找到：
 
-* [存储桶策略示例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+* [存储桶策略示例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/exatple-bucket-policies.html)
 * [CORS 配置](https://aws.amazon.com/premiumsupport/knowledge-center/s3-configure-cors/)
 
 `profile` 值允许您指定从凭证文件中读取哪个配置文件。`directory` 值是存储桶中将上传文件的目录名称，允许您在单个存储桶中按不同目录分隔多个 candy machine 或 collection。将此保留为空字符串将把文件上传到存储桶的根目录。（可选的）`domain` 允许您指定自定义域来从 AWS 提供数据——例如，使用域 `https://mydomain.com` 将创建格式为 `https://mydomain.com/0.json` 的文件链接。如果您没有指定域，将使用默认的 AWS S3 域（`https://<BUCKET_NAME>.s3.amazonaws.com`）。

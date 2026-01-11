@@ -19,8 +19,8 @@ export async function getStaticProps() {
       markdoc: {
         frontmatter: {
           title: 'Page Not Found',
-          metaTitle: 'Page Not Found | Metaplex Developer Hub',
-          description: 'We couldn\'t find this page in the Metaplex Developer Hub.'
+          metaTitle: 'Page Not Found | Trezoaplex Developer Hub',
+          description: 'We couldn\'t find this page in the Trezoaplex Developer Hub.'
         }
       }
     }

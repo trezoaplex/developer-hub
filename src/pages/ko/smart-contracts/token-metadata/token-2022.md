@@ -1,12 +1,12 @@
 ---
-title: Token Metadata의 SPL Token-2022
-metaTitle: SPL Token-2022 | Token Metadata
-description: SPL Token-2022가 Token Metadata와 통합되는 방법에 대해 알아보세요
+title: Token Metadata의 TPL Token-2022
+metaTitle: TPL Token-2022 | Token Metadata
+description: TPL Token-2022가 Token Metadata와 통합되는 방법에 대해 알아보세요
 ---
 
-SPL Token-2022는 Solana 블록체인에서 대체 가능 토큰과 대체 불가능 토큰을 생성하는 데 사용할 수 있는 최신 토큰 프로그램입니다. SPL Token 프로그램과 동일한 기능과 구조를 지원하지만, 새로운 기능을 추가하기 위한 확장 세트도 포함되어 있습니다.
+TPL Token-2022는 Trezoa 블록체인에서 대체 가능 토큰과 대체 불가능 토큰을 생성하는 데 사용할 수 있는 최신 토큰 프로그램입니다. TPL Token 프로그램과 동일한 기능과 구조를 지원하지만, 새로운 기능을 추가하기 위한 확장 세트도 포함되어 있습니다.
 
-Token-2022 민트 계정에 메타데이터 정보 추가를 지원하기 위해, 원하는 토큰 프로그램을 지정할 수 있도록 Token Metadata 명령어 세트가 업데이트되었습니다. 예를 들어, Token Metadata는 `Create` 및 `Mint` 명령어를 사용하고 SPL Token-2022를 사용할 토큰 프로그램으로 지정하여 Token-2022 민트를 초기화하고, 메타데이터를 생성하고, 토큰을 민팅할 수 있습니다.
+Token-2022 민트 계정에 메타데이터 정보 추가를 지원하기 위해, 원하는 토큰 프로그램을 지정할 수 있도록 Token Metadata 명령어 세트가 업데이트되었습니다. 예를 들어, Token Metadata는 `Create` 및 `Mint` 명령어를 사용하고 TPL Token-2022를 사용할 토큰 프로그램으로 지정하여 Token-2022 민트를 초기화하고, 메타데이터를 생성하고, 토큰을 민팅할 수 있습니다.
 
 {% totem %}
 
@@ -21,11 +21,11 @@ import {
   percentAmount,
   publicKey,
   PublicKey,
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -48,8 +48,8 @@ await createV1(umi, {
 {% totem-accordion title="토큰 민팅" %}
 
 ```ts
-import { mintV1, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+import { mintV1, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -81,12 +81,12 @@ await mintV1(umi, {
 {% totem-accordion title="메타데이터 생성" %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::CreateV1Builder,
     types::{PrintSupply, TokenStandard},
 };
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -103,7 +103,7 @@ let create_ix = CreateV1Builder::new()
     .authority(payer.pubkey())
     .payer(payer.pubkey())
     .update_authority(payer.pubkey(), false)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .name(String::from("My NFT"))
     .uri(uri)
     .seller_fee_basis_points(550)
@@ -126,9 +126,9 @@ client.send_and_confirm_transaction(&tx)?;
 {% totem-accordion title="토큰 민팅" %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1Builder;
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use tpl_token_metadata::instructions::MintV1Builder;
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -146,7 +146,7 @@ let mint_ix = MintV1Builder::new()
     .mint(mint)
     .authority(update_authority)
     .payer(payer)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .amount(1)
     .instruction();
 
@@ -173,10 +173,10 @@ client.send_and_confirm_transaction(&tx)?;
 
 {% /totem %}
 
-`Burn`, `Delegate`, `Lock`, `Print`, `Revoke`, `Transfer`, `Unlock`, `Unverify`, `Update`, `Verify`와 같은 다른 명령어에도 유사한 접근 방식을 사용할 수 있습니다. 이러한 명령어는 SPL Token-2022의 민트 및 토큰 계정을 검증할 수 있습니다. 토큰 프로그램이 필요한 모든 명령어(예: `Delegate`)에서는 해당 토큰 프로그램을 사용해야 합니다: 민트와 토큰 계정이 Token-2022에서 온 것이라면, `Delegate` 명령어는 올바른 토큰 프로그램이 지정되었는지 검증할 것입니다.
+`Burn`, `Delegate`, `Lock`, `Print`, `Revoke`, `Transfer`, `Unlock`, `Unverify`, `Update`, `Verify`와 같은 다른 명령어에도 유사한 접근 방식을 사용할 수 있습니다. 이러한 명령어는 TPL Token-2022의 민트 및 토큰 계정을 검증할 수 있습니다. 토큰 프로그램이 필요한 모든 명령어(예: `Delegate`)에서는 해당 토큰 프로그램을 사용해야 합니다: 민트와 토큰 계정이 Token-2022에서 온 것이라면, `Delegate` 명령어는 올바른 토큰 프로그램이 지정되었는지 검증할 것입니다.
 
 {% callout %}
-기본적으로, `Create`와 `Mint`는 이러한 계정이 존재하지 않으면 SPL Token 민트와 토큰 계정을 생성합니다. Token-2022 계정을 사용하려면, 사용할 토큰 프로그램으로 SPL Token-2022를 지정해야 합니다.
+기본적으로, `Create`와 `Mint`는 이러한 계정이 존재하지 않으면 TPL Token 민트와 토큰 계정을 생성합니다. Token-2022 계정을 사용하려면, 사용할 토큰 프로그램으로 TPL Token-2022를 지정해야 합니다.
 {% /callout %}
 
 ## 지원되는 확장
@@ -187,7 +187,7 @@ Token Metadata는 `Token Standard`를 기반으로 민트 및 토큰 계정에 �
 
 ### 민트 계정 확장
 
-다음은 SPL Token-2022의 민트 계정에서 활성화할 수 있는 확장들입니다.
+다음은 TPL Token-2022의 민트 계정에서 활성화할 수 있는 확장들입니다.
 
 - `confidential transfers`: 전송 중 양을 숨깁니다.
 
@@ -272,7 +272,7 @@ Token Metadata는 `Token Standard`를 기반으로 민트 및 토큰 계정에 �
 
 ### 토큰 계정 확장
 
-다음은 SPL Token-2022의 토큰 계정에서 활성화할 수 있는 확장들입니다.
+다음은 TPL Token-2022의 토큰 계정에서 활성화할 수 있는 확장들입니다.
 
 - `memo required`: 전송 시 메모를 요구합니다.
 
@@ -311,11 +311,11 @@ Token Metadata는 `Token Standard`를 기반으로 민트 및 토큰 계정에 �
 ---
 
 {% callout %}
-각 확장에 대한 포괄적인 개요는 SPL Token-2022 프로그램 [문서](https://spl.solana.com/token-2022)에서 찾을 수 있습니다.
+각 확장에 대한 포괄적인 개요는 TPL Token-2022 프로그램 [문서](https://tpl.trezoa.com/token-2022)에서 찾을 수 있습니다.
 {% /callout %}
 
 ### 기본 확장
 
-민트 계정이 존재하지 않을 때, `Create` 명령어가 하나를 초기화합니다. 사용되는 토큰 프로그램이 SPL Token-2022인 경우, 민트는 `closing mint`와 `metadata pointer` 확장 모두로 초기화됩니다.
+민트 계정이 존재하지 않을 때, `Create` 명령어가 하나를 초기화합니다. 사용되는 토큰 프로그램이 TPL Token-2022인 경우, 민트는 `closing mint`와 `metadata pointer` 확장 모두로 초기화됩니다.
 
 연관 토큰 계정(ATA)은 기본적으로 항상 `immutable ownership` 확장으로 초기화됩니다.

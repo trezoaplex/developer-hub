@@ -29,14 +29,14 @@ greet('Developer')
 Use `showLineNumbers` to display line numbers:
 
 ```javascript {% showLineNumbers=true %}
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Created:', asset.publicKey)
@@ -49,15 +49,15 @@ console.log('Created:', asset.publicKey)
 Use `highlightLines` to highlight important lines:
 
 ```javascript {% showLineNumbers=true highlightLines="3,7-9" %}
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Created:', asset.publicKey)
@@ -72,15 +72,15 @@ Lines 3 and 7-9 are highlighted!
 Use `showLines` to display only certain lines:
 
 ```javascript {% showLineNumbers=true showLines="1-3,10-11" %}
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Created:', asset.publicKey)
@@ -94,15 +94,15 @@ Only showing lines 1-3 and 10-11 (with proper line numbers maintained)!
 
 Use `title` to show a filename or description:
 
-```javascript {% title="src/examples/create-nft.js" showLineNumbers=true %}
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+```javascript {% title="src/exatples/create-nft.js" showLineNumbers=true %}
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 ```
 
@@ -113,15 +113,15 @@ const asset = await create(umi, {
 Title + Line Numbers + Highlighting + Line Range:
 
 ```javascript {% title="config/setup.js" showLineNumbers=true highlightLines="15-17" showLines="10-20" %}
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
-import { mplCore } from '@metaplex-foundation/mpl-core'
-import { signerIdentity } from '@metaplex-foundation/umi'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
+import { tplCore } from '@trezoaplex-foundation/tpl-core'
+import { signerIdentity } from '@trezoaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 // Setup Umi instance
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // Generate a new keypair for the asset
 const assetSigner = generateSigner(umi)
@@ -142,11 +142,11 @@ Showing lines 10-20 with lines 15-17 highlighted!
 
 ---
 
-## 7. Rust Example with Features
+## 7. Rust Exatple with Features
 
 ```rust {% title="programs/my-program/src/lib.rs" showLineNumbers=true highlightLines="8-12" %}
 use anchor_lang::prelude::*;
-use mpl_core::instructions::TransferV1;
+use tpl_core::instructions::TransferV1;
 
 declare_id!("Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS");
 
@@ -178,7 +178,7 @@ pub mod transfer_asset {
 ## Usage in Markdown
 
 ````markdown
-```javascript {% title="example.js" showLineNumbers=true highlightLines="5-7" %}
+```javascript {% title="exatple.js" showLineNumbers=true highlightLines="5-7" %}
 // Your code here
 ```
 ````
@@ -187,7 +187,7 @@ The Fence component now supports professional code documentation! 🎉
 
 ---
 
-## Integration with Tabbed Code Examples
+## Integration with Tabbed Code Exatples
 
 The enhanced Fence features also work with **multi-framework code tabs**!
 
@@ -225,9 +225,9 @@ Line numbers + highlighting + Snippet/Full toggle:
 
 ---
 
-## Complete Feature Matrix
+## Cotplete Feature Matrix
 
-| Feature | Standalone Code | Tabbed Code | Example |
+| Feature | Standalone Code | Tabbed Code | Exatple |
 |---------|----------------|-------------|---------|
 | **Line Numbers** | ✅ | ✅ | `showLineNumbers=true` |
 | **Line Highlighting** | ✅ | ✅ | `highlightLines="1-5,7"` |
@@ -243,7 +243,7 @@ Line numbers + highlighting + Snippet/Full toggle:
 
 Now you can:
 
-1. **Show multi-framework examples** with tabs (Kit, Umi, Shank, Anchor)
+1. **Show multi-framework exatples** with tabs (Kit, Umi, Shank, Trezoa)
 2. **Toggle between Snippet and Full** code with one click
 3. **Display line numbers** for easy reference
 4. **Highlight important lines** to focus attention

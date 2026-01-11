@@ -1,7 +1,7 @@
 ---
 title: 联系我们
 metaTitle: 联系我们 | Developer Hub
-description: 如何联系Metaplex团队。
+description: 如何联系Trezoaplex团队。
 ---
 
 ## 社交媒体

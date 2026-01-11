@@ -16,7 +16,7 @@ Candy Machine Core의 버전 `1.0`과 Candy Guard의 버전 `1.0`부터 **candy 
 
 또한 선택하는 토큰 표준에 따라 일부 선택적 계정이 필요할 수 있음을 참고하세요. 예를 들어, 모든 민팅된 프로그래밍 가능한 NFT에 특정 규칙 집합을 할당하기 위해 `ruleSet` 계정을 제공할 수 있습니다. `ruleSet` 계정이 제공되지 않으면 컬렉션 NFT의 규칙 집합이 있는 경우 이를 사용합니다. 그렇지 않으면 민팅된 프로그래밍 가능한 NFT에는 할당된 규칙 집합이 없습니다. 반면에 일반 NFT를 민팅할 때는 `ruleSet` 계정이 무시됩니다.
 
-추가적으로, `collectionDelegateRecord` 계정은 이제 Token Metadata의 새로운 [Metadata Delegate Record](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)를 참조해야 합니다.
+추가적으로, `collectionDelegateRecord` 계정은 이제 Token Metadata의 새로운 [Metadata Delegate Record](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/accounts/struct.MetadataDelegateRecord.html)를 참조해야 합니다.
 
 자세한 내용은 이 문서의 "[Candy Machine 생성](/ko/smart-contracts/candy-machine/manage#create-candy-machines)" 섹션을 읽어보실 수 있지만, 프로그래밍 가능한 NFT를 민팅하는 새로운 Candy Machine을 생성하기 위해 SDK를 사용하는 방법에 대한 몇 가지 예시가 있습니다.
 
@@ -24,9 +24,9 @@ Candy Machine Core의 버전 `1.0`과 Candy Guard의 버전 `1.0`부터 **candy 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -34,7 +34,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -49,8 +49,8 @@ API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/cr
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -60,7 +60,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)
+API 참조: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -73,7 +73,7 @@ API 참조: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/fu
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setCollectionV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { setCollectionV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   candyMachine: candyMachine.publicKey,
@@ -84,7 +84,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)
+API 참조: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -99,9 +99,9 @@ Candy Machine Core와 Candy Guard 프로그램 모두의 `mint` 명령어가 프
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -117,7 +117,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API 참조: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)
+API 참조: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -134,5 +134,5 @@ Candy Guard 프로그램에서 제공하는 일부 가드도 프로그래밍 가
 프로그래밍 가능한 NFT와 Candy Machine에 대한 다음 리소스들이 유용할 수 있습니다:
 
 - [프로그래밍 가능한 NFT 가이드](/ko/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

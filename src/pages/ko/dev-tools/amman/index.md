@@ -4,7 +4,7 @@ metaTitle: 개요 | Amman
 description: Amman 로컬 검증자에 대한 고수준 개요를 제공합니다.
 ---
 
-로컬에서 실행되는 검증자에서 Solana SDK 라이브러리와 앱을 테스트하는 데 도움이 되는 **A** **m** odern **man** datory 도구벨트입니다. {% .lead %}
+로컬에서 실행되는 검증자에서 Trezoa SDK 라이브러리와 앱을 테스트하는 데 도움이 되는 **A** **m** odern **man** datory 도구벨트입니다. {% .lead %}
 
 {% quick-links %}
 

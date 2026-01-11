@@ -1,7 +1,7 @@
 ---
-title: MPL Core로 프린트 에디션
+title: TPL Core로 프린트 에디션
 metaTitle: 프린트 에디션 | Core 가이드
-description: 이 가이드는 Metaplex Core 프로토콜로 플러그인들을 결합하여 에디션을 생성하는 방법을 보여줍니다.
+description: 이 가이드는 Trezoaplex Core 프로토콜로 플러그인들을 결합하여 에디션을 생성하는 방법을 보여줍니다.
 ---
 
 ## 소개
@@ -12,7 +12,7 @@ description: 이 가이드는 Metaplex Core 프로토콜로 플러그인들을 �
 
 ### Core로 에디션
 
-MPL Core 에디션 지원은 메인넷 출시 직후에 추가되었습니다. Token Metadata 에디션과 달리 에디션 번호와 공급량은 강제되지 않고 정보 제공용입니다.
+TPL Core 에디션 지원은 메인넷 출시 직후에 추가되었습니다. Token Metadata 에디션과 달리 에디션 번호와 공급량은 강제되지 않고 정보 제공용입니다.
 
 Core에서 에디션 개념을 달성하기 위해 두 개의 [플러그인](/ko/smart-contracts/core/plugins)이 사용됩니다: 컬렉션의 [Master Edition](/ko/smart-contracts/core/plugins/master-edition)과 프린트인 자산의 [Edition](/ko/smart-contracts/core/plugins/edition). 계층 구조는 다음과 같습니다:
 
@@ -62,21 +62,21 @@ Edition Plugin
 ```ts
 import {
   create,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 import {
     createCollection,
     ruleSet
-} from "@metaplex-foundation/mpl-core";
+} from "@trezoaplex-foundation/tpl-core";
 import crypto from "crypto";
 import {
   generateSigner,
   keypairIdentity,
-} from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+} from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 // 선택한 RPC 엔드포인트를 사용합니다.
-const umi = createUmi("http://127.0.0.1:8899").use(mplCandyMachine());
+const umi = createUmi("http://127.0.0.1:8899").use(tplCandyMachine());
 
 // 여기서 키페어나 Wallet Adapter를 사용하세요.
 const keypair = generateSigner(umi);
@@ -92,7 +92,7 @@ const collectionSigner = generateSigner(umi);
 await createCollection(umi, {
   collection: collectionSigner,
   name: "Master Edition",
-  uri: "https://example.com/master-edition.json",
+  uri: "https://exatple.com/master-edition.json",
   plugins: [
     {
       type: "MasterEdition",
@@ -120,7 +120,7 @@ await createCollection(umi, {
 // 에디션의 이름과 오프체인 메타데이터
 const editionData = {
   name: "Edition Name",
-  uri: "https://example.com/edition-asset.json",
+  uri: "https://exatple.com/edition-asset.json",
 };
 
 // 에디션이 사용하지 않지만
@@ -158,22 +158,22 @@ await createIx.sendAndConfirm(umi);
 ## Core Candy Machine 없이 에디션 생성
 
 {% callout type="note" %}
-MPL Core 에디션에는 Core Candy Machine 사용을 강력히 권장합니다. Candy Machine은 생성과 에디션의 올바른 번호 매기기를 처리해줍니다.
+TPL Core 에디션에는 Core Candy Machine 사용을 강력히 권장합니다. Candy Machine은 생성과 에디션의 올바른 번호 매기기를 처리해줍니다.
 {% /callout %}
 
 Core Candy Machine 없이 에디션을 생성하려면:
 
 1. [Master Edition](/ko/smart-contracts/core/plugins/master-edition) 플러그인을 사용하여 컬렉션 생성
 
-{% dialect-switcher title="Master Edition 플러그인으로 MPL Core 컬렉션 생성" %}
+{% dialect-switcher title="Master Edition 플러그인으로 TPL Core 컬렉션 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
 import {
   createCollection,
   ruleSet,
-} from '@metaplex-foundation/core'
+} from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -183,7 +183,7 @@ const creator2 = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: "Master Edition",
-  uri: "https://example.com/master-edition.json",
+  uri: "https://exatple.com/master-edition.json",
   plugins: [
     {
       type: "MasterEdition",
@@ -210,16 +210,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -230,12 +230,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition"
-                uri: "https://example.com/my-master-edition",
+                uri: "https://exatple.com/my-master-edition",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -267,21 +267,21 @@ pub async fn create_collection_with_plugin() {
 
 2. [Edition](/ko/smart-contracts/core/plugins/edition) 플러그인으로 자산 생성. 플러그인의 번호를 증가시키는 것을 기억하세요.
 
-{% dialect-switcher title="Edition 플러그인으로 MPL Core 자산 생성" %}
+{% dialect-switcher title="Edition 플러그인으로 TPL Core 자산 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
     create,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   collection: collectionSigner.publicKey,
   plugins: [
     {
@@ -298,15 +298,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -318,7 +318,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,

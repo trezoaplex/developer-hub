@@ -29,15 +29,15 @@ Mint V1命令の主要パラメータは以下の通りです：
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintV1(umi, {
   leafOwner,
   merkleTree,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [
@@ -66,7 +66,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintV1(umi, {
   leafOwner,
@@ -84,7 +84,7 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 
 ## コレクションへのミント
 
-圧縮NFTがミントされた_後に_コレクションを設定および検証することは可能ですが、Bubblegumプログラムは圧縮NFTを指定されたコレクションに直接ミントする便利な命令を提供します。BubblegumはMetaplex Token MetadataコレクションNFTを使用して圧縮NFTをグループ化します。この命令は**MintToCollectionV1**と呼ばれ、**MintV1**命令と同じパラメータを使用しますが、以下のパラメータが追加されます：
+圧縮NFTがミントされた_後に_コレクションを設定および検証することは可能ですが、Bubblegumプログラムは圧縮NFTを指定されたコレクションに直接ミントする便利な命令を提供します。BubblegumはTrezoaplex Token MetadataコレクションNFTを使用して圧縮NFTをグループ化します。この命令は**MintToCollectionV1**と呼ばれ、**MintV1**命令と同じパラメータを使用しますが、以下のパラメータが追加されます：
 
 - **Collection Mint**: 圧縮NFTが属する[Token Metadata Collection NFT](/ja/smart-contracts/token-metadata/collections#creating-collection-nfts)のミントアドレス。
 - **Collection Authority**: 指定されたCollection NFTを管理することが許可された権限。これは、Collection NFTのupdate authorityまたは委任されたコレクション権限のいずれかです。Bubblegum Treeが公開されているかどうかに関係なく、この権限はトランザクションに署名する必要があります。
@@ -102,8 +102,8 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 {% totem %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintToCollectionV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintToCollectionV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintToCollectionV1(umi, {
   leafOwner,
@@ -111,7 +111,7 @@ await mintToCollectionV1(umi, {
   collectionMint,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: { key: collectionMint, verified: false },
     creators: [
@@ -133,23 +133,23 @@ await mintToCollectionV1(umi, {
 
 {% totem-accordion title="コレクションNFTの作成" %}
 
-まだコレクションNFTをお持ちでない場合は、`@metaplex-foundation/mpl-token-metadata`ライブラリを使用して作成できます。
+まだコレクションNFTをお持ちでない場合は、`@trezoaplex-foundation/tpl-token-metadata`ライブラリを使用して作成できます。
 
 ```shell
-npm install @metaplex-foundation/mpl-token-metadata
+npm install @trezoaplex-foundation/tpl-token-metadata
 ```
 
 そして、次のようにコレクションNFTを作成します：
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -177,7 +177,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintToCollectionV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintToCollectionV1(umi, {
   leafOwner,

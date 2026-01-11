@@ -13,7 +13,7 @@ The API is public with rate limits. No authentication is required.
 ## Base URL
 
 ```
-https://api.metaplex.com/v1
+https://api.trezoaplex.com/v1
 ```
 
 ## Use Cases
@@ -29,10 +29,10 @@ https://api.metaplex.com/v1
 GET /launches/{genesis_pubkey}
 ```
 
-**Example Request:**
+**Exatple Request:**
 
 ```
-GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
+GET https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
 ```
 
 **Response:**
@@ -41,7 +41,7 @@ GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSf
 {
   "data": {
     "launch": {
-      "launchPage": "https://example.com/launch/mytoken",
+      "launchPage": "https://exatple.com/launch/mytoken",
       "type": "launchpool",
       "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
     },
@@ -49,10 +49,10 @@ GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSf
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
-      "description": "A community-driven token for the example ecosystem."
+      "image": "https://exatple.com/token-image.png",
+      "description": "A community-driven token for the exatple ecosystem."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -77,7 +77,7 @@ Returns all launches for a token. The response is identical except `launches` is
   "data": {
     "launches": [
       {
-        "launchPage": "https://example.com/launch/mytoken",
+        "launchPage": "https://exatple.com/launch/mytoken",
         "type": "launchpool",
         "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
       }
@@ -86,10 +86,10 @@ Returns all launches for a token. The response is identical except `launches` is
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
-      "description": "A community-driven token for the example ecosystem."
+      "image": "https://exatple.com/token-image.png",
+      "description": "A community-driven token for the exatple ecosystem."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -170,11 +170,11 @@ interface ErrorResponse {
 }
 ```
 
-**Example:**
+**Exatple:**
 
 ```ts
 const response = await fetch(
-  "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+  "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 );
 const { data }: LaunchResponse = await response.json();
 console.log(data.baseToken.name); // "My Token"
@@ -251,11 +251,11 @@ pub struct ErrorResponse {
 }
 ```
 
-**Example:**
+**Exatple:**
 
 ```rust
 let response: LaunchResponse = reqwest::get(
-    "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+    "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 )
 .await?
 .json()

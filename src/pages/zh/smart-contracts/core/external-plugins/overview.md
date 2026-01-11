@@ -1,7 +1,7 @@
 ---
 title: 外部插件
 metaTitle: 外部插件 | Core
-description: 了解 MPL Core 外部插件及其功能。
+description: 了解 TPL Core 外部插件及其功能。
 ---
 
 ## 什么是外部插件？
@@ -45,6 +45,6 @@ description: 了解 MPL Core 外部插件及其功能。
 
 ### Oracle 插件
 
-Oracle 插件旨在简化 web 2.0-3.0 工作流程。Oracle 插件可以访问 MPL Core Asset 外部的链上 Oracle 账户，该账户可以拒绝权限设置的生命周期事件的使用。外部 Oracle 账户也可以随时更新以更改生命周期事件的授权行为，从而实现动态体验。
+Oracle 插件旨在简化 web 2.0-3.0 工作流程。Oracle 插件可以访问 TPL Core Asset 外部的链上 Oracle 账户，该账户可以拒绝权限设置的生命周期事件的使用。外部 Oracle 账户也可以随时更新以更改生命周期事件的授权行为，从而实现动态体验。
 
 您可以在[这里](/zh/smart-contracts/core/external-plugins/oracle)阅读更多关于 Oracle 插件的信息。

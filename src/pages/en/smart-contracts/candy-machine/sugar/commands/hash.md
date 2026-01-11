@@ -4,7 +4,7 @@ metaTitle: hash | Sugar
 description: hash command.
 ---
 
-When using *hiddenSettings*, you should specify a hash value in your config file so that the assets can be verified when the mint is complete and a reveal is performed. The hash value is automatically updated by the deploy command when *hiddenSettings* are enabled, but there could be scenarios where you are modifying the cache file manually.
+When using *hiddenSettings*, you should specify a hash value in your config file so that the assets can be verified when the mint is cotplete and a reveal is performed. The hash value is automatically updated by the deploy command when *hiddenSettings* are enabled, but there could be scenarios where you are modifying the cache file manually.
 
 The `hash` command computes a hash of the cache file and updates the hash value in the config file.
 

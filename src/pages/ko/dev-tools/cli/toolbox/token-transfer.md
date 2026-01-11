@@ -1,6 +1,6 @@
 ---
 title: 토큰 전송
-metaTitle: 토큰 전송 | Metaplex CLI
+metaTitle: 토큰 전송 | Trezoaplex CLI
 description: 대상 주소로 토큰 전송
 ---
 
@@ -9,7 +9,7 @@ description: 대상 주소로 토큰 전송
 ## 기본 사용법
 
 ```bash
-mplx toolbox token transfer <mintAddress> <amount> <destination>
+tplx toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 인수
@@ -25,7 +25,7 @@ mplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 대상 주소로 100 토큰 전송
 
 ```bash
-mplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 출력
@@ -48,7 +48,7 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 
 - 명령어는 대상 주소에 토큰 계정이 없으면 자동으로 생성합니다
 - 양은 베이시스 포인트로 지정됩니다 (토큰 1개 = 베이시스 포인트 1,000,000,000개)
-- 새 토큰 계정을 생성하는 경우 임대 면제를 위해 SOL이 필요합니다
+- 새 토큰 계정을 생성하는 경우 임대 면제를 위해 TRZ이 필요합니다
 - 전송하기 전에 지갑에 충분한 토큰이 있는지 확인하세요
 
 ## 오류 처리
@@ -63,5 +63,5 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ## 관련 명령어
 
 - [토큰 생성](/ko/dev-tools/cli/toolbox/token-create) - 새 토큰 생성
-- [잔액 확인](/ko/dev-tools/cli/toolbox/sol-balance) - 토큰 잔액 확인
-- [SOL 전송](/ko/dev-tools/cli/toolbox/sol-transfer) - 주소 간 SOL 전송
+- [잔액 확인](/ko/dev-tools/cli/toolbox/trz-balance) - 토큰 잔액 확인
+- [TRZ 전송](/ko/dev-tools/cli/toolbox/trz-transfer) - 주소 간 TRZ 전송

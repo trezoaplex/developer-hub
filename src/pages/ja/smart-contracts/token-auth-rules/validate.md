@@ -5,7 +5,7 @@ description: ルールセットを使用して検証を実行する方法
 ---
 
 ## はじめに
-Token Authorization RulesのValidate命令は、オペレーション、トークン、およびペイロードを受け取り、そのデータを使用してルールセットを評価し、オペレーションが許可されるかどうかを判断します。これの最も一般的な使用は、MetaplexプログラマブルNFTでのロイヤリティの強制です。pNFTでは、DelegateおよびTransfer命令が**オペレーション**であり、デリゲートまたは転送されるNFTが**トークン**で、**ペイロード**はオペレーションの異なる属性を使用して構築されます。
+Token Authorization RulesのValidate命令は、オペレーション、トークン、およびペイロードを受け取り、そのデータを使用してルールセットを評価し、オペレーションが許可されるかどうかを判断します。これの最も一般的な使用は、TrezoaplexプログラマブルNFTでのロイヤリティの強制です。pNFTでは、DelegateおよびTransfer命令が**オペレーション**であり、デリゲートまたは転送されるNFTが**トークン**で、**ペイロード**はオペレーションの異なる属性を使用して構築されます。
 
 ## ペイロードの構築
 ほとんどの**プリミティブルール**には**フィールド**が含まれています。これは、validate呼び出しに渡されるペイロード内のフィールドを示すことを意図しています。これらのフィールドに格納された値は、ペイロードHashMapから取得され、さまざまなルールの評価に使用されます。以下は、Token MetadataがNFT転送用のペイロードを構築する方法の例です。
@@ -68,5 +68,5 @@ invoke_signed(&validate_ix, account_infos.as_slice(), &[])
 
 ## リソース
 
-- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [JSクライアントのTypeScriptリファレンス](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHubリポジトリ](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [JSクライアントのTypeScriptリファレンス](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

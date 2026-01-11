@@ -77,7 +77,7 @@ const getAssetsByOwner = {
       },
     },
   ],
-  examples: null,
+  exatples: null,
 }
 
 export default getAssetsByOwner

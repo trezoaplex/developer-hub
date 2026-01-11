@@ -31,9 +31,9 @@ Candy Machine은 [컬렉션 NFT와 연결되어야 하고](/ko/smart-contracts/c
 import {
   createNft,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 
 // 컬렉션 NFT 생성.
 const collectionMint = generateSigner(umi)
@@ -41,7 +41,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: umi.identity,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -79,7 +79,7 @@ await create(umi, {
 위에서 언급했듯이 이 작업은 생성된 Candy Machine과 새로운 Candy Guard 계정을 생성하고 연결하는 것도 처리합니다. 이는 Candy Guard가 없는 Candy Machine은 그다지 유용하지 않고 대부분의 경우 이를 수행하고 싶어하기 때문입니다. 여전히 이 동작을 비활성화하고 싶다면 대신 `createCandyMachineV2` 메서드를 사용할 수 있습니다.
 
 ```tsx
-import { createCandyMachineV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { createCandyMachineV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await createCandyMachineV2(umi, {
   // ...
@@ -88,7 +88,7 @@ await createCandyMachineV2(umi, {
 
 이 예시에서는 필수 매개변수에만 집중했지만 이 `create` 함수로 할 수 있는 작업을 보려면 다음 API 참조를 확인하는 것이 좋습니다.
 
-API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [createCandyMachineV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/createCandyMachineV2.html).
+API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [createCandyMachineV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/createCandyMachineV2.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -114,12 +114,12 @@ API 참조: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/cr
 
 이 마지막 섹션은 의도적으로 프로그램에서 역직렬화되지 않지만 우리의 SDK가 사람에게 친숙한 형식으로 모든 데이터를 파싱해 줍니다.
 
-Candy Machine 계정에 대한 더 자세한 정보는 [프로그램의 API 참조](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core#account)를 확인하세요.
+Candy Machine 계정에 대한 더 자세한 정보는 [프로그램의 API 참조](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core#account)를 확인하세요.
 
 {% dialect-switcher title="Candy Machine 계정 내부" %}
 {% dialect title="JavaScript" id="js" %}
 
-Umi 라이브러리에서 Candy Machine이 어떻게 모델링되는지 확인하는 가장 좋은 방법은 [`CandyMachine` 계정의 API 참조](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyMachine.html)를 확인하는 것입니다. `create` 함수를 사용할 때 각 Candy Machine에 대해 자동으로 하나가 생성되므로 [`candyGuard` 계정의 API 참조](https://mpl-candy-machine.typedoc.metaplex.com/types/CandyGuard.html)도 확인하는 것이 좋습니다.
+Umi 라이브러리에서 Candy Machine이 어떻게 모델링되는지 확인하는 가장 좋은 방법은 [`CandyMachine` 계정의 API 참조](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyMachine.html)를 확인하는 것입니다. `create` 함수를 사용할 때 각 Candy Machine에 대해 자동으로 하나가 생성되므로 [`candyGuard` 계정의 API 참조](https://tpl-candy-machine.typedoc.trezoaplex.com/types/CandyGuard.html)도 확인하는 것이 좋습니다.
 
 다음은 Candy Machine 속성 중 일부를 보여주는 작은 코드 예시입니다.
 
@@ -127,7 +127,7 @@ Umi 라이브러리에서 Candy Machine이 어떻게 모델링되는지 확인�
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
@@ -155,17 +155,17 @@ candyMachine.items[0].minted // 첫 번째 아이템이 민팅되었는지 여�
 다음은 주소를 사용하여 Candy Machine과 관련된 Candy Guard 계정(있는 경우)을 가져오는 방법입니다.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import {
   fetchCandyMachine,
   fetchCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, publicKey('...'))
 const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 ```
 
-API 참조: [fetchCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/fetchCandyGuard.html).
+API 참조: [fetchCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyMachine.html), [fetchCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/fetchCandyGuard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -183,11 +183,11 @@ Candy Machine이 생성되면 Candy Machine의 권한인 한 나중에 대부분
 다음은 Umi 라이브러리를 사용하여 Candy Machine의 권한을 업데이트하는 방법입니다. 대부분의 경우 관련된 Candy Guard 계정의 권한도 업데이트하고 싶을 것입니다.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 import {
   setCandyMachineAuthority,
   setCandyGuardAuthority,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newAuthority = generateSigner(umi)
 await setCandyMachineAuthority(umi, {
@@ -208,8 +208,8 @@ await setCandyMachineAuthority(umi, {
 관련된 Candy Guard 계정을 재정의하기 때문에 `mintAuthority`를 직접 업데이트하고 싶지는 않을 것이지만, 방법은 다음과 같습니다.
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { setMintAuthority } from '@metaplex-foundation/mpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { setMintAuthority } from '@trezoaplex-foundation/tpl-candy-machine'
 
 const newMintAuthority = generateSigner(umi)
 await setMintAuthority(umi, {
@@ -219,7 +219,7 @@ await setMintAuthority(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [setCandyMachineAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://mpl-candy-machine.typedoc.metaplex.com/functions/setMintAuthority.html).
+API 참조: [setCandyMachineAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyMachineAuthority.html), [setCandyGuardAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCandyGuardAuthority.html), [setMintAuthority](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setMintAuthority.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -236,11 +236,11 @@ Candy Machine의 모든 민팅된 NFT 간에 공유되는 속성도 업데이트
 다음은 Candy Machine에서 일부 공유 NFT 데이터를 업데이트하는 예시입니다.
 
 ```tsx
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -254,7 +254,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html).
+API 참조: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -271,8 +271,8 @@ Candy Machine이 이전 계정 버전을 사용하는 경우 이 명령어는 �
 다음은 Umi를 사용하여 Candy Machine의 토큰 표준과 규칙 세트를 업데이트하는 예시입니다.
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -286,8 +286,8 @@ await setTokenStandard(umi, {
 Candy Machine이 계정 버전 `V1`을 사용하는 경우 레거시 컬렉션 위임 권한 레코드 계정을 사용하므로 `collectionAuthorityRecord` 계정을 명시적으로 설정해야 합니다.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   // ...
@@ -300,7 +300,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html).
+API 참조: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -329,8 +329,8 @@ await setCollectionV2(umi, {
 Candy Machine이 계정 버전 `V1`을 사용하는 경우 레거시 컬렉션 위임 권한 레코드 계정을 사용하므로 `collectionDelegateRecord` 계정을 명시적으로 설정해야 합니다.
 
 ```ts
-import { findCollectionAuthorityRecordPda } from '@metaplex-foundation/mpl-token-metadata'
-import { findCandyMachineAuthorityPda } from '@metaplex-foundation/mpl-candy-machine'
+import { findCollectionAuthorityRecordPda } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findCandyMachineAuthorityPda } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   // ...
@@ -343,7 +343,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html).
+API 참조: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -367,7 +367,7 @@ Candy Machine의 아이템 설정도 업데이트할 수 있지만 몇 가지 �
 import {
   updateCandyMachine,
   fetchCandyMachine,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 const candyMachine = await fetchCandyMachine(umi, candyMachineAddress)
 await updateCandyMachine(umi, {
@@ -387,7 +387,7 @@ await updateCandyMachine(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [updateCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/updateCandyMachine.html).
+API 참조: [updateCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/updateCandyMachine.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -405,7 +405,7 @@ Candy Machine이 완전히 민팅되면 목적을 달성했으므로 안전하�
 import {
   deleteCandyMachine,
   deleteCandyGuard,
-} from '@metaplex-foundation/mpl-candy-machine'
+} from '@trezoaplex-foundation/tpl-candy-machine'
 
 await deleteCandyMachine(umi, {
   candyMachine: candyMachine.publicKey,
@@ -416,7 +416,7 @@ await deleteCandyGuard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API 참조: [deleteCandyMachine](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://mpl-candy-machine.typedoc.metaplex.com/functions/deleteCandyGuard.html).
+API 참조: [deleteCandyMachine](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyMachine.html), [deleteCandyGuard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/deleteCandyGuard.html).
 
 {% /dialect %}
 {% /dialect-switcher %}

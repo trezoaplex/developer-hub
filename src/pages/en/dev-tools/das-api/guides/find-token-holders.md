@@ -11,12 +11,12 @@ This guide shows you how to find all wallets that hold a specific NFT in a colle
 The `searchAssets` method is the most efficient way to find all holders of NFTs within a collection. `getAssetsByGroup` is also a viable option, but it provides fewer filtering capabilities.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -42,7 +42,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -71,7 +71,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="cURL Example" %}
+{% totem-accordion title="cURL Exatple" %}
 ```bash
 curl -X POST <ENDPOINT> \
   -H "Content-Type: application/json" \
@@ -97,12 +97,12 @@ curl -X POST <ENDPOINT> \
 For collection-based NFTs, you can also use `getAssetsByGroup` to find all NFTs in a collection. It is easier to use than `searchAssets` but provides fewer options for further filtering.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -126,7 +126,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 ```
 
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -165,12 +165,12 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 If you want to find holders of a specific individual NFT (not part of a collection), you'll need to use the NFT's specific Address in `getAsset`.
 
 {% totem %}
-{% totem-accordion title="UMI Example" %}
+{% totem-accordion title="UMI Exatple" %}
 
 ```typescript
-import { publicKey } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi(
@@ -186,7 +186,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 })();
 ```
 {% /totem-accordion %}
-{% totem-accordion title="JavaScript Example" %}
+{% totem-accordion title="JavaScript Exatple" %}
 
 ```javascript
 (async () => {
@@ -210,7 +210,7 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 
 ## Tips and Best Practices
 
-1. **Handle [Pagination](/dev-tools/das-api/guides/pagination)**: For large collections, always implement pagination to get all results.
+1. **Handle [Pagination](/dev-tools/das-api/guides/pagination)**: For large collections, always itplement pagination to get all results.
 
 2. **Use [Display Options](/dev-tools/das-api/display-options)**: Enable `showCollectionMetadata` to get additional collection information.
 

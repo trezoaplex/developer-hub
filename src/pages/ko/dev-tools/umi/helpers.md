@@ -3,14 +3,14 @@ title: Umi 헬퍼
 metaTitle: Umi 헬퍼 | Umi
 description: Umi에 내장된 헬퍼 개요
 ---
-핵심 인터페이스 외에도 Umi는 Solana 프로그램 작업을 더 쉽게 만들어주는 헬퍼 함수 세트를 제공합니다.
+핵심 인터페이스 외에도 Umi는 Trezoa 프로그램 작업을 더 쉽게 만들어주는 헬퍼 함수 세트를 제공합니다.
 
 ## 금액
 
 `Amount`는 큰 십진수를 정의할 수 있게 해주는 특별한 타입입니다. 숫자를 가능한 가장 낮은 단위(예: lamports)로 표현하고 해당 단위의 소수점 자릿수(예: 9)를 추적하는 방식으로 이를 수행합니다. 이를 통해 숫자를 더 정확하게 표현할 수 있고 IEEE 754 부동 소수점 수로 인한 JavaScript 반올림 오류를 방지할 수 있습니다. 또한 문자열 식별자를 사용하여 연산을 수행할 때 같은 단위의 금액을 처리하고 있음을 보장합니다. `Amount` 제네릭 타입은 다음과 같이 정의됩니다:
 
 ```ts
-type AmountIdentifier = 'SOL' | 'USD' | '%' | 'splToken' | string;
+type AmountIdentifier = 'TRZ' | 'USD' | '%' | 'splToken' | string;
 type AmountDecimals = number;
 type Amount<
   I extends AmountIdentifier = AmountIdentifier,
@@ -25,17 +25,17 @@ type Amount<
 };
 ```
 
-Umi는 SOL과 USD 같은 특정 경우를 위한 이 `Amount` 타입의 특정 버전도 제공합니다.
+Umi는 TRZ과 USD 같은 특정 경우를 위한 이 `Amount` 타입의 특정 버전도 제공합니다.
 
 ```ts
-type SolAmount = Amount<'SOL', 9>;
+type SolAmount = Amount<'TRZ', 9>;
 type UsdAmount = Amount<'USD', 2>;
 type PercentAmount<D extends AmountDecimals> = Amount<'%', D>;
 ```
 
 개발자가 금액을 더 쉽게 처리할 수 있도록 Umi는 금액을 생성, 포맷, 연산하는 데 사용할 수 있는 헬퍼 함수 세트를 제공합니다.
 
-이러한 모든 헬퍼에 대해 자세히 알아보려면 [API 참조의 "Utils — Amounts" 섹션을 확인](https://umi.typedoc.metaplex.com/modules/umi.html)해보고 싶을 수 있지만, 새로운 금액 타입을 생성하는 데 도움이 되는 함수들의 간단한 목록은 다음과 같습니다.
+이러한 모든 헬퍼에 대해 자세히 알아보려면 [API 참조의 "Utils — Amounts" 섹션을 확인](https://umi.typedoc.trezoaplex.com/modules/umi.html)해보고 싶을 수 있지만, 새로운 금액 타입을 생성하는 데 도움이 되는 함수들의 간단한 목록은 다음과 같습니다.
 
 ```ts
 // 베이시스 포인트에서 금액을 생성합니다.
@@ -47,9 +47,9 @@ createAmountFromDecimals(1.23, 'USD', 2); // -> "USD 1.23"에 대한 Amount
 // USD 금액을 생성하는 헬퍼 함수
 usd(1.23) // -> "USD 1.23"에 대한 Amount
 
-// SOL 금액을 처리하는 헬퍼 함수
-sol(1.23) // -> "1.23 SOL"에 대한 Amount
-lamports(1_230_000_000) // -> "1.23 SOL"에 대한 Amount
+// TRZ 금액을 처리하는 헬퍼 함수
+trz(1.23) // -> "1.23 TRZ"에 대한 Amount
+lamports(1_230_000_000) // -> "1.23 TRZ"에 대한 Amount
 
 // 퍼센트 금액을 생성하는 헬퍼 함수
 percentAmount(50.42); // -> "50.42%"에 대한 Amount
@@ -66,7 +66,7 @@ tokenAmount(123.45, 'splToken.BONK', 2); // -> "123.45 BONK"에 대한 Amount
 
 Rust에서는 선택적 값을 `Some(T)` 또는 `None`일 수 있는 `Option<T>` 열거형으로 정의합니다. 이는 보통 JavaScript 세계에서 `T | null`로 표현됩니다. 이 접근 방식의 문제는 중첩된 옵션과 함께 작동하지 않는다는 것입니다. 예를 들어, Rust의 `Option<Option<T>>`는 JavaScript에서 `T | null | null`이 되고 이는 `T | null`과 동일합니다. 즉, JavaScript에서 `Some(None)` 값이나 다른 중첩된 옵션을 표현할 방법이 없습니다.
 
-이 문제를 해결하기 위해 Umi는 Rust `Option<T>` 타입과 매우 유사하게 작동하는 [`Option<T>` 유니온 타입](https://umi.typedoc.metaplex.com/types/umi.Option.html)을 제공합니다. 다음과 같이 정의됩니다:
+이 문제를 해결하기 위해 Umi는 Rust `Option<T>` 타입과 매우 유사하게 작동하는 [`Option<T>` 유니온 타입](https://umi.typedoc.trezoaplex.com/types/umi.Option.html)을 제공합니다. 다음과 같이 정의됩니다:
 
 ```ts
 type Option<T> = Some<T> | None;
@@ -131,7 +131,7 @@ formatDateTime(now(), 'fr-FR', myFormatOptions);
 
 ## GpaBuilders
 
-`getProgramAccounts` RPC 요청을 준비하는 데 도움이 되도록 Umi는 [불변 `GpaBuilder` 헬퍼 클래스](https://umi.typedoc.metaplex.com/classes/umi.GpaBuilder.html)를 제공합니다. 이는 필터를 추가하고, 데이터를 슬라이스하고, 원시 계정을 가져와서 원하는 것으로 매핑하는 데 사용할 수 있습니다. 다음은 몇 가지 예시입니다.
+`getProgramAccounts` RPC 요청을 준비하는 데 도움이 되도록 Umi는 [불변 `GpaBuilder` 헬퍼 클래스](https://umi.typedoc.trezoaplex.com/classes/umi.GpaBuilder.html)를 제공합니다. 이는 필터를 추가하고, 데이터를 슬라이스하고, 원시 계정을 가져와서 원하는 것으로 매핑하는 데 사용할 수 있습니다. 다음은 몇 가지 예시입니다.
 
 ```ts
 // 프로그램의 모든 계정을 가져옵니다.
@@ -172,8 +172,8 @@ const accounts: Metadata[] = await metadataGpaBuilder.getDeserialized();
 또한 `GpaBuilder`에 오프셋이 있는 필드 세트를 전달하여 데이터 필터링 및 슬라이싱에 대한 개발자 경험을 개선할 수 있습니다. 이를 위해 `registerFields` 메서드를 사용할 수 있습니다. 예를 들어, 바이트 16부터 시작하여 다음 32바이트가 고정 크기 문자열을 통한 `name`을 나타내고 그 다음 4바이트가 `age`를 나타낸다고 알고 있다고 가정해보겠습니다. 다음과 같이 해당 필드를 등록할 수 있습니다.
 
 ```ts
-import { gpaBuilder } from '@metaplex-foundation/umi';
-import { string, u32 } from '@metaplex-foundation/umi/serializers';
+import { gpaBuilder } from '@trezoaplex-foundation/umi';
+import { string, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 const myGpaBuilderWithFields = gpaBuilder(umi, programId)
   .registerFields<{ name: string; age: number; }>({

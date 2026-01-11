@@ -1,12 +1,12 @@
 ---
 title: 销毁同质化代币
-metaTitle: 如何在Solana上销毁同质化代币 | 代币
-description: 学习如何使用JavaScript和Umi在Solana上销毁同质化SPL代币
+metaTitle: 如何在Trezoa上销毁同质化代币 | 代币
+description: 学习如何使用JavaScript和Umi在Trezoa上销毁同质化SPL代币
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-销毁同质化代币以从Solana区块链的流通中永久移除。 {% .lead %}
+销毁同质化代币以从Trezoa区块链的流通中永久移除。 {% .lead %}
 
 ## 销毁代币
 

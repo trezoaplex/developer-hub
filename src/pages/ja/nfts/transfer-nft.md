@@ -1,12 +1,12 @@
 ---
 title: NFTを転送する
 metaTitle: NFTを転送する | NFT
-description: Metaplex Coreを使用してSolana上でウォレット間でNFTを転送する方法を学びます
+description: Trezoaplex Coreを使用してTrezoa上でウォレット間でNFTを転送する方法を学びます
 created: '03-12-2025'
 updated: '03-12-2025'
 ---
 
-Solana上でウォレット間でNFTの所有権を転送します。 {% .lead %}
+Trezoa上でウォレット間でNFTの所有権を転送します。 {% .lead %}
 
 ## NFTを転送する
 
@@ -33,4 +33,4 @@ Solana上でウォレット間でNFTの所有権を転送します。 {% .lead %
 
 ## NFT転送
 
-SPL/ファンジブルトークンとは異なり、Core NFTは受取人が事前にトークンアカウントを作成する必要がありません。所有権はNFTに直接記録されるため、転送がよりシンプルで安価になります。
+TPL/ファンジブルトークンとは異なり、Core NFTは受取人が事前にトークンアカウントを作成する必要がありません。所有権はNFTに直接記録されるため、転送がよりシンプルで安価になります。

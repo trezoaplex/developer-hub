@@ -10,8 +10,8 @@ Now that we know how to create and mint the various onchain accounts of our asse
 
 As mentioned in [the previous page](/smart-contracts/token-metadata/mint#creating-accounts), an asset — fungible or not — requires multiple onchain accounts to be created. Depending on the Token Standard of the asset, some accounts may not be required. Here's a quick overview of these accounts:
 
-- **Mint** account (from the SPL Token program): It defines the core properties of the underlying SPL token. This is the entry point to any asset as all other accounts derive from it.
-- **Metadata** account: It provides additional data and features to the underlying SPL token.
+- **Mint** account (from the TPL Token program): It defines the core properties of the underlying TPL token. This is the entry point to any asset as all other accounts derive from it.
+- **Metadata** account: It provides additional data and features to the underlying TPL token.
 - **Master Edition** or **Edition** account (only for Non-Fungibles): It enables printing multiple copies of an original NFT. Even when an NFT does not allow printing editions, the **Master Edition** account is still created as it is used as the Mint authority and Freeze authority of the **Mint** account to ensure its non-fungibility.
 
 In order to make fetching assets easier, our SDKs offer a set of helper methods that allow us to fetch all the relevant accounts of an asset in one go. We call the data type that stores all these accounts a **Digital Asset**. In the next sub-sections, we will go through the various ways to fetch **Digital Assets**.
@@ -20,13 +20,13 @@ In order to make fetching assets easier, our SDKs offer a set of helper methods 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { PublicKey } from '@metaplex-foundation/umi'
-import { Mint } from '@metaplex-foundation/mpl-toolbox'
+import { PublicKey } from '@trezoaplex-foundation/umi'
+import { Mint } from '@trezoaplex-foundation/tpl-toolbox'
 import {
   Metadata,
   MasterEdition,
   Edition,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 export type DigitalAsset = {
   publicKey: PublicKey
@@ -49,7 +49,7 @@ This helper fetches a single **Digital Asset** from the public key of its **Mint
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAsset(umi, mint)
 ```
@@ -65,7 +65,7 @@ This helper fetches a single **Digital Asset** from the public key of its **Meta
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetByMetadata } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetByMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetByMetadata(umi, metadata)
 ```
@@ -81,7 +81,7 @@ This helper fetches as many **Digital Assets** as there are **Mint** public keys
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const [assetA, assetB] = await fetchAllDigitalAsset(umi, [mintA, mintB])
 ```
@@ -97,7 +97,7 @@ This helper fetches all **Digital Assets** by creator. Since creators can be loc
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByCreator } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByCreator } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // Assets such that the creator is first in the Creator array.
 const assetsA = await fetchAllDigitalAssetByCreator(umi, creator)
@@ -119,7 +119,7 @@ This helper fetches all **Digital Assets** by owner.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByOwner } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByOwner } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetByOwner(umi, owner)
 ```
@@ -135,7 +135,7 @@ This helper fetches all **Digital Assets** from the public key of their update a
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetByUpdateAuthority } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetByUpdateAuthority } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetByUpdateAuthority(umi, owner)
 ```
@@ -145,9 +145,9 @@ const assets = await fetchAllDigitalAssetByUpdateAuthority(umi, owner)
 
 ## Digital Assets With Token
 
-Note that the **Digital Asset** data structure mentioned above does not provide any information about the owner of the asset. This first definition only focuses on the onchain accounts that are required regardless of their owners. However, in order to provide a more complete picture of an asset, we may also need to know who owns it. This is where the **Digital Asset With Token** data structure comes in. It is an extension of the Digital Asset data structure that also includes the following accounts:
+Note that the **Digital Asset** data structure mentioned above does not provide any information about the owner of the asset. This first definition only focuses on the onchain accounts that are required regardless of their owners. However, in order to provide a more cotplete picture of an asset, we may also need to know who owns it. This is where the **Digital Asset With Token** data structure comes in. It is an extension of the Digital Asset data structure that also includes the following accounts:
 
-- **Token** account (from the SPL Token program): It defines the relationship between a **Mint** account and its owner. It stores important data such as the amount of tokens owned by the owner. In the case of NFTs, the amount is always 1.
+- **Token** account (from the TPL Token program): It defines the relationship between a **Mint** account and its owner. It stores important data such as the amount of tokens owned by the owner. In the case of NFTs, the amount is always 1.
 - **Token Record** account (for PNFTs only): It defines additional token-related information for [Programmable Non-Fungibles](/smart-contracts/token-metadata/pnfts) such as its current [Token Delegate](/smart-contracts/token-metadata/delegates#token-delegates) and its role.
 
 Note that, for fungible assets, the same Digital Asset will likely be associated with multiple owners via multiple Token accounts. Therefore, there can be multiple Digital Asset With Token for the same Digital Asset.
@@ -158,11 +158,11 @@ Here as well, we offer a set of helpers to fetch Digital Assets With Token.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { Token } from '@metaplex-foundation/mpl-toolbox'
+import { Token } from '@trezoaplex-foundation/tpl-toolbox'
 import {
   DigitalAsset,
   TokenRecord,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 export type DigitalAssetWithToken = DigitalAsset & {
   token: Token
@@ -181,7 +181,7 @@ This helper fetches a single **Digital Asset With Token** from the public key of
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetWithTokenByMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetWithTokenByMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetWithTokenByMint(umi, mint)
 ```
@@ -197,7 +197,7 @@ This helper is more performant than the previous helper but requires that we kno
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchDigitalAssetWithAssociatedToken } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchDigitalAssetWithAssociatedToken } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const asset = await fetchDigitalAssetWithAssociatedToken(umi, mint, owner)
 ```
@@ -213,7 +213,7 @@ This helper fetches all **Digital Assets With Token** from a given owner.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByOwner } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByOwner } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByOwner(umi, owner)
 ```
@@ -229,7 +229,7 @@ This helper fetches all **Digital Assets With Token** from the public key of a *
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByMint(umi, mint)
 ```
@@ -245,7 +245,7 @@ This helper fetches all **Digital Assets With Token** from both an owner and a *
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAllDigitalAssetWithTokenByOwnerAndMint } from '@metaplex-foundation/mpl-token-metadata'
+import { fetchAllDigitalAssetWithTokenByOwnerAndMint } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const assets = await fetchAllDigitalAssetWithTokenByOwnerAndMint(
   umi,

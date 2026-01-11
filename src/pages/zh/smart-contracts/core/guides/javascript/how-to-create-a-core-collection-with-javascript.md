@@ -1,16 +1,16 @@
 ---
 title: 如何使用 Javascript 创建 Core Collection
 metaTitle: 如何使用 Javascript 创建 Core Collection | Core 指南
-description: 学习如何使用 Metaplex Core javascript 包在 Solana 上创建 Core Collection。
+description: 学习如何使用 Trezoaplex Core javascript 包在 Trezoa 上创建 Core Collection。
 created: '08-21-2024'
 updated: '08-21-2024'
 ---
 
-本指南将演示使用 `@metaplex-foundation/mpl-core` Javascript SDK 包来使用 Metaplex Core 链上程序创建 **Core Collection**。
+本指南将演示使用 `@trezoaplex-foundation/tpl-core` Javascript SDK 包来使用 Trezoaplex Core 链上程序创建 **Core Collection**。
 
 {% callout title="什么是 Core？" %}
 
-**Core** 使用单账户设计，与其他方案相比降低了铸造成本并改善了 Solana 网络负载。它还具有灵活的插件系统，允许开发者修改资产的行为和功能。
+**Core** 使用单账户设计，与其他方案相比降低了铸造成本并改善了 Trezoa 网络负载。它还具有灵活的插件系统，允许开发者修改资产的行为和功能。
 
 {% /callout %}
 
@@ -43,22 +43,22 @@ npm init
 
 安装本指南所需的包。
 
-{% packagesUsed packages=["umi", "umiDefaults", "core", "@metaplex-foundation/umi-uploader-irys"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults", "core", "@trezoaplex-foundation/umi-uploader-irys"] type="npm" /%}
 
 ```js
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```js
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```js
-npm i @metaplex-foundation/mpl-core
+npm i @trezoaplex-foundation/tpl-core
 ```
 
 ```js
-npm i @metaplex-foundation/umi-uploader-irys;
+npm i @trezoaplex-foundation/umi-uploader-irys;
 ```
 
 ### 导入和包装函数
@@ -68,17 +68,17 @@ npm i @metaplex-foundation/umi-uploader-irys;
 ```ts
 import {
   createCollection,
-  mplCore
-} from '@metaplex-foundation/mpl-core'
+  tplCore
+} from '@trezoaplex-foundation/tpl-core'
 import {
   createGenericFile,
   generateSigner,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -106,8 +106,8 @@ createCollection()
 {% totem-accordion title="使用新钱包" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
   .use(
     irysUploader({
       // 主网地址："https://node1.irys.xyz"
@@ -120,8 +120,8 @@ const signer = generateSigner(umi)
 
 umi.use(signerIdentity(signer))
 
-// 这将仅在开发网上空投 SOL 用于测试。
-console.log('Airdropping 1 SOL to identity')
+// 这将仅在开发网上空投 TRZ 用于测试。
+console.log('Airdropping 1 TRZ to identity')
 await umi.rpc.airdrop(umi.identity.publickey)
 ```
 
@@ -130,8 +130,8 @@ await umi.rpc.airdrop(umi.identity.publickey)
 {% totem-accordion title="使用现有钱包" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
     .use(
     irysUploader({
       // 主网地址："https://node1.irys.xyz"
@@ -160,13 +160,13 @@ umi.use(keypairIdentity(umiSigner));
 {% totem-accordion title="使用 Wallet Adapter" %}
 
 ```ts
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters'
-import { useWallet } from '@solana/wallet-adapter-react'
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters'
+import { useWallet } from '@trezoa/wallet-adapter-react'
 
 const wallet = useWallet()
 
-const umi = createUmi('https://api.devnet.solana.com')
-.use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+.use(tplCore())
 // 将 Wallet Adapter 注册到 Umi
 .use(walletAdapterIdentity(wallet))
 ```
@@ -188,13 +188,13 @@ Umi 带有可下载的存储插件，允许您上传到 `Arweave`、`NftStorage`
 在此示例中，我们将使用 Irys 本地方法上传到 Arweave；如果您希望将文件上传到不同的存储提供商或从浏览器上传，您需要采取不同的方法。在浏览器场景中导入和使用 `fs` 将不起作用。
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 import fs from 'fs'
 import path from 'path'
 
 // 创建 Umi 并告诉它使用 Irys
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
   .use(irysUploader())
 
 // 使用 `fs` 通过字符串路径读取文件。
@@ -230,9 +230,9 @@ console.log(imageUri[0])
 ```ts
 const metadata = {
   name: 'My Collection',
-  description: 'This is a Collection on Solana',
+  description: 'This is a Collection on Trezoa',
   image: imageUri[0],
-  external_url: 'https://example.com',
+  external_url: 'https://exatple.com',
   properties: {
     files: [
       {
@@ -272,7 +272,7 @@ const metadataUri = await umi.uploader.uploadJson(metadata).catch((err) => {
 
 ### 铸造 Core Collection
 
-从这里我们可以使用 `@metaplex-foundation/mpl-core` 包中的 `createCollection` 函数来创建我们的 Core NFT Asset。
+从这里我们可以使用 `@trezoaplex-foundation/tpl-core` 包中的 `createCollection` 函数来创建我们的 Core NFT Asset。
 
 ```ts
 const collection = generateSigner(umi)
@@ -291,11 +291,11 @@ const signature = base58.deserialize(tx.signature)[0]
 ```ts
 // 记录签名以及交易和 NFT 的链接。
 console.log('\nCollection Created')
-console.log('View Transaction on Solana Explorer')
-console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`)
+console.log('View Transaction on Trezoa Explorer')
+console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`)
 console.log('\n')
-console.log('View Collection on Metaplex Explorer')
-console.log(`https://core.metaplex.com/explorer/${collection.publicKey}?env=devnet`)
+console.log('View Collection on Trezoaplex Explorer')
+console.log(`https://core.trezoaplex.com/explorer/${collection.publicKey}?env=devnet`)
 ```
 
 ### 附加操作
@@ -312,7 +312,7 @@ const collection = generateSigner(umi)
 const tx = await createCollection(umi, {
   collection: collection,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   plugins: [
     {
       type: "PermanentFreezeDelegate",
@@ -337,16 +337,16 @@ const signature = base58.deserialize(tx.signature)[0]
 ```ts
 import {
   createCollection,
-  mplCore,
-} from '@metaplex-foundation/mpl-core'
+  tplCore,
+} from '@trezoaplex-foundation/tpl-core'
 import {
   createGenericFile,
   generateSigner,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -355,8 +355,8 @@ const createCollection = async () => {
   // ** 设置 Umi **
   //
 
-  const umi = createUmi('https://api.devnet.solana.com')
-    .use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com')
+    .use(tplCore())
     .use(irysUploader({address: 'https://devnet.irys.xyz'}))
 
   const signer = generateSigner(umi)
@@ -364,8 +364,8 @@ const createCollection = async () => {
   umi.use(signerIdentity(signer))
 
 
-  console.log('Airdropping 1 SOL to identity')
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1))
+  console.log('Airdropping 1 TRZ to identity')
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1))
 
   //
   // ** 上传图像到 Arweave **
@@ -391,9 +391,9 @@ const createCollection = async () => {
 
   const metadata = {
     name: 'My Collection',
-    description: 'This is a Collection on Solana',
+    description: 'This is a Collection on Trezoa',
     image: imageUri[0],
-    external_url: 'https://example.com',
+    external_url: 'https://exatple.com',
     properties: {
       files: [
         {
@@ -426,11 +426,11 @@ const createCollection = async () => {
   const signature = base58.deserialize(tx.signature)[0]
 
   console.log('\Collection Created')
-  console.log('View Transaction on Solana Explorer')
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`)
+  console.log('View Transaction on Trezoa Explorer')
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`)
   console.log('\n')
-  console.log('View NFT on Metaplex Explorer')
-  console.log(`https://core.metaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
+  console.log('View NFT on Trezoaplex Explorer')
+  console.log(`https://core.trezoaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
 }
 
 createCollection()

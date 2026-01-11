@@ -1,27 +1,27 @@
 ---
 title: "Create Candy Machine"
-metaTitle: "MPLX CLI - Create Candy Machine Command"
-description: "Create MPL Core Candy Machines using the MPLX CLI. Interactive wizard mode with validation, asset upload, and complete setup automation."
+metaTitle: "TPLX CLI - Create Candy Machine Command"
+description: "Create TPL Core Candy Machines using the TPLX CLI. Interactive wizard mode with validation, asset upload, and cotplete setup automation."
 ---
 
-The `mplx cm create` command creates a new MPL Core Candy Machine with configurable settings and asset uploads. It offers both an interactive wizard for beginners and manual configuration for advanced users.
+The `tplx cm create` command creates a new TPL Core Candy Machine with configurable settings and asset uploads. It offers both an interactive wizard for beginners and manual configuration for advanced users.
 
 ## Usage
 
 ```bash
 # Interactive wizard (recommended)
-mplx cm create --wizard
+tplx cm create --wizard
 
-# Create directory template
-mplx cm create --template
+# Create directory tetplate
+tplx cm create --tetplate
 
 # Manual creation (requires existing cm-config.json)
-mplx cm create
+tplx cm create
 ```
 
 ## Prerequisite Assets
 
-Independent of the Mode (Wizard or Manual) you choose you will need your assets prepared. If you want to play around with dummy assets you can create them using `mplx cm create --template`. All the image and metadata files should be in their own `assets` folder.
+Independent of the Mode (Wizard or Manual) you choose you will need your assets prepared. If you want to play around with dummy assets you can create them using `tplx cm create --tetplate`. All the image and metadata files should be in their own `assets` folder.
 
 *Image Files:*
 
@@ -32,38 +32,38 @@ Independent of the Mode (Wizard or Manual) you choose you will need your assets 
 
 - **Format**: JSON
 - **Naming**: Matching image files (0.json, 1.json, 2.json, ...)
-- **Schema**: Standard [Metaplex Core metadata format](/smart-contracts/core/json-schema)
+- **Schema**: Standard [Trezoaplex Core metadata format](/smart-contracts/core/json-schema)
 
 *Collection Files:*
 
 - **collection.png**: Collection image
 - **collection.json**: Collection metadata
 
-## Template Mode
+## Tetplate Mode
 
 Create a basic directory structure to get started:
 
 ```bash
-mplx cm create --template
+tplx cm create --tetplate
 ```
 
 This creates the following structure, but not the candy machine.
 
 ```text
-candy-machine-template/
+candy-machine-tetplate/
 ├── assets/
-│   ├── 0.png              # Example image
-│   ├── 0.json             # Example metadata
-│   ├── collection.png     # Example collection image
-│   └── collection.json    # Example collection metadata
-└── cm-config.json         # Example configuration
+│   ├── 0.png              # Exatple image
+│   ├── 0.json             # Exatple metadata
+│   ├── collection.png     # Exatple collection image
+│   └── collection.json    # Exatple collection metadata
+└── cm-config.json         # Exatple configuration
 ```
 
-After creating the template:
+After creating the tetplate:
 
-1. Replace example assets with your actual files
+1. Replace exatple assets with your actual files
 2. Update the configuration in `cm-config.json`
-3. Run `mplx cm create` to deploy
+3. Run `tplx cm create` to deploy
 
 ## Interactive Wizard Mode
 
@@ -86,7 +86,7 @@ For advanced users who want full control over the configuration process.
 ### Prerequisites
 
 1. **Candy machine asset directory** with proper structure
-2. **Manually created `cm-config.json`** with required configuration. See below for an example
+2. **Manually created `cm-config.json`** with required configuration. See below for an exatple
 3. **Prepared assets** in the `assets/` directory in a structure as shown below
 
 ### Directory Structure
@@ -151,16 +151,16 @@ Create `cm-config.json` with this structure:
 cd ./my-candy-machine
 
 # 2. Create candy machine using existing config
-mplx cm create
+tplx cm create
 
 # 3. Upload assets to storage
-mplx cm upload
+tplx cm upload
 
 # 4. Insert items into candy machine
-mplx cm insert
+tplx cm insert
 
 # 5. Validate setup (optional)
-mplx cm validate
+tplx cm validate
 ```
 
 ## Configuration Options
@@ -189,7 +189,7 @@ mplx cm validate
 - Allow different rules per minting phase
 - Group labels limited to 6 characters maximum
 
-### Common Guard Examples
+### Common Guard Exatples
 
 #### Basic Public Sale
 
@@ -231,15 +231,15 @@ mplx cm validate
 
 ### Getting Help
 
-- Use `mplx cm create --help` for command options
-- Join the [Metaplex Discord](https://discord.gg/metaplex) for support
+- Use `tplx cm create --help` for command options
+- Join the [Trezoaplex Discord](https://discord.gg/metaplex) for support
 
 ## Related Commands
 
-- [`mplx cm upload`](/dev-tools/cli/cm/upload) - Upload assets to storage
-- [`mplx cm insert`](/dev-tools/cli/cm/insert) - Insert items into candy machine
-- [`mplx cm validate`](/dev-tools/cli/cm/validate) - Validate asset cache
-- [`mplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine information
+- [`tplx cm upload`](/dev-tools/cli/cm/upload) - Upload assets to storage
+- [`tplx cm insert`](/dev-tools/cli/cm/insert) - Insert items into candy machine
+- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate asset cache
+- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine information
 
 ## Next Steps
 

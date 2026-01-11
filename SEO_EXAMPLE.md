@@ -1,10 +1,10 @@
-# SEO Implementation Example
+# SEO Itplementation Exatple
 
 ## What Gets Generated
 
-When a user visits any page on the Metaplex Developer Hub, the SEOHead component automatically generates comprehensive SEO tags.
+When a user visits any page on the Trezoaplex Developer Hub, the SEOHead component automatically generates comprehensive SEO tags.
 
-### Example Page: Core Documentation
+### Exatple Page: Core Documentation
 
 For a Core documentation page at `/core`, here's what gets generated for each language:
 
@@ -15,34 +15,34 @@ For a Core documentation page at `/core`, here's what gets generated for each la
 ```html
 <head>
   <!-- Primary Meta Tags -->
-  <title>Core | Metaplex Developer Hub</title>
-  <meta name="description" content="Learn about Metaplex Core NFT standard" />
+  <title>Core | Trezoaplex Developer Hub</title>
+  <meta name="description" content="Learn about Trezoaplex Core NFT standard" />
 
   <!-- Canonical URL - points to itself -->
-  <link rel="canonical" href="https://developers.metaplex.com/core" />
+  <link rel="canonical" href="https://developers.trezoaplex.com/core" />
 
   <!-- Language Alternates (hreflang) -->
-  <link rel="alternate" hreflang="en" href="https://developers.metaplex.com/core" />
-  <link rel="alternate" hreflang="ja" href="https://developers.metaplex.com/ja/core" />
-  <link rel="alternate" hreflang="ko" href="https://developers.metaplex.com/ko/core" />
-  <link rel="alternate" hreflang="x-default" href="https://developers.metaplex.com/core" />
+  <link rel="alternate" hreflang="en" href="https://developers.trezoaplex.com/core" />
+  <link rel="alternate" hreflang="ja" href="https://developers.trezoaplex.com/ja/core" />
+  <link rel="alternate" hreflang="ko" href="https://developers.trezoaplex.com/ko/core" />
+  <link rel="alternate" hreflang="x-default" href="https://developers.trezoaplex.com/core" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Core | Metaplex Developer Hub" />
-  <meta property="og:description" content="Learn about Metaplex Core NFT standard" />
-  <meta property="og:url" content="https://developers.metaplex.com/core" />
+  <meta property="og:title" content="Core | Trezoaplex Developer Hub" />
+  <meta property="og:description" content="Learn about Trezoaplex Core NFT standard" />
+  <meta property="og:url" content="https://developers.trezoaplex.com/core" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="og:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:locale:alternate" content="ko_KR" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Core | Metaplex Developer Hub" />
-  <meta name="twitter:description" content="Learn about Metaplex Core NFT standard" />
-  <meta name="twitter:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
-  <meta property="twitter:domain" content="developers.metaplex.com" />
+  <meta name="twitter:title" content="Core | Trezoaplex Developer Hub" />
+  <meta name="twitter:description" content="Learn about Trezoaplex Core NFT standard" />
+  <meta name="twitter:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="twitter:domain" content="developers.trezoaplex.com" />
 </head>
 ```
 
@@ -53,34 +53,34 @@ For a Core documentation page at `/core`, here's what gets generated for each la
 ```html
 <head>
   <!-- Primary Meta Tags -->
-  <title>Core | Metaplex 開発者向け</title>
-  <meta name="description" content="Metaplex Core NFT標準について学ぶ" />
+  <title>Core | Trezoaplex 開発者向け</title>
+  <meta name="description" content="Trezoaplex Core NFT標準について学ぶ" />
 
   <!-- Canonical URL - points to ITSELF (Japanese version) -->
-  <link rel="canonical" href="https://developers.metaplex.com/ja/core" />
+  <link rel="canonical" href="https://developers.trezoaplex.com/ja/core" />
 
   <!-- Language Alternates (hreflang) - SAME for all versions -->
-  <link rel="alternate" hreflang="en" href="https://developers.metaplex.com/core" />
-  <link rel="alternate" hreflang="ja" href="https://developers.metaplex.com/ja/core" />
-  <link rel="alternate" hreflang="ko" href="https://developers.metaplex.com/ko/core" />
-  <link rel="alternate" hreflang="x-default" href="https://developers.metaplex.com/core" />
+  <link rel="alternate" hreflang="en" href="https://developers.trezoaplex.com/core" />
+  <link rel="alternate" hreflang="ja" href="https://developers.trezoaplex.com/ja/core" />
+  <link rel="alternate" hreflang="ko" href="https://developers.trezoaplex.com/ko/core" />
+  <link rel="alternate" hreflang="x-default" href="https://developers.trezoaplex.com/core" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Core | Metaplex 開発者向け" />
-  <meta property="og:description" content="Metaplex Core NFT標準について学ぶ" />
-  <meta property="og:url" content="https://developers.metaplex.com/ja/core" />
+  <meta property="og:title" content="Core | Trezoaplex 開発者向け" />
+  <meta property="og:description" content="Trezoaplex Core NFT標準について学ぶ" />
+  <meta property="og:url" content="https://developers.trezoaplex.com/ja/core" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="og:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ko_KR" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Core | Metaplex 開発者向け" />
-  <meta name="twitter:description" content="Metaplex Core NFT標準について学ぶ" />
-  <meta name="twitter:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
-  <meta property="twitter:domain" content="developers.metaplex.com" />
+  <meta name="twitter:title" content="Core | Trezoaplex 開発者向け" />
+  <meta name="twitter:description" content="Trezoaplex Core NFT標準について学ぶ" />
+  <meta name="twitter:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="twitter:domain" content="developers.trezoaplex.com" />
 </head>
 ```
 
@@ -91,34 +91,34 @@ For a Core documentation page at `/core`, here's what gets generated for each la
 ```html
 <head>
   <!-- Primary Meta Tags -->
-  <title>Core | Metaplex 개발자 허브</title>
-  <meta name="description" content="Metaplex Core NFT 표준에 대해 알아보기" />
+  <title>Core | Trezoaplex 개발자 허브</title>
+  <meta name="description" content="Trezoaplex Core NFT 표준에 대해 알아보기" />
 
   <!-- Canonical URL - points to ITSELF (Korean version) -->
-  <link rel="canonical" href="https://developers.metaplex.com/ko/core" />
+  <link rel="canonical" href="https://developers.trezoaplex.com/ko/core" />
 
   <!-- Language Alternates (hreflang) - SAME for all versions -->
-  <link rel="alternate" hreflang="en" href="https://developers.metaplex.com/core" />
-  <link rel="alternate" hreflang="ja" href="https://developers.metaplex.com/ja/core" />
-  <link rel="alternate" hreflang="ko" href="https://developers.metaplex.com/ko/core" />
-  <link rel="alternate" hreflang="x-default" href="https://developers.metaplex.com/core" />
+  <link rel="alternate" hreflang="en" href="https://developers.trezoaplex.com/core" />
+  <link rel="alternate" hreflang="ja" href="https://developers.trezoaplex.com/ja/core" />
+  <link rel="alternate" hreflang="ko" href="https://developers.trezoaplex.com/ko/core" />
+  <link rel="alternate" hreflang="x-default" href="https://developers.trezoaplex.com/core" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Core | Metaplex 개발자 허브" />
-  <meta property="og:description" content="Metaplex Core NFT 표준에 대해 알아보기" />
-  <meta property="og:url" content="https://developers.metaplex.com/ko/core" />
+  <meta property="og:title" content="Core | Trezoaplex 개발자 허브" />
+  <meta property="og:description" content="Trezoaplex Core NFT 표준에 대해 알아보기" />
+  <meta property="og:url" content="https://developers.trezoaplex.com/ko/core" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="og:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Core | Metaplex 개발자 허브" />
-  <meta name="twitter:description" content="Metaplex Core NFT 표준에 대해 알아보기" />
-  <meta name="twitter:image" content="https://developers.metaplex.com/assets/social/dev-hub-preview.jpg" />
-  <meta property="twitter:domain" content="developers.metaplex.com" />
+  <meta name="twitter:title" content="Core | Trezoaplex 개발자 허브" />
+  <meta name="twitter:description" content="Trezoaplex Core NFT 표준에 대해 알아보기" />
+  <meta name="twitter:image" content="https://developers.trezoaplex.com/assets/social/dev-hub-preview.jpg" />
+  <meta property="twitter:domain" content="developers.trezoaplex.com" />
 </head>
 ```
 
@@ -137,7 +137,7 @@ Each language version points to **itself** as canonical:
 ### 2. Identical hreflang Tags ✅
 **All three versions have the exact same hreflang tags** pointing to all alternates.
 
-**Why?** Creates a complete bidirectional relationship between language versions.
+**Why?** Creates a cotplete bidirectional relationship between language versions.
 
 ### 3. Proper og:locale ✅
 Each version declares its own locale and lists others as alternates:
@@ -170,7 +170,7 @@ All versions include `hreflang="x-default"` pointing to English.
 ### No Duplicate Content Penalty
 Google understands these are **translations**, not duplicates, because:
 - ✅ Self-referential canonicals (each points to itself)
-- ✅ Complete hreflang annotations
+- ✅ Cotplete hreflang annotations
 - ✅ Proper og:locale declarations
 - ✅ Different content language in actual page
 

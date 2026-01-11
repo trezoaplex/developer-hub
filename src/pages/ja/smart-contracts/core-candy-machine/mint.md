@@ -89,7 +89,7 @@ Mint Authority = Alice {% .font-semibold %}
 
 すべてが順調に進んだ場合、Core Candy Machineで設定されたパラメータに従ってNFTが作成されます。例えば、指定されたCore Candy MachineがCore Candy Machine**Config Line Settings**を使用し、**Is Sequential**が`false`に設定されている場合、次のアイテムをランダムに取得します。
 
-Candy Guardプログラムのバージョン`1.0`から、mint命令は既存の`payer`署名者とは異なる追加の`minter`署名者を受け取ります。これにより、NFTをミントするウォレットが、`payer`署名者がこれらの手数料を抽象化するため、ストレージ手数料やSOLミント支払いなどのSOL手数料を支払う必要がないミントワークフローを作成できます。`minter`署名者はトークンベースの手数料を支払い、設定されたガードの検証に使用されることに注意してください。
+Candy Guardプログラムのバージョン`1.0`から、mint命令は既存の`payer`署名者とは異なる追加の`minter`署名者を受け取ります。これにより、NFTをミントするウォレットが、`payer`署名者がこれらの手数料を抽象化するため、ストレージ手数料やTRZミント支払いなどのTRZ手数料を支払う必要がないミントワークフローを作成できます。`minter`署名者はトークンベースの手数料を支払い、設定されたガードの検証に使用されることに注意してください。
 
 {% dialect-switcher title="Core Candy Machineからのミント" %}
 {% dialect title="JavaScript" id="js" %}
@@ -97,9 +97,9 @@ Candy Guardプログラムのバージョン`1.0`から、mint命令は既存の
 設定されたCandy Guardアカウント経由でCore Candy Machineからミントするには、`mintV1`関数を使用し、ミントされたNFTが属するコレクションNFTのミントアドレスと更新権限を提供できます。`minter`署名者と`payer`署名者も提供できますが、それぞれUmiのidentityとpayerにデフォルト設定されます。
 
 ```ts
-import { mintV1 } from "@metaplex-foundation/mpl-core-candy-machine";
-import { setComputeUnitLimit } from "@metaplex-foundation/mpl-toolbox";
-import { generateSigner } from "@metaplex-foundation/umi";
+import { mintV1 } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { setComputeUnitLimit } from "@trezoaplex-foundation/tpl-toolbox";
+import { generateSigner } from "@trezoaplex-foundation/umi";
 
 const candyMachineId = publicKey("11111111111111111111111111111111");
 const coreCollection = publicKey("22222222222222222222222222222222");
@@ -116,9 +116,9 @@ await mintV1(umi, {
 Candy GuardプログラムではなくCore Candy Machineプログラムから直接ミントしたい稀なケースでは、代わりに`mintAssetFromCandyMachine`関数を使用できます。この関数は、Core Candy MachineのミントSOLPayment권한が署名者として提供される必要があり、明示的な`assetOwner`属性を受け取ります。
 
 ```ts
-import { mintFromCandyMachineV2 } from '@metaplex-foundation/mpl-core-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintFromCandyMachineV2 } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachineId = publicKey('11111111111111111111111111111111')
 const coreCollection = publicKey('22222222222222222222222222222222')
@@ -133,7 +133,7 @@ await mintAssetFromCandyMachine(umi, {
 }).sendAndConfirm(umi);
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [mintAssetFromCandyMachine](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintAssetFromCandyMachine.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [mintAssetFromCandyMachine](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintAssetFromCandyMachine.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -212,16 +212,16 @@ Umiライブラリ経由でミントする場合、`mintArgs`属性を使用し�
 
 以下は、追加の署名者を必要とする**Third Party Signer**ガードと、ウォレットがCore Candy Machineから何回ミントしたかを追跡する**Mint Limit**ガードを使用した例です。
 
-上で言及したように、`mintV1`命令が成功することを保証するために、トランザクションのコンピュートユニット制限を増やす必要がある場合があります。現在のユニットは`300_000`に設定されていますが、必要に応じてこの数を調整できます。以下のコードスニペットで示すように、`mpl-toolbox` Umiライブラリの`setComputeUnitLimit`ヘルパー関数を使用してこれを行うことができます。
+上で言及したように、`mintV1`命令が成功することを保証するために、トランザクションのコンピュートユニット制限を増やす必要がある場合があります。現在のユニットは`300_000`に設定されていますが、必要に応じてこの数を調整できます。以下のコードスニペットで示すように、`tpl-toolbox` Umiライブラリの`setComputeUnitLimit`ヘルパー関数を使用してこれを行うことができます。
 
 ```ts
 import {
   some,
   generateSigner,
   transactionBuilder,
-} from '@metaplex-foundation/umi'
-import { create, mintV1 } from '@metaplex-foundation/mpl-core-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/umi'
+import { create, mintV1 } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
 
 // ガード付きCore Candy Machineを作成します。
 const thirdPartySigner = generateSigner()
@@ -251,7 +251,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -309,7 +309,7 @@ APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.
 {% node theme="mint" z=1 %}
 グループ2: "public"
 {% /node %}
-{% node label="SOL Payment" /%}
+{% node label="TRZ Payment" /%}
 {% /node %}
 
 {% node parent="candy-machine-1" x=700 %}
@@ -365,7 +365,7 @@ const thirdPartySigner = generateSigner()
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     thirdPartySigner: some({ signer: thirdPartySigner.publicKey }),
     startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
   },
@@ -380,7 +380,7 @@ await create(umi, {
     {
       label: 'public',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: solTreasury }),
+        solPayment: some({ lamports: trz(1), destination: solTreasury }),
       },
     },
   ],
@@ -413,7 +413,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [DefaultGuardSetMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetMintArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -533,7 +533,7 @@ Gateway Tokenをリクエスト \
 
 ## ボット税付きミント
 
-Core Candy Machineに含めたいであろう一つのガードは、失敗したミントに設定可能なSOL量を課金することでCore Candy Machineをボットから守るBot Taxガードです。この金額は通常、実際のユーザーからの本物の間違いに影響を与えることなくボットを傷つけるために小さく設定されます。すべてのボット税はCore Candy Machineアカウントに転送されるため、ミント完了後にCore Candy Machineアカウントを削除してこれらの資金にアクセスできます。
+Core Candy Machineに含めたいであろう一つのガードは、失敗したミントに設定可能なTRZ量を課金することでCore Candy Machineをボットから守るBot Taxガードです。この金額は通常、実際のユーザーからの本物の間違いに影響を与えることなくボットを傷つけるために小さく設定されます。すべてのボット税はCore Candy Machineアカウントに転送されるため、ミント完了後にCore Candy Machineアカウントを削除してこれらの資金にアクセスできます。
 
 このガードは少し特別で、他のすべてのガードのミント動作に影響を与えます。Bot Taxが有効化され、他のガードのミント検証が失敗した場合、**トランザクションは成功したふりをします**。これは、プログラムからエラーが返されませんが、NFTもミントされないことを意味します。これは、ボットからCore Candy Machineアカウントに資金を転送するためにトランザクションが成功する必要があるためです。[Bot Taxガードについて専用ページで詳しく学ぶことができます](/ja/smart-contracts/core-candy-machine/guards/bot-tax)。
 

@@ -1,6 +1,6 @@
 // [IMPORTS]
-use mpl_core::instructions::TransferV1;
-use solana_sdk::{pubkey::Pubkey, signer::Signer};
+use tpl_core::instructions::TransferV1;
+use trezoa_sdk::{pubkey::Pubkey, signer::Signer};
 // [/IMPORTS]
 
 // [MAIN]

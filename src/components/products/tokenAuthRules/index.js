@@ -12,7 +12,7 @@ export const tokenAuthRules = {
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/token-auth-rules',
   icon: <LockOpenIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-token-auth-rules',
+  github: 'https://github.com/metaplex-foundation/tpl-token-auth-rules',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/token-auth-rules', component: Hero }],
   deprecated: true,
@@ -25,8 +25,8 @@ export const tokenAuthRules = {
           links: [
             { title: 'Overview', href: '/smart-contracts/token-auth-rules' },
             {
-              title: 'Metaplex Rule Sets',
-              href: '/smart-contracts/token-auth-rules/mplx-rule-sets',
+              title: 'Trezoaplex Rule Sets',
+              href: '/smart-contracts/token-auth-rules/tplx-rule-sets',
             },
           ],
         },
@@ -103,7 +103,7 @@ export const tokenAuthRules = {
     },
     {
       ...referencesSection('smart-contracts/token-auth-rules'),
-      href: 'https://mpl-token-auth-rules.typedoc.metaplex.com/',
+      href: 'https://tpl-token-auth-rules.typedoc.metaplex.com/',
       target: '_blank'
     },
   ],
@@ -120,7 +120,7 @@ export const tokenAuthRules = {
       },
       links: {
         'Overview': 'Overview',
-        'Metaplex Rule Sets': 'Metaplex Rule Sets',
+        'Trezoaplex Rule Sets': 'Trezoaplex Rule Sets',
         'Create or Update Rule Sets': 'Create or Update Rule Sets',
         'Validating with a Rule Set': 'Validating with a Rule Set',
         'All': 'All',
@@ -148,7 +148,7 @@ export const tokenAuthRules = {
       },
       links: {
         'Overview': '概要',
-        'Metaplex Rule Sets': 'Metaplexルールセット',
+        'Trezoaplex Rule Sets': 'Trezoaplexルールセット',
         'Create or Update Rule Sets': 'ルールセットの作成・更新',
         'Validating with a Rule Set': 'ルールセットでの検証',
         'All': 'All（全て）',
@@ -176,7 +176,7 @@ export const tokenAuthRules = {
       },
       links: {
         'Overview': '개요',
-        'Metaplex Rule Sets': 'Metaplex 규칙 세트',
+        'Trezoaplex Rule Sets': 'Trezoaplex 규칙 세트',
         'Create or Update Rule Sets': '규칙 세트 생성 또는 업데이트',
         'Validating with a Rule Set': '규칙 세트로 검증하기',
         'All': 'All (모두)',
@@ -204,7 +204,7 @@ export const tokenAuthRules = {
       },
       links: {
         'Overview': '概述',
-        'Metaplex Rule Sets': 'Metaplex规则集',
+        'Trezoaplex Rule Sets': 'Trezoaplex规则集',
         'Create or Update Rule Sets': '创建或更新规则集',
         'Validating with a Rule Set': '使用规则集验证',
         'All': 'All（全部）',

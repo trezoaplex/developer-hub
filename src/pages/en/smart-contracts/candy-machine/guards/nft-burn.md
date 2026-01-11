@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [NftBurn](https://mpl-candy-machine.typedoc.metaplex.com/types/NftBurn.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [NftBurn](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftBurn.html)
 
 {% /totem %}
 {% /dialect %}
@@ -126,7 +126,7 @@ The NFT Burn guard contains the following Mint Settings:
 - **Token Standard**: The token standard of the NFT to burn.
 - **Token Account** (optional): You may optionally provide the token account linking the NFT with its owner explicitly. By default, the associated token account of the payer will be used.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#nftburn) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#nftburn) for more details.
 
 {% dialect-switcher title="Mint with the NFT Burn Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -135,7 +135,7 @@ Note that, if you’re planning on constructing instructions without the help of
 You may pass the Mint Settings of the NFT Burn guard using the `mintArgs` argument like so.
 
 ```ts
-import { TokenStandard } from "@metaplex-foundation/mpl-token-metadata";
+import { TokenStandard } from "@trezoaplex-foundation/tpl-token-metadata";
 
 mintV2(umi, {
   // ...
@@ -149,7 +149,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [NftBurnMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/NftBurnMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [NftBurnMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/NftBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

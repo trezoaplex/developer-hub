@@ -1,7 +1,7 @@
 ---
 title: Token Payment Guard
 metaTitle: Token Payment Guard | Core Candy Machine
-description: "Core Candy Machine 'Token Payment' guard는 지불자에게 SPL Token의 설정된 값을 청구하여 민팅을 허용합니다."
+description: "Core Candy Machine 'Token Payment' guard는 지불자에게 TPL Token의 설정된 값을 청구하여 민팅을 허용합니다."
 ---
 
 ## 개요
@@ -106,7 +106,7 @@ from the payer{% .whitespace-nowrap %}
 Token Payment guard는 다음 설정을 포함합니다:
 
 - **Amount**: 지불자에게 청구할 토큰 수량.
-- **Mint**: 지불하려는 SPL Token을 정의하는 민트 계정의 주소.
+- **Mint**: 지불하려는 TPL Token을 정의하는 민트 계정의 주소.
 - **Destination Associated Token Address (ATA)**: 토큰을 보낼 연결된 토큰 계정의 주소. **Token Mint** 속성과 이 토큰을 받을 지갑의 주소를 사용하여 연결된 토큰 주소 PDA를 찾아 이 주소를 얻을 수 있습니다.
 
 {% dialect-switcher title="Token Payment guard를 사용하여 Core Candy Machine 설정하기" %}
@@ -116,7 +116,7 @@ Token Payment guard는 다음 설정을 포함합니다:
 이 예제에서는 현재 신원을 대상 지갑으로 사용합니다.
 
 ```ts
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
 create(umi, {
   // ...
   guards: {
@@ -132,7 +132,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -142,10 +142,10 @@ API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/fun
 
 Token Payment guard는 다음 민팅 설정을 포함합니다:
 
-- **Mint**: 지불하려는 SPL Token을 정의하는 민트 계정의 주소.
+- **Mint**: 지불하려는 TPL Token을 정의하는 민트 계정의 주소.
 - **Destination Associated Token Address (ATA)**: 토큰을 보낼 연결된 토큰 계정의 주소.
 
-SDK의 도움 없이 직접 명령어를 구성할 계획이라면, 이러한 민팅 설정과 추가 설정을 명령어 인수 및 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment)를 참조하세요.
+SDK의 도움 없이 직접 명령어를 구성할 계획이라면, 이러한 민팅 설정과 추가 설정을 명령어 인수 및 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment)를 참조하세요.
 
 {% dialect-switcher title="NFT Burn Guard로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -165,7 +165,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenPaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

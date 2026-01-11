@@ -14,8 +14,8 @@ description: 如何提取 Core Candy Machine 并从中收回租金。
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { deleteCandyMachine } from '@metaplex-foundation/mpl-core-candy-machine'
-import { publicKey } from '@metaplex-foundation/umi'
+import { deleteCandyMachine } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const candyMachineId = '11111111111111111111111111111111'
 

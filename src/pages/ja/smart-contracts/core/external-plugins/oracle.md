@@ -6,7 +6,7 @@ description: OracleプラグインとOracleアカウント、そしてCore NFT�
 
 ## Oracleプラグインとは？
 
-Oracleプラグインは、MPL Coreのアセット/コレクションとは別に、権限者が外部で作成するオンチェーンアカウントです。アセット/コレクションにOracleアダプターが有効化され、Oracleアカウントが割り当てられている場合、MPL Coreプログラムはライフサイクルイベントの検証時にそのOracleアカウントを読み込みます。
+Oracleプラグインは、TPL Coreのアセット/コレクションとは別に、権限者が外部で作成するオンチェーンアカウントです。アセット/コレクションにOracleアダプターが有効化され、Oracleアカウントが割り当てられている場合、TPL Coreプログラムはライフサイクルイベントの検証時にそのOracleアカウントを読み込みます。
 
 Oracleプラグインは、`create`、`transfer`、`burn`、`update`の4つのライフサイクルイベントに関連するデータを保持し、**Reject**（拒否）検証を実行するよう設定できます。
 
@@ -16,8 +16,8 @@ Oracleアカウントを更新して挙動を変えられるため、ダイナ�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 許可される検証
 
@@ -34,7 +34,7 @@ OracleアカウントがOracleプラグインへ返せる検証結果は次の�
 Oracleアカウントは以下の構造を持つことを推奨します。
 
 {% dialect-switcher title="Oracleアカウントのオンチェーン構造" %}
-{% dialect title="Anchor" id="rust-anchor" %}
+{% dialect title="Trezoa" id="rust-trezoa" %}
 
 ```rust
 #[account]
@@ -42,9 +42,9 @@ pub struct Validation {
     pub validation: OracleValidation,
 }
 
-impl Validation {
+itpl Validation {
     pub fn size() -> usize {
-        8 // anchor discriminator
+        8 // trezoa discriminator
         + 5 // validation
     }
 }
@@ -76,7 +76,7 @@ pub struct Validation {
     pub validation: OracleValidation,
 }
 
-impl Validation {
+itpl Validation {
     pub fn size() -> usize {
         1 // shank discriminator
         + 5 // validation
@@ -105,10 +105,10 @@ pub enum ExternalValidationResult {
 
 ### Oracleアカウントのオフセット
 
-アカウントフレームワーク（Anchor、Shankなど）によってディスクリミネーターのサイズが異なるため、アカウント構造はわずかに異なります。
+アカウントフレームワーク（Trezoa、Shankなど）によってディスクリミネーターのサイズが異なるため、アカウント構造はわずかに異なります。
 
 - `OracleValidation`構造体がOracleアカウントのデータ先頭にある場合、`ValidationResultsOffset`は`NoOffset`を選択します。
-- Oracleアカウントが`OracleValidation`のみを保持し、Anchorプログラムにより管理される場合は、アカウントのディスクリミネーターの後ろに続くため、`ValidationResultsOffset`に`Anchor`を選択します。
+- Oracleアカウントが`OracleValidation`のみを保持し、Trezoaプログラムにより管理される場合は、アカウントのディスクリミネーターの後ろに続くため、`ValidationResultsOffset`に`Trezoa`を選択します。
 - `OracleValidation`構造体が別の任意オフセットにある場合は、`Custom`を使用します。
 
 {% dialect-switcher title="resultsOffset / result_offset" %}
@@ -117,7 +117,7 @@ pub enum ExternalValidationResult {
 ```js
 const resultsOffset: ValidationResultsOffset =
   | { type: 'NoOffset' }
-  | { type: 'Anchor' }
+  | { type: 'Trezoa' }
   | { type: 'Custom'; offset: bigint };
 ```
 
@@ -128,7 +128,7 @@ const resultsOffset: ValidationResultsOffset =
 ```rust
 pub enum ValidationResultsOffset {
     NoOffset,
-    Anchor,
+    Trezoa,
     Custom(u64),
 }
 
@@ -174,28 +174,28 @@ pub struct Oracle {
 
 ```rust
 pub enum ExtraAccount {
-    /// プログラムベースのPDA（シード: \["mpl-core"\]）
+    /// プログラムベースのPDA（シード: \["tpl-core"\]）
     PreconfiguredProgram {
         is_signer: bool,
         is_writable: bool,
     },
-    /// コレクションベースのPDA（シード: \["mpl-core", collection_pubkey\]）
+    /// コレクションベースのPDA（シード: \["tpl-core", collection_pubkey\]）
     PreconfiguredCollection {
         is_signer: bool,
         is_writable: bool,
     },
-    /// オーナーベースのPDA（シード: \["mpl-core", owner_pubkey\]）
+    /// オーナーベースのPDA（シード: \["tpl-core", owner_pubkey\]）
     PreconfiguredOwner {
         is_signer: bool,
         is_writable: bool,
     },
-    /// 受取人ベースのPDA（シード: \["mpl-core", recipient_pubkey\]）
+    /// 受取人ベースのPDA（シード: \["tpl-core", recipient_pubkey\]）
     /// ライフサイクルイベントに受取人がいない場合、導出は失敗します。
     PreconfiguredRecipient {
         is_signer: bool,
         is_writable: bool,
     },
-    /// アセットベースのPDA（シード: \["mpl-core", asset_pubkey\]）
+    /// アセットベースのPDA（シード: \["tpl-core", asset_pubkey\]）
     PreconfiguredAsset {
         is_signer: bool,
         is_writable: bool,
@@ -220,12 +220,12 @@ pub enum ExtraAccount {
 
 ### Oracleプラグイン付きアセットの作成
 
-{% dialect-switcher title="Oracle付きMPL Coreアセットの作成" %}
+{% dialect-switcher title="Oracle付きTPL Coreアセットの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { create, CheckResult } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { create, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -236,7 +236,7 @@ const asset = await create(umi, {
   plugins: [
     {
       type: 'Oracle',
-      resultsOffset: { type: 'Anchor' },
+      resultsOffset: { type: 'Trezoa' },
       baseAddress: oracleAccount,
       lifecycleChecks: { update: [CheckResult.CAN_REJECT] },
       baseAddressConfig: undefined,
@@ -250,19 +250,19 @@ const asset = await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV2Builder,
     types::{
         ExternalCheckResult, ExternalPluginAdapterInitInfo, HookableLifecycleEvent, OracleInitInfo,
         ValidationResultsOffset
     },
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_asset_with_oracle_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -273,7 +273,7 @@ pub async fn create_asset_with_oracle_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .external_plugin_adapters(vec![ExternalPluginAdapterInitInfo::Oracle(OracleInitInfo {
             base_address: oracle_plugin,
             init_plugin_authority: None,
@@ -284,7 +284,7 @@ pub async fn create_asset_with_oracle_plugin() {
                 ),
             ],
             base_address_config: None,
-            results_offset: Some(ValidationResultsOffset::Anchor),
+            results_offset: Some(ValidationResultsOffset::Trezoa),
         })])
         .instruction();
 
@@ -321,8 +321,8 @@ pub async fn create_asset_with_oracle_plugin() {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -331,7 +331,7 @@ await addPlugin(umi, {
   asset,
   plugin: {
     type: 'Oracle',
-    resultsOffset: { type: 'Anchor' },
+    resultsOffset: { type: 'Trezoa' },
     lifecycleChecks: { update: [CheckResult.CAN_REJECT] },
     baseAddress: oracleAccount,
   },
@@ -355,8 +355,8 @@ await addPlugin(umi, {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection, CheckResult } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 const oracleAccount = publicKey('11111111111111111111111111111111')
@@ -366,7 +366,7 @@ const collection = await createCollection(umi, {
   plugins: [
     {
       type: 'Oracle',
-      resultsOffset: { type: 'Anchor' },
+      resultsOffset: { type: 'Trezoa' },
       baseAddress: oracleAccount,
       lifecycleChecks: { update: [CheckResult.CAN_REJECT] },
       baseAddressConfig: undefined,
@@ -391,8 +391,8 @@ const collection = await createCollection(umi, {
 {% dialect title="Javascript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addCollectionPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addCollectionPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 const oracleAccount = publicKey('22222222222222222222222222222222')
@@ -401,7 +401,7 @@ await addCollectionPlugin(umi, {
   collection,
   plugin: {
     type: 'Oracle',
-    resultsOffset: { type: 'Anchor' },
+    resultsOffset: { type: 'Trezoa' },
     lifecycleChecks: { update: [CheckResult.CAN_REJECT] },
     baseAddress: oracleAccount,
   },
@@ -419,7 +419,7 @@ await addCollectionPlugin(umi, {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Metaplexが提供するデフォルトOracle
+## Trezoaplexが提供するデフォルトOracle
 
 まれに、[ソウルバウンドNFT](/ja/smart-contracts/core/guides/create-soulbound-nft-asset)のように常に特定のイベントを拒否/承認するOracleが有用なケースがあります。そのために、次のOracleがデプロイされ、誰でも利用できます。
 
@@ -443,6 +443,6 @@ await addCollectionPlugin(umi, {
 
 - 任意のプログラムでオンチェーンのOracleプラグインを作成
 - 拒否バリデーションを行いたいイベントを指定して、アセットにOracleアダプターを追加
-- PRECONFIGURED_ASSETと同じ導出を行うAnchorプログラムを用意
+- PRECONFIGURED_ASSETと同じ導出を行うTrezoaプログラムを用意
 - マーケットの価格を監視しつつ、“Red Hat”属性のハッシュリストに基づいて対象Oracleアカウントを更新するWeb2スクリプトを用意
 

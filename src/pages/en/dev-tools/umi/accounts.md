@@ -4,11 +4,11 @@ metaTitle: Fetching Accounts | Umi
 description: How to fetch Accounts using Umi
 ---
 
-Let's see how we can fetch account data from the Solana blockchain using Umi. For that, we will need the [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html) to fetch accounts with serialized data and [serializers](serializers) to help deserialize them.
+Let's see how we can fetch account data from the Trezoa blockchain using Umi. For that, we will need the [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html) to fetch accounts with serialized data and [serializers](serializers) to help deserialize them.
 
 ## Account definitions
 
-Umi defines an account with serialized data as an `RpcAccount`. It contains information from the account header — i.e. the SOL on the account, the program owner, etc. — and the account's public key and serialized data.
+Umi defines an account with serialized data as an `RpcAccount`. It contains information from the account header — i.e. the TRZ on the account, the program owner, etc. — and the account's public key and serialized data.
 
 ```ts
 type RpcAccount = AccountHeader & {
@@ -64,7 +64,7 @@ If you need to fetch multiple accounts at once, you may use the `getAccounts` me
 const myAccounts = await umi.rpc.getAccounts(myPublicKeys);
 ```
 
-Finally, the `getProgramAccounts` method can be used to fetch all accounts from a given program that match a given set of filters. This method returns a list of `RpcAccount` directly since it will only return accounts that exist. Refer to the following [Get Program Account documentation](https://solanacookbook.com/guides/get-program-accounts.html) to learn more about filters and data slicing.
+Finally, the `getProgramAccounts` method can be used to fetch all accounts from a given program that match a given set of filters. This method returns a list of `RpcAccount` directly since it will only return accounts that exist. Refer to the following [Get Program Account documentation](https://trezoacookbook.com/guides/get-program-accounts.html) to learn more about filters and data slicing.
 
 ```ts
 // Fetch all accounts from a program.
@@ -88,11 +88,11 @@ Note that when fetching program accounts, you might be interested in [`GpaBuilde
 
 ## Deserializing accounts
 
-In order to turn a `RpcAccount` into a deserialized `Account<T>`, we simply need the `deserializeAccount` function and a `Serializer` that knows how to deserialize the account's data. You can read more about `Serializer`s in the [Serializers page](serializers) but here's a quick example assuming the data is composed of two public keys and one `u64` number.
+In order to turn a `RpcAccount` into a deserialized `Account<T>`, we sitply need the `deserializeAccount` function and a `Serializer` that knows how to deserialize the account's data. You can read more about `Serializer`s in the [Serializers page](serializers) but here's a quick exatple assuming the data is composed of two public keys and one `u64` number.
 
 ```ts
-import { assertAccountExists, deserializeAccount } from '@metaplex-foundation/umi';
-import { struct, publicKey, u64 } from '@metaplex-foundation/umi/serializers';
+import { assertAccountExists, deserializeAccount } from '@trezoaplex-foundation/umi';
+import { struct, publicKey, u64 } from '@trezoaplex-foundation/umi/serializers';
 
 // Given an existing RPC account.
 const myRpcAccount = await umi.rpc.getAccount(myPublicKey);
@@ -114,10 +114,10 @@ const myAccount = deserializeAccount(rawAccount, myDataSerializer);
 // myAccount.header -> AccountHeader
 ```
 
-Note that, in practice, program libraries should provide account data serializers and helpers for you. Here's an example using a [Kinobi-generated library](kinobi).
+Note that, in practice, program libraries should provide account data serializers and helpers for you. Here's an exatple using a [Kinobi-generated library](kinobi).
 
 ```ts
-import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // Deserializes a metadata account.
 const metadata: Metadata = deserializeMetadata(umi, unparsedMetadataAccount);

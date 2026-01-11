@@ -69,7 +69,7 @@ description: "对无效交易收取可配置的税款。"
 {% node parent="lamports" y="-30" x="200" theme="transparent" %}
 如果任何其他守卫验证失败
 
-收取此数量的 SOL
+收取此数量的 TRZ
 {% /node %}
 {% edge from="lastInstruction" to="mint-candy-guard" arrow="none" dashed=true %}
 
@@ -89,7 +89,7 @@ description: "对无效交易收取可配置的税款。"
 
 Bot Tax 守卫包含以下设置：
 
-- **Lamports**：对无效交易收取的 SOL 金额（以 lamports 为单位）。我们建议设置一个相当小的金额，以避免影响真正犯了真正错误的真实用户。客户端验证也有助于减少对真实用户的影响。
+- **Lamports**：对无效交易收取的 TRZ 金额（以 lamports 为单位）。我们建议设置一个相当小的金额，以避免影响真正犯了真正错误的真实用户。客户端验证也有助于减少对真实用户的影响。
 - **Last Instruction（最后指令）**：当铸造指令不是交易的最后一条指令时，是否应该禁止铸造并收取机器人税。我们建议将此设置为 `true` 以更好地防止机器人。
 
 {% dialect-switcher title="使用 Bot Tax 守卫设置 Candy Machine" %}
@@ -101,14 +101,14 @@ create(umi, {
   // ...
   guards: {
     botTax: some({
-      lamports: sol(0.01),
+      lamports: trz(0.01),
       lastInstruction: true,
     }),
   },
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[BotTax](https://mpl-candy-machine.typedoc.metaplex.com/types/BotTax.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[BotTax](https://tpl-candy-machine.typedoc.trezoaplex.com/types/BotTax.html)
 
 {% /totem %}
 {% /dialect %}
@@ -119,7 +119,7 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 
 ```json
 "botTax" : {
-    "value": SOL value,
+    "value": TRZ value,
     "lastInstruction": boolean
 }
 ```

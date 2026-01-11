@@ -1,10 +1,10 @@
 ---
 title: 프로토콜 수수료
 metaTitle: 프로토콜 수수료 | Developer Hub
-description: Metaplex 제품의 온체인 수수료 세부 정보.
+description: Trezoaplex 제품의 온체인 수수료 세부 정보.
 ---
 
-Metaplex 프로토콜은 현재 다음 수수료를 포함합니다:
+Trezoaplex 프로토콜은 현재 다음 수수료를 포함합니다:
 
 ## Genesis
 
@@ -36,11 +36,11 @@ Launch Pool 작업을 위한 토큰 런치 플랫폼 수수료. 입금, 출금 �
 
 {% protocol-fees program="bubblegum" showTitle=false /%}
 
-## MPL-Hybrid
+## TPL-Hybrid
 
 토큰과 NFT를 교환하는 개인이 지불합니다.
 
-{% protocol-fees program="mpl-hybrid" showTitle=false /%}
+{% protocol-fees program="tpl-hybrid" showTitle=false /%}
 
 ## Fusion (Trifle)
 
@@ -52,10 +52,10 @@ Launch Pool 작업을 위한 토큰 런치 플랫폼 수수료. 입금, 출금 �
 
 ### 수수료 금액이 시간이 지나면 변경되나요?
 
-Metaplex Foundation은 수수료와 관련된 커뮤니티 피드백을 지속적으로 모니터링하며 시간이 지남에 따라 수수료 금액을 변경할 수 있습니다. 우리의 목표는 수수료가 최소한의 방해가 되고 프로토콜의 성장과 사용을 촉진하는 것입니다.
+Trezoaplex Foundation은 수수료와 관련된 커뮤니티 피드백을 지속적으로 모니터링하며 시간이 지남에 따라 수수료 금액을 변경할 수 있습니다. 우리의 목표는 수수료가 최소한의 방해가 되고 프로토콜의 성장과 사용을 촉진하는 것입니다.
 
-### Metaplex 프로토콜 수수료는 어떻게 사용되나요?
+### Trezoaplex 프로토콜 수수료는 어떻게 사용되나요?
 
-모든 프로토콜 수수료는 Metaplex 생태계의 연구, 개발 및 채택을 촉진하기 위해 설립된 비영리 조직인 Metaplex Foundation의 목표를 더욱 발전시키는 데 사용됩니다. 여기에는 Metaplex 프로토콜과 Metaplex DAO의 지속적인 개발, 보안, 거버넌스 및 관리를 위해 Metaplex 커뮤니티에 인센티브와 지원을 제공하는 것이 포함됩니다.
+모든 프로토콜 수수료는 Trezoaplex 생태계의 연구, 개발 및 채택을 촉진하기 위해 설립된 비영리 조직인 Trezoaplex Foundation의 목표를 더욱 발전시키는 데 사용됩니다. 여기에는 Trezoaplex 프로토콜과 Trezoaplex DAO의 지속적인 개발, 보안, 거버넌스 및 관리를 위해 Trezoaplex 커뮤니티에 인센티브와 지원을 제공하는 것이 포함됩니다.
 
-현재 프로토콜 수수료의 50%는 $MPLX로 변환되어 Metaplex DAO 재무에 기여됩니다. 나머지 50%는 Metaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Metaplex Foundation이 보유합니다.
+현재 프로토콜 수수료의 50%는 $TPLX로 변환되어 Trezoaplex DAO 재무에 기여됩니다. 나머지 50%는 Trezoaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Trezoaplex Foundation이 보유합니다.

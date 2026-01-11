@@ -29,15 +29,15 @@ Mint V1指令的主要参数是：
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintV1(umi, {
   leafOwner,
   merkleTree,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [
@@ -66,7 +66,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintV1(umi, {
   leafOwner,
@@ -84,9 +84,9 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 
 ## 铸造到集合
 
-虽然可以在铸造后为压缩NFT设置和验证集合，但Bubblegum程序提供了一个便捷的指令，可以直接将压缩NFT铸造到给定集合。Bubblegum使用Metaplex Token Metadata集合NFT来分组压缩NFT。此指令称为**MintToCollectionV1**，它使用与**MintV1**指令相同的参数，并添加以下参数：
+虽然可以在铸造后为压缩NFT设置和验证集合，但Bubblegum程序提供了一个便捷的指令，可以直接将压缩NFT铸造到给定集合。Bubblegum使用Trezoaplex Token Metadata集合NFT来分组压缩NFT。此指令称为**MintToCollectionV1**，它使用与**MintV1**指令相同的参数，并添加以下参数：
 
-- **集合铸造**：压缩NFT将归属的[Token Metadata集合NFT](https://developers.metaplex.com/token-metadata/collections#creating-collection-nfts)的铸造地址。
+- **集合铸造**：压缩NFT将归属的[Token Metadata集合NFT](https://developers.trezoaplex.com/token-metadata/collections#creating-collection-nfts)的铸造地址。
 - **集合权限**：允许管理给定集合NFT的权限。这可以是集合NFT的更新权限或委托的集合权限。无论Bubblegum树是否公开，此权限都必须签署交易。
 - **集合权限记录PDA**：使用委托的集合权限时，必须提供委托记录PDA以确保该权限被允许管理集合NFT。这可以使用新的"元数据委托"PDA或旧的"集合权限记录"PDA。
 
@@ -102,8 +102,8 @@ const assetId = findLeafAssetIdPda(umi, { merkleTree, leafIndex: leaf.nonce });
 {% totem %}
 
 ```ts
-import { none } from '@metaplex-foundation/umi'
-import { mintToCollectionV1 } from '@metaplex-foundation/mpl-bubblegum'
+import { none } from '@trezoaplex-foundation/umi'
+import { mintToCollectionV1 } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await mintToCollectionV1(umi, {
   leafOwner,
@@ -111,7 +111,7 @@ await mintToCollectionV1(umi, {
   collectionMint,
   metadata: {
     name: 'My Compressed NFT',
-    uri: 'https://example.com/my-cnft.json',
+    uri: 'https://exatple.com/my-cnft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: { key: collectionMint, verified: false },
     creators: [
@@ -133,23 +133,23 @@ await mintToCollectionV1(umi, {
 
 {% totem-accordion title="创建集合NFT" %}
 
-如果您还没有集合NFT，可以使用`@metaplex-foundation/mpl-token-metadata`库创建一个。
+如果您还没有集合NFT，可以使用`@trezoaplex-foundation/tpl-token-metadata`库创建一个。
 
 ```shell
-npm install @metaplex-foundation/mpl-token-metadata
+npm install @trezoaplex-foundation/tpl-token-metadata
 ```
 
 然后像这样创建集合NFT：
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const collectionMint = generateSigner(umi)
 await createNft(umi, {
   mint: collectionMint,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
   sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
   isCollection: true,
 }).sendAndConfirm(umi)
@@ -177,7 +177,7 @@ import {
     findLeafAssetIdPda,
     mintV1,
     parseLeafFromMintToCollectionV1Transaction
-} from "@metaplex-foundation/mpl-bubblegum";
+} from "@trezoaplex-foundation/tpl-bubblegum";
 
 const { signature } = await mintToCollectionV1(umi, {
   leafOwner,

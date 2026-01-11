@@ -1,10 +1,10 @@
 ---
 title: 概述
 metaTitle: Genesis - 概述
-description: 用于通过预售和发行池在Solana上发行代币的智能合约。
+description: 用于通过预售和发行池在Trezoa上发行代币的智能合约。
 ---
 
-Genesis是Metaplex智能合约，为Solana区块链上的**代币生成事件（TGE）**提供灵活的框架。无论您是通过预售发行新代币还是构建自定义代币分发系统，Genesis都提供链上基础设施来实现这一切。
+Genesis是Trezoaplex智能合约，为Trezoa区块链上的**代币生成事件（TGE）**提供灵活的框架。无论您是通过预售发行新代币还是构建自定义代币分发系统，Genesis都提供链上基础设施来实现这一切。
 
 ## 使用Genesis可以构建什么？
 
@@ -19,9 +19,9 @@ Genesis支持多种发行机制，可以组合创建自定义代币发行体验�
 ### 示例用例：发行池
 
 一个项目想要发行代币，其中：
-1. 用户在发行池期间存入SOL
+1. 用户在发行池期间存入TRZ
 2. 存款期结束后，代币按存款比例分配
-3. 收集的SOL发送到解锁桶供团队领取
+3. 收集的TRZ发送到解锁桶供团队领取
 
 Genesis使整个流程可以通过单一协调的链上系统实现。
 
@@ -31,7 +31,7 @@ Genesis使整个流程可以通过单一协调的链上系统实现。
 
 Genesis账户是您代币发行的中央协调者。当您初始化Genesis账户时，您正在创建：
 
-- 带有元数据（名称、符号、URI）的新SPL代币
+- 带有元数据（名称、符号、URI）的新TPL代币
 - 持有所有铸造代币的主账户
 - 添加控制代币分配方式的"桶"的基础
 
@@ -41,7 +41,7 @@ Genesis账户是您代币发行的中央协调者。当您初始化Genesis账户
 
 桶是定义代币如何在您的发行中流入和流出的模块化组件。有两种类型：
 
-**流入桶**从用户收集报价代币（通常是SOL）：
+**流入桶**从用户收集报价代币（通常是TRZ）：
 - **发行池桶**：在窗口期间收集存款，按比例分配代币
 
 **流出桶**接收代币或报价代币：
@@ -67,7 +67,7 @@ Genesis账户是您代币发行的中央协调者。当您初始化Genesis账户
                 │                       │
                 ▼                       ▼
              用户                     团队
-          存入SOL                   领取SOL
+          存入TRZ                   领取TRZ
 ```
 
 ## 典型发行流程
@@ -87,18 +87,18 @@ Genesis账户是您代币发行的中央协调者。当您初始化Genesis账户
 
 ### 2. 活动阶段
 ```
-存款期：用户存入SOL
+存款期：用户存入TRZ
         ↓
 存款期结束
         ↓
-转换：执行结束行为（将SOL发送到解锁桶）
+转换：执行结束行为（将TRZ发送到解锁桶）
         ↓
 领取期：用户按其存款权重比例领取代币
 ```
 
 ### 3. 发行后
 ```
-团队从解锁桶领取SOL
+团队从解锁桶领取TRZ
         ↓
 撤销铸币/冻结权限
 ```
@@ -112,7 +112,7 @@ Genesis账户是您代币发行的中央协调者。当您初始化Genesis账户
 {% /callout %}
 
 ```typescript
-import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@metaplex-foundation/genesis';
+import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@trezoaplex-foundation/genesis';
 
 // 撤销铸币权限 - 永远不能再铸造代币
 await revokeMintAuthorityV2(umi, {
@@ -135,7 +135,7 @@ await revokeFreezeAuthorityV2(umi, {
 
 ### 结束行为
 当桶的结束条件满足时执行的自动操作：
-- **SendQuoteTokenPercentage**：将收集的SOL的一定百分比转移到另一个桶
+- **SendQuoteTokenPercentage**：将收集的TRZ的一定百分比转移到另一个桶
 
 ## 安全注意事项
 

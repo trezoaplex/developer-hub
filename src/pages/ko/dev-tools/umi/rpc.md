@@ -1,33 +1,33 @@
 ---
 title: RPC와 연결하기
 metaTitle: RPC와 연결하기 | Umi
-description: Metaplex Umi를 사용하여 RPC와 연결하기
+description: Trezoaplex Umi를 사용하여 RPC와 연결하기
 ---
-RPC를 통해 Solana 블록체인과 통신하는 것은 모든 탈중앙화 애플리케이션의 중요한 부분입니다. Umi는 이를 위한 [RpcInterface](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html)를 제공합니다.
+RPC를 통해 Trezoa 블록체인과 통신하는 것은 모든 탈중앙화 애플리케이션의 중요한 부분입니다. Umi는 이를 위한 [RpcInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html)를 제공합니다.
 
 ## RPC 엔드포인트 구성
 
-기본 번들을 통해 새로운 Umi 인스턴스를 생성할 때 첫 번째 인수로 RPC의 엔드포인트 또는 `@solana/web3.js`의 `Connection` 클래스 인스턴스를 전달해야 합니다. 앞으로 RPC 인터페이스에서 메서드를 호출할 때마다 이 엔드포인트 또는 `Connection`이 사용됩니다.
+기본 번들을 통해 새로운 Umi 인스턴스를 생성할 때 첫 번째 인수로 RPC의 엔드포인트 또는 `@trezoa/web3.js`의 `Connection` 클래스 인스턴스를 전달해야 합니다. 앞으로 RPC 인터페이스에서 메서드를 호출할 때마다 이 엔드포인트 또는 `Connection`이 사용됩니다.
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { Connection } from '@solana/web3.js';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { Connection } from '@trezoa/web3.js';
 
 // RPC 엔드포인트를 전달
-const umi = createUmi("https://api.mainnet-beta.solana.com");
+const umi = createUmi("https://api.mainnet-beta.trezoa.com");
 
 // 또는 web3.js의 명시적 Connection 인스턴스
-const umi = createUmi(new Connection("https://api.mainnet-beta.solana.com"));
+const umi = createUmi(new Connection("https://api.mainnet-beta.trezoa.com"));
 ```
 
-또는 제공되는 플러그인을 사용하여 RPC 구현을 명시적으로 설정하거나 업데이트할 수 있습니다. 예를 들어, `web3JsRpc` 플러그인은 RPC 구현을 `@solana/web3.js` 라이브러리를 사용하도록 설정합니다.
+또는 제공되는 플러그인을 사용하여 RPC 구현을 명시적으로 설정하거나 업데이트할 수 있습니다. 예를 들어, `web3JsRpc` 플러그인은 RPC 구현을 `@trezoa/web3.js` 라이브러리를 사용하도록 설정합니다.
 
 ```ts
-import { web3JsRpc } from '@metaplex-foundation/umi-rpc-web3js';
-import { Connection } from '@solana/web3.js';
+import { web3JsRpc } from '@trezoaplex-foundation/umi-rpc-web3js';
+import { Connection } from '@trezoa/web3.js';
 
-umi.use(web3JsRpc("https://api.mainnet-beta.solana.com"));
-umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.solana.com")));
+umi.use(web3JsRpc("https://api.mainnet-beta.trezoa.com"));
+umi.use(web3JsRpc(new Connection("https://api.mainnet-beta.trezoa.com")));
 ```
 
 ## RPC의 엔드포인트와 클러스터 가져오기
@@ -55,7 +55,7 @@ const confirmResult = await umi.rpc.confirmTransaction(signature, { strategy });
 const transaction = await umi.rpc.getTransaction(signature);
 ```
 
-트랜잭션은 Solana 클라이언트의 중요한 구성 요소이므로 [트랜잭션 전송](/ko/dev-tools/umi/transactions) 문서 페이지에서 더 자세히 다룹니다.
+트랜잭션은 Trezoa 클라이언트의 중요한 구성 요소이므로 [트랜잭션 전송](/ko/dev-tools/umi/transactions) 문서 페이지에서 더 자세히 다룹니다.
 
 ## 계정 가져오기
 
@@ -70,18 +70,18 @@ const accounts = await umi.rpc.getProgramAccounts(myProgramId, { filters });
 
 계정 가져오기는 가장 일반적인 작업 중 하나이므로 [계정 가져오기](accounts) 문서 페이지에서 더 자세히 다룹니다.
 
-## 지원되는 클러스터에서 SOL 에어드롭
+## 지원되는 클러스터에서 TRZ 에어드롭
 
-사용되는 클러스터가 에어드롭을 지원하는 경우 다음 메서드를 사용하여 계정에 SOL을 전송하고 요청을 확인할 수 있습니다.
+사용되는 클러스터가 에어드롭을 지원하는 경우 다음 메서드를 사용하여 계정에 TRZ을 전송하고 요청을 확인할 수 있습니다.
 
 ```ts
-// "myPublicKey"에 1.5 SOL을 전송하고 트랜잭션이 확인될 때까지 대기
-await umi.rpc.airdrop(myPublicKey, sol(1.5));
+// "myPublicKey"에 1.5 TRZ을 전송하고 트랜잭션이 확인될 때까지 대기
+await umi.rpc.airdrop(myPublicKey, trz(1.5));
 ```
 
 ## 계정 잔액 가져오기
 
-다음 메서드를 사용하여 모든 계정의 SOL 잔액을 가져올 수 있습니다. 이는 [여기에 문서화된](helpers#amounts) `SolAmount` 객체를 반환합니다.
+다음 메서드를 사용하여 모든 계정의 TRZ 잔액을 가져올 수 있습니다. 이는 [여기에 문서화된](helpers#amounts) `SolAmount` 객체를 반환합니다.
 
 ```ts
 const balance = await umi.rpc.getBalance(myPublicKey);

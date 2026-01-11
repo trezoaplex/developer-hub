@@ -1,31 +1,31 @@
 ---
-title: AnchorでMetaplex Coreを使う
-metaTitle: AnchorでMetaplex Coreを使う | Core
-description: Anchorプログラム内でMetaplex Coreクレートを活用する方法を学びます。
+title: TrezoaでTrezoaplex Coreを使う
+metaTitle: TrezoaでTrezoaplex Coreを使う | Core
+description: Trezoaプログラム内でTrezoaplex Coreクレートを活用する方法を学びます。
 ---
 
 ## インストール
 
-AnchorプロジェクトでCoreを使い始めるには、まず最新のクレートを追加します:
+TrezoaプロジェクトでCoreを使い始めるには、まず最新のクレートを追加します:
 
 ```rust
-cargo add mpl-core
+cargo add tpl-core
 ```
 
 あるいは`cargo.toml`にバージョンを直接記述します:
 
 ```rust
 [dependencies]
-mpl-core = "x.x.x"
+tpl-core = "x.x.x"
 ```
 
 ### フィーチャーフラグ
 
-Coreクレートでは、`mpl-core`の`anchor`機能フラグを有効化してAnchor向けの機能にアクセスできます。`cargo.toml`で次のように設定します:
+Coreクレートでは、`tpl-core`の`trezoa`機能フラグを有効化してTrezoa向けの機能にアクセスできます。`cargo.toml`で次のように設定します:
 
 ```rust
 [dependencies]
-mpl-core = { version = "x.x.x", features = [ "anchor" ] }
+tpl-core = { version = "x.x.x", features = [ "trezoa" ] }
 ```
 
 ### Core Rust SDKのモジュール
@@ -37,13 +37,13 @@ Core Rust SDKは次のモジュールで構成されています:
 - `instructions`: 命令の作成、引数、CPI命令
 - `types`: プログラムで使用される型
 
-各命令の呼び出し方法の詳細は、[mpl-core docs.rs](https://docs.rs/mpl-core/0.7.2/mpl_core/)を参照するか、エディタで該当命令を`Cmd + 左クリック（WindowsはCtrl）`して展開できます。
+各命令の呼び出し方法の詳細は、[tpl-core docs.rs](https://docs.rs/tpl-core/0.7.2/tpl_core/)を参照するか、エディタで該当命令を`Cmd + 左クリック（WindowsはCtrl）`して展開できます。
 
 ## アカウントのデシリアライズ
 
 ### デシリアライズ可能なアカウント
 
-`mpl-core`クレートでデシリアライズできるアカウント構造体:
+`tpl-core`クレートでデシリアライズできるアカウント構造体:
 
 ```rust
 - BaseAssetV1
@@ -53,14 +53,14 @@ Core Rust SDKは次のモジュールで構成されています:
 - PluginRegistryV1
 ```
 
-AnchorでCoreアカウントをデシリアライズする方法は2つあります。
+TrezoaでCoreアカウントをデシリアライズする方法は2つあります。
 
-- AnchorのAccountsリスト構造体を使う（多くの場合推奨）
+- TrezoaのAccountsリスト構造体を使う（多くの場合推奨）
 - 命令関数の本体で`<Account>::from_bytes()`を直接呼ぶ
 
-### AnchorのAccountsリスト方式
+### TrezoaのAccountsリスト方式
 
-`anchor`フラグを有効にすると、`BaseAssetV1`と`BaseCollectionV1`をAccountsリスト構造体内で直接デシリアライズできます。
+`trezoa`フラグを有効にすると、`BaseAssetV1`と`BaseCollectionV1`をAccountsリスト構造体内で直接デシリアライズできます。
 
 {% dialect-switcher title="Accountsのデシリアライズ" %}
 
@@ -68,7 +68,7 @@ AnchorでCoreアカウントをデシリアライズする方法は2つありま
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub asset: Account<'info, BaseAssetV1>,
 }
@@ -80,7 +80,7 @@ pub struct ExampleAccountStruct<'info> {
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub collection: Account<'info, BaseCollectionV1>,
 }
@@ -127,7 +127,7 @@ let base_collection: BaseCollectionV1 = BaseCollectionV1::from_bytes(&data.as_re
 {% dialect title="Asset" id="asset" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -135,7 +135,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accoun
 {% dialect title="Collection" id="collection" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -148,7 +148,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.a
 
 Coreクレートの各命令には**CpiBuilder**版が用意されています。`<命令名>CpiBuilder`の形で使用し、多くのボイラープレートを隠蔽してコードを簡潔にします。
 
-Coreで利用可能な命令一覧は[docs.rsの一覧](https://docs.rs/mpl-core/0.7.2/mpl_core/instructions/index.html)を参照してください。
+Coreで利用可能な命令一覧は[docs.rsの一覧](https://docs.rs/tpl-core/0.7.2/tpl_core/instructions/index.html)を参照してください。
 
 ### CPI例
 
@@ -157,7 +157,7 @@ Coreで利用可能な命令一覧は[docs.rsの一覧](https://docs.rs/mpl-core
 まず`CpiBuilder::new`にCoreプログラムの`AccountInfo`を渡して初期化します。
 
 ```rust
-CreateCollectionV2CpiBuilder::new(ctx.accounts.mpl_core_program.to_account_info);
+CreateCollectionV2CpiBuilder::new(ctx.accounts.tpl_core_program.to_account_info);
 ```
 
 次に、エディタでCmd+左クリック（WindowsはCtrl）して必要なCPI引数を確認し、ビルダーに渡して呼び出します。

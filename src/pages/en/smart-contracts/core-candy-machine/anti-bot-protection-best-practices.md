@@ -1,10 +1,10 @@
 ---
 title: Anti-Bot Protection Best Practices
 metaTitle: Anti-Bot Protection Best Practices | Core Candy Machine
-description: Comprehensive guide on implementing anti-bot protection and security measures for Core Candy Machine mints to prevent malicious actors and ensure fair distribution.
+description: Comprehensive guide on itplementing anti-bot protection and security measures for Core Candy Machine mints to prevent malicious actors and ensure fair distribution.
 ---
 
-Protecting your Core Candy Machine launch from bots and malicious actors is crucial for ensuring a fair distribution to your community. This guide covers proven strategies and implementation patterns that successful projects use to maintain mint integrity while providing transparency to legitimate users. {% .lead %}
+Protecting your Core Candy Machine launch from bots and malicious actors is crucial for ensuring a fair distribution to your community. This guide covers proven strategies and itplementation patterns that successful projects use to maintain mint integrity while providing transparency to legitimate users. {% .lead %}
 
 ## Why Anti-Bot Protection Matters
 
@@ -20,7 +20,7 @@ The strategies outlined in this guide work together to create multiple layers of
 
 #### Creating and Uploading Real Metadata
 
-First, create your complete collection metadata with transaction ID-based URIs instead of predictable patterns.
+First, create your cotplete collection metadata with transaction ID-based URIs instead of predictable patterns.
 
 ##### The Problem with Predictable URIs
 
@@ -41,14 +41,14 @@ This pattern allows bots to:
 
 You can use various upload services and SDKs that automatically generate transaction ID-based URIs when you upload files. This eliminates the need to manually generate random identifiers and ensures true unpredictability.
 
-**UMI Uploader Example (wraps Irys/ArDrive Turbo)**
-UMI's built-in uploader is a wrapper around services like **Irys** and **ArDrive Turbo**. It automatically generates transaction ID-based URIs while abstracting away the complexity of working directly with these services.
+**UMI Uploader Exatple (wraps Irys/ArDrive Turbo)**
+UMI's built-in uploader is a wrapper around services like **Irys** and **ArDrive Turbo**. It automatically generates transaction ID-based URIs while abstracting away the cotplexity of working directly with these services.
 
-**Example using UMI Uploader:**
+**Exatple using UMI Uploader:**
 ```typescript
 import fs from "fs";
 import mime from "mime";
-import { createGenericFile } from "@metaplex-foundation/umi";
+import { createGenericFile } from "@trezoaplex-foundation/umi";
 
 const umi = // import or create your umi instance.
 
@@ -105,7 +105,7 @@ Create a single placeholder metadata file that will be used for all mints initia
 ```json
 {
   "name": "Mystery Asset",
-  "description": "This asset will be revealed after mint completion. Each asset is unique and will be unveiled with its true traits and rarity soon!",
+  "description": "This asset will be revealed after mint cotpletion. Each asset is unique and will be unveiled with its true traits and rarity soon!",
   "image": "https://yourproject.com/images/mystery-box.png",
   "attributes": [
     {
@@ -156,7 +156,7 @@ function generateSecureMapping(totalSupply: number): number[] {
   return indices;
 }
 
-// Example: For a 4000 NFT collection
+// Exatple: For a 4000 NFT collection
 const secureMapping = generateSecureMapping(4000);
 // Result: [2847, 91, 3756, 128, 2904, 567, ...]
 // This means:
@@ -172,9 +172,9 @@ await storeMapping(secureMapping);
 #### Mapping Security Requirements
 
 - **Generate BEFORE mint launch** - this cannot be changed later
-- **Keep mapping completely secret** until reveal time
+- **Keep mapping cotpletely secret** until reveal time
 - **Use encryption** for storage (database encryption, environment variables)
-- **Implement strict access controls** for mapping retrieval
+- **Itplement strict access controls** for mapping retrieval
 - **Create secure backups** in multiple locations
 - **Log all access** for audit purposes
 
@@ -290,7 +290,7 @@ There are two ways to load items into a Candy Machine, and choosing the right on
 Configure your Core Candy Machine to use placeholder metadata during the initial mint phase, potentially with pre-randomized order:
 
 ```typescript
-// Option 1: Simple placeholder approach
+// Option 1: Sitple placeholder approach
 const items = Array.from({ length: 4000 }, (_, index) => ({
   name: `Mystery Asset #${index + 1}`,
   uri: "https://yourproject.com/placeholder.json"
@@ -326,7 +326,7 @@ await addConfigLines(umi, {
 ```json
 {
   "name": "Mystery Asset",
-  "description": "This asset will be revealed after mint completion. Each asset is unique and will be unveiled with its true traits and rarity soon!",
+  "description": "This asset will be revealed after mint cotpletion. Each asset is unique and will be unveiled with its true traits and rarity soon!",
   "image": "https://yourproject.com/images/mystery-box.png",
   "attributes": [
     {
@@ -343,7 +343,7 @@ await addConfigLines(umi, {
 
 #### Benefits of This Approach
 
-1. **Complete Metadata Privacy**: Real metadata URIs never appear in the Candy Machine
+1. **Cotplete Metadata Privacy**: Real metadata URIs never appear in the Candy Machine
 2. **Bot Protection**: No way for bots to analyze traits before reveal
 3. **Fair Distribution**: Even the mint order can be randomized
 4. **Public Verifiability**: Placeholder metadata shows the project is legitimate
@@ -357,12 +357,12 @@ await addConfigLines(umi, {
 
 #### The Third-Party Signer Strategy
 
-Never allow frontend clients to generate their own mint transactions. Instead, implement a backend service that creates and partially signs all mint transactions with mandatory guards.
+Never allow frontend clients to generate their own mint transactions. Instead, itplement a backend service that creates and partially signs all mint transactions with mandatory guards.
 
 #### Platform Recommendations for Backend Services
 
 **Next.js (Recommended for most projects):**
-Next.js is the most popular platform for creating NFT mint sites because it provides both frontend and backend capabilities in a single framework. The built-in API routes make it incredibly easy to implement secure mint endpoints.
+Next.js is the most popular platform for creating NFT mint sites because it provides both frontend and backend capabilities in a single framework. The built-in API routes make it incredibly easy to itplement secure mint endpoints.
 
 ```typescript
 // pages/api/mint.ts or app/api/mint/route.ts
@@ -373,7 +373,7 @@ Next.js is the most popular platform for creating NFT mint sites because it prov
 
 - **AWS Lambda**: Serverless functions perfect for handling mint bursts without infrastructure management
 - **Vercel Functions**: Seamlessly integrates with Next.js deployments
-- **Netlify Functions**: Simple serverless option for smaller projects  
+- **Netlify Functions**: Sitple serverless option for smaller projects  
 - **Railway/Render**: Full-stack hosting with easy deployment
 - **Express.js on VPS**: Traditional server approach for maximum control
 - **Cloudflare Workers**: Edge computing for global low-latency minting
@@ -382,7 +382,7 @@ Next.js is the most popular platform for creating NFT mint sites because it prov
 - **Integrated Backend**: API routes built-in, no separate server needed
 - **Easy Deployment**: One-click deployment to Vercel, Netlify, etc.
 - **React Frontend**: Perfect for wallet connection and mint UI
-- **Large Community**: Extensive NFT project examples and resources
+- **Large Community**: Extensive NFT project exatples and resources
 - **Performance**: Built-in optimizations for fast loading mint pages
 
 ##### Required Guards for Security
@@ -408,9 +408,9 @@ const guards = {
 
 **2. Bot Tax Guard**: Discourages spam attempts by charging failed transactions
 
-##### Backend Mint Endpoint Implementation
+##### Backend Mint Endpoint Itplementation
 
-**Next.js API Route Example:**
+**Next.js API Route Exatple:**
 ```typescript
 // pages/api/mint.ts (Pages Router) or app/api/mint/route.ts (App Router)
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -452,7 +452,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 }
 ```
 
-**Alternative: Express.js/AWS Lambda Example:**
+**Alternative: Express.js/AWS Lambda Exatple:**
 ```typescript
 // Traditional Express or serverless function
 app.post('/api/mint', async (req, res) => {
@@ -475,7 +475,7 @@ app.post('/api/mint', async (req, res) => {
     // 3. Partially sign with backend signer
     const signedTransaction = await backendSigner.signTransaction(mintTransaction);
     
-    // 4. Return transaction for user to complete
+    // 4. Return transaction for user to cotplete
     res.json({
       transaction: base64.encode(signedTransaction.serialize()),
       asset: mintTransaction.asset.publicKey.toString(),
@@ -512,11 +512,11 @@ app.post('/api/mint', async (req, res) => {
 
 #### The Reveal Process
 
-After minting completes, implement a reveal mechanism that updates each asset's metadata from placeholder to final metadata using your secure mapping. There are three main strategies for handling the reveal process:
+After minting cotpletes, itplement a reveal mechanism that updates each asset's metadata from placeholder to final metadata using your secure mapping. There are three main strategies for handling the reveal process:
 
 ##### Strategy 1: Instant Reveal
 
-With instant reveal, each NFT is updated to its final metadata immediately after the mint transaction completes. This provides immediate gratification for users but requires more complex backend infrastructure.
+With instant reveal, each NFT is updated to its final metadata immediately after the mint transaction cotpletes. This provides immediate gratification for users but requires more cotplex backend infrastructure.
 
 **Process:**
 1. User mints an asset (gets placeholder metadata)
@@ -527,10 +527,10 @@ With instant reveal, each NFT is updated to its final metadata immediately after
 **Pros:**
 - Immediate user satisfaction
 - No waiting period for reveal
-- Simpler user experience
+- Sitpler user experience
 
 **Cons:**
-- More complex backend implementation
+- More cotplex backend itplementation
 - Requires robust error handling for failed reveals
 
 ##### Strategy 2: Event Reveal (Project-Controlled)
@@ -544,7 +544,7 @@ With event reveal, all assets remain as placeholders after minting, and the proj
 4. All assets are updated to their final metadata simultaneously
 
 **Pros:**
-- Simpler mint process
+- Sitpler mint process
 - Creates community-wide reveal excitement
 - Can be scheduled for optimal timing (e.g., during community events)
 - No user interaction required
@@ -572,20 +572,20 @@ With user-triggered reveal, users can reveal their own NFTs through an interacti
 - Lower immediate transaction costs
 
 **Cons:**
-- More complex UI/UX implementation
-- Requires user action to complete reveal
-- May have incomplete reveals if users don't participate
+- More cotplex UI/UX itplementation
+- Requires user action to cotplete reveal
+- May have incotplete reveals if users don't participate
 
 ##### Choosing Your Strategy
 
 **Choose Instant Reveal if:**
 - You want immediate user satisfaction
-- Your backend can handle the complexity
+- Your backend can handle the cotplexity
 - You want to avoid reveal-related support issues
 
 **Choose Event Reveal if:**
 - You want to create community-wide reveal excitement
-- You prefer simpler mint infrastructure
+- You prefer sitpler mint infrastructure
 - You want to control reveal timing
 - You want to schedule reveals during community events
 
@@ -595,20 +595,20 @@ With user-triggered reveal, users can reveal their own NFTs through an interacti
 - You have the resources for a reveal UI/UX
 - You want to build anticipation while giving users choice
 
-All three strategies provide the same security benefits - the key differences are user experience, implementation complexity, and community engagement approach.
+All three strategies provide the same security benefits - the key differences are user experience, itplementation cotplexity, and community engagement approach.
 
-##### Implementation Reference
+##### Itplementation Reference
 
-For the actual asset update implementation, refer to the [Core Asset Update documentation](/smart-contracts/core/update) which covers how to update asset metadata, names, and URIs using UMI.
+For the actual asset update itplementation, refer to the [Core Asset Update documentation](/smart-contracts/core/update) which covers how to update asset metadata, names, and URIs using UMI.
 
 The reveal process uses your secure mapping to determine which final metadata URI corresponds to each minted asset, then updates the asset using Core's update functionality.
 
 ##### Post-Reveal Verification
 
-After the reveal is complete, publish the complete mapping to allow your community to verify the fairness of the process:
+After the reveal is cotplete, publish the cotplete mapping to allow your community to verify the fairness of the process:
 
 ```typescript
-// Publish the complete mapping after reveal
+// Publish the cotplete mapping after reveal
 const fullMappingData = {
   projectName: "Your Project",
   totalSupply: 4000,
@@ -649,7 +649,7 @@ function verifyAssetMapping(
   return metadataHash === expectedHash;
 }
 
-// Usage example for users
+// Usage exatple for users
 const isValid = verifyAssetMapping(
   0, // Their mint index
   2847, // The revealed final index
@@ -665,7 +665,7 @@ console.log(`Asset verification: ${isValid ? 'VALID' : 'INVALID'}`);
 #### Rate Limiting and Monitoring
 
 ```typescript
-// Implement rate limiting per wallet
+// Itplement rate limiting per wallet
 const mintAttempts = new Map<string, number>();
 
 function checkRateLimit(wallet: string): boolean {
@@ -678,25 +678,25 @@ function detectSuspiciousActivity(requests: MintRequest[]): boolean {
   // Check for identical timing patterns
   // Detect rapid-fire requests from multiple wallets
   // Flag requests with identical metadata
-  return false; // Implement your detection logic
+  return false; // Itplement your detection logic
 }
 ```
 
 #### Infrastructure Protection
 
 - **Use CDN protection** for your metadata endpoints
-- **Implement CAPTCHA** for all mint requests (hCaptcha, reCAPTCHA)
+- **Itplement CAPTCHA** for all mint requests (hCaptcha, reCAPTCHA)
 - **Set up DDoS protection** on your backend services
 - **Monitor transaction patterns** for unusual activity
 - **Have backup infrastructure** ready for high-traffic events
 - **Use environment variables** for all sensitive keys and endpoints
-- **Implement proper CORS** policies for your API endpoints
+- **Itplement proper CORS** policies for your API endpoints
 
 #### Platform-Specific Security Tips
 
 **Next.js Security:**
 ```typescript
-// Implement rate limiting with express-rate-limit
+// Itplement rate limiting with express-rate-limit
 import rateLimit from 'express-rate-limit';
 
 const limiter = rateLimit({
@@ -717,9 +717,9 @@ export default limiter(handler);
 **Remember**: No single security measure is foolproof. The combination of all these strategies creates a robust defense against automated exploitation while maintaining a fair experience for your community.
 {% /callout %}
 
-## Summary of the Complete Process
+## Summary of the Cotplete Process
 
-Here's the complete anti-bot protection workflow in order:
+Here's the cotplete anti-bot protection workflow in order:
 
 1. **📁 Metadata Preparation**: Create real metadata files and upload via your chosen service for transaction ID URIs + create placeholder metadata
 2. **🎯 Mapping Generation**: Generate secure random mapping that connects mint indexes to final metadata indexes  
@@ -731,7 +731,7 @@ Here's the complete anti-bot protection workflow in order:
 
 ## Conclusion
 
-Implementing comprehensive anti-bot protection requires careful planning and execution across multiple layers of your minting infrastructure. The chronological approach outlined in this guide ensures that each step builds upon the previous one, creating a robust defense system.
+Itplementing comprehensive anti-bot protection requires careful planning and execution across multiple layers of your minting infrastructure. The chronological approach outlined in this guide ensures that each step builds upon the previous one, creating a robust defense system.
 
 **Key Success Factors:**
 - **Preparation is everything**: Generate mapping and verification hashes before launch
@@ -739,6 +739,6 @@ Implementing comprehensive anti-bot protection requires careful planning and exe
 - **Transparency builds trust**: Publish verification data before mint and full mapping after reveal
 - **Test thoroughly**: Validate the entire flow on devnet before mainnet launch
 
-By following this structured approach, you create multiple layers of protection that make it extremely difficult for automated systems to game your mint while maintaining complete transparency and fairness for your legitimate community members.
+By following this structured approach, you create multiple layers of protection that make it extremely difficult for automated systems to game your mint while maintaining cotplete transparency and fairness for your legitimate community members.
 
 Remember that determined attackers will always look for weaknesses, so staying informed about new attack vectors and continuously improving your defenses is essential for long-term success. 

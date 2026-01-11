@@ -1,10 +1,10 @@
 ---
 title: Installation
-metaTitle: Installation | Metaplex CLI
-description: Install and set up the Metaplex CLI
+metaTitle: Installation | Trezoaplex CLI
+description: Install and set up the Trezoaplex CLI
 ---
 
-This guide will help you install and set up the Metaplex CLI on your system.
+This guide will help you install and set up the Trezoaplex CLI on your system.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ Before installing the CLI, ensure you have:
 
 - Node.js 16.x or later
 - npm 7.x or later
-- A Solana wallet (optional, but recommended)
+- A Trezoa wallet (optional, but recommended)
 - Git (optional, for development)
 
 ## Installation Methods
@@ -20,19 +20,19 @@ Before installing the CLI, ensure you have:
 ### Using npm (Recommended)
 
 ```bash
-npm install -g @metaplex-foundation/cli
+npm install -g @trezoaplex-foundation/cli
 ```
 
 ### Using yarn
 
 ```bash
-yarn global add @metaplex-foundation/cli
+yarn global add @trezoaplex-foundation/cli
 ```
 
 ### Using pnpm
 
 ```bash
-pnpm add -g @metaplex-foundation/cli
+pnpm add -g @trezoaplex-foundation/cli
 ```
 
 ## Verify Installation
@@ -40,7 +40,7 @@ pnpm add -g @metaplex-foundation/cli
 After installation, verify that the CLI is properly installed:
 
 ```bash
-mplx --version
+tplx --version
 ```
 
 You should see the current version of the CLI displayed.
@@ -49,7 +49,7 @@ You should see the current version of the CLI displayed.
 
 ### 1. Create Configuration Directory
 
-The CLI will automatically create a configuration file at `~/.config/mplx` when first setting config settings. This config stores:
+The CLI will automatically create a configuration file at `~/.config/tplx` when first setting config settings. This config stores:
 - Wallet configurations
 - RPC endpoint settings
 - Explorer preferences
@@ -60,26 +60,26 @@ The CLI will automatically create a configuration file at `~/.config/mplx` when 
 #### Set up a Wallet
 ```bash
 # Create a new wallet
-mplx config wallets new --name dev1
+tplx config wallets new --name dev1
 
 # Or add an existing wallet
-mplx config wallets add <name> <path>
-mplx config wallets add dev1 /path/to/keypair.json
+tplx config wallets add <name> <path>
+tplx config wallets add dev1 /path/to/keypair.json
 
 # After adding a wallet you'll need to set it
-mplx config wallets set
+tplx config wallets set
 ```
 
 Further reading see 
 
 #### Configure RPC Endpoint
 ```bash
-mplx config set rpcUrl  https://api.mainnet-beta.solana.com
+tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### Set Preferred Explorer
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## Development Installation
@@ -127,7 +127,7 @@ npm link
 
 If you encounter any issues:
 
-1. Check the [documentation](https://developers.metaplex.com)
+1. Check the [documentation](https://developers.trezoaplex.com)
 2. Search [GitHub issues](https://github.com/metaplex-foundation/cli/issues)
 3. Join the [Discord community](https://discord.gg/metaplex)
 
@@ -144,13 +144,13 @@ Now that you have the CLI installed, you can:
 To update the CLI to the latest version:
 
 ```bash
-npm update -g @metaplex-foundation/cli
+npm update -g @trezoaplex-foundation/cli
 ```
 
 Or if you installed via yarn:
 
 ```bash
-yarn global upgrade @metaplex-foundation/cli
+yarn global upgrade @trezoaplex-foundation/cli
 ```
 
 ## Uninstallation
@@ -158,11 +158,11 @@ yarn global upgrade @metaplex-foundation/cli
 To remove the CLI:
 
 ```bash
-npm uninstall -g @metaplex-foundation/cli
+npm uninstall -g @trezoaplex-foundation/cli
 ```
 
 Or if you installed via yarn:
 
 ```bash
-yarn global remove @metaplex-foundation/cli
+yarn global remove @trezoaplex-foundation/cli
 ``` 

@@ -17,18 +17,18 @@ description: 解释如何管理拍卖行。
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-让我们通过一个使用 Metaplex JS SDK 创建拍卖行的示例。请注意,默认情况下,当前身份用作拍卖行的权限。此外,默认情况下 `SOL` 将被设置为 `treasuryMint`。最后,上一页中讨论的辅助账户将由拍卖行自动生成,但在拍卖行创建时也可以手动设置它们。
+让我们通过一个使用 Trezoaplex JS SDK 创建拍卖行的示例。请注意,默认情况下,当前身份用作拍卖行的权限。此外,默认情况下 `TRZ` 将被设置为 `treasuryMint`。最后,上一页中讨论的辅助账户将由拍卖行自动生成,但在拍卖行创建时也可以手动设置它们。
 
 ```tsx
-const auctionHouseSettings = await metaplex
+const auctionHouseSettings = await trezoaplex
     .auctionHouse()
     .create({
         sellerFeeBasisPoints: 500 // 5% 费用
-        authority: metaplex.identity(),
+        authority: trezoaplex.identity(),
         requireSignOff: true,
         canChangeSalePrice: true,
         hasAuctioneer: true, // 启用拍卖人
-        auctioneerAuthority: metaplex.identity(),
+        auctioneerAuthority: trezoaplex.identity(),
     });
 ```
 
@@ -49,12 +49,12 @@ const auctionHouseSettings = await metaplex
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
 
-可以在 [`AuctionHouse` 模型的 API 参考](https://metaplex-foundation.github.io/js/types/js.AuctionHouse.html)中探索拍卖行账户模型。
+可以在 [`AuctionHouse` 模型的 API 参考](https://trezoaplex-foundation.github.io/js/types/js.AuctionHouse.html)中探索拍卖行账户模型。
 
 以下是一个小代码示例,展示了一些拍卖行属性。
 
 ```tsx
-const { auctionHouse } = await metaplex.auctionHouse().create({...});
+const { auctionHouse } = await trezoaplex.auctionHouse().create({...});
 
 auctionHouse.address;                   // 拍卖行账户的公钥
 auctionHouse.auctionHouseFeeAccount;    // 拍卖行费用账户的公钥
@@ -85,14 +85,14 @@ auctionHouse.auctioneerAddress;         // `Auctioneer` 账户的公钥
 
 ```tsx
 // 按地址
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({ address: new PublicKey("Gjwc...thJS") });
 
 // 按创建者和铸造
 // 在此示例中,我们假设拍卖行
 // 未启用拍卖人
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByCreatorAndMint({
         creator: new PublicKey("Gjwc...thJS"),
@@ -114,20 +114,20 @@ const auctionHouse = await metaplex
 
 要更新设置,我们需要完整的模型以便将当前数据与提供的数据进行比较。例如,如果您只想更新 `feeWithdrawalDestination`,则需要发送一个更新数据的指令,同时保持所有其他属性不变。
 
-此外,默认情况下,`feeWithdrawalDestination` 和 `treasuryWithdrawalDestination` 设置为 `metaplex.identity()`,即默认情况下与设置为权限和创建者的同一钱包。
+此外,默认情况下,`feeWithdrawalDestination` 和 `treasuryWithdrawalDestination` 设置为 `trezoaplex.identity()`,即默认情况下与设置为权限和创建者的同一钱包。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
 const currentAuthority = Keypair.generate();
 const newAuthority = Keypair.generate();
 const newFeeWithdrawalDestination = Keypair.generate();
 const newTreasuryWithdrawalDestination = Keypair.generate();
-const auctionHouse = await metaplex
+const auctionHouse = await trezoaplex
     .auctionHouse()
     .findByAddress({...});
 
-const updatedAuctionHouse = await metaplex
+const updatedAuctionHouse = await trezoaplex
     .auctionHouse()
     .update({
         auctionHouse,
@@ -158,11 +158,11 @@ const updatedAuctionHouse = await metaplex
 1. 拍卖行费用钱包到费用提取目标钱包。
 2. 将资金从拍卖行金库钱包转移到金库提取目标钱包。
 
-在这两种情况下,都需要指定从中转移资金的拍卖行以及要提取的资金金额。此金额可以是 SOL 或拍卖行用作货币的 SPL 代币。
+在这两种情况下,都需要指定从中转移资金的拍卖行以及要提取的资金金额。此金额可以是 TRZ 或拍卖行用作货币的 TPL 代币。
 
 ```tsx
 // 从费用账户提取资金
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromFeeAccount({
         auctionHouse,
@@ -170,7 +170,7 @@ await metaplex
     });
 
 // 从金库账户提取资金
-await metaplex
+await trezoaplex
     .auctionHouse()
     .withdrawFromTreasuryAccount({
         auctionHouse,

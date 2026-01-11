@@ -1,10 +1,10 @@
 ---
 title: プロトコル手数料
 metaTitle: プロトコル手数料 | Developer Hub
-description: Metaplexプロダクトのオンチェーン手数料の詳細。
+description: Trezoaplexプロダクトのオンチェーン手数料の詳細。
 ---
 
-Metaplexプロトコルには現在、以下の手数料が含まれています：
+Trezoaplexプロトコルには現在、以下の手数料が含まれています：
 
 ## Genesis
 
@@ -36,11 +36,11 @@ Metaplexプロトコルには現在、以下の手数料が含まれています
 
 {% protocol-fees program="bubblegum" showTitle=false /%}
 
-## MPL-Hybrid
+## TPL-Hybrid
 
 トークンとNFTを交換する個人が支払います。
 
-{% protocol-fees program="mpl-hybrid" showTitle=false /%}
+{% protocol-fees program="tpl-hybrid" showTitle=false /%}
 
 ## Fusion (Trifle)
 
@@ -52,10 +52,10 @@ Metaplexプロトコルには現在、以下の手数料が含まれています
 
 ### 手数料の金額は時間の経過とともに変更されますか？
 
-Metaplex Foundationは手数料に関するコミュニティのフィードバックを継続的に監視しており、時間の経過とともに手数料の金額を変更する可能性があります。私たちの目標は、手数料を最小限に抑制し、プロトコルの成長と使用を促進することです。
+Trezoaplex Foundationは手数料に関するコミュニティのフィードバックを継続的に監視しており、時間の経過とともに手数料の金額を変更する可能性があります。私たちの目標は、手数料を最小限に抑制し、プロトコルの成長と使用を促進することです。
 
-### Metaplexプロトコル手数料はどのように使用されますか？
+### Trezoaplexプロトコル手数料はどのように使用されますか？
 
-すべてのプロトコル手数料は、Metaplexエコシステムの研究、開発、採用を促進するために設立された非営利組織であるMetaplex Foundationの目的を推進するために使用されます。これには、MetaplexプロトコルとMetaplex DAOの継続的な開発、セキュリティ、ガバナンス、管理のためのMetaplexコミュニティへのインセンティブと支援の提供が含まれます。
+すべてのプロトコル手数料は、Trezoaplexエコシステムの研究、開発、採用を促進するために設立された非営利組織であるTrezoaplex Foundationの目的を推進するために使用されます。これには、TrezoaplexプロトコルとTrezoaplex DAOの継続的な開発、セキュリティ、ガバナンス、管理のためのTrezoaplexコミュニティへのインセンティブと支援の提供が含まれます。
 
-現在、プロトコル手数料の50%が$MPLXに変換され、Metaplex DAOトレジャリーに拠出されます。残りの50%は、Metaplexエコシステムの長期的で持続可能な開発を支援するためにMetaplex Foundationによって確保されます。
+現在、プロトコル手数料の50%が$TPLXに変換され、Trezoaplex DAOトレジャリーに拠出されます。残りの50%は、Trezoaplexエコシステムの長期的で持続可能な開発を支援するためにTrezoaplex Foundationによって確保されます。

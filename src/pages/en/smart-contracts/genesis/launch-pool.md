@@ -9,22 +9,22 @@ Launch Pools are a token launch mechanism designed for organic price discovery a
 Here's how they work:
 
 1. A specific quantity of tokens is allocated to the Launch Pool contract. The Launch Pool remains open for a set period of time.
-2. While the Launch Pool remains open, users can deposit SOL into it or withdraw their SOL from it (subject to a withdrawal fee).
+2. While the Launch Pool remains open, users can deposit TRZ into it or withdraw their TRZ from it (subject to a withdrawal fee).
 3. When the Launch Pool ends, tokens are distributed proportionally based on each user's share of the total deposits.
 
 ## Overview
 
 The Launch Pool lifecycle:
 
-1. **Deposit Period** - Users deposit SOL during a defined window
-2. **Transition** - End behaviors execute (e.g., send collected SOL to another bucket)
+1. **Deposit Period** - Users deposit TRZ during a defined window
+2. **Transition** - End behaviors execute (e.g., send collected TRZ to another bucket)
 3. **Claim Period** - Users claim tokens proportional to their deposit weight
 
 ## Fees
 
 {% protocol-fees program="genesis" config="launchPool" showTitle=false /%}
 
-Deposit Fee Example: A user deposit of 10 SOL results in 9.8 SOL credited to the user's deposit account.
+Deposit Fee Exatple: A user deposit of 10 TRZ results in 9.8 TRZ credited to the user's deposit account.
 
 ## Setting Up a Launch Pool
 
@@ -38,8 +38,8 @@ import {
   findLaunchPoolBucketV2Pda,
   findUnlockedBucketV2Pda,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // Derive bucket PDAs
 const [launchPoolBucket] = findLaunchPoolBucketV2Pda(umi, {
@@ -89,7 +89,7 @@ await addLaunchPoolBucketV2(umi, {
     triggeredTimestamp: NOT_TRIGGERED_TIMESTAMP,
   },
   minimumDepositAmount: null,
-  // Send 100% of collected SOL to unlocked bucket after deposits end
+  // Send 100% of collected TRZ to unlocked bucket after deposits end
   endBehaviors: [
     {
       __kind: 'SendQuoteTokenPercentage',
@@ -104,10 +104,10 @@ await addLaunchPoolBucketV2(umi, {
 
 ### 2. Add an Unlocked Bucket (Optional)
 
-If your Launch Pool uses `SendQuoteTokenPercentage` to forward collected SOL, you need a destination bucket:
+If your Launch Pool uses `SendQuoteTokenPercentage` to forward collected TRZ, you need a destination bucket:
 
 ```typescript
-import { addUnlockedBucketV2 } from '@metaplex-foundation/genesis';
+import { addUnlockedBucketV2 } from '@trezoaplex-foundation/genesis';
 
 await addUnlockedBucketV2(umi, {
   genesisAccount,
@@ -135,7 +135,7 @@ await addUnlockedBucketV2(umi, {
 Once all buckets are configured, finalize the launch configuration:
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -147,15 +147,15 @@ await finalizeV2(umi, {
 
 ### Depositing
 
-Users deposit wSOL during the deposit window. A 2% fee is applied to deposits.
+Users deposit wTRZ during the deposit window. A 2% fee is applied to deposits.
 
 ```typescript
 import {
   depositLaunchPoolV2,
   findLaunchPoolDepositV2Pda,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
-const depositAmount = 10_000_000_000n; // 10 SOL in lamports
+const depositAmount = 10_000_000_000n; // 10 TRZ in lamports
 
 await depositLaunchPoolV2(umi, {
   genesisAccount,
@@ -181,14 +181,14 @@ Multiple deposits from the same user are accumulated into a single deposit accou
 Users can withdraw during the deposit period. A 2% fee is applied to withdrawals.
 
 ```typescript
-import { withdrawLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { withdrawLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 // Partial withdrawal
 await withdrawLaunchPoolV2(umi, {
   genesisAccount,
   bucket: launchPoolBucket,
   baseMint: baseMint.publicKey,
-  amountQuoteToken: 3_000_000_000n, // 3 SOL
+  amountQuoteToken: 3_000_000_000n, // 3 TRZ
 }).sendAndConfirm(umi);
 ```
 
@@ -199,7 +199,7 @@ If a user withdraws their entire balance, the deposit PDA is closed.
 After the deposit period ends and claims open, users claim tokens proportional to their deposit weight:
 
 ```typescript
-import { claimLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { claimLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 await claimLaunchPoolV2(umi, {
   genesisAccount,
@@ -219,8 +219,8 @@ userTokens = (userDeposit / totalDeposits) * bucketTokenAllocation
 After the deposit period ends, execute transitions to process end behaviors:
 
 ```typescript
-import { transitionV2, WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
+import { transitionV2, WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
 
 // Get the destination bucket's quote token account
 const unlockedBucketQuoteTokenAccount = findAssociatedTokenPda(umi, {
@@ -254,7 +254,7 @@ End behaviors define what happens to collected quote tokens after the deposit pe
 
 ### SendQuoteTokenPercentage
 
-Sends a percentage of collected SOL to another bucket:
+Sends a percentage of collected TRZ to another bucket:
 
 ```typescript
 endBehaviors: [
@@ -316,7 +316,7 @@ Use `TimeAbsolute` for specific timestamps:
 ### Bucket State
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -332,7 +332,7 @@ console.log('Token allocation:', bucket.bucket.baseTokenAllocation);
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // Throws if not found
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);
@@ -350,4 +350,4 @@ if (deposit) {
 
 - [Presale](/smart-contracts/genesis/presale) - Pre-deposit collection before trading
 - [Aggregation API](/smart-contracts/genesis/aggregation) - Query launch data via API
-- [Launch Pool](https://github.com/metaplex-foundation/genesis/tree/main/clients/js/examples/launch-pool) - Example implementation on GitHub
+- [Launch Pool](https://github.com/trezoaplex-foundation/genesis/tree/main/clients/js/exatples/launch-pool) - Exatple itplementation on GitHub

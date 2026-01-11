@@ -4,7 +4,7 @@ metaTitle: 概述 | Amman
 description: 提供 Amman 本地验证器的高层概述。
 ---
 
-**A** **m** odern **man** datory 工具包,帮助在本地运行的验证器上测试 Solana SDK 库和应用程序。 {% .lead %}
+**A** **m** odern **man** datory 工具包,帮助在本地运行的验证器上测试 Trezoa SDK 库和应用程序。 {% .lead %}
 
 {% quick-links %}
 

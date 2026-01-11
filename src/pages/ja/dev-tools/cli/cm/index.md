@@ -1,17 +1,17 @@
 ---
 title: "キャンディマシンコマンド"
-metaTitle: "MPLX CLI - キャンディマシンコマンド"
-description: "MPLX CLIを使用してMPL Coreキャンディマシンを作成および管理します。インタラクティブウィザード、アセットアップロード、完全なキャンディマシンのライフサイクル管理。"
+metaTitle: "TPLX CLI - キャンディマシンコマンド"
+description: "TPLX CLIを使用してTPL Coreキャンディマシンを作成および管理します。インタラクティブウィザード、アセットアップロード、完全なキャンディマシンのライフサイクル管理。"
 ---
 
-MPLX CLIは、Solana上で**MPL Coreキャンディマシン**を作成および管理するための包括的なサポートを提供します。これらのコマンドを使用すると、設定可能なミントルールを持つNFTコレクションの作成、アセットのアップロード、直感的なコマンドラインインターフェイスを通じてキャンディマシン全体のライフサイクルを管理できます。
+TPLX CLIは、Trezoa上で**TPL Coreキャンディマシン**を作成および管理するための包括的なサポートを提供します。これらのコマンドを使用すると、設定可能なミントルールを持つNFTコレクションの作成、アセットのアップロード、直感的なコマンドラインインターフェイスを通じてキャンディマシン全体のライフサイクルを管理できます。
 
 ## クイックスタート
 
 インタラクティブウィザードですぐに始めましょう:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 この単一のコマンドで、キャンディマシンを作成するためのすべてを処理します: アセットの検証、アップロード、ガード設定を含むキャンディマシンの作成、進行状況追跡を伴うアイテムの挿入。
@@ -75,7 +75,7 @@ my-candy-machine/
 初心者とほとんどのユースケースに最適:
 
 ```bash
-mplx cm create --wizard
+tplx cm create --wizard
 ```
 
 **実行内容:**
@@ -96,16 +96,16 @@ mkdir my-candy-machine && cd my-candy-machine
 # (assets/ディレクトリを作成してアセットを追加)
 
 # 2. アセットをアップロード
-mplx cm upload
+tplx cm upload
 
 # 3. キャンディマシンを作成
-mplx cm create
+tplx cm create
 
 # 4. アイテムを挿入
-mplx cm insert
+tplx cm insert
 
 # 5. 検証 (オプション)
-mplx cm validate
+tplx cm validate
 ```
 
 ## ガード設定
@@ -213,9 +213,9 @@ CLIはすべてのCore Candy Machineガードをサポートしています:
 
 ## 関連ドキュメント
 
-- [Core Candy Machine概要](/ja/smart-contracts/core-candy-machine) - MPL Core Candy Machinesの理解
+- [Core Candy Machine概要](/ja/smart-contracts/core-candy-machine) - TPL Core Candy Machinesの理解
 - [Core Candy Machineガード](/ja/smart-contracts/core-candy-machine/guards) - 完全なガードリファレンス
-- [CLIインストール](/ja/dev-tools/cli/installation) - MPLX CLIのセットアップ
+- [CLIインストール](/ja/dev-tools/cli/installation) - TPLX CLIのセットアップ
 - [CLI設定](/ja/dev-tools/cli/config/wallets) - ウォレットとRPCのセットアップ
 
 ## 次のステップ

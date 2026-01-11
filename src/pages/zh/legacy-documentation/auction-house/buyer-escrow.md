@@ -7,7 +7,7 @@ description: "解释如何管理买方托管账户。"
 
 在上一页中,我们讨论了如何进行出价和列表,以及执行资产销售。当我们讨论销售执行时,我们简要提到了**买方托管账户**。这个账户的用途是什么,为什么我们需要讨论它?
 
-此账户是一个程序派生地址(PDA),充当托管,临时持有出价者的资金(SOL 或 SPL 代币)。这些资金等于出价价格,并存储在此 PDA 中,直到销售完成。当执行销售时,拍卖行将这些资金从买方托管账户 PDA 转移到卖方的钱包。
+此账户是一个程序派生地址(PDA),充当托管,临时持有出价者的资金(TRZ 或 TPL 代币)。这些资金等于出价价格,并存储在此 PDA 中,直到销售完成。当执行销售时,拍卖行将这些资金从买方托管账户 PDA 转移到卖方的钱包。
 
 现在的问题是: 这些资金是否在出价时自动从出价者的钱包转移到买方托管账户?
 
@@ -25,9 +25,9 @@ description: "解释如何管理买方托管账户。"
 以下是一个代码片段,它获取给定拍卖行的买方托管账户余额。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const buyerBalance = await metaplex
+const buyerBalance = await trezoaplex
     .auctionHouse()
     .getBuyerBalance({
         auctionHouse,
@@ -50,18 +50,18 @@ const buyerBalance = await metaplex
 让我们看看如何将资金从买方钱包转移到拍卖行的买方托管账户。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const depositResponse = await metaplex
+const depositResponse = await trezoaplex
     .auctionHouse()
     .depositToBuyerAccount({
         auctionHouse,              // 托管买方存入资金的拍卖行。
                                    // 我们只需要 `AuctionHouse` 模型的一个子集,
                                    // 但我们需要关于其设置的足够信息
                                    // 以知道如何存入资金。
-        buyer: metaplex.identity() // 存入资金的买方。这需要一个签名者
-        amount: 10                 // 存入的资金金额。这可以是 SOL
-                                   // 或拍卖行使用的 SPL 代币作为货币。
+        buyer: trezoaplex.identity() // 存入资金的买方。这需要一个签名者
+        amount: 10                 // 存入的资金金额。这可以是 TRZ
+                                   // 或拍卖行使用的 TPL 代币作为货币。
     });
 ```
 
@@ -78,15 +78,15 @@ const depositResponse = await metaplex
 让我们看看如何将资金从买方托管钱包提取到给定拍卖行的买方钱包。
 
 ```tsx
-import { Keypair } from "@solana/web3.js";
+import { Keypair } from "@trezoa/web3.js";
 
-const withdrawResponse = await metaplex
+const withdrawResponse = await trezoaplex
     .auctionHouse()
     .withdrawFromBuyerAccount({
         auctionHouse,              // 托管买方提取资金的拍卖行
-        buyer: metaplex.identity() // 提取资金的买方
-        amount: 10                 // 提取的资金金额。这可以是 SOL
-                                   // 或拍卖行使用的 SPL 代币作为货币。
+        buyer: trezoaplex.identity() // 提取资金的买方
+        amount: 10                 // 提取的资金金额。这可以是 TRZ
+                                   // 或拍卖行使用的 TPL 代币作为货币。
     });
 ```
 

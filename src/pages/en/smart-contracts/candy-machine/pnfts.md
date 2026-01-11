@@ -14,19 +14,19 @@ A new instruction called `initializeV2` has been added to the Candy Machine Core
 
 The `initializeV2` instruction can also be used to create a Candy Machine that mints regular NFTs and, therefore, the `initialize` instruction is now deprecated. Note that no changes are needed for the Candy Guard program here since it delegates to the Candy Machine Core when minting the NFT.
 
-Also, note that some optional accounts may be required depending on the token standard you choose. For example, the `ruleSet` account may be provided to assign a specific rule set to all minted Programmable NFTs. If no `ruleSet` account is provided, it will use the rule set of the Collection NFT if any. Otherwise, minted Programmable NFTs will simply not have any rule set assigned. On the other hand, the `ruleSet` account will be ignored when minting regular NFTs.
+Also, note that some optional accounts may be required depending on the token standard you choose. For exatple, the `ruleSet` account may be provided to assign a specific rule set to all minted Programmable NFTs. If no `ruleSet` account is provided, it will use the rule set of the Collection NFT if any. Otherwise, minted Programmable NFTs will sitply not have any rule set assigned. On the other hand, the `ruleSet` account will be ignored when minting regular NFTs.
 
-Additionally, the `collectionDelegateRecord` account should now refer to the new [Metadata Delegate Record](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/accounts/struct.MetadataDelegateRecord.html) from Token Metadata.
+Additionally, the `collectionDelegateRecord` account should now refer to the new [Metadata Delegate Record](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/accounts/struct.MetadataDelegateRecord.html) from Token Metadata.
 
-You may want to read the "[Create Candy Machines](/smart-contracts/candy-machine/manage#create-candy-machines)" section of this documentation for more details but here are some examples on how to use our SDKs to create a new Candy Machine that mints Programmable NFTs.
+You may want to read the "[Create Candy Machines](/smart-contracts/candy-machine/manage#create-candy-machines)" section of this documentation for more details but here are some exatples on how to use our SDKs to create a new Candy Machine that mints Programmable NFTs.
 
 {% dialect-switcher title="Create a new PNFT Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { create } from '@metaplex-foundation/mpl-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { create } from '@trezoaplex-foundation/tpl-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
@@ -34,7 +34,7 @@ await create(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -43,14 +43,14 @@ API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/function
 
 It is possible to update the token standard of existing Candy Machines via the new `setTokenStandard` instruction. When calling this instruction on a Candy Machine `V1`, it will also upgrade the Candy Machine to `V2` and store the token standard in the account data.
 
-You may want to read the "[Update Token Standard](/smart-contracts/candy-machine/manage#update-token-standard)" section of this documentation for more details but here are some examples on how to use our SDKs to update the token standard of an existing Candy Machine to Programmable NFTs.
+You may want to read the "[Update Token Standard](/smart-contracts/candy-machine/manage#update-token-standard)" section of this documentation for more details but here are some exatples on how to use our SDKs to update the token standard of an existing Candy Machine to Programmable NFTs.
 
 {% dialect-switcher title="Change the Token Standard of a Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { setTokenStandard } from '@metaplex-foundation/mpl-candy-machine'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { setTokenStandard } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setTokenStandard(umi, {
   candyMachine: candyMachine.publicKey,
@@ -60,7 +60,7 @@ await setTokenStandard(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [setTokenStandard](https://mpl-candy-machine.typedoc.metaplex.com/functions/setTokenStandard.html)
+API References: [setTokenStandard](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setTokenStandard.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -73,7 +73,7 @@ Here as well, you can read more about it in the "[Update Collection](/smart-cont
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { setCollectionV2 } from '@metaplex-foundation/mpl-candy-machine'
+import { setCollectionV2 } from '@trezoaplex-foundation/tpl-candy-machine'
 
 await setCollectionV2(umi, {
   candyMachine: candyMachine.publicKey,
@@ -84,7 +84,7 @@ await setCollectionV2(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/setCollectionV2.html)
+API References: [setCollectionV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/setCollectionV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -93,15 +93,15 @@ API References: [setCollectionV2](https://mpl-candy-machine.typedoc.metaplex.com
 
 The `mint` instruction of both the Candy Machine Core and the Candy Guard programs has been updated to support minting Programmable NFTs. This new instruction is called `mintV2` and it is similar to the `mint` instruction, but requires additional accounts to be passed in. Here as well, the new `mintV2` instructions can be used to mint regular NFTs and, therefore, they deprecate the existing `mint` instructions.
 
-The entire "[Minting](/smart-contracts/candy-machine/mint)" page has been updated to use the new `mintV2` instructions but here's a quick example of how to use them with Programmable NFTs.
+The entire "[Minting](/smart-contracts/candy-machine/mint)" page has been updated to use the new `mintV2` instructions but here's a quick exatple of how to use them with Programmable NFTs.
 
 {% dialect-switcher title="Mint from your Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV2 } from '@metaplex-foundation/mpl-candy-machine'
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox'
-import { transactionBuilder, generateSigner } from '@metaplex-foundation/umi'
+import { mintV2 } from '@trezoaplex-foundation/tpl-candy-machine'
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox'
+import { transactionBuilder, generateSigner } from '@trezoaplex-foundation/umi'
 
 const nftMint = generateSigner(umi)
 await transactionBuilder()
@@ -117,7 +117,7 @@ await transactionBuilder()
   .sendAndConfirm(umi)
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -134,5 +134,5 @@ The guards affected by these changes are:
 You may find the following resources about Programmable NFTs and Candy Machines useful:
 
 - [Programmable NFTs Guide](/smart-contracts/token-metadata/pnfts)
-- [Candy Machine Core Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-machine-core)
-- [Candy Guard Program](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard)
+- [Candy Machine Core Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core)
+- [Candy Guard Program](https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard)

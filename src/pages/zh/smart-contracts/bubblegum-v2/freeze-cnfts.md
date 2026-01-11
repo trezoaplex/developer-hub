@@ -17,7 +17,7 @@ description: 了解如何在Bubblegum上冻结和解冻压缩NFT。
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -35,7 +35,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -61,7 +61,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   delegateAndFreezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // newLeafDelegate应该是一个能够稍后解冻cNFT的publicKey。
 
@@ -88,7 +88,7 @@ await delegateAndFreezeV2(umi, {
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 // delegateAuthority应该是已被批准为cNFT委托权限的签名者。
@@ -110,7 +110,7 @@ await thawV2(umi, {
 import {
   getAssetWithProof,
   thawV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await thawV2(umi, {
@@ -134,7 +134,7 @@ await thawV2(umi, {
 import {
   getAssetWithProof,
   thawAndRevokeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 // delegateAuthority应该是已被批准为cNFT委托权限的签名者。
 const assetWithProof = await getAssetWithProof(umi, assetId);
@@ -148,7 +148,7 @@ await thawAndRevokeV2(umi, {
 {% /dialect-switcher %}
 
 ## 使cNFT成为灵魂绑定
-要使cNFT成为灵魂绑定，cNFT必须是带有[`permanentFreezeDelegate`](/zh/smart-contracts/core/plugins/permanent-freeze-delegate)插件的[mpl-core集合](/zh/smart-contracts/core/collections)的一部分。使用`setNonTransferableV2`指令，我们可以使cNFT不可转让。
+要使cNFT成为灵魂绑定，cNFT必须是带有[`permanentFreezeDelegate`](/zh/smart-contracts/core/plugins/permanent-freeze-delegate)插件的[tpl-core集合](/zh/smart-contracts/core/collections)的一部分。使用`setNonTransferableV2`指令，我们可以使cNFT不可转让。
 
 {% dialect-switcher title="使cNFT成为灵魂绑定" %}
 {% dialect title="JavaScript" id="js" %}
@@ -157,7 +157,7 @@ await thawAndRevokeV2(umi, {
 import {
   getAssetWithProof,
   setNonTransferableV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 

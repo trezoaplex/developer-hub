@@ -6,7 +6,7 @@ description: A powerful plugin that allows the plugins delegate to freeze the As
 
 ## Overview
 
-The Permanent Freeze Delegate plugin is a `Permanent` plugin that will always be present on the MPL Core Asset or MPL Core Collection to which it is added. A permanent plugin can only be added at the time of Asset or Collection creation.
+The Permanent Freeze Delegate plugin is a `Permanent` plugin that will always be present on the TPL Core Asset or TPL Core Collection to which it is added. A permanent plugin can only be added at the time of Asset or Collection creation.
 
 The Permanent Freeze Plugin will work in areas such as:
 
@@ -16,8 +16,8 @@ The Permanent Freeze Plugin will work in areas such as:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ### Behaviours
 - **Asset**: Allows the delegated address to freeze and thaw the NFT at any time.
@@ -30,14 +30,14 @@ The Permanent Freeze Plugin will work in areas such as:
 | frozen | bool  |
 
 ## Creating an Asset with a Permanent Freeze plugin
-The following example shows how to create an Asset with a Permanent Freeze plugin.
+The following exatple shows how to create an Asset with a Permanent Freeze plugin.
 
 {% dialect-switcher title="Creating an Asset with a Permanent Freeze plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 const delegate = publicKey('33333333333333333333333333333')
@@ -45,7 +45,7 @@ const delegate = publicKey('33333333333333333333333333333')
 await create(umi, {
   asset: assetSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'PermanentFreezeDelegate',
@@ -62,15 +62,15 @@ await create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{PermanentFreezeDelegate, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_permanent_freeze_delegate_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -81,7 +81,7 @@ pub async fn create_asset_with_permanent_freeze_delegate_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::PermanentFreezeDelegate(PermanentFreezeDelegate { frozen: true }),
             authority: Some(PluginAuthority::Address { address: delegate }),
@@ -113,13 +113,13 @@ pub async fn create_asset_with_permanent_freeze_delegate_plugin() {
 {% /dialect-switcher %}
 
 ## Updating the Permanent Freeze Delegate plugin on an Asset
-The following example shows how to update the Permanent Freeze Delegate plugin on an Asset. Freeze or unfreeze it by setting the `frozen` argument to `true` or `false` respectively. It assumes that the signing wallet is the plugin authority.
+The following exatple shows how to update the Permanent Freeze Delegate plugin on an Asset. Freeze or unfreeze it by setting the `frozen` argument to `true` or `false` respectively. It assumes that the signing wallet is the plugin authority.
 
 {% dialect-switcher title="Updating the Permanent Freeze Delegate plugin on an Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const updateAssetResponse = await updatePlugin(umi, {
   asset: asset.publicKey,
@@ -136,20 +136,20 @@ const updateAssetResponse = await updatePlugin(umi, {
 
 
 ## Creating a Collection with a Permanent Freeze plugin
-The following example shows how to create a collection with a Permanent Freeze plugin.
+The following exatple shows how to create a collection with a Permanent Freeze plugin.
 
 {% dialect-switcher title="Creating a Collection with a Permanent Freeze plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/mpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 await createCollection(umi, {
   collection: collectionSigner,
   name: "Frozen Collection",
-  uri: "https://example.com/my-collection.json",
+  uri: "https://exatple.com/my-collection.json",
   plugins: [
       {
         type: 'PermanentFreezeDelegate',
@@ -164,13 +164,13 @@ await createCollection(umi, {
 {% /dialect-switcher %}
 
 ## Updating a Collection with a Permanent Freeze plugin
-The following example shows how to update the Permanent Freeze Delegate plugin on a Collection. Freeze or unfreeze it by setting the `frozen` argument to `true` or `false` respectively. It assumes that the signing wallet is the plugin authority.
+The following exatple shows how to update the Permanent Freeze Delegate plugin on a Collection. Freeze or unfreeze it by setting the `frozen` argument to `true` or `false` respectively. It assumes that the signing wallet is the plugin authority.
 
 {% dialect-switcher title="Updating a Collection with a Permanent Freeze plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { updateCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { updateCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const updateCollectionResponse =  await updateCollectionPlugin(umi, {
   collection: collectionSigner.publicKey,

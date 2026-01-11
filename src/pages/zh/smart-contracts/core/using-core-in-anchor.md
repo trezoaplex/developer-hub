@@ -1,31 +1,31 @@
 ---
-title: 在 Anchor 中使用 Metaplex Core
-metaTitle: 在 Anchor 中使用 Metaplex Core | Core
-description: 了解如何在您的 Anchor 程序中使用 Metaplex Core crate。
+title: 在 Trezoa 中使用 Trezoaplex Core
+metaTitle: 在 Trezoa 中使用 Trezoaplex Core | Core
+description: 了解如何在您的 Trezoa 程序中使用 Trezoaplex Core crate。
 ---
 
 ## 安装
 
-要在 Anchor 项目中开始使用 Core，首先确保您已通过运行以下命令将最新版本的 crate 添加到您的项目中：
+要在 Trezoa 项目中开始使用 Core，首先确保您已通过运行以下命令将最新版本的 crate 添加到您的项目中：
 
 ```rust
-cargo add mpl-core
+cargo add tpl-core
 ```
 
 或者，您可以在 cargo.toml 文件中手动指定版本：
 
 ```rust
 [dependencies]
-mpl-core = "x.x.x"
+tpl-core = "x.x.x"
 ```
 
 ### Feature Flag
 
-使用 Core crate，您可以通过修改 `cargo.toml` 中的依赖项条目来启用 mpl-core crate 中的 anchor feature flag 以访问 Anchor 特定功能：
+使用 Core crate，您可以通过修改 `cargo.toml` 中的依赖项条目来启用 tpl-core crate 中的 trezoa feature flag 以访问 Trezoa 特定功能：
 
 ```rust
 [dependencies]
-mpl-core = { version = "x.x.x", features = [ "anchor" ] }
+tpl-core = { version = "x.x.x", features = [ "trezoa" ] }
 ```
 
 ### Core Rust SDK 模块
@@ -37,13 +37,13 @@ Core Rust SDK 被组织成几个模块：
 - `instructions`：简化指令、指令参数和 CPI 指令的创建。
 - `types`：表示程序使用的类型。
 
-有关如何调用和使用不同指令的更多详细信息，请参阅 [mpl-core docs.rs 网站](https://docs.rs/mpl-core/0.7.2/mpl_core/)，或者您可以使用 `cmd + 左键点击`（mac）或 `ctrl + 左键点击`（windows）展开指令。
+有关如何调用和使用不同指令的更多详细信息，请参阅 [tpl-core docs.rs 网站](https://docs.rs/tpl-core/0.7.2/tpl_core/)，或者您可以使用 `cmd + 左键点击`（mac）或 `ctrl + 左键点击`（windows）展开指令。
 
 ## 账户反序列化
 
 ### 可反序列化的账户
 
-以下账户结构可在 `mpl-core` crate 中进行反序列化：
+以下账户结构可在 `tpl-core` crate 中进行反序列化：
 
 ```rust
 - BaseAssetV1
@@ -53,14 +53,14 @@ Core Rust SDK 被组织成几个模块：
 - PluginRegistryV1
 ```
 
-在 Anchor 中反序列化 Core 账户有两种方式：
+在 Trezoa 中反序列化 Core 账户有两种方式：
 
-- 使用 Anchor 的 Account 列表结构（大多数情况下推荐），
+- 使用 Trezoa 的 Account 列表结构（大多数情况下推荐），
 - 直接在指令函数体中使用 `<Account>::from_bytes()`。
 
-### Anchor Accounts List 方法
+### Trezoa Accounts List 方法
 
-通过激活 `anchor flag`，您将能够直接在 Anchor Accounts 列表结构中反序列化 `BaseAssetV1` 和 `BaseCollectionV1` 账户：
+通过激活 `trezoa flag`，您将能够直接在 Trezoa Accounts 列表结构中反序列化 `BaseAssetV1` 和 `BaseCollectionV1` 账户：
 
 {% dialect-switcher title="账户反序列化" %}
 
@@ -68,7 +68,7 @@ Core Rust SDK 被组织成几个模块：
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub asset: Account<'info, BaseAssetV1>,
 }
@@ -80,7 +80,7 @@ pub struct ExampleAccountStruct<'info> {
 
 ```rust
 #[derive(Accounts)]
-pub struct ExampleAccountStruct<'info> {
+pub struct ExatpleAccountStruct<'info> {
     ...
     pub collection: Account<'info, BaseCollectionV1>,
 }
@@ -127,7 +127,7 @@ let base_collection: BaseCollectionV1 = BaseCollectionV1::from_bytes(&data.as_re
 {% dialect title="Asset" id="asset" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -135,7 +135,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseAssetV1, Attributes>(&ctx.accoun
 {% dialect title="Collection" id="collection" %}
 
 ```rust
-let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), mpl_core::types::PluginType::Attributes)?;
+let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.accounts.asset.to_account_info(), tpl_core::types::PluginType::Attributes)?;
 ```
 
 {% /dialect %}
@@ -148,7 +148,7 @@ let (_, attribute_list, _) = fetch_plugin::<BaseCollectionV1, Attributes>(&ctx.a
 
 Core crate 中的每个指令都有一个 **CpiBuilder** 版本。CpiBuilder 版本使用 `指令名称` + `CpiBuilder` 创建，并显著简化代码，抽象掉大量样板代码！
 
-如果您想了解更多关于 Core 中所有可用指令的信息，可以在 [mpl-core docs.rs 网站](https://docs.rs/mpl-core/0.7.2/mpl_core/instructions/index.html)找到它们。
+如果您想了解更多关于 Core 中所有可用指令的信息，可以在 [tpl-core docs.rs 网站](https://docs.rs/tpl-core/0.7.2/tpl_core/instructions/index.html)找到它们。
 
 ### CPI 示例
 
@@ -157,7 +157,7 @@ Core crate 中的每个指令都有一个 **CpiBuilder** 版本。CpiBuilder 版
 通过在 `CpiBuilder` 上调用 `new` 并传入 core 程序作为 `AccountInfo` 来初始化构建器：
 
 ```rust
-CreateCollectionV2CpiBuilder::new(ctx.accounts.mpl_core_program.to_account_info);
+CreateCollectionV2CpiBuilder::new(ctx.accounts.tpl_core_program.to_account_info);
 ```
 
 然后使用 Cmd + 左键点击（Windows 用户使用 Ctrl + 左键点击）查看此 CPI 调用所需的所有 CPI 参数：

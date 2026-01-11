@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 metaTitle: Getting Started | Amman
-description: Installation and setup of the Metaplex Amman local validator toolkit.
+description: Installation and setup of the Trezoaplex Amman local validator toolkit.
 ---
 
 ## Prerequisites.
@@ -9,7 +9,7 @@ description: Installation and setup of the Metaplex Amman local validator toolki
 Before running Amman your system will need to have a few things installed on your system.
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Solana CLI](https://docs.solanalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## Installation
@@ -17,7 +17,7 @@ Before running Amman your system will need to have a few things installed on you
 Once you have initiated a new or opened an existing project you can install Amman via a package manager.
 
 ```js
-npm i @metaplex-foundation/amman
+npm i @trezoaplex-foundation/amman
 ```
 
 ## Add to Scripts (optional)

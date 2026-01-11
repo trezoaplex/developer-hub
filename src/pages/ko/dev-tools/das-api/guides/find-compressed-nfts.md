@@ -6,7 +6,7 @@ description: DAS API를 사용하여 압축 NFT를 검색하고 작업하는 방
 
 # 압축 NFT 찾기
 
-이 가이드는 DAS API를 사용하여 압축 NFT를 찾고 작업하는 방법을 보여줍니다. 압축 NFT는 Bubblegum 또는 Bubblegum V2를 사용하여 Solana에 NFT 데이터를 저장하는 공간 효율적인 방법이며, DAS API는 이를 처리하기 위한 특별한 메서드를 제공합니다.
+이 가이드는 DAS API를 사용하여 압축 NFT를 찾고 작업하는 방법을 보여줍니다. 압축 NFT는 Bubblegum 또는 Bubblegum V2를 사용하여 Trezoa에 NFT 데이터를 저장하는 공간 효율적인 방법이며, DAS API는 이를 처리하기 위한 특별한 메서드를 제공합니다.
 
 ## 방법 1: 소유자별 압축 NFT 찾기
 
@@ -16,9 +16,9 @@ description: DAS API를 사용하여 압축 NFT를 검색하고 작업하는 방
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());
@@ -98,8 +98,8 @@ import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api'
 
 (async () => {
   const umi = createUmi('<ENDPOINT>').use(dasApi())
@@ -192,9 +192,9 @@ import { dasApi } from '@metaplex-foundation/digital-asset-standard-api'
 {% totem-accordion title="UMI 예제" %}
 
 ```typescript
-import { publicKey } from "@metaplex-foundation/umi"
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults"
-import { dasApi } from "@metaplex-foundation/digital-asset-standard-api"
+import { publicKey } from "@trezoaplex-foundation/umi"
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults"
+import { dasApi } from "@trezoaplex-foundation/digital-asset-standard-api"
 
 (async () => {
   const umi = createUmi("<ENDPOINT>").use(dasApi());

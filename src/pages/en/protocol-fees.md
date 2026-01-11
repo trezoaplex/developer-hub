@@ -1,10 +1,10 @@
 ---
 title: Protocol Fees
 metaTitle: Protocol Fees | Developer Hub
-description: Details of the onchain fees for Metaplex's products.
+description: Details of the onchain fees for Trezoaplex's products.
 ---
 
-The Metaplex Protocol currently includes the following fees:
+The Trezoaplex Protocol currently includes the following fees:
 
 ## Genesis
 
@@ -40,11 +40,11 @@ The original compressed NFT program.
 
 {% protocol-fees program="bubblegum" showTitle=false /%}
 
-## MPL-Hybrid
+## TPL-Hybrid
 
 Paid by the individual who swaps tokens and NFTs.
 
-{% protocol-fees program="mpl-hybrid" showTitle=false /%}
+{% protocol-fees program="tpl-hybrid" showTitle=false /%}
 
 ## Fusion (Trifle)
 
@@ -56,10 +56,10 @@ Composable NFT fees for combine, split, and constraint editing operations.
 
 ### Will the fee amounts change over time?
 
-The Metaplex Foundation is constantly monitoring community feedback related to the fees and may change the fee amounts over time. Our goal is for fees to be minimally disruptive and promote the growth and usage of the protocol.
+The Trezoaplex Foundation is constantly monitoring community feedback related to the fees and may change the fee amounts over time. Our goal is for fees to be minimally disruptive and promote the growth and usage of the protocol.
 
-### How are Metaplex Protocol Fees Used?
+### How are Trezoaplex Protocol Fees Used?
 
-All protocol fees are used to further the objectives of the Metaplex Foundation, which is a non-profit organization established to foster the research, development and adoption of the Metaplex ecosystem. This includes providing incentives and assistance to the Metaplex community for the continued development, security, governance, and administration of the Metaplex Protocol and Metaplex DAO.
+All protocol fees are used to further the objectives of the Trezoaplex Foundation, which is a non-profit organization established to foster the research, development and adoption of the Trezoaplex ecosystem. This includes providing incentives and assistance to the Trezoaplex community for the continued development, security, governance, and administration of the Trezoaplex Protocol and Trezoaplex DAO.
 
-Currently, 50% of protocol fees are converted to $MPLX and contributed to the Metaplex DAO treasury. The remaining 50% are reserved by the Metaplex Foundation to support the long-term sustainable development of the Metaplex ecosystem.
+Currently, 50% of protocol fees are converted to $TPLX and contributed to the Trezoaplex DAO treasury. The remaining 50% are reserved by the Trezoaplex Foundation to support the long-term sustainable development of the Trezoaplex ecosystem.

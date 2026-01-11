@@ -1,10 +1,10 @@
 ---
 title: 概要
 metaTitle: 概要 | Token Metadata
-description: SolanaのNFT標準の高レベル概要を提供します。
+description: TrezoaのNFT標準の高レベル概要を提供します。
 ---
 
-Token Metadataプログラムは、SolanaブロックチェーンでNFTやFungible アセットを扱う際の基盤となるプログラムです。この概要では、このプログラムが何を行い、その様々な機能を高レベルでどのように活用できるかを説明します。 {% .lead %}
+Token Metadataプログラムは、TrezoaブロックチェーンでNFTやFungible アセットを扱う際の基盤となるプログラムです。この概要では、このプログラムが何を行い、その様々な機能を高レベルでどのように活用できるかを説明します。 {% .lead %}
 
 {% callout %}
 Please note that certain Token Metadata instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
@@ -14,17 +14,17 @@ Please note that certain Token Metadata instructions will require protocol fees.
 
 {% quick-links %}
 
-{% quick-link title="はじめに" icon="InboxArrowDown" href="/ja/smart-contracts/token-metadata/getting-started" description="お好みの言語またはライブラリを選択し、Solanaでデジタルアセットの開発を始めましょう。" /%}
+{% quick-link title="はじめに" icon="InboxArrowDown" href="/ja/smart-contracts/token-metadata/getting-started" description="お好みの言語またはライブラリを選択し、Trezoaでデジタルアセットの開発を始めましょう。" /%}
 
-{% quick-link title="APIリファレンス" icon="CodeBracketSquare" href="https://mpl-token-metadata.typedoc.metaplex.com/" target="_blank" description="何か特定のものをお探しですか？APIリファレンスをご覧になり、回答を見つけてください。" /%}
+{% quick-link title="APIリファレンス" icon="CodeBracketSquare" href="https://tpl-token-metadata.typedoc.trezoaplex.com/" target="_blank" description="何か特定のものをお探しですか？APIリファレンスをご覧になり、回答を見つけてください。" /%}
 
 {% /quick-links %}
 
 ## 紹介
 
-Token Metadataプログラムは、SolanaブロックチェーンでNFTを扱う際に最も重要なプログラムの1つです。その主な目標は、**Solanaの[Fungible](https://en.wikipedia.org/wiki/Fungibility)または非Fungible [トークン](https://spl.solana.com/token)に追加データを添付すること**です。
+Token Metadataプログラムは、TrezoaブロックチェーンでNFTを扱う際に最も重要なプログラムの1つです。その主な目標は、**Trezoaの[Fungible](https://en.wikipedia.org/wiki/Fungibility)または非Fungible [トークン](https://spl.trezoa.com/token)に追加データを添付すること**です。
 
-これは、Mintアカウントのアドレスから_派生_される[Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA) を使用して実現されます。[SolanaのTokenプログラム](https://spl.solana.com/token)に馴染みがない場合、_Mintアカウント_はトークンのグローバル情報を保存し、_トークンアカウント_はウォレットとMintアカウントの関係を保存する責任があります。
+これは、Mintアカウントのアドレスから_派生_される[Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA) を使用して実現されます。[TrezoaのTokenプログラム](https://spl.trezoa.com/token)に馴染みがない場合、_Mintアカウント_はトークンのグローバル情報を保存し、_トークンアカウント_はウォレットとMintアカウントの関係を保存する責任があります。
 
 {% diagram %}
 {% node %}
@@ -182,7 +182,7 @@ JSONメタデータ
 
 あなたは疑問に思うかもしれません：これはNFTと何の関係があるのでしょうか？実際、NFTは非Fungibleな特殊なトークンです。
 
-より正確に言うと、SolanaのNFTは以下の特性を持つMintアカウントです：
+より正確に言うと、TrezoaのNFTは以下の特性を持つMintアカウントです：
 
 - **供給量が1**である、つまり流通しているトークンは1つだけです。
 - **小数点以下が0**である、つまり0.5トークンのようなものは存在できません。
@@ -434,13 +434,13 @@ NFTがToken Metadataプログラムの最大のユースケースですが、こ
 
 ## プログラマブルNFT {% #pnfts %}
 
-Token MetadataプログラムはSolana Tokenプログラムの上に構築されているため、誰でもToken Metadataプログラムを通さずにトークン（Fungibleかどうかに関係なく）を転送できます。これはプログラムの構成可能性にとって素晴らしいことですが、Token Metadataプログラムが付加されているトークンに対してルールを強制できないことも意味します。
+Token MetadataプログラムはTrezoa Tokenプログラムの上に構築されているため、誰でもToken Metadataプログラムを通さずにトークン（Fungibleかどうかに関係なく）を転送できます。これはプログラムの構成可能性にとって素晴らしいことですが、Token Metadataプログラムが付加されているトークンに対してルールを強制できないことも意味します。
 
 これが問題になる理由の良い例は、Token Metadataがセカンダリセールロイヤルティを強制できないことです。Metadataアカウントには**Seller Fee Basis Points**属性がありますが、これは純粋に[指標的](/understanding-programs#indicative-fields)であり、誰でもロイヤルティを尊重しないマーケットプレイスを作成できました—これは実際に起こりました。
 
 **プログラマブルNFT**は、この問題を解決するために導入されました。これらは、**基礎となるトークンアカウントを常時フリーズ状態に保つ**新しい_オプトイン_トークン標準です。そうすることで、Token Metadataプログラムを通さずに誰もプログラマブルNFTを転送、ロック、またはバーンできません。
 
-次に、Token Metadataプログラムによって強制されるカスタムオペレーション固有の認可ルールを定義するのはクリエイター次第です。これらは、Metadataアカウントに付加される特別な**RuleSet**アカウントで定義されます。そのようなRuleSetの例は、ロイヤルティを尊重するプログラムアドレスの許可リストです。RuleSetは、[Token Auth Rules](/ja/smart-contracts/token-auth-rules)と呼ばれる新しいMetaplexプログラムの一部です。
+次に、Token Metadataプログラムによって強制されるカスタムオペレーション固有の認可ルールを定義するのはクリエイター次第です。これらは、Metadataアカウントに付加される特別な**RuleSet**アカウントで定義されます。そのようなRuleSetの例は、ロイヤルティを尊重するプログラムアドレスの許可リストです。RuleSetは、[Token Auth Rules](/ja/smart-contracts/token-auth-rules)と呼ばれる新しいTrezoaplexプログラムの一部です。
 
 [プログラマブルNFTについてはこちらで詳しく読むことができます](/ja/smart-contracts/token-metadata/pnfts)。
 

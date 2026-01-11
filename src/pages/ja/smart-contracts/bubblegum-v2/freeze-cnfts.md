@@ -17,7 +17,7 @@ Bubblegum V2では、圧縮NFTを凍結・解凍できます。これはステ�
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {
@@ -35,7 +35,7 @@ await freezeV2(umi, {
 import {
   getAssetWithProof,
   freezeV2,
-} from '@metaplex-foundation/mpl-bubblegum';
+} from '@trezoaplex-foundation/tpl-bubblegum';
 
 const assetWithProof = await getAssetWithProof(umi, assetId);
 await freezeV2(umi, {

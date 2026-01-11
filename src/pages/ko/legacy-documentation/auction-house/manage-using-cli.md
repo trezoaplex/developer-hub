@@ -15,7 +15,7 @@ description: "CLI를 사용하여 Auction House를 관리하는 방법"
 Auction House CLI를 시작하려면 다음 단계를 따르세요.
 
 ```sh
-git clone https://github.com/metaplex-foundation/metaplex-program-library.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-program-library.git
 cd auction-house/cli
 ```
 참고: 기본적으로 `main` 브랜치의 최신 코드를 사용하게 됩니다.
@@ -28,8 +28,8 @@ cd src
 
 리포지토리를 복제하고 패키지를 설치한 후에는 로컬 `Keypair` 설정이 있는지 확인하세요. 도움이 필요하면 다음 가이드를 참조하세요.
 
-- https://docs.solana.com/cli/install-solana-cli-tools
-- https://docs.solana.com/wallet-guide/file-system-wallet
+- https://docs.trezoa.com/cli/install-trezoa-cli-tools
+- https://docs.trezoa.com/wallet-guide/file-system-wallet
 
 ## 명령 실행
 
@@ -79,7 +79,7 @@ ts-node auction-house-cli.ts help create_auction_house
 ts-node auction-house-cli.ts create_auction_house --keypair ~/mywallet.key -e devnet -sfbp 1000 -ccsp false -rso false
 ```
 
-이 경우 완전히 분산된 경매 하우스를 만들고 싶기 때문에 require sign-off가 필요하지 않습니다. `-tm, --treasury-mint <string>`을 지정하지 않았으므로 지불 통화는 SOL이 됩니다.
+이 경우 완전히 분산된 경매 하우스를 만들고 싶기 때문에 require sign-off가 필요하지 않습니다. `-tm, --treasury-mint <string>`을 지정하지 않았으므로 지불 통화는 TRZ이 됩니다.
 또한 아래 옵션은 기본적으로 `~/mywallet.key`의 공개 키로 설정됩니다
 
 ```
@@ -93,11 +93,11 @@ ts-node auction-house-cli.ts create_auction_house --keypair ~/mywallet.key -e de
 wallet public key: Gsv13oph2i6nkJvNkVfuzkcbHWchz6viUtEg2vsxQMtM
 No treasury withdrawal dest detected, using keypair
 No fee withdrawal dest detected, using keypair
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 Created auction house HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS <--- 경매 하우스 키는 다를 것입니다
 ```
 
-이 키 `HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS`를 저장하세요. 이것은 Auction House를 보유하는 solana 계정의 공개 키입니다. 이후 모든 명령에서 `-ah` 옵션과 함께 이 키를 전달합니다.
+이 키 `HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS`를 저장하세요. 이것은 Auction House를 보유하는 trezoa 계정의 공개 키입니다. 이후 모든 명령에서 `-ah` 옵션과 함께 이 키를 전달합니다.
 
 ## Show
 
@@ -118,7 +118,7 @@ ts-node auction-house-cli.ts show -k ~/mywallet.key -ah HsKwc8dQtm8KLxshw67dwsNe
 출력은 다르지만 다음과 유사할 것입니다.
 
 ```
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 -----
 Auction House: HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS
 Mint: So11111111111111111111111111111111111111112
@@ -141,18 +141,18 @@ AH Treasury Bump: 254
 ### 수수료 계정
 
 위의 Show 명령에서 수수료 지불자 계정을 볼 수 있습니다.
-이 계정은 판매 실행, 전송 및 계정 생성에 대한 온체인 수수료를 지불하는 데 사용할 수 있습니다. 이 연습에서는 devnet에서 일부 SOL을 에어드롭하여 해당 계정에 자금을 지원하는 방법을 가르쳐 드리겠습니다. Auction House 수수료 계정은 Auction House 권한이 트랜잭션에 서명할 때만 사용됩니다. 이것은 일반적으로 `Requires Sign Off`의 경우에만 해당됩니다
+이 계정은 판매 실행, 전송 및 계정 생성에 대한 온체인 수수료를 지불하는 데 사용할 수 있습니다. 이 연습에서는 devnet에서 일부 TRZ을 에어드롭하여 해당 계정에 자금을 지원하는 방법을 가르쳐 드리겠습니다. Auction House 수수료 계정은 Auction House 권한이 트랜잭션에 서명할 때만 사용됩니다. 이것은 일반적으로 `Requires Sign Off`의 경우에만 해당됩니다
 
 ```
-$ solana airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
-Requesting airdrop of 2 SOL
+$ trezoa airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
+Requesting airdrop of 2 TRZ
 Signature: 4qYFoD8GN6TZLDjLsqyyt6mhjYEjwKF36LJCDLtL88nTD3y3bFzXmVFHP6Nczf5Dn4GnmBJYtbqV9tN2WbsYynpX
-2 SOL
+2 TRZ
 ```
 
 {% callout type="warning" %}
 
-`solana airdrop` 명령은 때때로 신뢰할 수 없습니다. 명령이 작동하지 않으면 https://solfaucet.com에서 에어드롭 도구를 사용할 수 있습니다.
+`trezoa airdrop` 명령은 때때로 신뢰할 수 없습니다. 명령이 작동하지 않으면 https://solfaucet.com에서 에어드롭 도구를 사용할 수 있습니다.
 
 {% /callout %}
 
@@ -166,7 +166,7 @@ NFT를 판매용으로 올립니다.
 ts-node auction-house-cli.ts help sell
 ```
 
-민트 주소로 경매 하우스에 1 SOL에 NFT를 판매용으로 올립니다.
+민트 주소로 경매 하우스에 1 TRZ에 NFT를 판매용으로 올립니다.
 
 ```
 ts-node auction-house-cli.ts sell \
@@ -196,11 +196,11 @@ Set 1 F7fejo7cT1fRyJxj1W2aWy3aeJz8iqLU9YvbBAzwJGh2 for sale for 1 from your acco
 ts-node auction-house-cli.ts help sell
 ```
 
-경매 하우스의 키쌍이 조직이 호스팅하는 서버에 저장되는 프로덕션 시나리오에서 트랜잭션은 클라이언트에서 판매자가 부분적으로 서명한 다음 Solana에 제출하기 전에 경매 하우스가 서명하기 위해 서버로 전달되어야 합니다.
+경매 하우스의 키쌍이 조직이 호스팅하는 서버에 저장되는 프로덕션 시나리오에서 트랜잭션은 클라이언트에서 판매자가 부분적으로 서명한 다음 Trezoa에 제출하기 전에 경매 하우스가 서명하기 위해 서버로 전달되어야 합니다.
 
 ## Buy
 
-네이티브 SOL을 민트로 사용할 때 SOL의 일부 가격으로 민트 주소로 NFT에 제안을 합니다.
+네이티브 TRZ을 민트로 사용할 때 TRZ의 일부 가격으로 민트 주소로 NFT에 제안을 합니다.
 
 다음 명령으로 명령 도움말을 참조하세요
 
@@ -208,7 +208,7 @@ ts-node auction-house-cli.ts help sell
 ts-node auction-house-cli.ts help buy
 ```
 
-buy 명령은 NFT에 대한 제안이며 `execute_sale` 작업이 트리거될 때까지 판매로 이어지지 않습니다. 이 명령은 NFT에 대해 2 SOL을 제안합니다.
+buy 명령은 NFT에 대한 제안이며 `execute_sale` 작업이 트리거될 때까지 판매로 이어지지 않습니다. 이 명령은 NFT에 대해 2 TRZ을 제안합니다.
 
 ```
 ts-node auction-house-cli.ts buy \

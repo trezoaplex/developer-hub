@@ -1,10 +1,10 @@
 ---
 title: 개요
 metaTitle: Genesis - 개요
-description: Solana에서 프리세일과 런치 풀을 통해 토큰을 런칭하기 위한 스마트 컨트랙트입니다.
+description: Trezoa에서 프리세일과 런치 풀을 통해 토큰을 런칭하기 위한 스마트 컨트랙트입니다.
 ---
 
-Genesis는 Solana 블록체인에서 **토큰 생성 이벤트(TGE)**를 위한 유연한 프레임워크를 제공하는 Metaplex 스마트 컨트랙트입니다. 프리세일로 새 토큰을 런칭하거나 맞춤형 토큰 배포 시스템을 구축할 때, Genesis는 이를 실현할 수 있는 온체인 인프라를 제공합니다.
+Genesis는 Trezoa 블록체인에서 **토큰 생성 이벤트(TGE)**를 위한 유연한 프레임워크를 제공하는 Trezoaplex 스마트 컨트랙트입니다. 프리세일로 새 토큰을 런칭하거나 맞춤형 토큰 배포 시스템을 구축할 때, Genesis는 이를 실현할 수 있는 온체인 인프라를 제공합니다.
 
 ## Genesis로 무엇을 만들 수 있나요?
 
@@ -19,9 +19,9 @@ Genesis는 맞춤형 토큰 런칭 경험을 만들기 위해 결합할 수 있�
 ### 사용 예: Launch Pool
 
 프로젝트가 다음과 같은 토큰을 런칭하려 합니다:
-1. 사용자가 런치 풀 기간 동안 SOL을 예치
+1. 사용자가 런치 풀 기간 동안 TRZ을 예치
 2. 예치 기간 종료 후, 토큰이 예치금에 비례하여 배포
-3. 수집된 SOL은 팀이 청구할 수 있도록 잠금 해제된 버킷으로 전송
+3. 수집된 TRZ은 팀이 청구할 수 있도록 잠금 해제된 버킷으로 전송
 
 Genesis는 이 전체 흐름을 단일 통합 온체인 시스템으로 가능하게 합니다.
 
@@ -31,7 +31,7 @@ Genesis는 이 전체 흐름을 단일 통합 온체인 시스템으로 가능�
 
 Genesis 계정은 토큰 런칭의 중앙 조정자입니다. Genesis 계정을 초기화하면 다음이 생성됩니다:
 
-- 메타데이터(이름, 심볼, URI)가 포함된 새 SPL 토큰
+- 메타데이터(이름, 심볼, URI)가 포함된 새 TPL 토큰
 - 모든 발행된 토큰을 보유하는 마스터 계정
 - 토큰 배포 방식을 제어하는 "버킷"을 추가하기 위한 기반
 
@@ -41,7 +41,7 @@ Genesis 계정을 토큰 런칭의 "두뇌"로 생각하세요—토큰 공급�
 
 버킷은 런칭 중 토큰 흐름을 정의하는 모듈식 구성요소입니다. 두 가지 유형이 있습니다:
 
-**유입 버킷**은 사용자로부터 기준 토큰(보통 SOL)을 수집합니다:
+**유입 버킷**은 사용자로부터 기준 토큰(보통 TRZ)을 수집합니다:
 - **Launch Pool Bucket**: 기간 동안 예치금을 수집하고 토큰을 비례 배분
 
 **유출 버킷**은 토큰 또는 기준 토큰을 받습니다:
@@ -67,7 +67,7 @@ Genesis 계정을 토큰 런칭의 "두뇌"로 생각하세요—토큰 공급�
                 │                       │
                 ▼                       ▼
            사용자가                    팀이
-          SOL 예치                  SOL 청구
+          TRZ 예치                  TRZ 청구
 ```
 
 ## 일반적인 런칭 흐름
@@ -87,18 +87,18 @@ Genesis 계정 확정
 
 ### 2. 활성 단계
 ```
-예치 기간: 사용자가 SOL 예치
+예치 기간: 사용자가 TRZ 예치
         ↓
 예치 기간 종료
         ↓
-전환: 종료 동작 실행 (잠금 해제 버킷으로 SOL 전송)
+전환: 종료 동작 실행 (잠금 해제 버킷으로 TRZ 전송)
         ↓
 청구 기간: 사용자가 토큰 청구
 ```
 
 ### 3. 런칭 후
 ```
-팀이 잠금 해제 버킷에서 SOL 청구
+팀이 잠금 해제 버킷에서 TRZ 청구
         ↓
 발행/동결 권한 철회
 ```
@@ -112,7 +112,7 @@ Genesis 계정 확정
 {% /callout %}
 
 ```typescript
-import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@metaplex-foundation/genesis';
+import { revokeMintAuthorityV2, revokeFreezeAuthorityV2 } from '@trezoaplex-foundation/genesis';
 
 // 발행 권한 철회 - 더 이상 토큰을 발행할 수 없음
 await revokeMintAuthorityV2(umi, {
@@ -135,7 +135,7 @@ await revokeFreezeAuthorityV2(umi, {
 
 ### 종료 동작
 버킷의 종료 조건이 충족되면 실행되는 자동화된 작업:
-- **SendQuoteTokenPercentage**: 수집된 SOL의 일정 비율을 다른 버킷으로 전송
+- **SendQuoteTokenPercentage**: 수집된 TRZ의 일정 비율을 다른 버킷으로 전송
 
 ## 보안 고려사항
 

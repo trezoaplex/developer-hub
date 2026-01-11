@@ -58,14 +58,14 @@ console.log("\nThis are all the ticket-related data: ", ticketData.attributes);
 ## 开始实践：程序
 
 ### 前提条件和设置
-为了简单起见，我们将使用 Anchor，采用单文件方法，所有必要的宏都可以在 `lib.rs` 文件中找到：
+为了简单起见，我们将使用 Trezoa，采用单文件方法，所有必要的宏都可以在 `lib.rs` 文件中找到：
 
 - `declare_id`：指定程序的链上地址。
 - `#[program]`：指定包含程序指令逻辑的模块。
 - `#[derive(Accounts)]`：应用于结构体以指示指令所需的账户列表。
 - `#[account]`：应用于结构体以创建特定于程序的自定义账户类型。
 
-**注意**：您可以跟随并在 Solana Playground（一个用于构建和部署 Solana 程序的在线工具）中打开以下示例：[Solana Playground](https://beta.solpg.io/669fef20cffcf4b13384d277)。
+**注意**：您可以跟随并在 Trezoa Playground（一个用于构建和部署 Trezoa 程序的在线工具）中打开以下示例：[Trezoa Playground](https://beta.solpg.io/669fef20cffcf4b13384d277)。
 
 作为风格选择，在所有指令的账户结构中，我们将分离 `Signer` 和 `Payer`。通常两者使用相同的账户，但这是一个标准程序，以防 `Signer` 是 PDA，因为它无法支付账户创建费用，因此需要两个不同的字段。虽然这种分离对我们的指令不是严格必要的，但这被认为是良好的实践。
 
@@ -73,10 +73,10 @@ console.log("\nThis are all the ticket-related data: ", ticketData.attributes);
 
 ### 依赖项和导入
 
-在这个示例中，我们主要使用启用了 anchor 功能的 `mpl_core` crate：
+在这个示例中，我们主要使用启用了 trezoa 功能的 `tpl_core` crate：
 
 ```toml
-mpl-core = { version = "x.x.x", features = ["anchor"] }
+tpl-core = { version = "x.x.x", features = ["trezoa"] }
 ```
 
 使用的依赖项如下：
@@ -84,8 +84,8 @@ mpl-core = { version = "x.x.x", features = ["anchor"] }
 ```rust
 use anchor_lang::prelude::*;
 
-use mpl_core::{
-    ID as MPL_CORE_ID,
+use tpl_core::{
+    ID as TPL_CORE_ID,
     fetch_external_plugin_adapter_data_info,
     fetch_plugin,
     instructions::{
@@ -136,7 +136,7 @@ pub struct Manager {
     pub bump: u8,
 }
 
-impl Space for Manager {
+itpl Space for Manager {
     const INIT_SPACE: usize = 8 + 1;
 }
 ```
@@ -171,9 +171,9 @@ pub struct CreateEvent<'info> {
    #[account(mut)]
    pub event: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -239,7 +239,7 @@ pub fn create_event(ctx: Context<CreateEvent>, args: CreateEventArgs) -> Result<
     );
 
     // 创建将保存门票的 Collection
-    CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateCollectionV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .collection(&ctx.accounts.event.to_account_info())
     .update_authority(Some(&ctx.accounts.manager.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -277,9 +277,9 @@ pub struct CreateTicket<'info> {
    #[account(mut)]
    pub ticket: Signer<'info>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>
+   pub tpl_core_program: UncheckedAccount<'info>
 }
 ```
 
@@ -405,7 +405,7 @@ pub fn create_ticket(ctx: Context<CreateTicket>, args: CreateTicketArgs) -> Resu
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
     // 创建门票
-    CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    CreateV2CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -451,9 +451,9 @@ pub struct ScanTicket<'info> {
    )]
    pub event: Account<'info, BaseCollectionV1>,
    pub system_program: Program<'info, System>,
-   #[account(address = MPL_CORE_ID)]
+   #[account(address = TPL_CORE_ID)]
    /// CHECK: This is checked by the address constraint
-   pub mpl_core_program: UncheckedAccount<'info>,
+   pub tpl_core_program: UncheckedAccount<'info>,
 }
 ```
 
@@ -482,7 +482,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let data: Vec<u8> = "Scanned".as_bytes().to_vec();
 
-    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    WriteExternalPluginAdapterDataV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -493,7 +493,7 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
     let signer_seeds = &[b"manager".as_ref(), &[ctx.accounts.manager.bump]];
 
-    UpdatePluginV1CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
+    UpdatePluginV1CpiBuilder::new(&ctx.accounts.tpl_core_program.to_account_info())
     .asset(&ctx.accounts.ticket.to_account_info())
     .collection(Some(&ctx.accounts.event.to_account_info()))
     .payer(&ctx.accounts.payer.to_account_info())
@@ -508,4 +508,4 @@ pub fn scan_ticket(ctx: Context<ScanTicket>) -> Result<()> {
 
 ## 结论
 
-恭喜！您现在已经具备使用 AppData 插件创建票务解决方案的能力。如果您想了解更多关于 Core 和 Metaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。
+恭喜！您现在已经具备使用 AppData 插件创建票务解决方案的能力。如果您想了解更多关于 Core 和 Trezoaplex 的信息，请查看[开发者中心](/zh/smart-contracts/core/sdk)。

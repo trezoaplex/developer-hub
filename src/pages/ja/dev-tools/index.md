@@ -1,9 +1,9 @@
 ---
 title: 開発ツール
-metaTitle: 開発ツール | Metaplex
-description: Metaplexプログラムでの開発を支援するツールとユーティリティ。
+metaTitle: 開発ツール | Trezoaplex
+description: Trezoaplexプログラムでの開発を支援するツールとユーティリティ。
 ---
 
-Metaplexプログラムでの開発を支援するツールとユーティリティ。 {% .lead %}
+Trezoaplexプログラムでの開発を支援するツールとユーティリティ。 {% .lead %}
 
 {% product-card-grid category="Dev Tools" /%}

@@ -7,20 +7,20 @@ description: Testing the new CodeTabs component
 
 This page tests the new multi-language code tabs component.
 
-## Basic Example
+## Basic Exatple
 
 {% code-tabs defaultLanguage="javascript" %}
 
 {% code-tab language="javascript" label="JavaScript" %}
 ```javascript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json'
+  uri: 'https://exatple.com/metadata.json'
 }).sendAndConfirm(umi)
 
 console.log('Asset created:', asset.publicKey)
@@ -29,12 +29,12 @@ console.log('Asset created:', asset.publicKey)
 
 {% code-tab language="rust" label="Rust" %}
 ```rust
-use mpl_core::instructions::CreateV1;
-use solana_sdk::signer::Signer;
+use tpl_core::instructions::CreateV1;
+use trezoa_sdk::signer::Signer;
 
 let asset = CreateV1 {
     name: "My NFT".to_string(),
-    uri: "https://example.com/metadata.json".to_string(),
+    uri: "https://exatple.com/metadata.json".to_string(),
     ..Default::default()
 };
 
@@ -46,14 +46,14 @@ println!("Asset created: {:?}", asset);
 
 {% code-tab language="kotlin" label="Kotlin" %}
 ```kotlin
-import com.metaplex.lib.Metaplex
-import com.metaplex.lib.modules.nfts.models.NFT
+import com.trezoaplex.lib.Trezoaplex
+import com.trezoaplex.lib.modules.nfts.models.NFT
 
-val metaplex = Metaplex(connection)
+val trezoaplex = Trezoaplex(connection)
 
-val nft = metaplex.nft().create(
+val nft = trezoaplex.nft().create(
     name = "My NFT",
-    uri = "https://example.com/metadata.json"
+    uri = "https://exatple.com/metadata.json"
 ).getOrThrow()
 
 println("Asset created: ${nft.address}")
@@ -62,21 +62,21 @@ println("Asset created: ${nft.address}")
 
 {% /code-tabs %}
 
-## TypeScript Example
+## TypeScript Exatple
 
 {% code-tabs defaultLanguage="typescript" %}
 
 {% code-tab language="typescript" label="TypeScript" %}
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create, CreateArgs } from '@metaplex-foundation/mpl-core'
-import { PublicKey } from '@metaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create, CreateArgs } from '@trezoaplex-foundation/tpl-core'
+import { PublicKey } from '@trezoaplex-foundation/umi'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 const args: CreateArgs = {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }
 
 const asset = await create(umi, args).sendAndConfirm(umi)
@@ -87,14 +87,14 @@ console.log('Asset created:', asset.publicKey.toString())
 
 {% code-tab language="javascript" label="JavaScript" %}
 ```javascript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { create } from '@metaplex-foundation/mpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
 
 const asset = await create(umi, {
   name: 'My NFT',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi)
 
 console.log('Asset created:', asset.publicKey)
@@ -135,15 +135,15 @@ console.log(x)
 
 ---
 
-## 🎯 PROOF OF CONCEPT: Centralized Code Examples
+## 🎯 PROOF OF CONCEPT: Centralized Code Exatples
 
 This section demonstrates loading code from a centralized location!
 
-## Example 1: Create an Asset
+## Exatple 1: Create an Asset
 
-Code loaded from `src/examples/core/create-asset/` (native .js and .rs files)
+Code loaded from `src/exatples/core/create-asset/` (native .js and .rs files)
 
-## All Frameworks (Kit, Umi, Shank, Anchor)
+## All Frameworks (Kit, Umi, Shank, Trezoa)
 
 {% code-tabs-imported from="core/create-asset" /%}
 
@@ -151,9 +151,9 @@ Code loaded from `src/examples/core/create-asset/` (native .js and .rs files)
 
 {% code-tabs-imported from="core/create-asset" frameworks="kit,umi" defaultFramework="kit" /%}
 
-## Only Rust Frameworks (Shank + Anchor)
+## Only Rust Frameworks (Shank + Trezoa)
 
-{% code-tabs-imported from="core/create-asset" frameworks="shank,anchor" defaultFramework="shank" /%}
+{% code-tabs-imported from="core/create-asset" frameworks="shank,trezoa" defaultFramework="shank" /%}
 
 ## Just Umi
 
@@ -161,9 +161,9 @@ Code loaded from `src/examples/core/create-asset/` (native .js and .rs files)
 
 ---
 
-## Example 2: Transfer an Asset
+## Exatple 2: Transfer an Asset
 
-Code loaded from `src/examples/core/transfer-asset/` (native .js and .rs files)
+Code loaded from `src/exatples/core/transfer-asset/` (native .js and .rs files)
 
 ## All Frameworks - Transfer Asset
 
@@ -175,17 +175,17 @@ Code loaded from `src/examples/core/transfer-asset/` (native .js and .rs files)
 
 ## Rust Only - Transfer Asset
 
-{% code-tabs-imported from="core/transfer-asset" frameworks="shank,anchor" defaultFramework="anchor" /%}
+{% code-tabs-imported from="core/transfer-asset" frameworks="shank,trezoa" defaultFramework="trezoa" /%}
 
 ---
 
-## Benefits of Centralized Examples
+## Benefits of Centralized Exatples
 
-✅ **Single Source of Truth** - Code lives in `src/examples/core/create-asset.js`
+✅ **Single Source of Truth** - Code lives in `src/exatples/core/create-asset.js`
 ✅ **Multi-Language Docs** - Same code across EN/JA/KO pages
 ✅ **Easy Maintenance** - Edit once, updates everywhere
-✅ **Testable** - Can run examples in CI
-✅ **Reusable** - Same example on multiple pages
+✅ **Testable** - Can run exatples in CI
+✅ **Reusable** - Same exatple on multiple pages
 ✅ **Framework Filtering** - Show only relevant frameworks
 
 ---
@@ -194,6 +194,6 @@ Code loaded from `src/examples/core/transfer-asset/` (native .js and .rs files)
 
 If this test page works correctly:
 1. Migrate high-traffic pages to use CodeTabs
-2. Add more language examples
+2. Add more language exatples
 3. Create documentation for content editors
 4. Set up analytics tracking

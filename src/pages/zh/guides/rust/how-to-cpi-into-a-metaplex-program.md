@@ -1,7 +1,7 @@
 ---
-title: 如何 CPI 进入 Metaplex 程序
-metaTitle: 如何 CPI 进入 Metaplex 程序 | 指南
-description: 概述 Metaplex 如何在对每个 Metaplex 程序执行 CPI 时创建一致的体验。
+title: 如何 CPI 进入 Trezoaplex 程序
+metaTitle: 如何 CPI 进入 Trezoaplex 程序 | 指南
+description: 概述 Trezoaplex 如何在对每个 Trezoaplex 程序执行 CPI 时创建一致的体验。
 ---
 
 ## 介绍
@@ -12,13 +12,13 @@ CPI（跨程序调用）是一个程序调用另一个程序上的指令的交�
 
 一个例子是我创建了一个程序，在此交易期间我需要在此交易期间转移 NFT 或资产。好吧，如果我给它所有正确的详细信息，我的程序可以 CPI 调用并要求 Token Metadata 或 Core 程序为我执行转移指令。
 
-## 使用 Metaplex Rust 交易 CPI 构建器
+## 使用 Trezoaplex Rust 交易 CPI 构建器
 
-来自 Metaplex Rust crate 的每个指令目前也将附带该指令的 `CpiBuilder` 版本，您可以导入它。这为您抽象了大量代码，并且可以直接从 `CpiBuilder` 本身调用。
+来自 Trezoaplex Rust crate 的每个指令目前也将附带该指令的 `CpiBuilder` 版本，您可以导入它。这为您抽象了大量代码，并且可以直接从 `CpiBuilder` 本身调用。
 
-让我们以 Core 中的 `Transfer` 指令为例（这也适用于此 Crate 和所有其他 Metaplex crate 的所有其他指令。）
+让我们以 Core 中的 `Transfer` 指令为例（这也适用于此 Crate 和所有其他 Trezoaplex crate 的所有其他指令。）
 
-如果我们查看 [MPL Core crate 类型文档](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
+如果我们查看 [TPL Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
 
 ```
 TransferV1
@@ -35,7 +35,7 @@ TransferV1InstructionData
 要初始化构建器，我们可以在 `CpiBuilder` 上调用 `new` 并传入进行 CPI 调用的程序地址的程序 `AccountInfo`。
 
 ```rust
-TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
+TransferV1CpiBuilder::new(ctx.accounts.tpl_core_program);
 ```
 
 从这一点开始，我们可以 `ctrl + click`（PC）或 `cmd + click`（Mac）进入从 `CpiBuilder::` 生成的 `new` 函数，这将向我们显示此特定 CPI 调用所需的所有 CPI 参数（账户和数据）。
@@ -43,7 +43,7 @@ TransferV1CpiBuilder::new(ctx.accounts.mpl_core_program);
 ```rust
 //new() function for TransferV1CpiBuilder
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(TransferV1CpiBuilderInstruction {
             __program: program,
             asset: None,
@@ -67,7 +67,7 @@ pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
 ```rust
 //new() function for CreateV1CpiBuilder
 
-pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateV1CpiBuilderInstruction {
             __program: program,
             asset: None,

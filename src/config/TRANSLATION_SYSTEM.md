@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Metaplex Developer Hub uses a **hybrid translation system** that balances:
+The Trezoaplex Developer Hub uses a **hybrid translation system** that balances:
 - ✅ **Consistency** - Common terms translated once, used everywhere
 - ✅ **Discoverability** - Product-specific translations visible in product files
 - ✅ **Maintainability** - Single source of truth for shared translations
@@ -108,7 +108,7 @@ localizedNavigation: buildProductTranslations({
 3. Edit the `ja` or `ko` value
 4. Save - updates all products using that term
 
-**Example**:
+**Exatple**:
 ```javascript
 overview: {
   en: 'Overview',
@@ -124,7 +124,7 @@ overview: {
 3. Edit the `ja` or `ko` value directly
 4. Save - only affects this product
 
-**Example**:
+**Exatple**:
 ```javascript
 'Creating Bubblegum Trees': {
   ja: 'Bubblegumツリーの作成',  // ← Edit here
@@ -153,7 +153,7 @@ Is the term used in 2+ products?
 3. Provide `en`, `ja`, and `ko` translations
 4. Use camelCase key name
 
-**Example**:
+**Exatple**:
 ```javascript
 links: {
   // ... existing links
@@ -171,7 +171,7 @@ links: {
 2. Add to `buildProductTranslations` config
 3. Choose centralized key or inline translation
 
-**Example**:
+**Exatple**:
 ```javascript
 linkKeys: {
   'My Unique Feature': {
@@ -221,7 +221,7 @@ localizedNavigation: buildProductTranslations({
 
 ### Build-Time Validation
 
-Run validation to check translation completeness:
+Run validation to check translation cotpleteness:
 
 ```bash
 pnpm run validate-translations
@@ -257,7 +257,7 @@ Test translations in browser:
 - Change centralized translations without considering impact
 - Use machine translation without native speaker review
 
-## Examples
+## Exatples
 
 ### DAS API (Fully Centralized)
 
@@ -331,7 +331,7 @@ localizedNavigation: buildProductTranslations({
 ## Getting Help
 
 - **Documentation**: `src/config/TRANSLATIONS_REVIEW.md`
-- **Examples**: See `das-api` and `bubblegum-v2` products
+- **Exatples**: See `das-api` and `bubblegum-v2` products
 - **Issues**: File bug report with `i18n` label
 
 ---

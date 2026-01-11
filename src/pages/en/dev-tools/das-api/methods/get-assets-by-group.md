@@ -5,7 +5,7 @@ description: Return the list of assets given a group (key, value) pair
 tableOfContents: false
 ---
 
-Return the list of assets given a group (key, value) pair. For example this can be used to get all assets in a collection.
+Return the list of assets given a group (key, value) pair. For exatple this can be used to get all assets in a collection.
 
 ## Parameters
 

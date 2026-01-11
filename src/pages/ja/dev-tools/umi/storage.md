@@ -1,9 +1,9 @@
 ---
 title: アセットのアップロードとダウンロード
 metaTitle: アセットのアップロードとダウンロード | Umi
-description: Metaplex Umiを使用したアセットのアップロードとダウンロード
+description: Trezoaplex Umiを使用したアセットのアップロードとダウンロード
 ---
-Umiは、[`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html)と[`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html)インターフェースをそれぞれ介して、任意のファイルをアップロードおよびダウンロードできるようにします。
+Umiは、[`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html)と[`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html)インターフェースをそれぞれ介して、任意のファイルをアップロードおよびダウンロードできるようにします。
 
 ## 汎用ファイル
 
@@ -94,13 +94,13 @@ Umiは、アップローダーとダウンローダーの両方として機能�
 モックストレージヘルパーは[スタンドアロンパッケージ](https://github.com/metaplex-foundation/umi/tree/main/packages/umi-storage-mock)として利用可能で、個別にインストールする必要があります。
 
 ```sh
-npm install @metaplex-foundation/umi-storage-mock
+npm install @trezoaplex-foundation/umi-storage-mock
 ```
 
 その後、提供されるプラグインをUmiインスタンスに登録して、使用を開始できます。
 
 ```ts
-import { mockStorage } from '@metaplex-foundation/umi-storage-mock';
+import { mockStorage } from '@trezoaplex-foundation/umi-storage-mock';
 
 umi.use(mockStorage());
 const [myUri] = await umi.uploader.upload([myFile]);

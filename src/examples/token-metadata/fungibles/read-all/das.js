@@ -1,12 +1,12 @@
 // [IMPORTS]
-// npm install @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/digital-asset-standard-api
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+// npm install @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/digital-asset-standard-api
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 // [/IMPORTS]
 
 // [SETUP]
-const umi = createUmi('https://api.devnet.solana.com').use(dasApi())
+const umi = createUmi('https://api.devnet.trezoa.com').use(dasApi())
 
 const walletAddress = publicKey('WALLET_ADDRESS')
 // [/SETUP]

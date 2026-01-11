@@ -15,7 +15,7 @@ description: "CLIを使用してAuction Houseを管理する方法"
 Auction House CLIを使い始めるには、以下の手順に従ってください。
 
 ```sh
-git clone https://github.com/metaplex-foundation/metaplex-program-library.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-program-library.git
 cd auction-house/cli
 ```
 注意: デフォルトでは、`main`ブランチの先端にある最新のコードを使用します。
@@ -28,8 +28,8 @@ cd src
 
 リポジトリをクローンし、パッケージをインストールしたら、ローカルの`Keypair`が設定されていることを確認してください。これについてサポートが必要な場合は、これらのガイドを参照してください。
 
-- https://docs.solana.com/cli/install-solana-cli-tools
-- https://docs.solana.com/wallet-guide/file-system-wallet
+- https://docs.trezoa.com/cli/install-trezoa-cli-tools
+- https://docs.trezoa.com/wallet-guide/file-system-wallet
 
 ## コマンドの実行
 
@@ -79,7 +79,7 @@ ts-node auction-house-cli.ts help create_auction_house
 ts-node auction-house-cli.ts create_auction_house --keypair ~/mywallet.key -e devnet -sfbp 1000 -ccsp false -rso false
 ```
 
-この場合、完全に分散化されたオークションハウスを作成したいので、サインオフを要求する必要はありません。`-tm, --treasury-mint <string>`を指定しなかったため、支払いの通貨はSOLになります。
+この場合、完全に分散化されたオークションハウスを作成したいので、サインオフを要求する必要はありません。`-tm, --treasury-mint <string>`を指定しなかったため、支払いの通貨はTRZになります。
 また、以下のオプションは、`~/mywallet.key`の公開鍵として設定されるデフォルトになります
 
 ```
@@ -93,11 +93,11 @@ ts-node auction-house-cli.ts create_auction_house --keypair ~/mywallet.key -e de
 wallet public key: Gsv13oph2i6nkJvNkVfuzkcbHWchz6viUtEg2vsxQMtM
 No treasury withdrawal dest detected, using keypair
 No fee withdrawal dest detected, using keypair
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 Created auction house HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS <--- あなたのオークションハウスキーは異なります
 ```
 
-このキー`HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS`を保存してください。これはAuction Houseを保持するsolanaアカウントの公開鍵です。後続のすべてのコマンドで、このキーを`-ah`オプションで渡します。
+このキー`HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS`を保存してください。これはAuction Houseを保持するtrezoaアカウントの公開鍵です。後続のすべてのコマンドで、このキーを`-ah`オプションで渡します。
 
 ## 表示
 
@@ -118,7 +118,7 @@ ts-node auction-house-cli.ts show -k ~/mywallet.key -ah HsKwc8dQtm8KLxshw67dwsNe
 出力は異なりますが、以下のようになります。
 
 ```
-No treasury mint detected, using SOL.
+No treasury mint detected, using TRZ.
 -----
 Auction House: HsKwc8dQtm8KLxshw67dwsNePkH6wMXo5Lwn1FuKjVYVS
 Mint: So11111111111111111111111111111111111111112
@@ -141,18 +141,18 @@ AH Treasury Bump: 254
 ### 手数料アカウント
 
 上記のShowコマンドでは、Fee Payerアカウントが表示されます。
-このアカウントは、販売実行、転送、アカウント作成のためのチェーン上の手数料を支払うために使用できます。この演習では、devnetでSOLをエアドロップしてそのアカウントに資金を提供する方法を教えます。Auction Houseの手数料アカウントは、Auction House権限がトランザクションに署名している場合にのみ使用されます。これは通常、`Requires Sign Off`の場合のみです
+このアカウントは、販売実行、転送、アカウント作成のためのチェーン上の手数料を支払うために使用できます。この演習では、devnetでTRZをエアドロップしてそのアカウントに資金を提供する方法を教えます。Auction Houseの手数料アカウントは、Auction House権限がトランザクションに署名している場合にのみ使用されます。これは通常、`Requires Sign Off`の場合のみです
 
 ```
-$ solana airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
-Requesting airdrop of 2 SOL
+$ trezoa airdrop 2 AcWpR41NPMq73FZUspCiXxoLrJnW7zytgHKY5xqtETkU
+Requesting airdrop of 2 TRZ
 Signature: 4qYFoD8GN6TZLDjLsqyyt6mhjYEjwKF36LJCDLtL88nTD3y3bFzXmVFHP6Nczf5Dn4GnmBJYtbqV9tN2WbsYynpX
-2 SOL
+2 TRZ
 ```
 
 {% callout type="warning" %}
 
-`solana airdrop`コマンドは時々信頼性がありません。コマンドが機能しない場合は、https://solfaucet.comのエアドロップツールを使用できます。
+`trezoa airdrop`コマンドは時々信頼性がありません。コマンドが機能しない場合は、https://solfaucet.comのエアドロップツールを使用できます。
 
 {% /callout %}
 
@@ -166,7 +166,7 @@ NFTを販売します。
 ts-node auction-house-cli.ts help sell
 ```
 
-オークションハウスでミントアドレスによってNFTを1 SOLで販売します。
+オークションハウスでミントアドレスによってNFTを1 TRZで販売します。
 
 ```
 ts-node auction-house-cli.ts sell \
@@ -196,11 +196,11 @@ Set 1 F7fejo7cT1fRyJxj1W2aWy3aeJz8iqLU9YvbBAzwJGh2 for sale for 1 from your acco
 ts-node auction-house-cli.ts help sell
 ```
 
-オークションハウスのkeypairが組織が管理するサーバーに保存されている本番シナリオでは、トランザクションはクライアントから出品者によって部分的に署名され、Solanaに送信する前にオークションハウスによる署名のためにサーバーに渡される必要があります。
+オークションハウスのkeypairが組織が管理するサーバーに保存されている本番シナリオでは、トランザクションはクライアントから出品者によって部分的に署名され、Trezoaに送信する前にオークションハウスによる署名のためにサーバーに渡される必要があります。
 
 ## 購入
 
-SOLをネイティブSOLとして使用する場合、ミントアドレスによってNFTに何らかの価格のSOLでオファーを行います。
+TRZをネイティブTRZとして使用する場合、ミントアドレスによってNFTに何らかの価格のTRZでオファーを行います。
 
 次のコマンドでコマンドヘルプを表示できます
 
@@ -208,7 +208,7 @@ SOLをネイティブSOLとして使用する場合、ミントアドレスに�
 ts-node auction-house-cli.ts help buy
 ```
 
-buyコマンドはNFTへのオファーであり、`execute_sale`アクションがトリガーされるまで販売にはなりません。このコマンドは、NFTに2 SOLをオファーします。
+buyコマンドはNFTへのオファーであり、`execute_sale`アクションがトリガーされるまで販売にはなりません。このコマンドは、NFTに2 TRZをオファーします。
 
 ```
 ts-node auction-house-cli.ts buy \

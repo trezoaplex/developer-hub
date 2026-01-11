@@ -1,7 +1,7 @@
 ---
 title: Official Links
-metaTitle: Metaplex Official Links | Developer Hub
-description: Official Links for Metaplex
+metaTitle: Trezoaplex Official Links | Developer Hub
+description: Official Links for Trezoaplex
 ---
 
 {% official-links /%}

@@ -81,7 +81,7 @@ Owner: Token Program {% .whitespace-nowrap %}
 Token Burn 守卫包含以下设置：
 
 - **Amount（数量）**：要燃烧的代币数量。
-- **Mint（铸币账户）**：定义我们要燃烧的 SPL 代币的铸币账户地址。
+- **Mint（铸币账户）**：定义我们要燃烧的 TPL 代币的铸币账户地址。
 
 {% dialect-switcher title="使用 Token Burn 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -99,7 +99,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html)、[TokenBurn](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenBurnArgs.html)
+API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[TokenBurn](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenBurnArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -123,9 +123,9 @@ API 参考：[create](https://mpl-candy-machine.typedoc.metaplex.com/functions/c
 
 Token Burn 守卫包含以下铸造设置：
 
-- **Mint（铸币账户）**：定义我们要燃烧的 SPL 代币的铸币账户地址。
+- **Mint（铸币账户）**：定义我们要燃烧的 TPL 代币的铸币账户地址。
 
-请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokenburn)。
+请注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要提供这些铸造设置以及更多作为指令参数和剩余账户的组合。有关更多详细信息，请参阅 [Candy Guard 程序文档](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenburn)。
 
 {% dialect-switcher title="使用 Token Burn 守卫铸造" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ mintV2(umi, {
 });
 ```
 
-API 参考：[mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html)、[TokenBurnMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenBurnMintArgs.html)
+API 参考：[mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html)、[TokenBurnMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenBurnMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

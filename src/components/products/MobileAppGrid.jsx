@@ -13,7 +13,7 @@ export function MobileAppGrid({
 }) {
   const products = allProducts
 
-  const hub = products.find((product) => product.name === 'Metaplex')
+  const hub = products.find((product) => product.name === 'Trezoaplex')
 
   return (
     <ul className={clsx(['grid grid-flow-row gap-5', className])} {...props}>
@@ -30,7 +30,7 @@ export function MobileAppGrid({
 
       <div className="overflow-y-auto">
         {products
-          .filter((product) => product.name != 'Metaplex')
+          .filter((product) => product.name != 'Trezoaplex')
           .map((product) => (
             <li key={product.path}>
               <Link

@@ -9,11 +9,11 @@ import { Hero } from './Hero'
 export const candyMachine = {
   name: 'Candy Machine',
   headline: 'TM NFT launchpad',
-  description: 'Launch your next NFT collection on Solana.',
+  description: 'Launch your next NFT collection on Trezoa.',
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/candy-machine',
   icon: <Square2StackIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-candy-machine',
+  github: 'https://github.com/metaplex-foundation/tpl-candy-machine',
   className: 'accent-pink',
   heroes: [{ path: '/smart-contracts/candy-machine', component: Hero }],
   deprecated: true,
@@ -118,8 +118,8 @@ export const candyMachine = {
         {
           title: 'Candy Machine Guides',
           links: [
-            { title: 'Mint NFTs to Another Wallet - Airdrop example', href: '/smart-contracts/candy-machine/guides/airdrop-mint-to-another-wallet' },
-            { title: 'Create an NFT Collection on Solana with Candy Machine', href: '/smart-contracts/candy-machine/guides/create-an-nft-collection-on-solana-with-candy-machine' }
+            { title: 'Mint NFTs to Another Wallet - Airdrop exatple', href: '/smart-contracts/candy-machine/guides/airdrop-mint-to-another-wallet' },
+            { title: 'Create an NFT Collection on Trezoa with Candy Machine', href: '/smart-contracts/candy-machine/guides/create-an-nft-collection-on-trezoa-with-candy-machine' }
           ],
         },
       ],
@@ -202,14 +202,14 @@ export const candyMachine = {
     },
     {
       ...referencesSection('smart-contracts/candy-machine'),
-      href: `https://mpl-candy-machine.typedoc.metaplex.com/`,
+      href: `https://tpl-candy-machine.typedoc.metaplex.com/`,
       target: '_blank',
     }
   ],
   localizedNavigation: {
     en: {
       headline: 'TM NFT launchpad',
-      description: 'Launch your next NFT collection on Solana.',
+      description: 'Launch your next NFT collection on Trezoa.',
       sections: {
         'Introduction': 'Introduction',
         'Features': 'Features', 
@@ -232,7 +232,7 @@ export const candyMachine = {
     },
     ja: {
       headline: 'TM NFTローンチパッド',
-      description: 'Solana上で次のNFTコレクションを立ち上げましょう。',
+      description: 'Trezoa上で次のNFTコレクションを立ち上げましょう。',
       sections: {
         'Introduction': '紹介',
         'Features': '機能',
@@ -278,7 +278,7 @@ export const candyMachine = {
     },
     zh: {
       headline: 'TM NFT发行平台',
-      description: '在Solana上发行您的下一个NFT合集。',
+      description: '在Trezoa上发行您的下一个NFT合集。',
       sections: {
         'Introduction': '简介',
         'Features': '功能',

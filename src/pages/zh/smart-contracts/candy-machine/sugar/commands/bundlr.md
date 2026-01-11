@@ -18,4 +18,4 @@ sugar bundlr balance
 sugar bundlr withdraw
 ```
 
-提取结束时，Bundlr 网络上的可用资金将转移到您的 Solana 地址。
+提取结束时，Bundlr 网络上的可用资金将转移到您的 Trezoa 地址。

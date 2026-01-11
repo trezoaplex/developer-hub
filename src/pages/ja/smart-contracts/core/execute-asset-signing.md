@@ -1,22 +1,22 @@
 ---
 title: Executeアセット署名
 metaTitle: Executeとアセット署名者 | Core
-description: MPL CoreアセットがExecute命令を使って、命令やトランザクションに署名する方法を学びます。
+description: TPL CoreアセットがExecute命令を使って、命令やトランザクションに署名する方法を学びます。
 ---
 
-MPL CoreのExecute命令は、MPL Coreアセットに「アセット署名者（Asset Signers）」という概念を導入します。
+TPL CoreのExecute命令は、TPL Coreアセットに「アセット署名者（Asset Signers）」という概念を導入します。
 
 これらの「アセット署名者」はアセット自身の代理としてSignerとして振る舞い、次の能力を解放します。
 
-- SolanaおよびSPLトークンの送金
+- TrezoaおよびTPLトークンの送金
 - 他アカウントのオーソリティになる
 - トランザクション/インストラクション/CPIの署名を必要とする、`assetSignerPda`に割り当てられた各種の動作やバリデーションの実行
 
-MPL Coreアセットは、トランザクション/CPIに署名してブロックチェーンへ送信できます。これは実質的に、`assetSigner`という形でCoreアセットに専用のウォレットが付与されることを意味します。
+TPL Coreアセットは、トランザクション/CPIに署名してブロックチェーンへ送信できます。これは実質的に、`assetSigner`という形でCoreアセットに専用のウォレットが付与されることを意味します。
 
 ## アセット署名者PDA
 
-アセットは`assetSignerPda`アカウント/アドレスへアクセスでき、これによりMPL Coreプログラムの`execute`命令は渡された追加インストラクションを`assetSignerPda`でCPI署名して中継できます。
+アセットは`assetSignerPda`アカウント/アドレスへアクセスでき、これによりTPL Coreプログラムの`execute`命令は渡された追加インストラクションを`assetSignerPda`でCPI署名して中継できます。
 
 これにより、`assetSignerPda`アカウントは現在のアセット所有者の代理として、アカウントの命令を所有・実行できます。
 
@@ -34,7 +34,7 @@ const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
 ### 概要
 
-`execute`命令は、Coreアセットに加えて、AssetSignerがチェーン上のMPL Coreプログラムの`execute`命令に到達した際に署名されるパススルーインストラクションを渡せます。
+`execute`命令は、Coreアセットに加えて、AssetSignerがチェーン上のTPL Coreプログラムの`execute`命令に到達した際に署名されるパススルーインストラクションを渡せます。
 
 `execute`命令とその引数の概要は以下のとおりです。
 
@@ -56,7 +56,7 @@ const executeIx = await execute(umi, {
 ### バリデーション
 
 {% callout title="assetSignerPdaの検証" %}
-MPL CoreのExecute命令は「現在のアセット所有者」もトランザクションへ署名していることを検証します。これにより、`execute`命令で`assetSignerPda`を使用する際、実行できるのは常に現在のアセット所有者のみであることが保証されます。
+TPL CoreのExecute命令は「現在のアセット所有者」もトランザクションへ署名していることを検証します。これにより、`execute`命令で`assetSignerPda`を使用する際、実行できるのは常に現在のアセット所有者のみであることが保証されます。
 {% /callout %}
 
 ### Execute操作の制御
@@ -73,9 +73,9 @@ Freeze Executeプラグインが特に有用なケース:
 
 ## 例
 
-### アセット署名者からSOLを送金
+### アセット署名者からTRZを送金
 
-次の例では、`assetSignerPda`に送られていたSOLを任意の宛先へ送金します。
+次の例では、`assetSignerPda`に送られていたTRZを任意の宛先へ送金します。
 
 ```js
 import {
@@ -83,9 +83,9 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
-import { transferSol } from '@metaplex-foundation/mpl-toolbox'
-import { publickey, createNoopSigner, sol } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey, createNoopSigner, trz } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -97,7 +97,7 @@ const collection =
     ? await fetchCollection(umi, asset.updateAuthority.address)
     : undefined
 
-// アセット署名者の口座残高は1 SOL
+// アセット署名者の口座残高は1 TRZ
 const assetSignerPda = findAssetSignerPda(umi, { asset: assetId })
 
 // 送金先アカウント
@@ -110,7 +110,7 @@ const transferSolIx = transferSol(umi, {
   // 送金先
   destination,
   // 送金額
-  amount: sol(0.5),
+  amount: trz(0.5),
 })
 
 // `execute`命令を呼び出して送信
@@ -126,9 +126,9 @@ const res = await execute(umi, {
 console.log({ res })
 ```
 
-### アセット署名者からSPLトークンを送金
+### アセット署名者からTPLトークンを送金
 
-次の例では、`assetSignerPda`のSPLトークン残高の一部を宛先へ送金します。
+次の例では、`assetSignerPda`のTPLトークン残高の一部を宛先へ送金します。
 
 この例は、基底ウォレットアドレスに対する派生トークンアカウントのベストプラクティスに基づいています。トークンが`assetSignerPda`アドレスに基づく正しい派生トークンアカウントにない場合、この例は調整が必要です。
 
@@ -138,12 +138,12 @@ import {
   findAssetSignerPda,
   fetchAsset,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 import {
   transferTokens,
   findAssociatedTokenPda,
-} from '@metaplex-foundation/mpl-toolbox'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-toolbox'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 const assetId = publickey('11111111111111111111111111111111')
 
@@ -203,8 +203,8 @@ import {
   fetchCollection,
   findAssetSignerPda,
   transfer,
-} from '@metaplex-foundation/mpl-core'
-import { publickey } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-core'
+import { publickey } from '@trezoaplex-foundation/umi'
 
 // 移転したいアセット
 const assetId = publickey('11111111111111111111111111111111')

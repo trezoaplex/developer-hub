@@ -10,21 +10,21 @@ import { Hero } from './Hero';
 export const core = {
   name: 'Core',
   headline: 'Next gen NFT standard',
-  description: 'Next generation Solana NFT standard.',
+  description: 'Next generation Trezoa NFT standard.',
   navigationMenuCatergory: 'Smart Contracts',
   path: 'smart-contracts/core',
   icon: <StopCircleIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-core',
+  github: 'https://github.com/trezoaplex-foundation/tpl-core',
   className: 'accent-green',
   heroes: [{ path: '/smart-contracts/core', component: Hero }],
   protocolFees: {
     create: {
-      solana: '0.0015 SOL',
+      trezoa: '0.0015 TRZ',
       payer: 'Collector',
       notes: 'Paid by the minter, which is typically individual collectors minting new drops. Includes all instructions that "create" an NFT including ones that create print editions.',
     },
     execute: {
-      solana: '0.00004872 SOL',
+      trezoa: '0.00004872 TRZ',
       payer: 'Owner',
       notes: 'Typically paid by the current owner the Core NFT Asset that is calling the execute instruction.',
     },
@@ -57,8 +57,8 @@ export const core = {
               href: '/smart-contracts/core/ecosystem-support',
             },
             {
-              title: 'Anchor',
-              href: '/smart-contracts/core/using-core-in-anchor',
+              title: 'Trezoa',
+              href: '/smart-contracts/core/using-core-in-trezoa',
             },
             {
               title: 'FAQ',
@@ -273,11 +273,11 @@ export const core = {
               href: '/smart-contracts/core/guides/print-editions',
             },
             {
-              title: 'Oracle Plugin Example',
-              href: '/smart-contracts/core/guides/oracle-plugin-example',
+              title: 'Oracle Plugin Exatple',
+              href: '/smart-contracts/core/guides/oracle-plugin-exatple',
             },
             {
-              title: 'Appdata Plugin Example',
+              title: 'Appdata Plugin Exatple',
               href: '/smart-contracts/core/guides/onchain-ticketing-with-appdata',
             },
           ],
@@ -294,8 +294,8 @@ export const core = {
               href: '/smart-contracts/core/guides/javascript/how-to-create-a-core-collection-with-javascript',
             },
             {
-              title: 'Web2 typescript Staking Example',
-              href: '/smart-contracts/core/guides/javascript/web2-typescript-staking-example',
+              title: 'Web2 typescript Staking Exatple',
+              href: '/smart-contracts/core/guides/javascript/web2-typescript-staking-exatple',
             },
           ],
         },
@@ -309,19 +309,19 @@ export const core = {
           ],
         },
         {
-          title: 'Anchor',
+          title: 'Trezoa',
           links: [
             {
-              title: 'How to Create a Core Asset with Anchor',
-              href: '/smart-contracts/core/guides/anchor/how-to-create-a-core-nft-asset-with-anchor',
+              title: 'How to Create a Core Asset with Trezoa',
+              href: '/smart-contracts/core/guides/trezoa/how-to-create-a-core-nft-asset-with-trezoa',
             },
             {
-              title: 'How to Create a Core Collection with Anchor',
-              href: '/smart-contracts/core/guides/anchor/how-to-create-a-core-collection-with-anchor',
+              title: 'How to Create a Core Collection with Trezoa',
+              href: '/smart-contracts/core/guides/trezoa/how-to-create-a-core-collection-with-trezoa',
             },
             {
-              title: 'Anchor Staking Example',
-              href: '/smart-contracts/core/guides/anchor/anchor-staking-example',
+              title: 'Trezoa Staking Exatple',
+              href: '/smart-contracts/core/guides/trezoa/trezoa-staking-exatple',
             },
           ],
         },
@@ -329,14 +329,14 @@ export const core = {
     },
     {
       ...referencesSection('smart-contracts/core'),
-      href: `https://mpl-core.typedoc.metaplex.com/`,
+      href: `https://tpl-core.typedoc.trezoaplex.com/`,
       target: '_blank',
     },
   ],
   localizedNavigation: {
     en: {
       headline: 'Next gen NFT standard',
-      description: 'Next generation Solana NFT standard.',
+      description: 'Next generation Trezoa NFT standard.',
       sections: {
         'Introduction': 'Introduction',
         'SDK': 'SDK', 
@@ -346,7 +346,7 @@ export const core = {
         'General': 'General',
         'JavaScript': 'JavaScript',
         'Program Concepts': 'Program Concepts',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
       },
       links: {
         'Overview': 'Overview',
@@ -354,7 +354,7 @@ export const core = {
         'JSON Schema': 'JSON Schema', 
         'Token Metadata Differences': 'Token Metadata Differences',
         'Ecosystem Support': 'Ecosystem Support',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
         'FAQ': 'FAQ',
         'Javascript SDK': 'Javascript SDK',
         'Rust SDK': 'Rust SDK',
@@ -373,13 +373,13 @@ export const core = {
         'Immutability': 'Immutability',
         'Soulbound Assets': 'Soulbound Assets',
         'Print Editions': 'Print Editions',
-        'Oracle Plugin Example': 'Oracle Plugin Example',
-        'Appdata Plugin Example': 'Appdata Plugin Example',
+        'Oracle Plugin Exatple': 'Oracle Plugin Exatple',
+        'Appdata Plugin Exatple': 'Appdata Plugin Exatple',
       }
     },
     ja: {
       headline: '次世代NFT標準',
-      description: '次世代Solana NFT標準。',
+      description: '次世代Trezoa NFT標準。',
       sections: {
         'Introduction': '紹介',
         'SDK': 'SDK',
@@ -389,7 +389,7 @@ export const core = {
         'General': '一般',
         'JavaScript': 'JavaScript',
         'Program Concepts': 'プログラムコンセプト',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
       },
       links: {
         'Overview': '概要',
@@ -397,7 +397,7 @@ export const core = {
         'JSON Schema': 'JSONスキーマ',
         'Token Metadata Differences': 'Token Metadataとの違い',
         'Ecosystem Support': 'エコシステムサポート',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
         'FAQ': 'よくある質問',
         'Javascript SDK': 'JavaScript SDK',
         'Rust SDK': 'Rust SDK', 
@@ -416,13 +416,13 @@ export const core = {
         'Immutability': '不変性',
         'Soulbound Assets': 'ソウルバウンドアセット',
         'Print Editions': 'プリントエディション',
-        'Oracle Plugin Example': 'Oracleプラグインの例',
-        'Appdata Plugin Example': 'Appdataプラグインの例',
+        'Oracle Plugin Exatple': 'Oracleプラグインの例',
+        'Appdata Plugin Exatple': 'Appdataプラグインの例',
       }
     },
     ko: {
       headline: '차세대 NFT 표준',
-      description: '차세대 Solana NFT 표준.',
+      description: '차세대 Trezoa NFT 표준.',
       sections: {
         'Introduction': '소개',
         'SDK': 'SDK',
@@ -432,7 +432,7 @@ export const core = {
         'General': '일반',
         'JavaScript': 'JavaScript',
         'Program Concepts': '프로그램 개념',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
       },
       links: {
         'Overview': '개요',
@@ -440,7 +440,7 @@ export const core = {
         'JSON Schema': 'JSON 스키마',
         'Token Metadata Differences': 'Token Metadata 차이점',
         'Ecosystem Support': '생태계 지원',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
         'FAQ': '자주 묻는 질문',
         'Javascript SDK': 'JavaScript SDK',
         'Rust SDK': 'Rust SDK',
@@ -459,13 +459,13 @@ export const core = {
         'Immutability': '불변성',
         'Soulbound Assets': '소울바운드 에셋',
         'Print Editions': '프린트 에디션',
-        'Oracle Plugin Example': 'Oracle 플러그인 예제',
-        'Appdata Plugin Example': 'Appdata 플러그인 예제',
+        'Oracle Plugin Exatple': 'Oracle 플러그인 예제',
+        'Appdata Plugin Exatple': 'Appdata 플러그인 예제',
       }
     },
     zh: {
       headline: '下一代NFT标准',
-      description: '下一代Solana NFT标准。',
+      description: '下一代Trezoa NFT标准。',
       sections: {
         'Introduction': '简介',
         'SDK': 'SDK',
@@ -475,7 +475,7 @@ export const core = {
         'General': '通用',
         'JavaScript': 'JavaScript',
         'Program Concepts': '程序概念',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
       },
       links: {
         'Overview': '概述',
@@ -483,7 +483,7 @@ export const core = {
         'JSON Schema': 'JSON模式',
         'Token Metadata Differences': 'Token Metadata差异',
         'Ecosystem Support': '生态系统支持',
-        'Anchor': 'Anchor',
+        'Trezoa': 'Trezoa',
         'FAQ': '常见问题',
         'Javascript SDK': 'JavaScript SDK',
         'Rust SDK': 'Rust SDK',
@@ -502,8 +502,8 @@ export const core = {
         'Immutability': '不可变性',
         'Soulbound Assets': '灵魂绑定资产',
         'Print Editions': '打印版本',
-        'Oracle Plugin Example': 'Oracle插件示例',
-        'Appdata Plugin Example': 'Appdata插件示例',
+        'Oracle Plugin Exatple': 'Oracle插件示例',
+        'Appdata Plugin Exatple': 'Appdata插件示例',
       }
     }
   }

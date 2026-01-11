@@ -1,10 +1,10 @@
 ---
 title: Editionプラグイン
 metaTitle: Editionプラグイン | Core
-description: MPL Core Editionプラグインについて学びます。
+description: TPL Core Editionプラグインについて学びます。
 ---
 
-Editionプラグインは「権限管理型（Authority Managed）」プラグインで、アセット内部にエディション番号を格納します。今後追加予定のMaster Editionプラグインと組み合わせることで、[Metaplex Token MetadataにおけるEditionの概念](/token-metadata/print)に近い表現が可能になります。
+Editionプラグインは「権限管理型（Authority Managed）」プラグインで、アセット内部にエディション番号を格納します。今後追加予定のMaster Editionプラグインと組み合わせることで、[Trezoaplex Token MetadataにおけるEditionの概念](/token-metadata/print)に近い表現が可能になります。
 
 Editionプラグインの主な用途:
 
@@ -21,8 +21,8 @@ Editionプラグインの主な用途:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ❌  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ❌  |
 
 ## 引数
 
@@ -38,19 +38,19 @@ Editionsプラグインはアセット作成時に追加する必要がありま
 
 ### Mutable（可変）プラグインで作成
 
-{% dialect-switcher title="Editionプラグイン付きMPL Coreアセットの作成" %}
+{% dialect-switcher title="Editionプラグイン付きTPL Coreアセットの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 
 const result = create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Edition',
@@ -66,15 +66,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -86,7 +86,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Asset".into())
-        .uri("https://example.com/my-asset.json".into())
+        .uri("https://exatple.com/my-asset.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition { number: 1 })
         }])
@@ -121,21 +121,21 @@ pub async fn create_asset_with_plugin() {
 
 不変のEditionプラグインでアセットを作成するには、以下のようにします。
 
-{% dialect-switcher title="MPL Coreアセットへ不変のEditionプラグインを追加" %}
+{% dialect-switcher title="TPL Coreアセットへ不変のEditionプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 不変化させるには、権限を`nonePluginAuthority()`相当（`{ type: 'None' }`）に設定します。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   plugins: [
     {
       type: 'Edition',
@@ -152,15 +152,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -172,7 +172,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition { number: 1 }),
             authority: None,
@@ -212,8 +212,8 @@ Editionsプラグインが可変であれば、他プラグイン同様に更新
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 

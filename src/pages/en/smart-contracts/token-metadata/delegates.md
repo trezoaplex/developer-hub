@@ -84,9 +84,9 @@ There exist 7 different types of Metadata Delegates, each with a different scope
 
 Notice that the Metadata delegates whose name ends with `Item` can only act on themselves, whereas the other ones can also act on the collection items of the delegate asset. For instance, say we have a Collection NFT A that includes NFTs B and C. When we approve a **Data** delegate on A, we can update the `data` object of NFTs A, B and C. However, when we approve a **Data Item** delegate on A, we can only update the `data` object of NFT A.
 
-Additionally, the **Collection** delegate is a little special as it also allows us to verify/unverify the delegated NFT on the items of the collection. In the example above, when we approve a **Collection** delegate on A, we can verify/unverify that collection on NFTs B and C.
+Additionally, the **Collection** delegate is a little special as it also allows us to verify/unverify the delegated NFT on the items of the collection. In the exatple above, when we approve a **Collection** delegate on A, we can verify/unverify that collection on NFTs B and C.
 
-Let's go through each of these Metadata delegates in a bit more detail and provide code samples for approving, revoking and using them.
+Let's go through each of these Metadata delegates in a bit more detail and provide code satples for approving, revoking and using them.
 
 ### Authority Item Delegate
 
@@ -103,7 +103,7 @@ Let's go through each of these Metadata delegates in a bit more detail and provi
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateAuthorityItemV1(umi, {
   mint,
@@ -118,7 +118,7 @@ await delegateAuthorityItemV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeAuthorityItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeAuthorityItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeAuthorityItemV1(umi, {
   mint,
@@ -133,7 +133,7 @@ await revokeAuthorityItemV1(umi, {
 {% totem-accordion title="Delegated update" %}
 
 ```ts
-import { updateAsAuthorityItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsAuthorityItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsAuthorityItemDelegateV2(umi, {
   mint,
@@ -163,7 +163,7 @@ await updateAsAuthorityItemDelegateV2(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionV1(umi, {
   mint,
@@ -178,7 +178,7 @@ await delegateCollectionV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeCollectionV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionV1(umi, {
   mint,
@@ -196,7 +196,7 @@ await revokeCollectionV1(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -215,7 +215,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   updateAsCollectionDelegateV2,
   collectionToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionDelegateV2(umi, {
   mint,
@@ -233,7 +233,7 @@ await updateAsCollectionDelegateV2(umi, {
 import {
   verifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -250,7 +250,7 @@ await verifyCollectionV1(umi, {
 import {
   unverifyCollectionV1,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCollectionV1(umi, {
   metadata: findMetadataPda(umi, { mint }),
@@ -277,7 +277,7 @@ await unverifyCollectionV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateCollectionItemV1(umi, {
   mint,
@@ -292,7 +292,7 @@ await delegateCollectionItemV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeCollectionItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeCollectionItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeCollectionItemV1(umi, {
   mint,
@@ -307,7 +307,7 @@ await revokeCollectionItemV1(umi, {
 {% totem-accordion title="Delegated update" %}
 
 ```ts
-import { updateAsCollectionItemDelegateV2 } from '@metaplex-foundation/mpl-token-metadata'
+import { updateAsCollectionItemDelegateV2 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await updateAsCollectionItemDelegateV2(umi, {
   mint,
@@ -337,7 +337,7 @@ await updateAsCollectionItemDelegateV2(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataV1(umi, {
   mint,
@@ -352,7 +352,7 @@ await delegateDataV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeDataV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataV1(umi, {
   mint,
@@ -370,7 +370,7 @@ await revokeDataV1(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -388,7 +388,7 @@ await updateAsDataDelegateV2(umi, {
 import {
   updateAsDataDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataDelegateV2(umi, {
@@ -418,7 +418,7 @@ await updateAsDataDelegateV2(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateDataItemV1(umi, {
   mint,
@@ -433,7 +433,7 @@ await delegateDataItemV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeDataItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeDataItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeDataItemV1(umi, {
   mint,
@@ -451,7 +451,7 @@ await revokeDataItemV1(umi, {
 import {
   updateAsDataItemDelegateV2,
   fetchMetadataFromSeeds,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const initialMetadata = await fetchMetadataFromSeeds(umi, { mint })
 await updateAsDataItemDelegateV2(umi, {
@@ -480,7 +480,7 @@ await updateAsDataItemDelegateV2(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigV1(umi, {
   mint,
@@ -495,7 +495,7 @@ await delegateProgrammableConfigV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeProgrammableConfigV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigV1(umi, {
   mint,
@@ -513,8 +513,8 @@ await revokeProgrammableConfigV1(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -532,8 +532,8 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 import {
   updateAsAuthorityItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigDelegateV2(umi, {
   mint,
@@ -563,7 +563,7 @@ await updateAsProgrammableConfigDelegateV2(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateProgrammableConfigItemV1(umi, {
   mint,
@@ -578,7 +578,7 @@ await delegateProgrammableConfigItemV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeProgrammableConfigItemV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeProgrammableConfigItemV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeProgrammableConfigItemV1(umi, {
   mint,
@@ -596,8 +596,8 @@ await revokeProgrammableConfigItemV1(umi, {
 import {
   updateAsProgrammableConfigItemDelegateV2,
   ruleSetToggle,
-} from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+} from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 await updateAsProgrammableConfigItemDelegateV2(umi, {
   mint,
@@ -615,11 +615,11 @@ await updateAsProgrammableConfigItemDelegateV2(umi, {
 
 ## Token Delegates
 
-Token Delegates are delegates that operate at the Token level. This means they are spl-token delegates that are stored directly on the Token account of the SPL Token program. As such Token Delegates allow delegates to **transfer and burn tokens** on behalf of the owner but also **lock and unlock tokens** to prevent the owner from transferring, burning or even revoking the delegate. These delegates are crucial for applications like escrowless marketplaces, staking, asset loans, etc.
+Token Delegates are delegates that operate at the Token level. This means they are tpl-token delegates that are stored directly on the Token account of the TPL Token program. As such Token Delegates allow delegates to **transfer and burn tokens** on behalf of the owner but also **lock and unlock tokens** to prevent the owner from transferring, burning or even revoking the delegate. These delegates are crucial for applications like escrowless marketplaces, staking, asset loans, etc.
 
-Whilst there is only one type of delegate offered by the SPL Token program, [Programmable NFTs](/smart-contracts/token-metadata/pnfts) (PNFTs) allowed the Token Metadata program to provide more granular delegates that can be selected on a per-case basis. This is because PNFTs are always frozen on the SPL Token program which means we can build a delegate system on top of it.
+Whilst there is only one type of delegate offered by the TPL Token program, [Programmable NFTs](/smart-contracts/token-metadata/pnfts) (PNFTs) allowed the Token Metadata program to provide more granular delegates that can be selected on a per-case basis. This is because PNFTs are always frozen on the TPL Token program which means we can build a delegate system on top of it.
 
-We store that delegate system on a PNFT-specific account called the **Token Record** PDA — whose seeds are `["metadata", program id, mint id, "token_record", token account id]`. We synchronise the delegated authority on the SPL Token program as well but the tokens are always frozen. It is the responsibility of the Token Record account to keep track of whether the asset is really locked or not.
+We store that delegate system on a PNFT-specific account called the **Token Record** PDA — whose seeds are `["metadata", program id, mint id, "token_record", token account id]`. We synchronise the delegated authority on the TPL Token program as well but the tokens are always frozen. It is the responsibility of the Token Record account to keep track of whether the asset is really locked or not.
 
 {% diagram height="h-64 md:h-[600px]" %}
 {% node %}
@@ -705,20 +705,20 @@ There exist 6 different types of Token Delegates, each with a different scope of
 | Utility         | ✅          | ❌       | ✅   | PNFTs only       |                                                           |
 | Staking         | ✅          | ❌       | ❌   | PNFTs only       |                                                           |
 
-Notice that the **Standard** delegate has a lot more power than the other PNFT-specific delegates as we must simply defer to the spl-token delegate. However, the other delegates are more granular and can be used in more specific use cases. For instance, the **Sale** delegate is perfect for listing assets on marketplaces since they forbid the owner to burn or transfer as long as the delegate is set.
+Notice that the **Standard** delegate has a lot more power than the other PNFT-specific delegates as we must sitply defer to the tpl-token delegate. However, the other delegates are more granular and can be used in more specific use cases. For instance, the **Sale** delegate is perfect for listing assets on marketplaces since they forbid the owner to burn or transfer as long as the delegate is set.
 
-Let's go through each of these Token delegates in a bit more detail and provide code samples for approving, revoking and using them.
+Let's go through each of these Token delegates in a bit more detail and provide code satples for approving, revoking and using them.
 
 ### Standard Delegate
 
-As mentioned above, the Standard Delegate is a wrapper around spl-token delegates. Whilst we could simply send instructions to the Token program directly, this delegate aims to offer the same API on Token Metadata regardless of the Token Standard. Additionally, Standard Delegates are able to lock/unlock assets which is not possible with native spl-token delegates.
+As mentioned above, the Standard Delegate is a wrapper around tpl-token delegates. Whilst we could sitply send instructions to the Token program directly, this delegate aims to offer the same API on Token Metadata regardless of the Token Standard. Additionally, Standard Delegates are able to lock/unlock assets which is not possible with native tpl-token delegates.
 
 Here are some key properties of the Standard Delegate:
 
 - This delegate does not work with Programmable Non-Fungibles.
 - The Delegate Authority can transfer the asset to any address. Doing so will revoke the Delegate Authority.
 - The Delegate Authority can burn the asset.
-- The Delegate Authority can lock the asset — also known as "freezing" the asset on the Token program. Until the Delegate Authority unlocks (or "thaw") the asset, the owner cannot transfer it, burn it, or revoke the Delegate Authority. This is specific to the Standard Delegate and cannot be done with a native spl-token delegate.
+- The Delegate Authority can lock the asset — also known as "freezing" the asset on the Token program. Until the Delegate Authority unlocks (or "thaw") the asset, the owner cannot transfer it, burn it, or revoke the Delegate Authority. This is specific to the Standard Delegate and cannot be done with a native tpl-token delegate.
 - When used with fungible assets, an amount greater than 1 can be provided to specify the number of tokens to delegate to the Delegate Authority.
 
 {% dialect-switcher title="Work with Standard delegates" %}
@@ -728,7 +728,7 @@ Here are some key properties of the Standard Delegate:
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStandardV1(umi, {
   mint,
@@ -744,7 +744,7 @@ await delegateStandardV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeStandardV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStandardV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStandardV1(umi, {
   mint,
@@ -760,7 +760,7 @@ await revokeStandardV1(umi, {
 {% totem-accordion title="Delegated transfer" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -776,7 +776,7 @@ await transferV1(umi, {
 {% totem-accordion title="Delegated burn" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -791,7 +791,7 @@ await burnV1(umi, {
 {% totem-accordion title="Lock (freeze)" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -805,7 +805,7 @@ await lockV1(umi, {
 {% totem-accordion title="Unlock (thaw)" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -833,7 +833,7 @@ await unlockV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateSaleV1(umi, {
   mint,
@@ -849,7 +849,7 @@ await delegateSaleV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeSaleV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeSaleV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeSaleV1(umi, {
   mint,
@@ -865,7 +865,7 @@ await revokeSaleV1(umi, {
 {% totem-accordion title="Delegated transfer" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -895,7 +895,7 @@ await transferV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateTransferV1(umi, {
   mint,
@@ -911,7 +911,7 @@ await delegateTransferV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeTransferV1(umi, {
   mint,
@@ -927,7 +927,7 @@ await revokeTransferV1(umi, {
 {% totem-accordion title="Delegated transfer" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -957,7 +957,7 @@ await transferV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateLockedTransferV1(umi, {
   mint,
@@ -973,7 +973,7 @@ await delegateLockedTransferV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeLockedTransferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeLockedTransferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeLockedTransferV1(umi, {
   mint,
@@ -989,7 +989,7 @@ await revokeLockedTransferV1(umi, {
 {% totem-accordion title="Delegated transfer" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -1005,7 +1005,7 @@ await transferV1(umi, {
 {% totem-accordion title="Lock" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1019,7 +1019,7 @@ await lockV1(umi, {
 {% totem-accordion title="Unlock" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1047,7 +1047,7 @@ await unlockV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateUtilityV1(umi, {
   mint,
@@ -1063,7 +1063,7 @@ await delegateUtilityV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeUtilityV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeUtilityV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeUtilityV1(umi, {
   mint,
@@ -1079,7 +1079,7 @@ await revokeUtilityV1(umi, {
 {% totem-accordion title="Delegated burn" %}
 
 ```ts
-import { burnV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { burnV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await burnV1(umi, {
   mint,
@@ -1094,7 +1094,7 @@ await burnV1(umi, {
 {% totem-accordion title="Lock" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1108,7 +1108,7 @@ await lockV1(umi, {
 {% totem-accordion title="Unlock" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1135,7 +1135,7 @@ await unlockV1(umi, {
 {% totem-accordion title="Approve" %}
 
 ```ts
-import { delegateStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { delegateStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await delegateStakingV1(umi, {
   mint,
@@ -1151,7 +1151,7 @@ await delegateStakingV1(umi, {
 {% totem-accordion title="Revoke" %}
 
 ```ts
-import { revokeStakingV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { revokeStakingV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await revokeStakingV1(umi, {
   mint,
@@ -1167,7 +1167,7 @@ await revokeStakingV1(umi, {
 {% totem-accordion title="Lock" %}
 
 ```ts
-import { lockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { lockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await lockV1(umi, {
   mint,
@@ -1181,7 +1181,7 @@ await lockV1(umi, {
 {% totem-accordion title="Unlock" %}
 
 ```ts
-import { unlockV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unlockV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unlockV1(umi, {
   mint,
@@ -1202,4 +1202,4 @@ Finally, it is worth noting that — before this delegate system — collection 
 
 That being said, the Token Metadata program still accepts these legacy collection delegates wherever a new Collection delegate is expected. This is done to ensure backward compatibility with assets that are still delegating to these legacy delegates.
 
-You can learn more about them [in the Token Metadata program](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs) directly.
+You can learn more about them [in the Token Metadata program](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/src/instruction/collection.rs) directly.

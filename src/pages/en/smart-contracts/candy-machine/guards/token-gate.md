@@ -83,7 +83,7 @@ contains x amount tokens{% .whitespace-nowrap %}
 The Token Gate guard contains the following settings:
 
 - **Amount**: The number of tokens required.
-- **Mint**: The address of the mint account defining the SPL Token we want to gate with.
+- **Mint**: The address of the mint account defining the TPL Token we want to gate with.
 
 {% dialect-switcher title="Set up a Candy Machine using the Token Gate guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -101,7 +101,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenGate](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenGateArgs.html)
+API References: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenGate](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenGateArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -125,9 +125,9 @@ Add this object into the guard section your config.json file:
 
 The Token Gate guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to gate with.
+- **Mint**: The address of the mint account defining the TPL Token we want to gate with.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-candy-machine/tree/main/programs/candy-guard#tokengate) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokengate) for more details.
 
 {% dialect-switcher title="Mint with the Token Gate Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -144,7 +144,7 @@ mintV2(umi, {
 });
 ```
 
-API References: [mintV2](https://mpl-candy-machine.typedoc.metaplex.com/functions/mintV2.html), [TokenGateMintArgs](https://mpl-candy-machine.typedoc.metaplex.com/types/TokenGateMintArgs.html)
+API References: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/mintV2.html), [TokenGateMintArgs](https://tpl-candy-machine.typedoc.trezoaplex.com/types/TokenGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

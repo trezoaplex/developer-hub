@@ -1,13 +1,13 @@
 ---
-title: Solana에서 NFT를 만드는 방법
-metaTitle: Solana에서 NFT를 만드는 방법 | Token Metadata 가이드
-description: Metaplex로 Solana 블록체인에서 NFT를 만드는 방법을 배우세요.
+title: Trezoa에서 NFT를 만드는 방법
+metaTitle: Trezoa에서 NFT를 만드는 방법 | Token Metadata 가이드
+description: Trezoaplex로 Trezoa 블록체인에서 NFT를 만드는 방법을 배우세요.
 # /components/guides/index.js의 날짜도 업데이트하는 것을 잊지 마세요
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-이것은 Metaplex Token Metadata 프로토콜을 사용하여 Solana 블록체인에서 NFT를 만드는 방법에 대한 초기 가이드입니다.
+이것은 Trezoaplex Token Metadata 프로토콜을 사용하여 Trezoa 블록체인에서 NFT를 만드는 방법에 대한 초기 가이드입니다.
 
 ## 전제조건
 
@@ -30,22 +30,22 @@ npm init
 
 이 가이드에 필요한 패키지를 설치하세요.
 
-{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@solana/spl-token"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults" ,"tokenMetadata", "core", "@trezoa/tpl-token"] type="npm" /%}
 
 ```js
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```js
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```js
-npm i @metaplex-foundation/mpl-token-metadata
+npm i @trezoaplex-foundation/tpl-token-metadata
 ```
 
 ```js
-npm i @metaplex-foundation/umi-uploader-irys;
+npm i @trezoaplex-foundation/umi-uploader-irys;
 ```
 
 ### 임포트와 래퍼 함수
@@ -53,17 +53,17 @@ npm i @metaplex-foundation/umi-uploader-irys;
 여기서 이 특정 가이드에 필요한 모든 임포트를 정의하고 모든 코드가 실행될 래퍼 함수를 만듭니다.
 
 ```ts
-import { createProgrammableNft, mplTokenMetadata } from "@metaplex-foundation/mpl-token-metadata";
+import { createProgrammableNft, tplTokenMetadata } from "@trezoaplex-foundation/tpl-token-metadata";
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   signerIdentity,
-  sol,
-} from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+  trz,
+} from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 import fs from "fs";
 import path from "path";
 
@@ -87,8 +87,8 @@ createNft()
 ### 새 지갑 생성
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 메인넷 주소: "https://node1.irys.xyz"
@@ -103,15 +103,15 @@ const signer = generateSigner(umi)
 // umi에게 새 서명자를 사용하도록 지시.
 umi.use(signerIdentity(signer))
 
-// 이것은 테스트를 위해 데브넷에서만 SOL을 에어드랍합니다.
+// 이것은 테스트를 위해 데브넷에서만 TRZ을 에어드랍합니다.
 await umi.rpc.airdrop(umi.identity.publickey)
 ```
 
 ### 기존 지갑 사용
 
 ```ts
-const umi = createUmi("https://api.devnet.solana.com")
-  .use(mplTokenMetadata())
+const umi = createUmi("https://api.devnet.trezoa.com")
+  .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 메인넷 주소: "https://node1.irys.xyz"
@@ -179,9 +179,9 @@ console.log(imageUri[0])
 ```json
 {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": "https://arweave.net/my-image",
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -212,7 +212,7 @@ console.log(imageUri[0])
 
 #### symbol
 
-토큰의 줄임말. Solana의 줄임말은 `SOL`입니다.
+토큰의 줄임말. Trezoa의 줄임말은 `TRZ`입니다.
 
 #### description
 
@@ -228,9 +228,9 @@ console.log(imageUri[0])
 
 const metadata = {
   "name": "My NFT",
-  "description": "This is an NFT on Solana",
+  "description": "This is an NFT on Trezoa",
   "image": imageUri[0],
-  "external_url": "https://example.com/my-nft.json",
+  "external_url": "https://exatple.com/my-nft.json",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -293,7 +293,7 @@ const tx = await createNft(umi, {
 }).sendAndConfirm(umi)
 
 // 마지막으로 체인에서 확인할 수 있는 서명을 역직렬화할 수 있습니다.
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -305,7 +305,7 @@ console.log(base58.deserialize(tx.signature)[0])
 const nftSigner = generateSigner(umi)
 
 // NFT를 위한 규칙 세트를 결정합니다.
-// Metaplex 규칙 세트 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+// Trezoaplex 규칙 세트 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
 // 호환성 규칙 세트 - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
 const ruleset = null // 또는 위에서 publicKey를 설정
 
@@ -318,7 +318,7 @@ const tx = await createProgrammableNft(umi, {
 }).sendAndConfirm(umi)
 
 // 마지막으로 체인에서 확인할 수 있는 서명을 역직렬화할 수 있습니다.
-// import { base58 } from "@metaplex-foundation/umi/serializers";
+// import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 console.log(base58.deserialize(tx.signature)[0])
 ```
@@ -326,17 +326,17 @@ console.log(base58.deserialize(tx.signature)[0])
 ## 전체 코드 예제
 
 ```js
-import { createProgrammableNft } from '@metaplex-foundation/mpl-token-metadata'
+import { createProgrammableNft } from '@trezoaplex-foundation/tpl-token-metadata'
 import {
   createGenericFile,
   generateSigner,
   percentAmount,
   publicKey,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -345,8 +345,8 @@ const createNft = async () => {
   // ** Umi 설정 **
   //
 
-  const umi = createUmi("https://api.devnet.solana.com")
-    .use(mplTokenMetadata())
+  const umi = createUmi("https://api.devnet.trezoa.com")
+    .use(tplTokenMetadata())
   .use(
     irysUploader({
       // 메인넷 주소: "https://node1.irys.xyz"
@@ -359,11 +359,11 @@ const createNft = async () => {
 
   umi.use(signerIdentity(signer));
 
-  // identity에 1 SOL 에어드랍
+  // identity에 1 TRZ 에어드랍
   // 429 요청이 너무 많다는 오류가 발생하면
   // 파일시스템 지갑 방법을 사용하거나 rpc를 변경해야 할 수 있습니다.
-  console.log("Airdropping 1 SOL to identity");
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
+  console.log("Airdropping 1 TRZ to identity");
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
 
   //
   // ** Arweave에 이미지 업로드 **
@@ -400,9 +400,9 @@ const createNft = async () => {
 
   const metadata = {
     name: "My Nft",
-    description: "This is an Nft on Solana",
+    description: "This is an Nft on Trezoa",
     image: imageUri[0],
-    external_url: "https://example.com",
+    external_url: "https://exatple.com",
     attributes: [
       {
         trait_type: "trait1",
@@ -438,7 +438,7 @@ const createNft = async () => {
   const nftSigner = generateSigner(umi);
 
   // NFT를 위한 규칙 세트를 결정합니다.
-  // Metaplex 규칙 세트 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
+  // Trezoaplex 규칙 세트 - publicKey("eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9")
   // 호환성 규칙 세트 - publicKey("AdH2Utn6Fus15ZhtenW4hZBQnvtLgM1YCW2MfVp7pYS5")
   const ruleset = null // 또는 위에서 publicKey를 설정
 
@@ -456,11 +456,11 @@ const createNft = async () => {
 
   // 서명과 트랜잭션 및 NFT 링크를 로그로 출력합니다.
   console.log("\npNFT Created")
-  console.log("View Transaction on Solana Explorer");
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`);
+  console.log("View Transaction on Trezoa Explorer");
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`);
   console.log("\n");
-  console.log("View NFT on Metaplex Explorer");
-  console.log(`https://explorer.solana.com/address/${nftSigner.publicKey}?cluster=devnet`);
+  console.log("View NFT on Trezoaplex Explorer");
+  console.log(`https://explorer.trezoa.com/address/${nftSigner.publicKey}?cluster=devnet`);
 }
 
 createNft()

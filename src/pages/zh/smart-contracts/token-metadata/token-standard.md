@@ -4,11 +4,11 @@ metaTitle: 代币标准 | Token Metadata
 description: Token Metadata 支持的各种代币标准概述
 ---
 
-随着 Solana 上代币使用的演变，越来越明显的是，代币类型不仅仅是"同质化"和"非同质化"代币。
+随着 Trezoa 上代币使用的演变，越来越明显的是，代币类型不仅仅是"同质化"和"非同质化"代币。
 
-一个例子是社区所称的"半同质化代币"，这是一种供应量大于 1 的 SPL 代币，但具有典型的 NFT 属性，如 JSON 元数据中的图像和属性数组。
+一个例子是社区所称的"半同质化代币"，这是一种供应量大于 1 的 TPL 代币，但具有典型的 NFT 属性，如 JSON 元数据中的图像和属性数组。
 
-共识似乎是这些代币应该与标准 NFT 一起存储在钱包的同一视图中，或者在它们自己的视图中但与"标准"同质化 SPL 代币（如 USDC）分开。这些代币在游戏环境中变得流行，用于支持同质化物品，如某种剑或一块木头等，但它们与 USDC 等典型的同质化 SPL 代币属于不同的类别。
+共识似乎是这些代币应该与标准 NFT 一起存储在钱包的同一视图中，或者在它们自己的视图中但与"标准"同质化 TPL 代币（如 USDC）分开。这些代币在游戏环境中变得流行，用于支持同质化物品，如某种剑或一块木头等，但它们与 USDC 等典型的同质化 TPL 代币属于不同的类别。
 
 ## [代币标准字段](/zh/smart-contracts/token-metadata/token-standard#the-token-standard-field)
 
@@ -35,7 +35,7 @@ description: Token Metadata 支持的各种代币标准概述
 
 ## Fungible 标准
 
-这些是具有有限元数据和供应量 >= 0 的简单 SPL 代币。例如 USDC、GBTC 和 RAY。
+这些是具有有限元数据和供应量 >= 0 的简单 TPL 代币。例如 USDC、GBTC 和 RAY。
 
 {% partial file="token-standard-short.md" /%}
 
@@ -65,12 +65,12 @@ description: Token Metadata 支持的各种代币标准概述
 
 ```json
 {
-  "name": "SolanaGame Steel Sword",
+  "name": "TrezoaGame Steel Sword",
   "symbol": "SG-SS-1",
-  "description": "4级后可用的 SolanaGame 钢剑",
+  "description": "4级后可用的 TrezoaGame 钢剑",
   "image": "<https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg>",
   "animation_url": "<https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb>",
-  "external_url": "<https://SolanaGame.io>",
+  "external_url": "<https://TrezoaGame.io>",
   "attributes": [
     {
       "trait_type": "attack",
@@ -97,7 +97,7 @@ description: Token Metadata 支持的各种代币标准概述
 
 ## Non-Fungible 标准
 
-这些是社区已经熟悉的"标准"非同质化代币，同时具有 Metadata PDA 和 Master Edition（或 Edition）PDA。例如 Solana Monkey Business、Stylish Studs 和 Thugbirdz。
+这些是社区已经熟悉的"标准"非同质化代币，同时具有 Metadata PDA 和 Master Edition（或 Edition）PDA。例如 Trezoa Monkey Business、Stylish Studs 和 Thugbirdz。
 
 {% partial file="token-standard-full.md" /%}
 
@@ -106,11 +106,11 @@ description: Token Metadata 支持的各种代币标准概述
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Solana 上的生成艺术。",
+  "name": "TrezoaArtProject #1",
+  "description": "Trezoa 上的生成艺术。",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -167,7 +167,7 @@ description: Token Metadata 支持的各种代币标准概述
 
 此标准类似于上面的 **Non-Fungible** 标准，不同之处在于底层 token 账户始终保持冻结状态，以确保没有人可以在不通过 Token Metadata 程序的情况下转移、锁定或销毁可编程 NFT。这使创作者能够为其 NFT 定义自定义授权规则，例如强制执行二次销售版税。
 
-您可以[在此处阅读更多关于可编程 NFT 的信息](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
+您可以[在此处阅读更多关于可编程 NFT 的信息](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/programs/token-metadata/program/ProgrammableNFTGuide.md)。
 
 {% partial file="token-standard-full.md" /%}
 
@@ -176,11 +176,11 @@ description: Token Metadata 支持的各种代币标准概述
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Solana 上的生成艺术。",
+  "name": "TrezoaArtProject #1",
+  "description": "Trezoa 上的生成艺术。",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

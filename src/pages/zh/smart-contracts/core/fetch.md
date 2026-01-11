@@ -1,7 +1,7 @@
 ---
 title: 获取资产
 metaTitle: 获取资产 | Core
-description: 了解如何使用 Metaplex Core 包中的 `fetch` 函数获取 Core NFT 资产和集合。
+description: 了解如何使用 Trezoaplex Core 包中的 `fetch` 函数获取 Core NFT 资产和集合。
 ---
 
 ## 获取单个资产或集合
@@ -12,7 +12,7 @@ description: 了解如何使用 Metaplex Core 包中的 `fetch` 函数获取 Cor
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchAsset } from '@metaplex-foundation/mpl-core'
+import { fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAsset(umi, assetAddress.publicKey, {
   skipDerivePlugins: false,
@@ -27,12 +27,12 @@ console.log(asset)
 
 ```ts
 use std::str::FromStr;
-use mpl_core::Asset;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::pubkey::Pubkey;
+use tpl_core::Asset;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub async fn fetch_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let asset_id = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -53,7 +53,7 @@ pub async fn fetch_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchCollection } from '@metaplex-foundation/mpl-core'
+import { fetchCollection } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchCollection(umi, collection.publicKey, {
   skipDerivePlugins: false,
@@ -68,12 +68,12 @@ console.log(asset)
 
 ```ts
 use std::str::FromStr;
-use mpl_core::Collection;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::pubkey::Pubkey;
+use tpl_core::Collection;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub async fn fetch_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let collection_id = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -99,8 +99,8 @@ pub async fn fetch_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { fetchAssetsByOwner } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { fetchAssetsByOwner } from '@trezoaplex-foundation/tpl-core'
 
 const owner = publicKey('11111111111111111111111111111111')
 
@@ -117,22 +117,22 @@ console.log(assetsByOwner)
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{accounts::BaseAssetV1, types::Key, ID as MPL_CORE_ID};
-use solana_client::{
+use tpl_core::{accounts::BaseAssetV1, types::Key, ID as TPL_CORE_ID};
+use trezoa_client::{
     nonblocking::rpc_client,
     rpc_config::{RpcAccountInfoConfig, RpcProgramAccountsConfig},
     rpc_filter::{Memcmp, MemcmpEncodedBytes, RpcFilterType},
 };
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub async fn fetch_assets_by_owner() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let owner = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
     let rpc_data = rpc_client
         .get_program_accounts_with_config(
-            &MPL_CORE_ID,
+            &TPL_CORE_ID,
             RpcProgramAccountsConfig {
                 filters: Some(vec![
                     RpcFilterType::Memcmp(Memcmp::new(
@@ -179,8 +179,8 @@ pub async fn fetch_assets_by_owner() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { fetchAssetsByCollection } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { fetchAssetsByCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('11111111111111111111111111111111')
 
@@ -196,23 +196,23 @@ console.log(assetsByCollection)
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::{accounts::BaseAssetV1, types::Key, ID as MPL_CORE_ID};
-use solana_client::{
+use tpl_core::{accounts::BaseAssetV1, types::Key, ID as TPL_CORE_ID};
+use trezoa_client::{
     nonblocking::rpc_client,
     rpc_config::{RpcAccountInfoConfig, RpcProgramAccountsConfig},
     rpc_filter::{Memcmp, MemcmpEncodedBytes, RpcFilterType},
 };
-use solana_sdk::pubkey::Pubkey;
+use trezoa_sdk::pubkey::Pubkey;
 use std::str::FromStr;
 
 pub async fn fetch_assets_by_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
     let rpc_data = rpc_client
         .get_program_accounts_with_config(
-            &MPL_CORE_ID,
+            &TPL_CORE_ID,
             RpcProgramAccountsConfig {
                 filters: Some(vec![
                     RpcFilterType::Memcmp(Memcmp::new(
@@ -265,8 +265,8 @@ pub async fn fetch_assets_by_collection() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { fetchAssetsByUpdateAuthority } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { fetchAssetsByUpdateAuthority } from '@trezoaplex-foundation/tpl-core'
 
 const updateAuthority = publicKey('11111111111111111111111111111111')
 
@@ -285,13 +285,13 @@ console.log(assetsByUpdateAuthority)
 
 ```ts
 pub async fn fetch_assets_by_update_authority() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let update_authority = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
     let rpc_data = rpc_client
         .get_program_accounts_with_config(
-            &MPL_CORE_ID,
+            &TPL_CORE_ID,
             RpcProgramAccountsConfig {
                 filters: Some(vec![
                     RpcFilterType::Memcmp(Memcmp::new(
@@ -339,9 +339,9 @@ pub async fn fetch_assets_by_update_authority() {
 
 如果您使用启用 DAS 的 RPC，您将能够利用索引资产进行快速获取和数据检索。
 
-DAS 将索引从元数据、链外元数据、集合数据、插件（包括属性）等所有内容。要了解有关 Metaplex DAS API 的更多信息，您可以[点击这里](/zh/dev-tools/das-api)。除了通用 DAS SDK 之外，还创建了 [MPL Core 扩展](/zh/dev-tools/das-api/core-extension)，可直接返回正确的类型以进一步与 MPL Core SDK 一起使用。它还会自动派生从集合继承的资产中的插件，并提供 DAS 到 Core 类型转换的函数。
+DAS 将索引从元数据、链外元数据、集合数据、插件（包括属性）等所有内容。要了解有关 Trezoaplex DAS API 的更多信息，您可以[点击这里](/zh/dev-tools/das-api)。除了通用 DAS SDK 之外，还创建了 [TPL Core 扩展](/zh/dev-tools/das-api/core-extension)，可直接返回正确的类型以进一步与 TPL Core SDK 一起使用。它还会自动派生从集合继承的资产中的插件，并提供 DAS 到 Core 类型转换的函数。
 
-以下是使用 DAS 获取 MPL Core 资产返回数据的示例。
+以下是使用 DAS 获取 TPL Core 资产返回数据的示例。
 
 ### FetchAsset 示例
 
@@ -368,9 +368,9 @@ DAS 将索引从元数据、链外元数据、集合数据、插件（包括属�
       "tree": ""
     },
     "content": {
-      "$schema": "https://schema.metaplex.com/nft1.0.json",
+      "$schema": "https://schema.trezoaplex.com/nft1.0.json",
       "files": [],
-      "json_uri": "https://example.com/asset",
+      "json_uri": "https://exatple.com/asset",
       "links": {},
       "metadata": {
         "name": "Test Asset",

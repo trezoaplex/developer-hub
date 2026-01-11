@@ -1,11 +1,11 @@
 ---
 title: 공개 키와 서명자
 metaTitle: 공개 키와 서명자 | Umi
-description: Metaplex Umi에서 공개 키와 서명자
+description: Trezoaplex Umi에서 공개 키와 서명자
 ---
 이 페이지에서는 EdDSA 인터페이스를 통해 부분적으로 가능해진 Umi에서 공개 키와 서명자를 관리하는 방법을 살펴보겠습니다.
 
-[EdDSA 인터페이스](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html)는 EdDSA 알고리즘을 사용하여 키페어를 생성하고, PDA를 찾고, 메시지에 서명/검증하는 데 사용됩니다. 이 인터페이스를 직접 사용하거나, 더 나은 개발자 경험을 제공하기 위해 이 인터페이스에 위임하는 헬퍼 메서드를 사용할 수 있습니다.
+[EdDSA 인터페이스](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html)는 EdDSA 알고리즘을 사용하여 키페어를 생성하고, PDA를 찾고, 메시지에 서명/검증하는 데 사용됩니다. 이 인터페이스를 직접 사용하거나, 더 나은 개발자 경험을 제공하기 위해 이 인터페이스에 위임하는 헬퍼 메서드를 사용할 수 있습니다.
 
 사용 사례별로 이를 다뤄보겠습니다.
 
@@ -87,8 +87,8 @@ const pda = umi.eddsa.findPda(programId, seeds);
 각 시드는 `Uint8Array`로 직렬화되어야 합니다. 직렬화기에 대한 자세한 내용은 [직렬화기 페이지](serializers)에서 확인할 수 있으며, 다음은 주어진 민트 주소의 메타데이터 PDA를 찾는 방법을 보여주는 간단한 예시입니다.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer, string } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer, string } from '@trezoaplex-foundation/umi/serializers';
 
 const tokenMetadataProgramId = publicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
@@ -98,10 +98,10 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-대부분의 경우 프로그램은 특정 PDA를 찾기 위한 헬퍼 메서드를 제공한다는 점에 주목하세요. 예를 들어, 위의 코드 스니펫은 [`@metaplex-foundation/mpl-token-metadata`](https://github.com/metaplex-foundation/mpl-token-metadata) [Kinobi](kinobi) 생성 라이브러리의 `findMetadataPda` 메서드를 사용하여 다음과 같이 단순화할 수 있습니다.
+대부분의 경우 프로그램은 특정 PDA를 찾기 위한 헬퍼 메서드를 제공한다는 점에 주목하세요. 예를 들어, 위의 코드 스니펫은 [`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi) 생성 라이브러리의 `findMetadataPda` 메서드를 사용하여 다음과 같이 단순화할 수 있습니다.
 
 ```ts
-import { findMetadataPda } from '@metaplex-foundation/mpl-token-metadata';
+import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';
 
 const metadata = findMetadataPda(umi, { mint })
 ```

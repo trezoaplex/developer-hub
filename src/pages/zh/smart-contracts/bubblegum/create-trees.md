@@ -8,7 +8,7 @@ description: 了解如何创建和获取可以存放压缩NFT的新默克尔树�
 
 虽然压缩NFT的数据存储在交易中而不是链上账户中，但我们仍然需要一些链上账户来跟踪默克尔树及其配置。因此，在开始铸造压缩NFT之前，我们需要创建两个账户：
 
-- **默克尔树账户**。此账户持有一个通用的默克尔树，可用于验证任何类型数据的真实性。它由Solana创建和维护的[账户压缩程序](https://spl.solana.com/account-compression)拥有。在我们的案例中，我们将使用它来验证压缩NFT的真实性。
+- **默克尔树账户**。此账户持有一个通用的默克尔树，可用于验证任何类型数据的真实性。它由Trezoa创建和维护的[账户压缩程序](https://spl.trezoa.com/account-compression)拥有。在我们的案例中，我们将使用它来验证压缩NFT的真实性。
 - **树配置账户**。第二个账户是从默克尔树账户地址派生的PDA。它允许我们为默克尔树存储特定于压缩NFT的额外配置——例如，树创建者、铸造的cNFT数量等。
 
 有了这两个账户，我们就拥有开始铸造压缩NFT所需的一切。请注意，我们将具有关联树配置账户的默克尔树账户称为**Bubblegum树**。
@@ -40,7 +40,7 @@ description: 了解如何创建和获取可以存放压缩NFT的新默克尔树�
 - **树创建者**：将能够管理Bubblegum树并铸造压缩NFT的账户地址。
 - **最大深度**和**最大缓冲区大小**：**最大深度**参数用于计算默克尔树可以容纳的最大叶子数（因此也是压缩NFT的最大数量）。此最大值通过`2^maxDepth`计算。**最大缓冲区大小**参数表示默克尔树的最小并发限制。换句话说，它定义了树中可以并行发生多少更改。这两个参数不能任意选择，必须从下表中显示的预定义值集中选择。
 
-以下是我们推荐的树设置，以便在Solana生态系统中兼容。
+以下是我们推荐的树设置，以便在Trezoa生态系统中兼容。
 
 | cNFT数量 | 树深度 | 树冠深度 | 并发缓冲区 | 树成本 | 每个cNFT成本 |
 | --------------- | ---------- | ------------ | ------------------ | --------- | ------------- |
@@ -98,8 +98,8 @@ description: 了解如何创建和获取可以存放压缩NFT的新默克尔树�
 {% totem %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createTree } from '@metaplex-foundation/mpl-bubblegum'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTree = generateSigner(umi)
 const builder = await createTree(umi, {
@@ -143,7 +143,7 @@ const builder = await createTree(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchMerkleTree } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 ```
@@ -167,7 +167,7 @@ const merkleTreeAccount = await fetchMerkleTree(umi, merkleTree)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchTreeConfigFromSeeds } from '@metaplex-foundation/mpl-bubblegum'
+import { fetchTreeConfigFromSeeds } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const treeConfig = await fetchTreeConfigFromSeeds(umi, { merkleTree })
 ```

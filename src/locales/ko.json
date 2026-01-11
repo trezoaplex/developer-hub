@@ -1,7 +1,7 @@
 {
   "homepage": {
     "title": "개발자 허브",
-    "description": "모든 Metaplex 개발자 리소스를 한 곳에서.",
+    "description": "모든 Trezoaplex 개발자 리소스를 한 곳에서.",
     "browseProducts": "제품 둘러보기",
     "viewOnGithub": "GitHub에서 보기",
     "learnMore": "자세히 알아보기",
@@ -12,10 +12,10 @@
       "devTools": "개발 도구"
     },
     "categoryDescriptions": {
-      "tokens": "Metaplex SDK를 사용하여 솔라나 블록체인에서 토큰을 생성, 조회, 업데이트, 소각 및 전송하세요.",
-      "nfts": "Metaplex SDK를 사용하여 솔라나 블록체인에서 NFT를 생성, 조회, 업데이트, 소각 및 전송하세요.",
+      "tokens": "Trezoaplex SDK를 사용하여 솔라나 블록체인에서 토큰을 생성, 조회, 업데이트, 소각 및 전송하세요.",
+      "nfts": "Trezoaplex SDK를 사용하여 솔라나 블록체인에서 NFT를 생성, 조회, 업데이트, 소각 및 전송하세요.",
       "smartContracts": "솔라나에서 디지털 자산을 생성하고 관리하기 위한 온체인 프로그램.",
-      "devTools": "Metaplex 프로그램으로 개발을 도와주는 도구 및 유틸리티."
+      "devTools": "Trezoaplex 프로그램으로 개발을 도와주는 도구 및 유틸리티."
     }
   },
   "navigation": {
@@ -25,7 +25,7 @@
     "tokenMetadata": "Token Metadata",
     "bubblegum": "Bubblegum",
     "bubblegumV2": "Bubblegum V2",
-    "mplHybrid": "MPL Hybrid",
+    "tplHybrid": "TPL Hybrid",
     "tokenAuthRules": "Token Auth Rules",
     "fusion": "Fusion",
     "hydra": "Hydra",
@@ -58,7 +58,7 @@
     "nextPage": "다음 페이지"
   },
   "header": {
-    "mpl": "MPL",
+    "tpl": "TPL",
     "devTools": "개발 도구",
     "guides": "가이드",
     "home": "홈",
@@ -68,18 +68,18 @@
     "programs": "프로그램"
   },
   "meta": {
-    "defaultTitle": "Metaplex 개발자 허브",
-    "defaultDescription": "Metaplex 기반 개발을 위한 완전한 가이드.",
+    "defaultTitle": "Trezoaplex 개발자 허브",
+    "defaultDescription": "Trezoaplex 기반 개발을 위한 완전한 가이드.",
     "coreDescription": "차세대 솔라나 NFT 표준.",
     "candyMachineDescription": "솔라나에서 NFT 드롭을 생성하고 관리하는 가장 쉬운 방법.",
     "umiDescription": "JavaScript 클라이언트를 위한 솔라나 프레임워크.",
-    "guidesDescription": "Metaplex 기반 개발을 도와주는 단계별 튜토리얼."
+    "guidesDescription": "Trezoaplex 기반 개발을 도와주는 단계별 튜토리얼."
   },
   "404": {
     "title": "404 - 페이지를 찾을 수 없습니다",
-    "metaTitle": "404 - 페이지를 찾을 수 없습니다 | Metaplex Developer Hub",
-    "description": "Metaplex Developer Hub에서 이 페이지를 찾을 수 없었습니다.",
-    "message": "Metaplex Developer Hub에서 이 페이지를 찾을 수 없었습니다.",
+    "metaTitle": "404 - 페이지를 찾을 수 없습니다 | Trezoaplex Developer Hub",
+    "description": "Trezoaplex Developer Hub에서 이 페이지를 찾을 수 없었습니다.",
+    "message": "Trezoaplex Developer Hub에서 이 페이지를 찾을 수 없었습니다.",
     "callToAction": "아래에서 제품을 선택하여 시작하세요."
   },
   "footer": {
@@ -102,7 +102,7 @@
     "stackOverflow": "StackOverflow",
     "programs": "프로그램",
     "tokensAndNfts": "토큰 및 NFT",
-    "rulesets": "Metaplex 룰셋",
+    "rulesets": "Trezoaplex 룰셋",
     "rulesetsDescription": "pNFTs Auth Rules와 함께 사용합니다.",
     "name": "이름",
     "link": "링크",
@@ -132,14 +132,14 @@
   "protocolFees": {
     "title": "프로토콜 수수료",
     "instruction": "인스트럭션",
-    "solana": "Solana",
+    "trezoa": "Trezoa",
     "noFeesDefinedFor": "프로토콜 수수료가 정의되지 않음:",
     "productNotFound": "제품을 찾을 수 없음",
     "faqTitle": "FAQ",
     "faqFeesChangeQuestion": "수수료 금액이 시간이 지나면 변경되나요?",
-    "faqFeesChangeAnswer": "Metaplex Foundation은 수수료와 관련된 커뮤니티 피드백을 지속적으로 모니터링하며 시간이 지남에 따라 수수료 금액을 변경할 수 있습니다. 우리의 목표는 수수료가 최소한의 방해가 되고 프로토콜의 성장과 사용을 촉진하는 것입니다.",
-    "faqHowUsedQuestion": "Metaplex 프로토콜 수수료는 어떻게 사용되나요?",
-    "faqHowUsedAnswer": "모든 프로토콜 수수료는 Metaplex 생태계의 연구, 개발 및 채택을 촉진하기 위해 설립된 비영리 조직인 Metaplex Foundation의 목표를 더욱 발전시키는 데 사용됩니다. 여기에는 Metaplex 프로토콜과 Metaplex DAO의 지속적인 개발, 보안, 거버넌스 및 관리를 위해 Metaplex 커뮤니티에 인센티브와 지원을 제공하는 것이 포함됩니다.",
-    "faqHowUsedAnswer2": "현재 프로토콜 수수료의 50%는 $MPLX로 변환되어 Metaplex DAO 재무에 기여됩니다. 나머지 50%는 Metaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Metaplex Foundation이 보유합니다."
+    "faqFeesChangeAnswer": "Trezoaplex Foundation은 수수료와 관련된 커뮤니티 피드백을 지속적으로 모니터링하며 시간이 지남에 따라 수수료 금액을 변경할 수 있습니다. 우리의 목표는 수수료가 최소한의 방해가 되고 프로토콜의 성장과 사용을 촉진하는 것입니다.",
+    "faqHowUsedQuestion": "Trezoaplex 프로토콜 수수료는 어떻게 사용되나요?",
+    "faqHowUsedAnswer": "모든 프로토콜 수수료는 Trezoaplex 생태계의 연구, 개발 및 채택을 촉진하기 위해 설립된 비영리 조직인 Trezoaplex Foundation의 목표를 더욱 발전시키는 데 사용됩니다. 여기에는 Trezoaplex 프로토콜과 Trezoaplex DAO의 지속적인 개발, 보안, 거버넌스 및 관리를 위해 Trezoaplex 커뮤니티에 인센티브와 지원을 제공하는 것이 포함됩니다.",
+    "faqHowUsedAnswer2": "현재 프로토콜 수수료의 50%는 $TPLX로 변환되어 Trezoaplex DAO 재무에 기여됩니다. 나머지 50%는 Trezoaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Trezoaplex Foundation이 보유합니다."
   }
 }

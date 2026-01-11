@@ -98,7 +98,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [MintLimit](https://mpl-core-candy-machine.typedoc.metaplex.com/types/MintLimit.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [MintLimit](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/MintLimit.html)
 
 {% /totem %}
 {% /dialect %}
@@ -110,7 +110,7 @@ Mint Limit 가드에는 다음 민팅 설정이 포함됩니다:
 
 - **ID**: 이 가드의 고유 식별자입니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Core Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#mintlimit)를 참조하세요.
 
 {% dialect-switcher title="Mint Limit 가드로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -139,8 +139,8 @@ _Mint Limit 가드는 route instruction을 지원하지 않습니다._
 `MintLimit` 가드가 사용되면 각 지갑, CandyMachine, `id` 조합에 대해 `MintCounter` 계정이 생성됩니다. 검증 목적으로 다음과 같이 가져올 수 있습니다:
 
 ```js
-import { safeFetchMintCounterFromSeeds } from "@metaplex-foundation/mpl-core-candy-machine";
-import { umi } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchMintCounterFromSeeds } from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { umi } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
   id: 1, // 가드 설정에서 설정한 mintLimit id

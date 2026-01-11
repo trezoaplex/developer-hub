@@ -1,7 +1,7 @@
 ---
 title: 初始化Inscriptions
 metaTitle: 初始化Inscriptions | Inscription
-description: 学习如何创建Metaplex Inscriptions
+description: 学习如何创建Trezoaplex Inscriptions
 ---
 
 `initialize`指令为您创建inscription账户，数据将存储在其中。有三种类型的初始化：
@@ -34,7 +34,7 @@ description: 学习如何创建Metaplex Inscriptions
 import {
   findInscriptionShardPda,
   initializeFromMint,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionShardAccount = await findInscriptionShardPda(umi, {
   shardNumber: 0, //0到31之间的随机数
@@ -68,7 +68,7 @@ import {
   findInscriptionMetadataPda,
   findInscriptionShardPda,
   initialize,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionAccount = generateSigner(umi)
 
@@ -106,7 +106,7 @@ await initialize(umi, {
 import {
   findInscriptionMetadataPda,
   initializeAssociatedInscription,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

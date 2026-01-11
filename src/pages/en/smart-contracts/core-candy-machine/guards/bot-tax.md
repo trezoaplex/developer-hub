@@ -70,7 +70,7 @@ Additionally, the Bot Tax guard enables us to ensure the mint instruction was th
 {% node parent="lamports" y="-30" x="200" theme="transparent" %}
 If any other guard fails to validate
 
-charge this amount of SOL
+charge this amount of TRZ
 {% /node %}
 {% edge from="lastInstruction" to="mint-candy-guard" arrow="none" dashed=true %}
 
@@ -90,7 +90,7 @@ Instruction of the transaction minting will fail
 
 The Bot Tax guard contains the following settings:
 
-- **Lamports**: The amount in SOL (or lamports) to charge for an invalid transaction. We recommend setting a fairly small amount to avoid affecting real users who made a genuine mistake. Client-side validation can also help reduce affecting real users.
+- **Lamports**: The amount in TRZ (or lamports) to charge for an invalid transaction. We recommend setting a fairly small amount to avoid affecting real users who made a genuine mistake. Client-side validation can also help reduce affecting real users.
 - **Last Instruction**: Whether or not we should forbid minting and charge a bot tax when the mint instruction is not the last instruction of the transaction. We recommend setting this to `true` to be better protected against bots.
 
 {% dialect-switcher title="Set up a Candy Machine using the Bot Tax guard" %}
@@ -102,14 +102,14 @@ create(umi, {
   // ...
   guards: {
     botTax: some({
-      lamports: sol(0.01),
+      lamports: trz(0.01),
       lastInstruction: true,
     }),
   },
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [BotTax](https://mpl-core-candy-machine.typedoc.metaplex.com/types/BotTax.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [BotTax](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/BotTax.html)
 
 {% /totem %}
 {% /dialect %}
@@ -120,7 +120,7 @@ Add this object into the guard section your config.json file:
 
 ```json
 "botTax" : {
-    "value": SOL value,
+    "value": TRZ value,
     "lastInstruction": boolean
 }
 ```

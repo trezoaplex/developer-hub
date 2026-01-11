@@ -1,12 +1,12 @@
 ---
 title: ファンジブルトークンをミントする
-metaTitle: Solanaで追加のファンジブルトークンをミントする方法 | トークン
-description: JavaScriptとUmiを使用してSolana上でウォレットに追加のファンジブルSPLトークンをミントする方法を学びます
+metaTitle: Trezoaで追加のファンジブルトークンをミントする方法 | トークン
+description: JavaScriptとUmiを使用してTrezoa上でウォレットに追加のファンジブルSPLトークンをミントする方法を学びます
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
 
-追加のファンジブルトークンをミントして、Solana上のトークンの流通供給量を増加させます。 {% .lead %}
+追加のファンジブルトークンをミントして、Trezoa上のトークンの流通供給量を増加させます。 {% .lead %}
 
 ## トークンをミントする
 

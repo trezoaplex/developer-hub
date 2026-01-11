@@ -16,8 +16,8 @@ Trifle 프로그램은 Token Metadata의 Escrow 확장 위에 구축되었습니
 
 🔗 **도움이 되는 링크:**
 
-- [Token Metadata Escrow](https://github.com/metaplex-foundation/mpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion Program](https://github.com/metaplex-foundation/mpl-trifle/tree/master/programs/trifle)
+- [Token Metadata Escrow](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion Program](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 Trifle 프로그램이 제공하는 계정과 명령어를 살펴보며 더 자세히 알아보겠습니다.
 
@@ -45,7 +45,7 @@ NFT에서 사용할 Trifle 계정을 생성합니다. Trifle 계정이 확인할
 
 ### Transfer In
 
-Trifle 계정이 관리하는 Creator Owned Escrow로 토큰을 전송합니다. COE로 표준 spl-token 전송을 수행하는 것이 가능하지만, 이 명령어를 사용하는 것이 Trifle 계정이 소유한 토큰을 관리하고 추적할 수 있는 유일한 방법입니다. 이 명령어는 또한 전송되는 토큰이 유효한지 확인하기 위해 Constraint Model에 대한 검사를 수행합니다.
+Trifle 계정이 관리하는 Creator Owned Escrow로 토큰을 전송합니다. COE로 표준 tpl-token 전송을 수행하는 것이 가능하지만, 이 명령어를 사용하는 것이 Trifle 계정이 소유한 토큰을 관리하고 추적할 수 있는 유일한 방법입니다. 이 명령어는 또한 전송되는 토큰이 유효한지 확인하기 위해 Constraint Model에 대한 검사를 수행합니다.
 
 ### Transfer Out
 

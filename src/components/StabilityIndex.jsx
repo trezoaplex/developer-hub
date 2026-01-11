@@ -71,7 +71,7 @@ export function StabilityIndex({ level }) {
   const stabilityLevels = {
     4: {
       name: t('immutable', 'Immutable'),
-      description: t('immutableDescription', 'Program is immutable. This allows the program to inherit the full security guarantees of Solana or the SVM.'),
+      description: t('immutableDescription', 'Program is immutable. This allows the program to inherit the full security guarantees of Trezoa or the SVM.'),
     },
     3: {
       name: t('codeFreeze', 'Code Freeze'),

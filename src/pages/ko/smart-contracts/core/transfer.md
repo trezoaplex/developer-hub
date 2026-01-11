@@ -1,10 +1,10 @@
 ---
 title: Assets 전송하기
 metaTitle: Assets 전송하기 | Core
-description: Metaplex 패키지를 사용하여 지갑 간 Core NFT Assets을 전송하는 방법을 알아보세요.
+description: Trezoaplex 패키지를 사용하여 지갑 간 Core NFT Assets을 전송하는 방법을 알아보세요.
 ---
 
-Core Asset의 소유자는 MPL Core 프로그램에 `transfer` 명령어를 사용하여 다른 계정으로 소유권을 전송할 수 있습니다.
+Core Asset의 소유자는 TPL Core 프로그램에 `transfer` 명령어를 사용하여 다른 계정으로 소유권을 전송할 수 있습니다.
 
 {% totem %}
 {% totem-accordion title="기술적 명령어 세부사항" %}
@@ -12,16 +12,16 @@ Core Asset의 소유자는 MPL Core 프로그램에 `transfer` 명령어를 사�
 
 | 계정          | 설명                                          |
 | ------------- | --------------------------------------------- |
-| asset         | MPL Core Asset의 주소.                        |
+| asset         | TPL Core Asset의 주소.                        |
 | collection    | Core Asset이 속한 컬렉션.                      |
 | authority     | 자산의 소유자 또는 위임자.                     |
 | payer         | 저장 수수료를 지불하는 계정.                   |
 | newOwner      | 자산을 전송받을 새 소유자.                     |
 | systemProgram | System Program 계정.                          |
-| logWrapper    | SPL Noop Program.                             |
+| logWrapper    | TPL Noop Program.                             |
 
 일부 계정은 사용 편의성을 위해 SDK에서 추상화되거나 선택적일 수 있습니다.
-온체인 명령어에 대한 자세한 내용은 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L139)에서 확인할 수 있습니다.
+온체인 명령어에 대한 자세한 내용은 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L139)에서 확인할 수 있습니다.
 {% /totem-accordion %}
 {% /totem %}
 
@@ -31,8 +31,8 @@ Core Asset의 소유자는 MPL Core 프로그램에 `transfer` 명령어를 사�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -47,13 +47,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -98,8 +98,8 @@ pub async fn transfer_asset() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { transferV1 } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { transferV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -114,13 +114,13 @@ await transferV1(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::TransferV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::TransferV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn transfer_asset_in_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

@@ -8,10 +8,10 @@ description: 关于Bubblegum的常见问题。
 
 Bubblegum V2是Bubblegum程序的新迭代，引入了多项改进和新功能。
 它是已知Bubblegum程序的一部分，但指令和数据结构有所不同。
-在Bubblegum V2中，cNFT使用MPL-Core集合而不是Metaplex Token Metadata集合进行分组。它还引入了冻结、解冻和灵魂绑定NFT等新功能，以及其他功能，如：
+在Bubblegum V2中，cNFT使用TPL-Core集合而不是Trezoaplex Token Metadata集合进行分组。它还引入了冻结、解冻和灵魂绑定NFT等新功能，以及其他功能，如：
 - **冻结和解冻功能**：项目创建者现在可以冻结和解冻cNFT，为各种用例提供对资产的更大控制，例如在特定事件期间阻止转账或实现锁定机制。
-- **MPL-Core集合集成**：Bubblegum V2 NFT现在可以添加到MPL-Core集合，而不仅限于代币元数据集合，允许更大的灵活性和与更广泛的Metaplex生态系统的集成。
-- **版税强制执行**：由于Bubblegum V2使用[MPL-Core](https://docs.metaplex.com/core/overview)集合，可以使用`ProgramDenyList`等方式对cNFT强制执行版税。
+- **TPL-Core集合集成**：Bubblegum V2 NFT现在可以添加到TPL-Core集合，而不仅限于代币元数据集合，允许更大的灵活性和与更广泛的Trezoaplex生态系统的集成。
+- **版税强制执行**：由于Bubblegum V2使用[TPL-Core](https://docs.trezoaplex.com/core/overview)集合，可以使用`ProgramDenyList`等方式对cNFT强制执行版税。
 - **灵魂绑定NFT**：cNFT现在可以设为灵魂绑定（不可转让），将其永久绑定到所有者的钱包。这非常适合凭证、出席证明、身份验证等。它需要在集合上启用`PermanentFreezeDelegate`插件。
 - **允许永久转账**：如果在集合上启用了`PermanentTransferDelegate`插件，永久转账委托人现在可以在没有叶子所有者交互的情况下将cNFT转移给新所有者。
 
@@ -19,11 +19,11 @@ Bubblegum V2是Bubblegum程序的新迭代，引入了多项改进和新功能�
 
 每当我们使用最终替换Bubblegum树中叶子的指令时——例如转移、委托、销毁等——程序需要一系列参数来确保当前叶子有效并可以更新。这是因为压缩NFT的数据在链上账户中不可用，因此需要额外的参数，如**证明**、**叶子索引**、**Nonce**等，以便程序填充这些内容。
 
-所有这些信息都可以使用`getAsset`和`getAssetProof` RPC方法从**Metaplex DAS API**检索。然而，这些方法的RPC响应与指令期望的参数并不完全相同，从一个解析到另一个并不简单。
+所有这些信息都可以使用`getAsset`和`getAssetProof` RPC方法从**Trezoaplex DAS API**检索。然而，这些方法的RPC响应与指令期望的参数并不完全相同，从一个解析到另一个并不简单。
 
 幸运的是，我们的SDK提供了一个辅助方法，可以为我们完成所有繁重的工作，如下面的代码示例所示。它接受压缩NFT的资产ID并返回一系列参数，可以直接注入到替换叶子的指令中——例如销毁、转移、更新等。
 
-也就是说，如果您需要自己进行解析，以下是指令期望的参数及其如何从Metaplex DAS API检索的快速分解。这里我们假设`getAsset`和`getAssetProof` RPC方法的结果分别可通过`rpcAsset`和`rpcAssetProof`变量访问。
+也就是说，如果您需要自己进行解析，以下是指令期望的参数及其如何从Trezoaplex DAS API检索的快速分解。这里我们假设`getAsset`和`getAssetProof` RPC方法的结果分别可通过`rpcAsset`和`rpcAssetProof`变量访问。
 
 - **叶子所有者**：可通过`rpcAsset.ownership.owner`访问。
 - **叶子委托人**：可通过`rpcAsset.ownership.delegate`访问，当为null时应默认为`rpcAsset.ownership.owner`。
@@ -45,7 +45,7 @@ Bubblegum Umi库提供了符合上述描述的`getAssetWithProof`辅助方法。
 根据树冠大小，使用`getAssetWithProof`辅助函数的`truncateCanopy: true`参数可能是有意义的。它获取树配置并截断不需要的证明。这将有助于解决交易大小过大的问题。
 
 ```ts
-import { getAssetWithProof, transfer } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, transfer } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId,
 // {  truncateCanopy: true } // 可选，用于修剪证明
@@ -68,8 +68,8 @@ await transferV2(umi, {
 为完整起见，以下是如何在不使用提供的辅助函数的情况下实现相同结果。
 
 ```ts
-import { publicKeyBytes } from '@metaplex-foundation/umi'
-import { transfer } from '@metaplex-foundation/mpl-bubblegum'
+import { publicKeyBytes } from '@trezoaplex-foundation/umi'
+import { transfer } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const rpcAsset = await umi.rpc.getAsset(assetId)
 const rpcAssetProof = await umi.rpc.getAssetProof(assetId)
@@ -109,6 +109,6 @@ await transfer(umi, {
    此选项检索默克尔树配置并根据树冠删除不必要的证明来优化`assetWithProof`。虽然它增加了额外的RPC调用，但显著减少了交易大小。
 
 2. 使用版本化交易和地址查找表：
-   另一种方法是实现[版本化交易和地址查找表](https://developers.metaplex.com/umi/toolbox/address-lookup-table)。此方法可以帮助更有效地管理交易大小。
+   另一种方法是实现[版本化交易和地址查找表](https://developers.trezoaplex.com/umi/toolbox/address-lookup-table)。此方法可以帮助更有效地管理交易大小。
 
 通过应用这些技术，您可以克服交易大小限制并成功执行您的操作。

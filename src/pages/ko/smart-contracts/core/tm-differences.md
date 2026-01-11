@@ -1,19 +1,19 @@
 ---
 title: Core와 Token Metadata의 차이점
 metaTitle: Core와 Token Metadata의 차이점 | Core
-description: Solana 블록체인에서 Core와 Token Metadata NFT 프로토콜의 차이점.
+description: Trezoa 블록체인에서 Core와 Token Metadata NFT 프로토콜의 차이점.
 ---
 
 이 페이지는 먼저 TM과 비교한 Core의 일반적인 개선 사항을 탐색하고, 나중에 TM 함수의 동등한 기능이 Core에서 어떻게 사용될 수 있는지에 대한 더 기술적인 정보를 제공합니다.
 
 ## 차이점 개요
 
-- **전례없는 비용 효율성**: Metaplex Core는 사용 가능한 대안과 비교하여 가장 낮은 민팅 비용을 제공합니다. 예를 들어, Token Metadata로 .022 SOL이 드는 NFT를 Core로는 .0037 SOL에 민팅할 수 있습니다.
-- **개선된 개발자 경험**: 대부분의 디지털 자산이 전체 대체 가능한 토큰 프로그램을 유지하는 데 필요한 데이터를 상속받는 반면, Core는 NFT에 최적화되어 모든 핵심 데이터를 단일 Solana 계정에 저장할 수 있습니다. 이는 개발자의 복잡성을 극적으로 줄이고 Solana의 네트워크 성능 향상에도 도움이 됩니다.
-- **향상된 컬렉션 관리**: 컬렉션에 대한 일급 지원으로, 개발자와 창작자는 로열티 및 플러그인과 같은 컬렉션 수준 구성을 쉽게 관리할 수 있으며, 이는 개별 NFT에 대해 고유하게 재정의될 수 있습니다. 이는 단일 트랜잭션으로 수행될 수 있어 컬렉션 관리 비용과 Solana 트랜잭션 수수료를 줄입니다.
-- **고급 플러그인 지원**: 내장 스테이킹부터 자산 기반 포인트 시스템까지, Metaplex Core의 플러그인 아키텍처는 유틸리티와 커스터마이제이션의 방대한 영역을 열어줍니다. 플러그인을 통해 개발자는 생성, 전송, 소각과 같은 자산 생명 주기 이벤트에 후크를 걸어 커스텀 동작을 추가할 수 있습니다.
-- **호환성 및 지원**: Metaplex Developer Platform에서 완전히 지원되는 Core는 SDK 제품군과 향후 프로그램과 원활하게 통합되어 Metaplex 생태계를 풍성하게 할 예정입니다.
-- **즉시 사용 가능한 인덱싱**: Metaplex Digital Asset Standard API (DAS API)를 확장하여, Core assets는 자동으로 인덱싱되고 모든 Solana NFT에 사용되는 공통 인터페이스를 통해 애플리케이션 개발자가 사용할 수 있습니다. 하지만 독특한 개선 사항은 Core 속성 플러그인을 통해 개발자가 현재 자동으로 인덱싱되는 온체인 데이터를 추가할 수 있다는 것입니다.
+- **전례없는 비용 효율성**: Trezoaplex Core는 사용 가능한 대안과 비교하여 가장 낮은 민팅 비용을 제공합니다. 예를 들어, Token Metadata로 .022 SOL이 드는 NFT를 Core로는 .0037 SOL에 민팅할 수 있습니다.
+- **개선된 개발자 경험**: 대부분의 디지털 자산이 전체 대체 가능한 토큰 프로그램을 유지하는 데 필요한 데이터를 상속받는 반면, Core는 NFT에 최적화되어 모든 핵심 데이터를 단일 Trezoa 계정에 저장할 수 있습니다. 이는 개발자의 복잡성을 극적으로 줄이고 Trezoa의 네트워크 성능 향상에도 도움이 됩니다.
+- **향상된 컬렉션 관리**: 컬렉션에 대한 일급 지원으로, 개발자와 창작자는 로열티 및 플러그인과 같은 컬렉션 수준 구성을 쉽게 관리할 수 있으며, 이는 개별 NFT에 대해 고유하게 재정의될 수 있습니다. 이는 단일 트랜잭션으로 수행될 수 있어 컬렉션 관리 비용과 Trezoa 트랜잭션 수수료를 줄입니다.
+- **고급 플러그인 지원**: 내장 스테이킹부터 자산 기반 포인트 시스템까지, Trezoaplex Core의 플러그인 아키텍처는 유틸리티와 커스터마이제이션의 방대한 영역을 열어줍니다. 플러그인을 통해 개발자는 생성, 전송, 소각과 같은 자산 생명 주기 이벤트에 후크를 걸어 커스텀 동작을 추가할 수 있습니다.
+- **호환성 및 지원**: Trezoaplex Developer Platform에서 완전히 지원되는 Core는 SDK 제품군과 향후 프로그램과 원활하게 통합되어 Trezoaplex 생태계를 풍성하게 할 예정입니다.
+- **즉시 사용 가능한 인덱싱**: Trezoaplex Digital Asset Standard API (DAS API)를 확장하여, Core assets는 자동으로 인덱싱되고 모든 Trezoa NFT에 사용되는 공통 인터페이스를 통해 애플리케이션 개발자가 사용할 수 있습니다. 하지만 독특한 개선 사항은 Core 속성 플러그인을 통해 개발자가 현재 자동으로 인덱싱되는 온체인 데이터를 추가할 수 있다는 것입니다.
 
 ## 기술적 개요
 
@@ -26,15 +26,15 @@ Core Asset을 생성하려면 단일 생성 명령어만 필요합니다. Token 
 다음 스니펫은 이미 자산 데이터를 업로드했다고 가정합니다.
 
 ```js
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetAddress = generateSigner(umi)
 
 const result = createV1(umi, {
   asset: assetAddress,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
 }).sendAndConfirm(umi)
 ```
 
@@ -99,7 +99,7 @@ await addPlugin(umi, {
 
 TM에서는 자산의 현재 상태와 동결, 잠금 또는 전송 가능한 상태인지 확인하기 위해 여러 계정을 확인해야 하는 경우가 많습니다. Core에서는 이 상태가 자산 계정에 저장되지만 컬렉션 계정의 영향도 받을 수 있습니다.
 
-작업을 더 쉽게 하기 위해 우리는 `@metaplex-foundation/mpl-core` 패키지에 포함된 `canBurn`, `canTransfer`, `canUpdate`와 같은 생명 주기 헬퍼를 도입했습니다. 이러한 헬퍼는 전달된 주소가 이러한 생명 주기 이벤트를 실행할 권한이 있는지 알려주는 `boolean` 값을 반환합니다.
+작업을 더 쉽게 하기 위해 우리는 `@trezoaplex-foundation/tpl-core` 패키지에 포함된 `canBurn`, `canTransfer`, `canUpdate`와 같은 생명 주기 헬퍼를 도입했습니다. 이러한 헬퍼는 전달된 주소가 이러한 생명 주기 이벤트를 실행할 권한이 있는지 알려주는 `boolean` 값을 반환합니다.
 
 ```js
 const burningAllowed = canBurn(authority, asset, collection)

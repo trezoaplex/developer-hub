@@ -4,9 +4,9 @@ metaTitle: 컬렉션의 민트 가져오기 | Token Metadata 가이드
 description: 컬렉션의 모든 민트를 가져오는 방법에 대한 가이드.
 ---
 
-Metaplex Token Metadata는 [온체인 컬렉션](/ko/smart-contracts/token-metadata/collections)을 가지고 있어 온체인 표준의 부재로 인해 커뮤니티에서 사용하는 다양한 주관적이고 잠재적으로 충돌하는 휴리스틱 대신 NFT 컬렉션을 객관적으로 식별할 수 있습니다.
+Trezoaplex Token Metadata는 [온체인 컬렉션](/ko/smart-contracts/token-metadata/collections)을 가지고 있어 온체인 표준의 부재로 인해 커뮤니티에서 사용하는 다양한 주관적이고 잠재적으로 충돌하는 휴리스틱 대신 NFT 컬렉션을 객관적으로 식별할 수 있습니다.
 
-사양 설계는 주어진 NFT를 찾아보고 그것이 컬렉션에 속하는지, 그렇다면 어떤 컬렉션인지를 메타데이터 계정에서 컬렉션 필드를 간단히 읽음으로써 결정하는 것을 매우 쉽게 만듭니다. 온체인 `Metadata` 구조체는 선택적 `Collection` 구조체를 포함하며, 이는 속해 있는 컬렉션의 SPL 토큰 민트의 Pubkey인 `key` 필드를 가집니다.
+사양 설계는 주어진 NFT를 찾아보고 그것이 컬렉션에 속하는지, 그렇다면 어떤 컬렉션인지를 메타데이터 계정에서 컬렉션 필드를 간단히 읽음으로써 결정하는 것을 매우 쉽게 만듭니다. 온체인 `Metadata` 구조체는 선택적 `Collection` 구조체를 포함하며, 이는 속해 있는 컬렉션의 TPL 토큰 민트의 Pubkey인 `key` 필드를 가집니다.
 
 ```rust
 pub struct Metadata {
@@ -32,14 +32,14 @@ pub struct Metadata {
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Debug, Clone)]
 pub struct Collection {
 	pub verified: bool, // 컬렉션이 검증되었는지 여부
-	pub key: Pubkey,    // 컬렉션 NFT의 SPL 토큰 민트 계정
+	pub key: Pubkey,    // 컬렉션 NFT의 TPL 토큰 민트 계정
 }
 ```
 
 그러나 컬렉션 민트 주소가 주어졌을 때, 해당 특정 컬렉션에 속하는 모든 NFT를 찾는 것은 체인에서 직접 읽을 때 상당히 더 어렵습니다. [DAS](/ko/dev-tools/das-api)를 사용하는 하나의 우수한 방법과 체인에서 직접 데이터를 가져오는 두 가지 기본 접근법이 있습니다.
 
 ## DAS API
-DAS를 사용하여 민트를 가져오는 것은 [이를 지원하는 RPC 공급자](/rpc-providers#metaplex-das-api)를 사용할 때 우수한 방법입니다.
+DAS를 사용하여 민트를 가져오는 것은 [이를 지원하는 RPC 공급자](/rpc-providers#trezoaplex-das-api)를 사용할 때 우수한 방법입니다.
 
 {% dialect-switcher title="getAssetByGroup 예제" %}
 {% dialect title="JavaScript" id="js" %}
@@ -48,9 +48,9 @@ DAS를 사용하여 민트를 가져오는 것은 [이를 지원하는 RPC 공�
 `endpoint`를 RPC URL로, `collection`을 찾고 있는 컬렉션 주소로 바꾸세요.
 
 ```js
-import { publicKey } from '@metaplex-foundation/umi';
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 const endpoint = '<ENDPOINT>';
 const collection = 'J2ZfLdQsaZ3GCmbucJef3cPnPwGcgjDW1SSYtMdq3L9p'
@@ -92,7 +92,7 @@ DAS에서 더 많은 메서드와 데이터를 가져오고 필터링할 수 있
 
 ## 미리 계산된 오프셋을 사용한 GetProgramAccounts
 
-`Collection` 구조체로의 오프셋과 함께 [getProgramAccounts](https://docs.solana.com/developing/clients/jsonrpc-api#getprogramaccounts) 호출을 사용하여 컬렉션 id를 `key` 필드와 일치시킬 수 있다고 생각하기 쉽습니다. 이는 대부분의 클라이언트 프로그램이 특정 캔디 머신이나 크리에이터 ID에 속하는 NFT 민트 계정의 스냅샷을 찾는 방법과 동일합니다. 그러나 `edition_nonce`, `token_standard`, `collection`이 모두 Rust `Option`이라는 사실로 인해 이것은 상당히 더 복잡해집니다.
+`Collection` 구조체로의 오프셋과 함께 [getProgramAccounts](https://docs.trezoa.com/developing/clients/jsonrpc-api#getprogramaccounts) 호출을 사용하여 컬렉션 id를 `key` 필드와 일치시킬 수 있다고 생각하기 쉽습니다. 이는 대부분의 클라이언트 프로그램이 특정 캔디 머신이나 크리에이터 ID에 속하는 NFT 민트 계정의 스냅샷을 찾는 방법과 동일합니다. 그러나 `edition_nonce`, `token_standard`, `collection`이 모두 Rust `Option`이라는 사실로 인해 이것은 상당히 더 복잡해집니다.
 
 Rust `Option`은 [Borsh](https://borsh.io/) 인코딩에서 `None` 변형에 대해서는 0, `Some` 변형에 대해서는 1과 함께 `Some` 변형의 포함된 값에 대한 일반적인 인코딩으로 표현됩니다. (예를 들어, `u8`의 경우 1바이트.) 이는 `Collection` 필드 이전의 두 `Option` 각각에 어떤 변형 유형이 있는지 알지 못하면 `Collection` 구조체로의 오프셋을 계산할 수 없다는 의미입니다.
 
@@ -112,8 +112,8 @@ Rust `Option`은 [Borsh](https://borsh.io/) 인코딩에서 `None` 변형에 대
 
 이를 수행하는 알고리즘은 아래에 나와 있습니다:
 
-- 컬렉션 민트 주소에 대해 `[getSignaturesForAddress](https://docs.solana.com/developing/clients/jsonrpc-api#getsignaturesforaddress)`를 호출하여 어떤 식으로든 컬렉션 민트 주소와 관련된 모든 트랜잭션 서명을 가져옵니다.
-- 각 서명에 대해 `[getTransaction](https://docs.solana.com/developing/clients/jsonrpc-api#gettransaction)`을 호출하여 각 서명의 실제 트랜잭션 데이터를 가져옵니다.
+- 컬렉션 민트 주소에 대해 `[getSignaturesForAddress](https://docs.trezoa.com/developing/clients/jsonrpc-api#getsignaturesforaddress)`를 호출하여 어떤 식으로든 컬렉션 민트 주소와 관련된 모든 트랜잭션 서명을 가져옵니다.
+- 각 서명에 대해 `[getTransaction](https://docs.trezoa.com/developing/clients/jsonrpc-api#gettransaction)`을 호출하여 각 서명의 실제 트랜잭션 데이터를 가져옵니다.
 - 트랜잭션을 파싱하여 프로그램 ID를 찾고 주소가 `metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s`인 `token-metadata` 프로그램과 관련되지 않은 것들을 필터링합니다.
 - 검증된 컬렉션 멤버만 검색하고 싶으며, 컬렉션 멤버를 검증하는 `token-metadata`의 핸들러는 `verify_collection`과 `set_and_verify` 두 개뿐이며, 이들은 `MetadataInstruction` 열거형에서 각각 `18`과 `25` 위치를 가지며, base58 값으로는 `K`와 `S`입니다.
 - `data` 값이 `K` 또는 `S`인 명령어만 필터링하여 해당 특정 `token-metadata` 핸들러만 가져오도록 합니다.
@@ -124,4 +124,4 @@ Rust `Option`은 [Borsh](https://borsh.io/) 인코딩에서 `None` 변형에 대
     - 계정 데이터를 Metadata 구조체/객체로 역직렬화하고, `mint` 필드에서 민트 주소를 찾습니다. `mint` 주소를 Set에 추가합니다.
     - 이 최종 Set이 컬렉션의 모든 항목에 대한 민트 주소 목록입니다.
 
-컬렉션 멤버를 가져오기 위한 트랜잭션 크롤링의 예제 Rust 및 TypeScript 코드는 [여기](https://github.com/metaplex-foundation/get-collection)에서 찾을 수 있습니다.
+컬렉션 멤버를 가져오기 위한 트랜잭션 크롤링의 예제 Rust 및 TypeScript 코드는 [여기](https://github.com/trezoaplex-foundation/get-collection)에서 찾을 수 있습니다.

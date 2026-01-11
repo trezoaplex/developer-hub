@@ -1,12 +1,12 @@
 ---
-title: Metaplex Rust SDKs
-metaTitle: Metaplex Rust SDKs | Guides
-description: A quick overview on Metaplex Rust SDKs.
+title: Trezoaplex Rust SDKs
+metaTitle: Trezoaplex Rust SDKs | Guides
+description: A quick overview on Trezoaplex Rust SDKs.
 ---
 
 ## Introduction
 
-Metaplex provides Rust SDKs for most of our programs which have consistent and predictable outputs and functionality leading to improved integration times for developers working with our products.
+Trezoaplex provides Rust SDKs for most of our programs which have consistent and predictable outputs and functionality leading to improved integration times for developers working with our products.
 
 ## Modules
 
@@ -19,19 +19,19 @@ The Core Rust SDKs are organized into several modules:
 
 ### Accounts
 
-The **accounts** module is generated based on on-chain account structures. These can be deserialized using a number of different methods based on if you are using RAW program generation or using a framework such as Anchor.
+The **accounts** module is generated based on on-chain account structures. These can be deserialized using a number of different methods based on if you are using RAW program generation or using a framework such as Trezoa.
 
-These can be accessed from `<crate_name>::accounts`. In the case of `mpl-core` you could access the accounts as follows;
+These can be accessed from `<crate_name>::accounts`. In the case of `tpl-core` you could access the accounts as follows;
 
 ```rust
-mpl_core::accounts
+tpl_core::accounts
 ```
 
 ### Instructions
 
 Each SDK comes with an **instructions** module that comes with multiple versions of the supplied instructions from the given program that strips away a lot of the boiler plate depending on your needs.
 
-An example below shows all the `CreateV1` instructions coming from the `mpl-core` crate.
+An exatple below shows all the `CreateV1` instructions coming from the `tpl-core` crate.
 
 ```
 CreateV1
@@ -43,20 +43,20 @@ CreateV1InstructionArgs
 CreateV1InstructionData
 ```
 
-These can be accessed from `<crate_name>::instructions`. In the case of `mpl-core` you could access the accounts as follows;
+These can be accessed from `<crate_name>::instructions`. In the case of `tpl-core` you could access the accounts as follows;
 
 ```rust
-mpl_core::instructions
+tpl_core::instructions
 ```
 
 ### Types
 
-Each of the Metaplex Rust SDKs comes with a **types** module that supplies all the necessary extra types that may not be in the initial accounts module structs.
+Each of the Trezoaplex Rust SDKs comes with a **types** module that supplies all the necessary extra types that may not be in the initial accounts module structs.
 
-These can be accessed from `<crate_name>::types`. In the case of `mpl-core` you could access the accounts as follows;
+These can be accessed from `<crate_name>::types`. In the case of `tpl-core` you could access the accounts as follows;
 
 ```rust
-mpl_core::types
+tpl_core::types
 ```
 
 ### Errors
@@ -65,14 +65,14 @@ While an **errors** module is generated for every SDK this just holds the error 
 
 ## Instruction Builders
 
-Metaplex Rust SDKs will also currently come with two **Builder** versions of each instruction which you can import. This abstracts a massive amount code for you and will return you an instruction that's ready to send.
+Trezoaplex Rust SDKs will also currently come with two **Builder** versions of each instruction which you can import. This abstracts a massive amount code for you and will return you an instruction that's ready to send.
 
 These include:
 
 - Builder
 - CpiBuilder
 
-In the case of `CreateV1` from the [mpl-Core crate docs](https://docs.rs/mpl-core/0.7.0/mpl_core/instructions/index.html) these instructions are currently available to us.
+In the case of `CreateV1` from the [tpl-Core crate docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html) these instructions are currently available to us.
 
 ```
 CreateV1
@@ -100,19 +100,19 @@ From this point we can `ctrl + click` (pc) or `cmd + click` (mac) into the `new`
 
 ```rust
 pub struct CreateV1Builder {
-    asset: Option<solana_program::pubkey::Pubkey>,
-    collection: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    owner: Option<solana_program::pubkey::Pubkey>,
-    update_authority: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    asset: Option<trezoa_program::pubkey::Pubkey>,
+    collection: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    owner: Option<trezoa_program::pubkey::Pubkey>,
+    update_authority: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     data_state: Option<DataState>,
     name: Option<String>,
     uri: Option<String>,
     plugins: Option<Vec<PluginAuthorityPair>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 ```
 
@@ -124,13 +124,13 @@ If you click through to the `new()` function again and scroll down this time you
 /// `[optional account]`
     /// The owner of the new asset. Defaults to the authority if not present.
     #[inline(always)]
-    pub fn owner(&mut self, owner: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn owner(&mut self, owner: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.owner = owner;
         self
     }
 ```
 
-Here is an example using the `CreateV1Builder` that returns an instruction using `.instruction()` to close out the Builder.
+Here is an exatple using the `CreateV1Builder` that returns an instruction using `.instruction()` to close out the Builder.
 
 ```rust
 let create_asset_ix = CreateV1Builder::new()
@@ -138,22 +138,22 @@ let create_asset_ix = CreateV1Builder::new()
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 ```
 
-Now that we have our instruction ready we need to create a normal Solana transaction to send to our RPC. This includes a blockhash and signers.
+Now that we have our instruction ready we need to create a normal Trezoa transaction to send to our RPC. This includes a blockhash and signers.
 
-### Full Builder Example
+### Full Builder Exatple
 
-This is a full example of creating a instruction using a Metaplex `Builder` function and sending that transaction off to the chain.
+This is a full exatple of creating a instruction using a Trezoaplex `Builder` function and sending that transaction off to the chain.
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
-let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -162,7 +162,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -183,8 +183,8 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_s
 
 ### CpiBuilder
 
-The `CpiBuilder` instructions are designed to be used when you wish to call and execute instructions from a Metaplex program from your own program.
+The `CpiBuilder` instructions are designed to be used when you wish to call and execute instructions from a Trezoaplex program from your own program.
 
 We have a full separate guide discussing `CpiBuilders` which can be viewed here;
 
-[CPI Into a Metaplex Program](/guides/rust/how-to-cpi-into-a-metaplex-program)
+[CPI Into a Trezoaplex Program](/guides/rust/how-to-cpi-into-a-trezoaplex-program)

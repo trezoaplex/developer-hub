@@ -1,10 +1,10 @@
 ---
 title: Shank 宏参考
-metaTitle: Shank 宏参考 | Metaplex 开发者中心
-description: Solana 程序中使用的 Shank 派生宏和属性的完整参考
+metaTitle: Shank 宏参考 | Trezoaplex 开发者中心
+description: Trezoa 程序中使用的 Shank 派生宏和属性的完整参考
 ---
 
-Shank 提供了几个用于注解 Solana Rust 程序以进行 IDL 提取的宏：
+Shank 提供了几个用于注解 Trezoa Rust 程序以进行 IDL 提取的宏：
 
 ## ShankAccount
 
@@ -159,7 +159,7 @@ pub enum MyInstruction {
 
 ## ShankContext
 
-为指令创建账户结构体，生成与 Anchor 框架模式集成的程序指令上下文结构。
+为指令创建账户结构体，生成与 Trezoa 框架模式集成的程序指令上下文结构。
 
 ```rust
 #[derive(Debug, Clone, ShankInstruction, ShankContext, BorshSerialize, BorshDeserialize)]
@@ -218,4 +218,4 @@ pub enum TokenInstruction {
 }
 ```
 
-此参考涵盖了所有必要的 Shank 宏及其使用模式，以便从 Solana 程序有效生成 IDL。
+此参考涵盖了所有必要的 Shank 宏及其使用模式，以便从 Trezoa 程序有效生成 IDL。

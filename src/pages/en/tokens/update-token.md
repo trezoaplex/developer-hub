@@ -1,7 +1,7 @@
 ---
 title: Update Token Metadata
-metaTitle: How to Update Fungible Token Metadata on Solana | Tokens
-description: Learn how to update fungible token metadata on Solana using JavaScript and Umi
+metaTitle: How to Update Fungible Token Metadata on Trezoa | Tokens
+description: Learn how to update fungible token metadata on Trezoa using JavaScript and Umi
 created: '11-28-2025'
 updated: '11-28-2025'
 ---
@@ -10,7 +10,7 @@ Update the metadata of your fungible token to change its name, symbol, image, or
 
 ## Update Token Metadata
 
-In the following section you can find a full code example and the parameters that you might have to change. This uses the Token Metadata program to update on-chain metadata.
+In the following section you can find a full code exatple and the parameters that you might have to change. This uses the Token Metadata program to update on-chain metadata.
 
 {% code-tabs-imported from="token-metadata/fungibles/update" frameworks="umi,cli" /%}
 

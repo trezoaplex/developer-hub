@@ -1,12 +1,12 @@
 ---
 title: 대체 가능 토큰 전송하기
-metaTitle: Solana에서 대체 가능 토큰을 전송하는 방법 | 토큰
-description: JavaScript와 Umi를 사용하여 Solana에서 지갑 간 대체 가능 SPL 토큰을 전송하는 방법을 알아보세요
+metaTitle: Trezoa에서 대체 가능 토큰을 전송하는 방법 | 토큰
+description: JavaScript와 Umi를 사용하여 Trezoa에서 지갑 간 대체 가능 TPL 토큰을 전송하는 방법을 알아보세요
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Solana 블록체인에서 지갑 간 대체 가능 토큰(SPL 토큰)을 전송합니다. {% .lead %}
+Trezoa 블록체인에서 지갑 간 대체 가능 토큰(TPL 토큰)을 전송합니다. {% .lead %}
 
 ## 토큰 전송하기
 

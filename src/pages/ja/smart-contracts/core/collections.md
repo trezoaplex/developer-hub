@@ -1,7 +1,7 @@
 ---
 title: コレクションの管理
 metaTitle: 認証済みコレクション | Core
-description: Metaplex Coreパッケージを使用して、コレクションへの追加や削除などのCore Asset コレクションを管理する方法を学びます。
+description: Trezoaplex Coreパッケージを使用して、コレクションへの追加や削除などのCore Asset コレクションを管理する方法を学びます。
 ---
 
 ## コレクションとは？
@@ -44,7 +44,7 @@ Coreコレクションを作成するには、次のように`CreateCollection`�
 | plugins | コレクションに持たせたいプラグイン                |
 
 一部のアカウントと引数は、使いやすさのためにSDKで抽象化されるか、オプションである場合があります。
-オンチェーンインストラクションの詳細な説明は[Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L30)で見ることができます。
+オンチェーンインストラクションの詳細な説明は[Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L30)で見ることができます。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -53,19 +53,19 @@ Coreコレクションを作成するには、次のように`CreateCollection`�
 
 次のスニペットは、プラグインや特別な機能のないシンプルなコレクションを作成します。
 
-{% dialect-switcher title="MPL Coreコレクションの作成" %}
+{% dialect-switcher title="TPL Coreコレクションの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/mpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
 })
 ```
 
@@ -74,12 +74,12 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::CreateCollectionV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateCollectionV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -88,7 +88,7 @@ pub async fn create_collection() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .instruction();
 
     let signers = vec![&collection, &payer];
@@ -118,12 +118,12 @@ pub async fn create_collection() {
 
 次のスニペットは、[ロイヤリティプラグイン](/ja/smart-contracts/core/plugins/royalties)が付加されたコレクションを作成します。[こちら](/ja/smart-contracts/core/plugins)で説明されているように、追加のプラグインをアタッチできます。
 
-{% dialect-switcher title="プラグイン付きMPL Coreコレクションの作成" %}
+{% dialect-switcher title="プラグイン付きTPL Coreコレクションの作成" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection, ruleSet } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -133,7 +133,7 @@ const creator2 = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'Royalties',
@@ -159,16 +159,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -179,7 +179,7 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Royalties(Royalties {
                 basis_points: 500,
@@ -224,8 +224,8 @@ pub async fn create_collection_with_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { fetchCollectionV1 } from '@metaplex-foundation/mpl-core'
-import { publicKey } from '@metaplex-foundation/umi'
+import { fetchCollectionV1 } from '@trezoaplex-foundation/tpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
 
 const collectionId = publicKey('11111111111111111111111111111111')
 
@@ -240,12 +240,12 @@ console.log(collection)
 
 ```rust
 use std::str::FromStr;
-use mpl_core::Collection;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::pubkey::Pubkey;
+use tpl_core::Collection;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::pubkey::Pubkey;
 
 pub async fn fetch_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let collection_id = Pubkey::from_str("11111111111111111111111111111111").unwrap();
 
@@ -276,17 +276,17 @@ Coreコレクションのデータを更新するには、`UpdateCollection`イ�
 | authority          | 新しいアセットの権限                            |
 | newUpdateAuthority | コレクションの新しい更新権限                     |
 | systemProgram      | システムプログラムアカウント                     |
-| logWrapper         | SPL Noopプログラム                           |
+| logWrapper         | TPL Noopプログラム                           |
 
 **インストラクション引数**
 
 | 引数   | 説明                            |
 | ---- | -------------------------------- |
-| name | MPL Core Assetの名前             |
+| name | TPL Core Assetの名前             |
 | uri  | オフチェーンJSONメタデータURI       |
 
 一部のアカウントと引数は、使いやすさのためにSDKで抽象化されるか、オプションである場合があります。
-オンチェーンインストラクションの詳細な説明は[Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L167C4-L167C23)で見ることができます。
+オンチェーンインストラクションの詳細な説明は[Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L167C4-L167C23)で見ることができます。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -297,8 +297,8 @@ Coreコレクションのデータを更新するには、`UpdateCollection`イ�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollection } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollection } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('1111111111111111111111111111111')
 
@@ -315,13 +315,13 @@ await updateCollection(umi, {
 ```rust
 use std::str::FromStr;
 
-use mpl_core::instructions::UpdateCollectionV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::UpdateCollectionV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn update_collection() {
 
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -330,7 +330,7 @@ pub async fn update_collection() {
         .collection(collection)
         .payer(authority.pubkey())
         .new_name("My Collection".into())
-        .new_uri("https://example.com/my-collection.json".into())
+        .new_uri("https://exatple.com/my-collection.json".into())
         .instruction();
 
     let signers = vec![&authority];
@@ -371,7 +371,7 @@ Coreコレクションに付加されているプラグインの動作を変更�
 | payer         | ストレージ手数料を支払うアカウント                |
 | authority     | 新しいアセットの権限                            |
 | systemProgram | システムプログラムアカウント                     |
-| logWrapper    | SPL Noopプログラム                           |
+| logWrapper    | TPL Noopプログラム                           |
 
 **インストラクション引数**
 
@@ -380,7 +380,7 @@ Coreコレクションに付加されているプラグインの動作を変更�
 | plugin | 更新したいプラグイン           |
 
 一部のアカウントは、使いやすさのためにSDKで抽象化されるか、オプションである場合があります。
-オンチェーンインストラクションの詳細な説明は[Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L81)で見ることができます。
+オンチェーンインストラクションの詳細な説明は[Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L81)で見ることができます。
 
 {% /totem-accordion %}
 {% /totem %}
@@ -391,8 +391,8 @@ Coreコレクションに付加されているプラグインの動作を変更�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updateCollectionPlugin, ruleSet } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updateCollectionPlugin, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const collectionAddress = publicKey('1111111111111111111111111111111')
 
@@ -415,15 +415,15 @@ await updateCollectionPlugin(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::UpdateCollectionPluginV1Builder,
     types::{Creator, Plugin, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn update_collection_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

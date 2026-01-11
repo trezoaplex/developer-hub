@@ -4,7 +4,7 @@
  * These utilities help manage navigation translations efficiently by:
  * 1. Avoiding duplication - only store actual translations, not the full structure
  * 2. Runtime merging - apply translations to the canonical navigation at runtime
- * 3. Validation - ensure translation completeness at build time
+ * 3. Validation - ensure translation cotpleteness at build time
  */
 
 // Check if we're in a Node.js environment (for build-time validation)
@@ -215,39 +215,39 @@ export function localizeProduct(product, locale) {
 }
 
 /**
- * Generate a template for missing translations
+ * Generate a tetplate for missing translations
  *
  * @param {Object} product - The product object
- * @param {string} locale - The locale to generate template for
- * @returns {Object} Translation template with all required keys
+ * @param {string} locale - The locale to generate tetplate for
+ * @returns {Object} Translation tetplate with all required keys
  */
-export function generateTranslationTemplate(product, locale = 'xx') {
+export function generateTranslationTetplate(product, locale = 'xx') {
   const keys = extractNavigationKeys(product)
-  const template = {}
+  const tetplate = {}
 
   if (keys.hasHeadline) {
-    template.headline = product.headline
+    tetplate.headline = product.headline
   }
 
   if (keys.hasDescription) {
-    template.description = product.description
+    tetplate.description = product.description
   }
 
   if (keys.sections.length > 0) {
-    template.sections = {}
+    tetplate.sections = {}
     keys.sections.forEach(section => {
-      template.sections[section] = section
+      tetplate.sections[section] = section
     })
   }
 
   if (keys.links.length > 0) {
-    template.links = {}
+    tetplate.links = {}
     keys.links.forEach(link => {
-      template.links[link] = link
+      tetplate.links[link] = link
     })
   }
 
-  return template
+  return tetplate
 }
 
 // Export for both ES modules and CommonJS
@@ -257,6 +257,6 @@ if (isNode) {
     validateTranslations,
     validateProductTranslations,
     localizeProduct,
-    generateTranslationTemplate
+    generateTranslationTetplate
   }
 }

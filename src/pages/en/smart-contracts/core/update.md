@@ -1,7 +1,7 @@
 ---
 title: Updating Assets
 metaTitle: Updating Assets | Core
-description: Learn how to update Core NFT Assets on using Metaplex packages.
+description: Learn how to update Core NFT Assets on using Trezoaplex packages.
 ---
 
 The update authority or delegate of a Core Asset has the ability to change some of the Asset's data.
@@ -13,13 +13,13 @@ The update authority or delegate of a Core Asset has the ability to change some 
 
 | Account            | Description                                     |
 | ------------------ | ----------------------------------------------- |
-| asset              | The address of the MPL Core Asset.              |
+| asset              | The address of the TPL Core Asset.              |
 | collection         | The collection to which the Core Asset belongs. |
 | payer              | The account paying for the storage fees.        |
 | authority          | The owner or delegate of the asset.             |
 | newUpdateAuthority | The new update authority of the asset.          |
 | systemProgram      | The System Program account.                     |
-| logWrapper         | The SPL Noop Program.                           |
+| logWrapper         | The TPL Noop Program.                           |
 
 **Instruction Arguments**
 
@@ -29,21 +29,21 @@ The update authority or delegate of a Core Asset has the ability to change some 
 | newUri  | The new off-chain metadata URI.  |
 
 Some of the accounts/args may be abstracted out and/or optional in our sdks for ease of use.
-A full detailed look at the on chain instruction it can be viewed here. [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/clients/rust/src/generated/instructions/update_v1.rs#L126)
+A full detailed look at the on chain instruction it can be viewed here. [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/clients/rust/src/generated/instructions/update_v1.rs#L126)
 
 {% /totem-accordion %}
 {% /totem %}
 
 ## Updating a Core Asset
 
-Here is how you can use our SDKs to update an MPL Core Asset.
+Here is how you can use our SDKs to update an TPL Core Asset.
 
 {% dialect-switcher title="Update an Asset" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { update, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { update, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, assetId)
@@ -57,7 +57,7 @@ await update(umi, {
   // Optional: Collection is only required if Asset is part of a collection
   collection,
   name: 'New Nft Name',
-  uri: 'https://example.com/new-uri',
+  uri: 'https://exatple.com/new-uri',
 }).sendAndConfirm(umi)
 ```
 
@@ -65,13 +65,13 @@ await update(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```ts
-use mpl_core::instructions::UpdateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::UpdateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -85,7 +85,7 @@ pub async fn update_asset() {
         .collection(collection)
         .payer(authority.pubkey())
         .new_name("My asset".into())
-        .new_uri("https://example.com/my-asset.json".into())
+        .new_uri("https://exatple.com/my-asset.json".into())
         .instruction();
 
     let signers = vec![&authority];
@@ -119,14 +119,14 @@ Here is how you can use our SDKs to change the collection of a Core Asset.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from "@metaplex-foundation/umi";
+import { publicKey } from "@trezoaplex-foundation/umi";
 import {
   update,
   fetchAsset,
   fetchCollection,
   collectionAddress,
   updateAuthority
-} from "@metaplex-foundation/mpl-core";
+} from "@trezoaplex-foundation/tpl-core";
 
 const assetId = publicKey("11111111111111111111111111111111");
 
@@ -170,8 +170,8 @@ It will also remove the asset from any collections it was in. To make collection
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { update, fetchAsset } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { update, fetchAsset } from '@trezoaplex-foundation/tpl-core'
 
 const assetId = publicKey('11111111111111111111111111111111')
 const asset = await fetchAsset(umi, asset)
@@ -187,13 +187,13 @@ await update(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{instructions::UpdateV1Builder, types::UpdateAuthority};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::UpdateV1Builder, types::UpdateAuthority};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn update_asset_data_to_immutable() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();

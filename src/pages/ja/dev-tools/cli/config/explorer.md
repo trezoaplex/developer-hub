@@ -1,16 +1,16 @@
 ---
 title: エクスプローラー設定
-metaTitle: エクスプローラー設定 | Metaplex CLI
+metaTitle: エクスプローラー設定 | Trezoaplex CLI
 description: 推奨ブロックチェーンエクスプローラーを設定
 ---
 
-`mplx config explorer`コマンドを使用すると、トランザクションとアカウントを表示するための推奨ブロックチェーンエクスプローラーを設定できます。
+`tplx config explorer`コマンドを使用すると、トランザクションとアカウントを表示するための推奨ブロックチェーンエクスプローラーを設定できます。
 
 ## 基本的な使用法
 
 ### エクスプローラーを設定
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 ## コマンド
@@ -20,7 +20,7 @@ mplx config explorer set
 
 #### 例
 ```bash
-mplx config explorer set
+tplx config explorer set
 ```
 
 #### 注意事項
@@ -28,17 +28,17 @@ mplx config explorer set
 - 設定内のアクティブなエクスプローラーを更新します
 - 選択されたエクスプローラーは、トランザクションとアカウントの表示に使用されます
 - 利用可能なエクスプローラーには以下が含まれます：
-  - Solana Explorer (https://explorer.solana.com)
+  - Trezoa Explorer (https://explorer.trezoa.com)
   - Solscan (https://solscan.io)
-  - Solana FM (https://solana.fm)
+  - Trezoa FM (https://trezoa.fm)
 
 ## 設定ファイル
 
-エクスプローラー設定は設定ファイル（デフォルト：`~/.mplx/config.json`）に保存されます。構造は以下のようになります：
+エクスプローラー設定は設定ファイル（デフォルト：`~/.tplx/config.json`）に保存されます。構造は以下のようになります：
 
 ```json
 {
-  "explorer": "https://explorer.solana.com"
+  "explorer": "https://explorer.trezoa.com"
 }
 ```
 

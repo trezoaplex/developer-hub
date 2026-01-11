@@ -4,7 +4,7 @@ metaTitle: Minting Assets | Token Metadata
 description: Learn how to mint NFTs, SFTs and Programmable NFTs (a.k.a. Assets) on Token Metadata
 ---
 
-As we discussed in the [Token Metadata overview](/smart-contracts/token-metadata), digital assets on Solana are composed of several onchain accounts and off-chain data describing the token. On this page, we'll go over the process of minting these assets. {% .lead %}
+As we discussed in the [Token Metadata overview](/smart-contracts/token-metadata), digital assets on Trezoa are composed of several onchain accounts and off-chain data describing the token. On this page, we'll go over the process of minting these assets. {% .lead %}
 
 ## The minting process
 
@@ -12,13 +12,13 @@ Whether we want to mint a Fungible, Semi-Fungible or Non-Fungible asset, the ove
 
 1. **Upload off-chain data.** First, we must ensure our off-chain data is ready. This means we must have a JSON file stored somewhere that describes our asset. It doesn't matter how or where that JSON file is stored, as long as it's accessible via a **URI**.
 2. **Create onchain accounts.** Then, we must create the onchain accounts that will hold our asset's data. Which exact accounts will be created depends on the **Token Standard** of our asset, but in all cases, a **Metadata** account will be created and will store the **URI** of our off-chain data.
-3. **Mint tokens.** Finally, we must mint the tokens associated with all these accounts. For Non-Fungible assets, that simply means minting from 0 to 1, since Non-Fungibility forbids us to have a supply greater than 1. For Fungible or Semi-Fungible assets, we may mint however many tokens we want.
+3. **Mint tokens.** Finally, we must mint the tokens associated with all these accounts. For Non-Fungible assets, that sitply means minting from 0 to 1, since Non-Fungibility forbids us to have a supply greater than 1. For Fungible or Semi-Fungible assets, we may mint however many tokens we want.
 
-Let's dig into these steps in more detail, whilst providing concrete code examples.
+Let's dig into these steps in more detail, whilst providing concrete code exatples.
 
 ## Uploading off-chain data
 
-You may use any service to upload your off-chain data or simply store it on your own server but it is worth noting that some of our SDKs can help with that. They use a plugin system that allows you to select the uploader of your choice and offer a unified interface for you to upload your data.
+You may use any service to upload your off-chain data or sitply store it on your own server but it is worth noting that some of our SDKs can help with that. They use a plugin system that allows you to select the uploader of your choice and offer a unified interface for you to upload your data.
 
 {% dialect-switcher title="Upload assets and JSON data" %}
 {% dialect title="JavaScript" id="js" %}
@@ -36,12 +36,12 @@ const uri = await umi.uploader.uploadJson({
 
 {% totem-accordion title="Select an uploader" %}
 
-To select the Uploader of your choice using Umi, simply install the plugin provided by the Uploader.
+To select the Uploader of your choice using Umi, sitply install the plugin provided by the Uploader.
 
 For instance, here is how we can install the irysUploader plugin for interacting with the Arweave network:
 
 ```ts
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 
 umi.use(irysUploader())
 ```
@@ -55,12 +55,12 @@ umi.use(irysUploader())
 Now that we have our **URI**, we can move on to the next step.
 
 {% callout %}
-The next steps show how to create accounts and mint the tokens in two steps. At the [bottom of the page](#create-helpers) there are **code examples** for helpers that combine those steps and make creating different token types easier.
+The next steps show how to create accounts and mint the tokens in two steps. At the [bottom of the page](#create-helpers) there are **code exatples** for helpers that combine those steps and make creating different token types easier.
 {% /callout %}
 
 ## Creating Mint and Metadata accounts
 
-To create all the onchain accounts required by the Token Standard of your choice, you may simply use the **Create V1** instruction. It will adapt to the requested Token Standard and create the right accounts accordingly.
+To create all the onchain accounts required by the Token Standard of your choice, you may sitply use the **Create V1** instruction. It will adapt to the requested Token Standard and create the right accounts accordingly.
 
 For instance, `NonFungible` assets will have a `Metadata` account and a `MasterEdition` account created, whereas `Fungible` assets will only have a `Metadata` account created.
 
@@ -142,18 +142,18 @@ This instruction accepts a variety of parameters and our SDKs do their best to p
 - **Token Standard**: The Token Standard of the asset.
 
 {% callout %}
-`createV1` is a helper function that can initialize the Mint Account and create the Metadata Account. If the mint exists already it will only create the metadata Account. If you are looking for how to use [`createMetadataAccountV3`](https://mpl-token-metadata-js-docs.vercel.app/functions/createMetadataAccountV3.html) you should be using this function instead.
+`createV1` is a helper function that can initialize the Mint Account and create the Metadata Account. If the mint exists already it will only create the metadata Account. If you are looking for how to use [`createMetadataAccountV3`](https://tpl-token-metadata-js-docs.vercel.app/functions/createMetadataAccountV3.html) you should be using this function instead.
 {% /callout %}
 
 {% dialect-switcher title="Create onchain Accounts" %}
 {% dialect title="JavaScript - Umi" id="js-umi" %}
 
 ```ts
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createV1(umi, {
@@ -172,12 +172,12 @@ await createV1(umi, {
 {% totem %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::CreateV1Builder,
     types::{PrintSupply, TokenStandard},
 };
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -221,10 +221,10 @@ Note that when setting the `mint` account, it is required to specify a `bool` fl
 
 {% /dialect %}
 
-{% dialect title="Rust MPL SDK - CPI" id="rust-cpi" %}
+{% dialect title="Rust TPL SDK - CPI" id="rust-cpi" %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::Metadata,
     instructions::CreateV1CpiBuilder,
     types::{PrintSupply, TokenStandard},
@@ -241,7 +241,7 @@ let create_cpi = CreateV1CpiBuilder::new(token_metadata_program_info)
     .master_edition(Some(master_edition_info))
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .token_standard(TokenStandard::NonFungible)
     .name(String::from("My NFT"))
     .uri(uri)
@@ -257,7 +257,7 @@ create_cpi.invoke();
 
 ## Minting Tokens
 
-Once all onchain accounts are created for our asset, we can mint tokens for it. If the asset is Non-Fungible we will simply mint its one and only token, otherwise we can mint as many tokens as we want. Note that a Non-Fungible asset is only valid once its unique token has been minted so it is a mandatory step for that Token Standard.
+Once all onchain accounts are created for our asset, we can mint tokens for it. If the asset is Non-Fungible we will sitply mint its one and only token, otherwise we can mint as many tokens as we want. Note that a Non-Fungible asset is only valid once its unique token has been minted so it is a mandatory step for that Token Standard.
 
 We can use the **Mint V1** instruction of the Token Metadata program to achieve this. It requires the following parameters:
 
@@ -271,7 +271,7 @@ We can use the **Mint V1** instruction of the Token Metadata program to achieve 
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { mintV1, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+import { mintV1, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await mintV1(umi, {
   mint: mint.publicKey,
@@ -288,9 +288,9 @@ await mintV1(umi, {
 {% totem %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1Builder;
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use tpl_token_metadata::instructions::MintV1Builder;
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -333,7 +333,7 @@ We are setting the `master_edition` since it is required to mint a `NonFungible`
 {% dialect title="Rust (CPI)" id="rust-cpi" %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1CpiBuilder;
+use tpl_token_metadata::instructions::MintV1CpiBuilder;
 
 // 1. every account is specified by a reference to their AccountInfo
 
@@ -347,7 +347,7 @@ let mint_cpi = MintV1CpiBuilder::new(token_metadata_program_info)
     .authority(update_authority_info)
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .spl_ata_program(spl_ata_program_info)
     .amount(1);
 
@@ -367,14 +367,14 @@ Since creating digital assets is such an important part of Token Metadata, our S
 {% totem-accordion title="Create a NonFungible" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createNft(umi, {
   mint,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   // optional if you directly want to add to a collection. Need to verify later.
   // collection: some({ key: collectionMint.publicKey, verified: false }),
@@ -386,14 +386,14 @@ await createNft(umi, {
 {% totem-accordion title="Create a Fungible" %}
 
 ```ts
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { createFungible } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { createFungible } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createFungible(umi, {
   mint,
   name: 'My Fungible',
-  uri: 'https://example.com/my-fungible.json',
+  uri: 'https://exatple.com/my-fungible.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   decimals: some(7), // for 0 decimals use some(0)
 }).sendAndConfirm(umi)
@@ -404,14 +404,14 @@ await createFungible(umi, {
 {% totem-accordion title="Create a FungibleAsset" %}
 
 ```ts
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { createFungibleAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { createFungibleAsset } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createFungibleAsset(umi, {
   mint,
   name: 'My Fungible Asset',
-  uri: 'https://example.com/my-fungible-asset.json',
+  uri: 'https://exatple.com/my-fungible-asset.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   decimals: some(7) // for 0 decimals use some(0)
 }).sendAndConfirm(umi)
@@ -422,14 +422,14 @@ await createFungibleAsset(umi, {
 {% totem-accordion title="Create a ProgrammableNonFungible" %}
 
 ```ts
-import { percentAmount, generateSigner } from '@metaplex-foundation/umi'
-import { createProgrammableNft } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner } from '@trezoaplex-foundation/umi'
+import { createProgrammableNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const mint = generateSigner(umi)
 await createProgrammableNft(umi, {
   mint,
   name: 'My Programmable NFT',
-  uri: 'https://example.com/my-programmable-nft.json',
+  uri: 'https://exatple.com/my-programmable-nft.json',
   sellerFeeBasisPoints: percentAmount(5.5),
   // optional if you directly want to add to a collection. Need to verify later.
   // collection: some({ key: collectionMint.publicKey, verified: false }),
@@ -441,6 +441,6 @@ await createProgrammableNft(umi, {
 {% /dialect %}
 
 {% dialect title="Rust" id="rust" %}
-<!-- Rust helper examples are not provided in this version of the documentation -->
+<!-- Rust helper exatples are not provided in this version of the documentation -->
 {% /dialect %}
 {% /dialect-switcher %}

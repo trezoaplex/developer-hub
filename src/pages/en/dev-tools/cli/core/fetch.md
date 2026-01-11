@@ -1,23 +1,23 @@
 ---
 title: Fetch Asset or Collection
-metaTitle: Fetch Asset or Collection | Metaplex CLI
-description: Fetch MPL Core Assets or Collections by their mint address
+metaTitle: Fetch Asset or Collection | Trezoaplex CLI
+description: Fetch TPL Core Assets or Collections by their mint address
 ---
 
-The `mplx core fetch` command allows you to fetch MPL Core Assets or Collections by their mint address. You can view the metadata and optionally download the associated files.
+The `tplx core fetch` command allows you to fetch TPL Core Assets or Collections by their mint address. You can view the metadata and optionally download the associated files.
 
 ## Fetch Asset
 
 ### Basic Usage
 ```bash
-mplx core fetch asset <assetId>
+tplx core fetch asset <assetId>
 ```
 
 ### Download Options
 ```bash
-mplx core fetch asset <assetId> --download --output ./assets
-mplx core fetch asset <assetId> --download --image
-mplx core fetch asset <assetId> --download --metadata
+tplx core fetch asset <assetId> --download --output ./assets
+tplx core fetch asset <assetId> --download --image
+tplx core fetch asset <assetId> --download --metadata
 ```
 
 ### Asset Fetch Options
@@ -31,44 +31,44 @@ mplx core fetch asset <assetId> --download --metadata
 
 ### Basic Usage
 ```bash
-mplx core fetch collection <collectionId>
+tplx core fetch collection <collectionId>
 ```
 
 ### Download Options
 ```bash
-mplx core fetch collection <collectionId> --output ./collections
+tplx core fetch collection <collectionId> --output ./collections
 ```
 
 ### Collection Fetch Options
 - `-o, --output <path>`: Output directory for the downloaded Collection files. If not specified, the current folder will be used.
 
-## Examples
+## Exatples
 
-### Fetch Asset Examples
+### Fetch Asset Exatples
 1. Fetch a single asset:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. Download asset files to a specific directory:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. Download only the image:
 ```bash
-mplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
-### Fetch Collection Examples
+### Fetch Collection Exatples
 1. Fetch a collection:
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. Download collection files to a specific directory:
 ```bash
-mplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## Output

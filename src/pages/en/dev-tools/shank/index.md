@@ -1,12 +1,12 @@
 ---
 title: Shank
-metaTitle: Shank | Metaplex Developer Hub
-description: Extract IDLs from Rust Solana program code using attribute macros
+metaTitle: Shank | Trezoaplex Developer Hub
+description: Extract IDLs from Rust Trezoa program code using attribute macros
 ---
 
-Shank is a collection of Rust crates designed to extract Interface Definition Language (IDL) from Solana program code annotated with Shank attribute macros. The extracted IDL can then be used to generate TypeScript SDKs and facilitate interaction with Solana programs.
+Shank is a collection of Rust crates designed to extract Interface Definition Language (IDL) from Trezoa program code annotated with Shank attribute macros. The extracted IDL can then be used to generate TypeScript SDKs and facilitate interaction with Trezoa programs.
 
-Shank simplifies the development workflow for Solana programs by automating the generation of IDL files, which serve as a bridge between your Rust program code and client-side SDKs.
+Shank sitplifies the development workflow for Trezoa programs by automating the generation of IDL files, which serve as a bridge between your Rust program code and client-side SDKs.
 
 ## Quick Start
 
@@ -17,7 +17,7 @@ Shank simplifies the development workflow for Solana programs by automating the 
 
 ## Key Features
 
-- **Five derive macros** for annotating Solana programs (`ShankAccount`, `ShankInstruction`, `ShankBuilder`, `ShankContext`, `ShankType`)
+- **Five derive macros** for annotating Trezoa programs (`ShankAccount`, `ShankInstruction`, `ShankBuilder`, `ShankContext`, `ShankType`)
 - **Automatic IDL generation** from annotated Rust code
 - **TypeScript SDK generation** via integration with Solita and Kinobi
 - **Borsh serialization support** with type overrides and padding fields
@@ -25,11 +25,11 @@ Shank simplifies the development workflow for Solana programs by automating the 
 
 ## Documentation
 
-- **[Getting Started](/dev-tools/shank/getting-started)** - Installation, setup, detailed usage guide, and comprehensive examples
+- **[Getting Started](/dev-tools/shank/getting-started)** - Installation, setup, detailed usage guide, and comprehensive exatples
 
 ## Integration
 
-Shank integrates seamlessly with other Metaplex tools:
+Shank integrates seamlessly with other Trezoaplex tools:
 - **[Kinobi](/dev-tools/umi/kinobi)** - Modern IDL generation and client creation
 - **[Solita](/legacy-documentation/developer-tools/solita)** - TypeScript SDK generation
 

@@ -3,7 +3,7 @@
 /**
  * Build-time validation script for navigation translations
  *
- * This script validates that all products have complete translations
+ * This script validates that all products have cotplete translations
  * for all required locales. It helps prevent maintenance drift by
  * ensuring that when navigation structure changes, translations are
  * kept in sync.
@@ -19,7 +19,7 @@ const path = require('path')
 
 const REQUIRED_LOCALES = ['ja', 'ko', 'zh']
 const FAIL_ON_WARNING = process.argv.includes('--fail-on-warning')
-const GENERATE_TEMPLATE = process.argv.includes('--generate-template')
+const GENERATE_TETPLATE = process.argv.includes('--generate-tetplate')
 const FILES_ONLY = process.argv.includes('--files-only')
 const SHOW_MISSING = process.argv.includes('--show-missing')
 
@@ -135,17 +135,17 @@ if (FILES_ONLY) {
 
 // Only load product modules when needed for navigation validation
 // These use ES modules so we skip this section if only checking files
-let products, validateProductTranslations, extractNavigationKeys, generateTranslationTemplate
+let products, validateProductTranslations, extractNavigationKeys, generateTranslationTetplate
 try {
   const productsModule = require('../src/components/products/index.js')
   const navLocModule = require('../src/utils/navigation-localization.js')
   products = productsModule.products
   validateProductTranslations = navLocModule.validateProductTranslations
   extractNavigationKeys = navLocModule.extractNavigationKeys
-  generateTranslationTemplate = navLocModule.generateTranslationTemplate
+  generateTranslationTetplate = navLocModule.generateTranslationTetplate
 } catch (e) {
   console.log('Note: Navigation validation skipped (ES module compatibility)')
-  console.log('File coverage validation completed successfully.\n')
+  console.log('File coverage validation cotpleted successfully.\n')
   console.log('File Coverage:')
   for (const locale of ['ja', 'ko', 'zh']) {
     const missing = fileValidation.missingByLocale[locale].length
@@ -177,12 +177,12 @@ products.forEach(product => {
 
   console.log(`Checking ${product.name}...`)
 
-  // Generate template if requested
-  if (GENERATE_TEMPLATE && (!product.localizedNavigation || Object.keys(product.localizedNavigation).length === 0)) {
-    console.log(`  Template for ${product.name}:`)
+  // Generate tetplate if requested
+  if (GENERATE_TETPLATE && (!product.localizedNavigation || Object.keys(product.localizedNavigation).length === 0)) {
+    console.log(`  Tetplate for ${product.name}:`)
     REQUIRED_LOCALES.forEach(locale => {
-      const template = generateTranslationTemplate(product, locale)
-      console.log(`  ${locale}:`, JSON.stringify(template, null, 2))
+      const tetplate = generateTranslationTetplate(product, locale)
+      console.log(`  ${locale}:`, JSON.stringify(tetplate, null, 2))
     })
     console.log()
     return
@@ -198,7 +198,7 @@ products.forEach(product => {
       console.log(`     - ${error}`)
     })
   } else {
-    console.log(`  ✅ All translations complete`)
+    console.log(`  ✅ All translations cotplete`)
   }
 
   // Show detailed results for each locale

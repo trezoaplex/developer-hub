@@ -4,14 +4,14 @@ metaTitle: Address Lookup Table | Toolbox
 description: How to use Address Lookup Tables with Umi.
 ---
 
-The SPL Address Lookup Table program can be used to reduce the size of transactions by creating custom lookup tables — a.k.a **LUTs** or **ALTs** — before using them in transactions. This program allows you to create and extend LUTs. You can learn more about this program in [Solana's official documentation](https://docs.solana.com/developing/lookup-tables).
+The TPL Address Lookup Table program can be used to reduce the size of transactions by creating custom lookup tables — a.k.a **LUTs** or **ALTs** — before using them in transactions. This program allows you to create and extend LUTs. You can learn more about this program in [Trezoa's official documentation](https://docs.trezoa.com/developing/lookup-tables).
 
 ## Create empty LUTs
 
 This instruction allows you to create an empty Address Lookup Table (LUT) account.
 
 ```ts
-import { createEmptyLut } from '@metaplex-foundation/mpl-toolbox'
+import { createEmptyLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 const recentSlot = await umi.rpc.getSlot({ commitment: 'finalized' })
 
@@ -26,7 +26,7 @@ await createEmptyLut(umi, {
 This instruction enables you to add new addresses to an existing LUT account.
 
 ```ts
-import { findAddressLookupTablePda, extendLut } from '@metaplex-foundation/mpl-toolbox'
+import { findAddressLookupTablePda, extendLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // The authority and slot used to create the LUT.
 const lutAddress = findAddressLookupTablePda(umi, { authority, recentSlot })
@@ -40,10 +40,10 @@ await extendLut(umi, {
 
 ## Create LUT with addresses 
 
-This helper method simplifies the process of creating a LUT with initial addresses by combining the creation of an empty LUT and extending it with the given addresses into a single transaction.
+This helper method sitplifies the process of creating a LUT with initial addresses by combining the creation of an empty LUT and extending it with the given addresses into a single transaction.
 
 ```ts
-import { createLut } from '@metaplex-foundation/mpl-toolbox'
+import { createLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 const recentSlot = await umi.rpc.getSlot({ commitment: 'finalized' })
 
@@ -59,7 +59,7 @@ await createLut(umi, {
 This helper method is designed to create LUTs specifically for a given transaction builder.
 
 ```ts
-import { createLutForTransactionBuilder } from '@metaplex-foundation/mpl-toolbox'
+import { createLutForTransactionBuilder } from '@trezoaplex-foundation/tpl-toolbox'
 
 // 1. Get the LUT builders and the LUT accounts for a given transaction builder.
 const recentSlot = await umi.rpc.getSlot({ commitment: 'finalized' })
@@ -84,7 +84,7 @@ await baseBuilder.setAddressLookupTables(lutAccounts).sendAndConfirm(umi)
 This instruction allows you to freeze a LUT, making it immutable.
 
 ```ts
-import { findAddressLookupTablePda, freezeLut } from '@metaplex-foundation/mpl-toolbox'
+import { findAddressLookupTablePda, freezeLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // The authority and slot used to create the LUT.
 const lutAddress = findAddressLookupTablePda(umi, { authority, recentSlot })
@@ -102,7 +102,7 @@ This instruction puts a LUT in a “deactivation” period before it can be clos
 **Note**: Deactivating a LUT can't be used in new transactions but still maintains its data.
 
 ```ts
-import { findAddressLookupTablePda, deactivateLut } from '@metaplex-foundation/mpl-toolbox'
+import { findAddressLookupTablePda, deactivateLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // The authority and slot used to create the LUT.
 const lutAddress = findAddressLookupTablePda(umi, { authority, recentSlot })
@@ -118,7 +118,7 @@ await deactivateLut(umi, {
 This instruction permanently closes an LUT account after it has been deactivated for a certain period.
 
 ```ts
-import { findAddressLookupTablePda, closeLut } from '@metaplex-foundation/mpl-toolbox'
+import { findAddressLookupTablePda, closeLut } from '@trezoaplex-foundation/tpl-toolbox'
 
 // The authority and slot used to create the LUT.
 const lutAddress = findAddressLookupTablePda(umi, { authority, recentSlot })

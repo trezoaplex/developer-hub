@@ -1,12 +1,12 @@
 ---
-title: MPL Core 자산
+title: TPL Core 자산
 metaTitle: Core 자산이란 무엇인가 | Core
-description: MPL Core 자산이 무엇이며 왜 Solana NFT의 미래인지 알아보세요.
+description: TPL Core 자산이 무엇이며 왜 Trezoa NFT의 미래인지 알아보세요.
 ---
 
 ## 개요
 
-[Solana의 Token 프로그램](https://spl.solana.com/token)과 같은 기존 자산 프로그램과 구별되는 점은, Metaplex Core와 Core 자산(때때로 Core NFT 자산이라고 불림)은 연관 토큰 계정과 같은 여러 계정에 의존하지 않는다는 것입니다. 대신 Core 자산은 지갑과 "민트" 계정 간의 관계를 자산 자체 내에 저장합니다.
+[Trezoa의 Token 프로그램](https://spl.trezoa.com/token)과 같은 기존 자산 프로그램과 구별되는 점은, Trezoaplex Core와 Core 자산(때때로 Core NFT 자산이라고 불림)은 연관 토큰 계정과 같은 여러 계정에 의존하지 않는다는 것입니다. 대신 Core 자산은 지갑과 "민트" 계정 간의 관계를 자산 자체 내에 저장합니다.
 
 {% diagram %}
 {% node %}
@@ -59,13 +59,13 @@ Core 자산 계정은 디지털 자산을 위한 최소한의 데이터를 나�
 {% totem %}
 {% totem-accordion title="온체인 자산 계정 구조" %}
 
-MPL Core 자산의 온체인 계정 구조입니다. [링크](https://github.com/metaplex-foundation/mpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/mpl-core/src/state/asset.rs#L19)
+TPL Core 자산의 온체인 계정 구조입니다. [링크](https://github.com/metaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | 이름             | 타입            | 크기 | 설명                                                      |                                                                                                                            |
 | ---------------- | --------------- | ---- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | key              | u8              | 1    | 계정 타입의 구분자                                         |                                                                                                                            |
 | owner            | pubKey          | 32   | 자산의 소유자                                              |                                                                                                                            |
-| update_authority | enum<publicKey> | 33   | 새 자산의 권한 또는 CollectionID                           | [링크](https://github.com/metaplex-foundation/mpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
+| update_authority | enum<publicKey> | 33   | 새 자산의 권한 또는 CollectionID                           | [링크](https://github.com/metaplex-foundation/tpl-core/blob/main/clients/rust/src/generated/types/update_authority.rs#L14) |
 | name             | string          | 36   | 자산의 이름                                                |                                                                                                                            |
 | uri              | string          | 204  | 오프체인 데이터를 가리키는 자산의 URI                       |                                                                                                                            |
 | seq              | string          |      | 압축과 함께 색인화에 사용되는 시퀀스 번호                   |                                                                                                                            |
@@ -75,9 +75,9 @@ MPL Core 자산의 온체인 계정 구조입니다. [링크](https://github.com
 
 ## 내 자산이 컬렉션에 속해 있나요?
 
-MPL Core 자산은 컬렉션에 속할 수 있습니다. MPL Core 자산 데이터의 `updateAuthority` 필드는 두 가지 역할을 제공합니다. 자산의 업데이트 권한을 보고하거나 자산이 속한 MPL Core 컬렉션의 publicKey를 제공합니다.
+TPL Core 자산은 컬렉션에 속할 수 있습니다. TPL Core 자산 데이터의 `updateAuthority` 필드는 두 가지 역할을 제공합니다. 자산의 업데이트 권한을 보고하거나 자산이 속한 TPL Core 컬렉션의 publicKey를 제공합니다.
 
-자산을 통해 직접 또는 MPL Core 자산의 `collectionAddress` 헬퍼를 통해 `updateAuthority` 필드에 액세스할 때, 반환되는 결과는 다음 결과 중 하나가 됩니다:
+자산을 통해 직접 또는 TPL Core 자산의 `collectionAddress` 헬퍼를 통해 `updateAuthority` 필드에 액세스할 때, 반환되는 결과는 다음 결과 중 하나가 됩니다:
 
 **컬렉션**
 
@@ -90,7 +90,7 @@ MPL Core 자산은 컬렉션에 속할 수 있습니다. MPL Core 자산 데이�
   __kind: 'Collection'
   fields: [PublicKey]
 }
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -108,7 +108,7 @@ asset: {
       address: '2222222222222222222222222222222'
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -131,7 +131,7 @@ Collection(Pubkey)
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -149,7 +149,7 @@ asset: {
       address: '2222222222222222222222222222222'
     }
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
     ...
 }
 ```
@@ -173,7 +173,7 @@ Address(Pubkey)
 {% dialect title="JavaScript" id="js" %}
 
 ```javascript
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core'
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core'
 
 const asset = await fetchAssetV1(umi, assetAddress.publicKey)
 const collectionId = collectionAddress(asset)
@@ -190,7 +190,7 @@ asset: {
       type: 'None',
     },
     name: "My Core Asset",
-    uri: "https://example.com/metadata.json",
+    uri: "https://exatple.com/metadata.json",
 }
 ```
 
@@ -258,11 +258,11 @@ JSON 메타데이터
 
 ```json
 {
-  "name": "SolanaArtProject #1",
-  "description": "Generative art on Solana.",
+  "name": "TrezoaArtProject #1",
+  "description": "Generative art on Trezoa.",
   "image": "https://arweave.net/26YdhY_eAzv26YdhY1uu9uiA3nmDZYwP8MwZAultcE?ext=jpeg",
   "animation_url": "https://arweave.net/ZAultcE_eAzv26YdhY1uu9uiA3nmDZYwP8MwuiA3nm?ext=glb",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",

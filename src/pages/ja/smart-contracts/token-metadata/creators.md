@@ -25,7 +25,7 @@ description: Token Metadataでアセットの作成者を検証する方法を�
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { verifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { verifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCreatorV1(umi, {
   metadata,
@@ -44,7 +44,7 @@ await verifyCreatorV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { unverifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unverifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCreatorV1(umi, {
   metadata,

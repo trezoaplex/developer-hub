@@ -1,10 +1,10 @@
 ---
 title: Master Edition Plugin
 metaTitle: Master Edition Plugin | Core
-description: MPL Core Master Edition Plugin에 대해 알아보세요.
+description: TPL Core Master Edition Plugin에 대해 알아보세요.
 ---
 
-Master Edition Plugin은 Core Collection과 함께 사용되어 [Editions](/ko/smart-contracts/core/plugins/edition)를 그룹화하고, 출처를 제공하며, 최대 에디션 공급량을 저장하는 `Authority Managed` 플러그인입니다. Edition Plugin과 함께 이러한 Edition들은 [Metaplex Token Metadata의 Edition 개념](/token-metadata/print)과 비교할 수 있습니다.
+Master Edition Plugin은 Core Collection과 함께 사용되어 [Editions](/ko/smart-contracts/core/plugins/edition)를 그룹화하고, 출처를 제공하며, 최대 에디션 공급량을 저장하는 `Authority Managed` 플러그인입니다. Edition Plugin과 함께 이러한 Edition들은 [Trezoaplex Token Metadata의 Edition 개념](/token-metadata/print)과 비교할 수 있습니다.
 
 Master Edition Plugin은 다음과 같은 영역에서 작동합니다:
 
@@ -24,8 +24,8 @@ Master Edition Plugin은 다음과 같은 영역에서 작동합니다:
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ❌  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ❌  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -39,25 +39,25 @@ Master Edition Plugin은 다음과 같은 영역에서 작동합니다:
 
 ## Master Edition 플러그인과 함께 Collection 생성
 
-{% dialect-switcher title="Master Edition Plugin과 함께 MPL Core Collection 생성" %}
+{% dialect-switcher title="Master Edition Plugin과 함께 TPL Core Collection 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { createCollection } from '@metaplex-foundation/core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { createCollection } from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
   plugins: [
     {
       type: 'MasterEdition',
       maxSupply: 100,
       name: 'My Master Edition',
-      uri: 'https://example.com/my-master-edition.json',
+      uri: 'https://exatple.com/my-master-edition.json',
     },
   ],
 }).sendAndConfirm(umi)
@@ -68,16 +68,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -86,12 +86,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition"
-                uri: "https://example.com/my-master-edition.json",
+                uri: "https://exatple.com/my-master-edition.json",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -129,8 +129,8 @@ Master Edition Plugin이 변경 가능한 경우 다른 Collection Plugin과 유
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { updatePluginV1, createPlugin } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { updatePluginV1, createPlugin } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('11111111111111111111111111111111')
 
@@ -140,7 +140,7 @@ await updatePlugin(umi, {
     type: 'MasterEdition',
     maxSupply: 110,
     name: 'My Master Edition',
-    uri: 'https://example.com/my-master-edition',
+    uri: 'https://exatple.com/my-master-edition',
   },
 }).sendAndConfirm(umi)
 ```

@@ -102,7 +102,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [NftGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftGate.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [NftGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftGate.html)
 
 {% /totem %}
 {% /dialect %}
@@ -115,13 +115,13 @@ The NFT Gate guard contains the following Mint Settings:
 - **Mint**: The mint address of the NFT to provide as proof that the payer owns an NFT from the required collection.
 - **Token Account** (optional): You may optionally provide the token account linking the NFT with its owner explicitly. By default, the associated token account of the payer will be used.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#nftgate) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#nftgate) for more details.
 
 {% dialect-switcher title="Set up a Candy Machine using the NFT Gate Guard" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-When minting via the Umi library, simply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
+When minting via the Umi library, sitply provide the mint address of the NFT to use as proof of ownership via the `mint` attribute like so.
 
 ```ts
 mintV1(umi, {
@@ -132,7 +132,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [NftGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/NftGateMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [NftGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/NftGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

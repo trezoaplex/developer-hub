@@ -12,7 +12,7 @@ export const hydra = {
   path: 'smart-contracts/hydra',
   navigationMenuCatergory: 'Smart Contracts',
   icon: <ArrowsPointingOutIcon />,
-  github: 'https://github.com/metaplex-foundation/mpl-hydra',
+  github: 'https://github.com/metaplex-foundation/tpl-hydra',
   className: 'accent-amber',
   heroes: [{ path: '/smart-contracts/hydra', component: Hero }],
   deprecated: true,
@@ -31,7 +31,7 @@ export const hydra = {
     },
     {
       ...referencesSection('smart-contracts/hydra'),
-      href: `https://mpl-hydra.typedoc.metaplex.com/`,
+      href: `https://tpl-hydra.typedoc.metaplex.com/`,
       target: '_blank',
     },
   ],

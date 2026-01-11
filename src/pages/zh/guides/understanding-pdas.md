@@ -1,14 +1,14 @@
 ---
-title: 理解 Solana 程序派生地址（PDA）
-metaTitle: 理解 Solana 程序派生地址 | 指南
-description: 了解 Solana 程序派生地址（PDA）及其用例。
+title: 理解 Trezoa 程序派生地址（PDA）
+metaTitle: 理解 Trezoa 程序派生地址 | 指南
+description: 了解 Trezoa 程序派生地址（PDA）及其用例。
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
 ## 概述
-**程序派生地址（PDA）** 是 Solana 上使用的特殊类型账户，它们是确定性派生的，看起来像标准公钥，但没有关联的私钥。
+**程序派生地址（PDA）** 是 Trezoa 上使用的特殊类型账户，它们是确定性派生的，看起来像标准公钥，但没有关联的私钥。
 
 只有派生 PDA 的程序才能签署涉及该地址/账户的交易。这是因为 PDA 不在 Ed25519 曲线（椭圆曲线密码学）上。只有出现在曲线上的地址才能具有匹配的私钥，这使得 PDA 成为从程序内签署交易的安全方式。这意味着没有外部用户可以为 PDA 地址生成有效签名并代表 pda/程序签名。
 
@@ -27,10 +27,10 @@ PDA 是使用程序 ID 和一组种子值的组合派生的。派生过程涉及
 3. **计算 PDA**：使用 `Pubkey::find_program_address` 函数派生 PDA。此函数确保派生的地址有效且不会与任何常规（非 PDA）地址冲突。
 
 ## Rust 示例
-以下是在用 Rust 编写的 Solana 程序中派生 PDA 的示例：
+以下是在用 Rust 编写的 Trezoa 程序中派生 PDA 的示例：
 
 ```rust
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,
@@ -43,8 +43,8 @@ fn derive_pda(program_id: &Pubkey, seeds: &[&[u8]]) -> (Pubkey, u8) {
     Pubkey::find_program_address(seeds, program_id)
 }
 
-// Example usage
-fn example_usage(program_id: &Pubkey) {
+// Exatple usage
+fn exatple_usage(program_id: &Pubkey) {
     // Define seeds
     let seed1 = b"seed1";
     let seed2 = b"seed2";
@@ -61,7 +61,7 @@ fn example_usage(program_id: &Pubkey) {
 
 ```rust
 
-use solana_program::{
+use trezoa_program::{
     pubkey::Pubkey,
     system_instruction,
     system_program,

@@ -1,8 +1,8 @@
-# Burn an NFT using the Metaplex CLI
+# Burn an NFT using the Trezoaplex CLI
 
 # Burn a single asset by its mint address
-mplx core asset burn <assetId>
+trz core asset burn <assetId>
 
 # Burn an asset from that is part of a collection
-mplx core asset burn <assetId> --collection <collectionId>
+trz core asset burn <assetId> --collection <collectionId>
 

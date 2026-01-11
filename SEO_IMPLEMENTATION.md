@@ -1,11 +1,11 @@
-# SEO Implementation for Multilingual Documentation
+# SEO Itplementation for Multilingual Documentation
 
 **Date:** 2025-10-12
-**Status:** ✅ Complete
+**Status:** ✅ Cotplete
 
 ## Overview
 
-This document outlines the SEO implementation for the Metaplex Developer Hub's multilingual documentation, following international best practices for language-specific content.
+This document outlines the SEO itplementation for the Trezoaplex Developer Hub's multilingual documentation, following international best practices for language-specific content.
 
 ## Changes Made
 
@@ -39,7 +39,7 @@ Comprehensive SEO meta tags including:
 - **Canonical URLs**: Self-referential (each language version points to itself)
 - **hreflang Tags**: Proper alternate language links
 - **Open Graph**: Language-aware OG tags with locale alternates
-- **Twitter Card**: Complete social media meta tags
+- **Twitter Card**: Cotplete social media meta tags
 
 ### 3. File Migrations
 
@@ -73,24 +73,24 @@ Comprehensive SEO meta tags including:
    - Updated locale array: `['en', 'ja', 'ko']`
 
 6. **`src/pages/_app.jsx`**
-   - Replaced custom Head implementation with new SEOHead component
+   - Replaced custom Head itplementation with new SEOHead component
    - Now automatically generates all SEO tags
 
-## SEO Features Implemented
+## SEO Features Itplemented
 
 ### ✅ Canonical URLs
 Each language version has a self-referential canonical URL:
-- English: `https://developers.metaplex.com/page`
-- Japanese: `https://developers.metaplex.com/ja/page`
-- Korean: `https://developers.metaplex.com/ko/page`
+- English: `https://developers.trezoaplex.com/page`
+- Japanese: `https://developers.trezoaplex.com/ja/page`
+- Korean: `https://developers.trezoaplex.com/ko/page`
 
 ### ✅ hreflang Tags
 Every page includes alternate language links:
 ```html
-<link rel="alternate" hreflang="en" href="https://developers.metaplex.com/page" />
-<link rel="alternate" hreflang="ja" href="https://developers.metaplex.com/ja/page" />
-<link rel="alternate" hreflang="ko" href="https://developers.metaplex.com/ko/page" />
-<link rel="alternate" hreflang="x-default" href="https://developers.metaplex.com/page" />
+<link rel="alternate" hreflang="en" href="https://developers.trezoaplex.com/page" />
+<link rel="alternate" hreflang="ja" href="https://developers.trezoaplex.com/ja/page" />
+<link rel="alternate" hreflang="ko" href="https://developers.trezoaplex.com/ko/page" />
+<link rel="alternate" hreflang="x-default" href="https://developers.trezoaplex.com/page" />
 ```
 
 ### ✅ Open Graph Localization
@@ -106,11 +106,11 @@ Every page includes alternate language links:
 ## URL Structure
 
 ### Final URL Pattern
-- **English (default):** `developers.metaplex.com/[page]`
-- **Japanese:** `developers.metaplex.com/ja/[page]`
-- **Korean:** `developers.metaplex.com/ko/[page]`
+- **English (default):** `developers.trezoaplex.com/[page]`
+- **Japanese:** `developers.trezoaplex.com/ja/[page]`
+- **Korean:** `developers.trezoaplex.com/ko/[page]`
 
-### Example Pages
+### Exatple Pages
 | English | Japanese | Korean |
 |---------|----------|--------|
 | `/core` | `/ja/core` | `/ko/core` |
@@ -153,7 +153,7 @@ The SEO system will automatically:
 
 ## Testing SEO
 
-### Verify Implementation
+### Verify Itplementation
 1. **Check hreflang tags**: View page source and look for `<link rel="alternate" hreflang="..."`
 2. **Test canonical URLs**: Ensure each language version has correct self-referential canonical
 3. **Validate Open Graph**: Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
@@ -171,7 +171,7 @@ After deployment:
 ✅ **Improved International SEO**: Search engines serve correct language to users
 ✅ **Better User Experience**: Users see content in their preferred language
 ✅ **Future-Proof**: Easy to add more languages
-✅ **Standards Compliant**: Follows W3C and Google best practices
+✅ **Standards Cotpliant**: Follows W3C and Google best practices
 
 ## References
 

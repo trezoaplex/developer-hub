@@ -1,7 +1,7 @@
 ---
 title: Token2022 Payment Guard
 metaTitle: Token2022 Payment Guard | Core Candy Machine
-description: "The Core Candy Machine 'Token2022 Payment' guard allows minting by charging the payer a set value of an SPL Token2022."
+description: "The Core Candy Machine 'Token2022 Payment' guard allows minting by charging the payer a set value of an TPL Token2022."
 ---
 
 ## Overview
@@ -105,7 +105,7 @@ from the payer{% .whitespace-nowrap %}
 
 {% callout %}
 
-The **Token2022 Payment** guard works the same way as the **Token Payment** guard&mdash;the only difference is that the mint and token accounts should be from the [SPL Token-2022 program](https://spl.solana.com/token-2022).
+The **Token2022 Payment** guard works the same way as the **Token Payment** guard&mdash;the only difference is that the mint and token accounts should be from the [TPL Token-2022 program](https://tpl.trezoa.com/token-2022).
 
 {% /callout %}
 
@@ -114,17 +114,17 @@ The **Token2022 Payment** guard works the same way as the **Token Payment** guar
 The Token Payment guard contains the following settings:
 
 - **Amount**: The number of tokens to charge the payer.
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to. We can get this address by finding the Associated Token Address PDA using the **Token Mint** attribute and the address of any wallet that should receive these tokens.
 
 {% dialect-switcher title="Set up a Core Candy Machine using the Token Payment guard" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
-Note that, in this example, we’re using the current identity as the destination wallet.
+Note that, in this exatple, we’re using the current identity as the destination wallet.
 
 ```ts
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 create(umi, {
   // ...
   guards: {
@@ -140,7 +140,7 @@ create(umi, {
 })
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenPaymentArgs.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenPaymentArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -150,10 +150,10 @@ API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/fun
 
 The Token Payment guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to pay with.
+- **Mint**: The address of the mint account defining the TPL Token we want to pay with.
 - **Destination Associated Token Address (ATA)**: The address of the associated token account to send the tokens to.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment) for more details.
 
 {% dialect-switcher title="Mint with the NFT Burn Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -173,7 +173,7 @@ mintV1(umi, {
 })
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/Token2022PaymentMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/Token2022PaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

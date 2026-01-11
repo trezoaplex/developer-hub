@@ -1,10 +1,10 @@
 ---
-title: Anchorでステーキングプログラムを作る
-metaTitle: Anchorでステーキングプログラムを作る | Core Guides
-description: FreezeDelegateとAttributeプラグインを用いて、Metaplex Core準拠のステーキングをAnchorで実装します。
+title: Trezoaでステーキングプログラムを作る
+metaTitle: Trezoaでステーキングプログラムを作る | Core Guides
+description: FreezeDelegateとAttributeプラグインを用いて、Trezoaplex Core準拠のステーキングをTrezoaで実装します。
 ---
 
-このガイドでは、AnchorとCoreの`Attribute`/`Freeze Delegate`プラグインを使って、コレクション向けのステーキングを実装します。データはPDAではなくアセット自体に保存します。
+このガイドでは、TrezoaとCoreの`Attribute`/`Freeze Delegate`プラグインを使って、コレクション向けのステーキングを実装します。データはPDAではなくアセット自体に保存します。
 
 ## 仕組み
 単一ファイル（lib.rs）構成で、以下のマクロを利用します。`declare_id`/`#[program]`/`#[derive(Accounts)]`/`#[account]`
@@ -32,7 +32,7 @@ description: FreezeDelegateとAttributeプラグインを用いて、Metaplex Co
 
 ### 依存とインポート
 ```rust
-use mpl_core::{
+use tpl_core::{
   ID as CORE_PROGRAM_ID,
   fetch_plugin,
   accounts::{BaseAssetV1, BaseCollectionV1},
@@ -100,5 +100,5 @@ AddPluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 
 ---
 
-以上で、Anchor + Coreによる基本的なステーキングの流れが実装できます。あとは報酬設計やポイント消費など、要件に応じて拡張してください。
+以上で、Trezoa + Coreによる基本的なステーキングの流れが実装できます。あとは報酬設計やポイント消費など、要件に応じて拡張してください。
 

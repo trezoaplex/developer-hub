@@ -75,14 +75,14 @@ Token Metadata NFT로의 압축 해제는 Bubblegum v1에서만 사용할 수 �
 
 압축 해제 프로세스의 첫 번째 단계를 시작하려면 압축 NFT의 소유자가 **상환** 명령을 보내고 트랜잭션에 서명해야 합니다. 이렇게 하면 다음 압축 해제 프로세스 단계에서 사용할 cNFT에 대한 바우처 계정이 생성됩니다.
 
-이 명령은 Bubblegum 트리에서 리프를 제거합니다. 따라서 제거할 압축 NFT의 무결성을 확인하기 위해 추가 매개변수를 제공해야 합니다. 이러한 매개변수는 리프를 변경하는 모든 명령에 공통적이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히도 Metaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 헬퍼 메서드를 사용할 수 있습니다.
+이 명령은 Bubblegum 트리에서 리프를 제거합니다. 따라서 제거할 압축 NFT의 무결성을 확인하기 위해 추가 매개변수를 제공해야 합니다. 이러한 매개변수는 리프를 변경하는 모든 명령에 공통적이므로 [다음 FAQ](/ko/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)에 문서화되어 있습니다. 다행히도 Trezoaplex DAS API를 사용하여 이러한 매개변수를 자동으로 가져오는 헬퍼 메서드를 사용할 수 있습니다.
 
 {% dialect-switcher title="압축 NFT 상환" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, redeem } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, redeem } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await redeem(umi, {
@@ -103,7 +103,7 @@ await redeem(umi, {
 - **바우처**: 이전 단계에서 생성된 바우처 계정의 주소입니다. 이 주소도 Merkle 트리 주소와 리프 인덱스에서 파생됩니다.
 - **메타데이터**: cNFT의 모든 데이터를 포함하는 메타데이터 객체입니다. 이 속성은 압축 NFT의 데이터와 정확히 일치해야 합니다. 그렇지 않으면 해시가 일치하지 않아 압축 해제가 실패합니다.
 
-여기서도 SDK에서 제공하는 헬퍼 함수를 사용하여 Metaplex DAS API에서 이러한 속성의 대부분을 가져오고 파싱할 수 있습니다.
+여기서도 SDK에서 제공하는 헬퍼 함수를 사용하여 Trezoaplex DAS API에서 이러한 속성의 대부분을 가져오고 파싱할 수 있습니다.
 
 {% dialect-switcher title="상환된 압축 NFT 압축 해제" %}
 {% dialect title="JavaScript" id="js" %}
@@ -114,7 +114,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   decompressV1,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await decompressV1(umi, {
@@ -131,7 +131,7 @@ await decompressV1(umi, {
 
 ## 상환된 NFT 취소
 
-소유자가 cNFT 압축 해제에 대해 마음이 바뀌면 **상환 취소** 명령을 보내 압축 해제 프로세스를 취소할 수 있습니다. 이렇게 하면 리프가 트리에 다시 추가되고 바우처 계정이 닫힙니다. **압축 해제** 명령과 마찬가지로 **바우처** 주소를 제공해야 하며 Metaplex DAS API를 사용하여 검색할 수 있는 다른 속성도 제공해야 합니다.
+소유자가 cNFT 압축 해제에 대해 마음이 바뀌면 **상환 취소** 명령을 보내 압축 해제 프로세스를 취소할 수 있습니다. 이렇게 하면 리프가 트리에 다시 추가되고 바우처 계정이 닫힙니다. **압축 해제** 명령과 마찬가지로 **바우처** 주소를 제공해야 하며 Trezoaplex DAS API를 사용하여 검색할 수 있는 다른 속성도 제공해야 합니다.
 
 {% dialect-switcher title="상환된 압축 NFT의 압축 해제 취소" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   cancelRedeem,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await cancelRedeem(umi, {

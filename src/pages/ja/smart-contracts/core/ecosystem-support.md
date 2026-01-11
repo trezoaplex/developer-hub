@@ -1,20 +1,20 @@
 ---
 title: エコシステム対応状況
 metaTitle: エコシステム対応状況 | Core
-description: Metaplex Coreエコシステムと、Core対応のサイト/アプリ/dAppを紹介します。
+description: Trezoaplex Coreエコシステムと、Core対応のサイト/アプリ/dAppを紹介します。
 ---
 
 以下は、エコシステムに存在する主要なマーケットプレイス、ウォレット、エクスプローラー、RPCプロバイダー、その他dAppのCore対応状況をまとめた表です。
 
-Metaplexは、Coreデジタルアセットの作成・譲渡・閲覧ができる無償のオープンソースUIも提供しています。
-URL: [https://core.metaplex.com/](https://core.metaplex.com/)
+Trezoaplexは、Coreデジタルアセットの作成・譲渡・閲覧ができる無償のオープンソースUIも提供しています。
+URL: [https://core.trezoaplex.com/](https://core.trezoaplex.com/)
 
 ## マーケットプレイス
 
 | プロジェクト                                 | ステータス |
 | -------------------------------------------- | ---------- |
 | [Tensor](https://www.tensor.trade/)          | 対応済み   |
-| [Magic Eden](https://magiceden.io/solana)    | 対応済み   |
+| [Magic Eden](https://magiceden.io/trezoa)    | 対応済み   |
 | [Sniper](https://www.sniper.xyz/)            | 対応済み   |
 | [OKX](https://www.okx.com/)                  | 対応済み   |
 | [Mallow](https://www.mallow.art/)            | 対応済み   |
@@ -23,7 +23,7 @@ URL: [https://core.metaplex.com/](https://core.metaplex.com/)
 
 | プロジェクト                          | ステータス |
 | ------------------------------------- | ---------- |
-| [Solflare](https://solflare.com/)     | 対応済み   |
+| [Solflare](https://trzflare.com/)     | 対応済み   |
 | [Phantom](https://phantom.app/)       | 対応済み   |
 | [Backpack](https://backpack.app/)     | 対応済み   |
 
@@ -31,7 +31,7 @@ URL: [https://core.metaplex.com/](https://core.metaplex.com/)
 
 | プロジェクト                       | ステータス |
 | ---------------------------------- | ---------- |
-| [SolanaFM](https://solana.fm/)     | 対応済み   |
+| [TrezoaFM](https://trezoa.fm/)     | 対応済み   |
 | [Solscan](https://solscan.io/)     | 対応済み   |
 
 ## RPC（DAS）

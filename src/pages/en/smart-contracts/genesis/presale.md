@@ -1,30 +1,30 @@
 ---
 title: Presale
 metaTitle: Genesis - Presale
-description: Fixed-price token sale where users deposit SOL and receive tokens at a predetermined rate.
+description: Fixed-price token sale where users deposit TRZ and receive tokens at a predetermined rate.
 ---
 
 Presales are a token launch mechanism where tokens are sold at a fixed, predetermined price. Unlike Launch Pools where the final price depends on total deposits, Presales let you set the exact price per token upfront. {% .lead %}
 
 ## How It Works
 
-1. You allocate tokens to the Presale with a SOL cap that determines the fixed price
-2. Users deposit SOL during the deposit window at the fixed rate
+1. You allocate tokens to the Presale with a TRZ cap that determines the fixed price
+2. Users deposit TRZ during the deposit window at the fixed rate
 3. After the deposit period ends, you execute the transition to move funds
 4. Users claim their tokens based on their deposit amount
 
 ### Price Calculation
 
-The token price is determined by the ratio of allocated tokens to the SOL cap:
+The token price is determined by the ratio of allocated tokens to the TRZ cap:
 
 ```
 price = allocationQuoteTokenCap / baseTokenAllocation
 tokens = deposit / price
 ```
 
-For example, if you allocate 1,000,000 tokens with a 100 SOL cap:
-- Price = 100 SOL / 1,000,000 tokens = 0.0001 SOL per token
-- A 10 SOL deposit receives 100,000 tokens
+For exatple, if you allocate 1,000,000 tokens with a 100 TRZ cap:
+- Price = 100 TRZ / 1,000,000 tokens = 0.0001 TRZ per token
+- A 10 TRZ deposit receives 100,000 tokens
 
 ### Fees
 
@@ -33,13 +33,13 @@ For example, if you allocate 1,000,000 tokens with a 100 SOL cap:
 ## Quick Start
 
 {% totem %}
-{% totem-accordion title="View complete setup Script" %}
+{% totem-accordion title="View cotplete setup Script" %}
 
 This shows how to setup a Presale with Start and End Dates. You can also add a minimum deposit amount and a maximum deposit amount or a backend signer. To build the user-facing app, see [User Operations](#user-operations).
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { mplToolbox } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { tplToolbox } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   genesis,
   initializeV2,
@@ -50,12 +50,12 @@ import {
   findUnlockedBucketV2Pda,
   finalizeV2,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey, sol } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey, trz } from '@trezoaplex-foundation/umi';
 
 async function setupPresale() {
-  const umi = createUmi('https://api.mainnet-beta.solana.com')
-    .use(mplToolbox())
+  const umi = createUmi('https://api.mainnet-beta.trezoa.com')
+    .use(tplToolbox())
     .use(genesis());
 
   // umi.use(keypairIdentity(yourKeypair));
@@ -76,7 +76,7 @@ async function setupPresale() {
     totalSupplyBaseToken: TOTAL_SUPPLY,
     name: 'My Token',
     symbol: 'MTK',
-    uri: 'https://example.com/metadata.json',
+    uri: 'https://exatple.com/metadata.json',
   }).sendAndConfirm(umi);
 
   // 2. Define timing
@@ -95,7 +95,7 @@ async function setupPresale() {
     genesisAccount,
     baseMint: baseMint.publicKey,
     baseTokenAllocation: TOTAL_SUPPLY,
-    allocationQuoteTokenCap: sol(100).basisPoints, // 100 SOL cap
+    allocationQuoteTokenCap: trz(100).basisPoints, // 100 TRZ cap
     depositStartCondition: {
       __kind: 'TimeAbsolute',
       padding: Array(47).fill(0),
@@ -132,7 +132,7 @@ async function setupPresale() {
     ],
   }).sendAndConfirm(umi);
 
-  // 5. Add Unlocked bucket (receives SOL after transition)
+  // 5. Add Unlocked bucket (receives TRZ after transition)
   await addUnlockedBucketV2(umi, {
     genesisAccount,
     baseMint: baseMint.publicKey,
@@ -177,7 +177,7 @@ setupPresale().catch(console.error);
 {% totem %}
 
 ```bash
-npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-toolbox
+npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-toolbox
 ```
 
 {% /totem %}
@@ -189,17 +189,17 @@ The Genesis Account creates your token and coordinates all distribution buckets.
 {% totem %}
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { mplToolbox } from '@metaplex-foundation/mpl-toolbox';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { tplToolbox } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   genesis,
   initializeV2,
   findGenesisAccountV2Pda,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, keypairIdentity } from '@trezoaplex-foundation/umi';
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
-  .use(mplToolbox())
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
+  .use(tplToolbox())
   .use(genesis());
 
 // umi.use(keypairIdentity(yourKeypair));
@@ -218,7 +218,7 @@ await initializeV2(umi, {
   totalSupplyBaseToken: TOTAL_SUPPLY,
   name: 'My Token',
   symbol: 'MTK',
-  uri: 'https://example.com/metadata.json',
+  uri: 'https://exatple.com/metadata.json',
 }).sendAndConfirm(umi);
 ```
 
@@ -240,8 +240,8 @@ import {
   findPresaleBucketV2Pda,
   findUnlockedBucketV2Pda,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { publicKey, sol } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey, trz } from '@trezoaplex-foundation/umi';
 
 const [presaleBucket] = findPresaleBucketV2Pda(umi, { genesisAccount, bucketIndex: 0 });
 const [unlockedBucket] = findUnlockedBucketV2Pda(umi, { genesisAccount, bucketIndex: 0 });
@@ -256,7 +256,7 @@ await addPresaleBucketV2(umi, {
   genesisAccount,
   baseMint: baseMint.publicKey,
   baseTokenAllocation: TOTAL_SUPPLY,
-  allocationQuoteTokenCap: 100_000_000_000n, // 100 SOL cap (sets price)
+  allocationQuoteTokenCap: 100_000_000_000n, // 100 TRZ cap (sets price)
 
   // Timing
   depositStartCondition: {
@@ -285,10 +285,10 @@ await addPresaleBucketV2(umi, {
   },
 
   // Optional: Deposit limits
-  minimumDepositAmount: null, // or { amount: sol(0.1).basisPoints }
-  depositLimit: null, // or { limit: sol(10).basisPoints }
+  minimumDepositAmount: null, // or { amount: trz(0.1).basisPoints }
+  depositLimit: null, // or { limit: trz(10).basisPoints }
 
-  // Where collected SOL goes after transition
+  // Where collected TRZ goes after transition
   endBehaviors: [
     {
       __kind: 'SendQuoteTokenPercentage',
@@ -305,13 +305,13 @@ await addPresaleBucketV2(umi, {
 
 ### 3. Add the Unlocked Bucket
 
-The Unlocked bucket receives SOL from the Presale after the transition.
+The Unlocked bucket receives TRZ from the Presale after the transition.
 
 {% totem %}
 
 ```typescript
-import { addUnlockedBucketV2 } from '@metaplex-foundation/genesis';
-import { generateSigner } from '@metaplex-foundation/umi';
+import { addUnlockedBucketV2 } from '@trezoaplex-foundation/genesis';
+import { generateSigner } from '@trezoaplex-foundation/umi';
 
 const backendSigner = generateSigner(umi);
 
@@ -345,7 +345,7 @@ Once all buckets are configured, finalize to activate the presale. This is irrev
 {% totem %}
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -357,9 +357,9 @@ await finalizeV2(umi, {
 
 ## User Operations
 
-### Wrapping SOL
+### Wrapping TRZ
 
-Users must wrap SOL to wSOL before depositing.
+Users must wrap TRZ to wTRZ before depositing.
 
 {% totem %}
 
@@ -369,9 +369,9 @@ import {
   createTokenIfMissing,
   transferSol,
   syncNative,
-} from '@metaplex-foundation/mpl-toolbox';
-import { WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { publicKey, sol } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/tpl-toolbox';
+import { WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { publicKey, trz } from '@trezoaplex-foundation/umi';
 
 const userWsolAccount = findAssociatedTokenPda(umi, {
   owner: umi.identity.publicKey,
@@ -386,7 +386,7 @@ await createTokenIfMissing(umi, {
   .add(
     transferSol(umi, {
       destination: publicKey(userWsolAccount),
-      amount: sol(1),
+      amount: trz(1),
     })
   )
   .add(syncNative(umi, { account: userWsolAccount }))
@@ -404,14 +404,14 @@ import {
   depositPresaleV2,
   findPresaleDepositV2Pda,
   fetchPresaleDepositV2,
-} from '@metaplex-foundation/genesis';
-import { sol } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { trz } from '@trezoaplex-foundation/umi';
 
 await depositPresaleV2(umi, {
   genesisAccount,
   bucket: presaleBucket,
   baseMint: baseMint.publicKey,
-  amountQuoteToken: sol(1).basisPoints,
+  amountQuoteToken: trz(1).basisPoints,
 }).sendAndConfirm(umi);
 
 // Verify
@@ -434,7 +434,7 @@ After the deposit period ends and claims open:
 {% totem %}
 
 ```typescript
-import { claimPresaleV2 } from '@metaplex-foundation/genesis';
+import { claimPresaleV2 } from '@trezoaplex-foundation/genesis';
 
 await claimPresaleV2(umi, {
   genesisAccount,
@@ -452,14 +452,14 @@ Token allocation: `userTokens = (userDeposit / allocationQuoteTokenCap) * baseTo
 
 ### Executing the Transition
 
-After deposits close, execute the transition to move collected SOL to the unlocked bucket.
+After deposits close, execute the transition to move collected TRZ to the unlocked bucket.
 
 {% totem %}
 
 ```typescript
-import { transitionV2, WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
-import { publicKey } from '@metaplex-foundation/umi';
+import { transitionV2, WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 const unlockedBucketQuoteTokenAccount = findAssociatedTokenPda(umi, {
   owner: unlockedBucket,
@@ -480,7 +480,7 @@ await transitionV2(umi, {
 
 {% /totem %}
 
-**Why this matters:** Without transition, collected SOL stays locked in the Presale bucket. Users can still claim tokens, but the team cannot access the raised funds.
+**Why this matters:** Without transition, collected TRZ stays locked in the Presale bucket. Users can still claim tokens, but the team cannot access the raised funds.
 
 ## Reference
 
@@ -488,12 +488,12 @@ await transitionV2(umi, {
 
 These options are set when creating the Presale bucket:
 
-| Option | Description | Example |
+| Option | Description | Exatple |
 |--------|-------------|---------|
-| `minimumDepositAmount` | Minimum deposit per transaction | `{ amount: sol(0.1).basisPoints }` |
-| `depositLimit` | Maximum total deposit per user | `{ limit: sol(10).basisPoints }` |
+| `minimumDepositAmount` | Minimum deposit per transaction | `{ amount: trz(0.1).basisPoints }` |
+| `depositLimit` | Maximum total deposit per user | `{ limit: trz(10).basisPoints }` |
 | `depositCooldown` | Time between deposits | `{ seconds: 60n }` |
-| `perCooldownDepositLimit` | Max deposit per cooldown period | `{ amount: sol(1).basisPoints }` |
+| `perCooldownDepositLimit` | Max deposit per cooldown period | `{ amount: trz(1).basisPoints }` |
 | `backendSigner` | Require backend authorization | `{ signer: publicKey }` |
 
 ### Time Conditions
@@ -512,7 +512,7 @@ Use `TimeAbsolute` with a Unix timestamp:
 {% totem %}
 
 ```typescript
-import { NOT_TRIGGERED_TIMESTAMP } from '@metaplex-foundation/genesis';
+import { NOT_TRIGGERED_TIMESTAMP } from '@trezoaplex-foundation/genesis';
 
 const condition = {
   __kind: 'TimeAbsolute',
@@ -526,7 +526,7 @@ const condition = {
 
 ### End Behaviors
 
-Define what happens to collected SOL after the deposit period:
+Define what happens to collected TRZ after the deposit period:
 
 {% totem %}
 
@@ -551,13 +551,13 @@ endBehaviors: [
 {% totem %}
 
 ```typescript
-import { fetchPresaleBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchPresaleBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchPresaleBucketV2(umi, presaleBucket);
 console.log('Total deposits:', bucket.quoteTokenDepositTotal);
 console.log('Deposit count:', bucket.depositCount);
 console.log('Token allocation:', bucket.bucket.baseTokenAllocation);
-console.log('SOL cap:', bucket.allocationQuoteTokenCap);
+console.log('TRZ cap:', bucket.allocationQuoteTokenCap);
 ```
 
 {% /totem %}
@@ -567,7 +567,7 @@ console.log('SOL cap:', bucket.allocationQuoteTokenCap);
 {% totem %}
 
 ```typescript
-import { fetchPresaleDepositV2, safeFetchPresaleDepositV2 } from '@metaplex-foundation/genesis';
+import { fetchPresaleDepositV2, safeFetchPresaleDepositV2 } from '@trezoaplex-foundation/genesis';
 
 const deposit = await fetchPresaleDepositV2(umi, depositPda); // throws if not found
 const maybeDeposit = await safeFetchPresaleDepositV2(umi, depositPda); // returns null

@@ -13,7 +13,7 @@ API는 레이트 리밋이 있는 공개 API입니다. 인증이 필요하지 �
 ## 기본 URL
 
 ```
-https://api.metaplex.com/v1
+https://api.trezoaplex.com/v1
 ```
 
 ## 사용 사례
@@ -32,7 +32,7 @@ GET /launches/{genesis_pubkey}
 **요청 예시:**
 
 ```
-GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
+GET https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN
 ```
 
 **응답:**
@@ -41,7 +41,7 @@ GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSf
 {
   "data": {
     "launch": {
-      "launchPage": "https://example.com/launch/mytoken",
+      "launchPage": "https://exatple.com/launch/mytoken",
       "type": "launchpool",
       "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
     },
@@ -49,10 +49,10 @@ GET https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSf
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "예시 생태계를 위한 커뮤니티 주도 토큰입니다."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -77,7 +77,7 @@ GET /tokens/{mint}
   "data": {
     "launches": [
       {
-        "launchPage": "https://example.com/launch/mytoken",
+        "launchPage": "https://exatple.com/launch/mytoken",
         "type": "launchpool",
         "genesisAddress": "7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
       }
@@ -86,10 +86,10 @@ GET /tokens/{mint}
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "name": "My Token",
       "symbol": "MTK",
-      "image": "https://example.com/token-image.png",
+      "image": "https://exatple.com/token-image.png",
       "description": "예시 생태계를 위한 커뮤니티 주도 토큰입니다."
     },
-    "website": "https://example.com",
+    "website": "https://exatple.com",
     "socials": {
       "x": "https://x.com/mytoken",
       "telegram": "https://t.me/mytoken",
@@ -174,7 +174,7 @@ interface ErrorResponse {
 
 ```ts
 const response = await fetch(
-  "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+  "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 );
 const { data }: LaunchResponse = await response.json();
 console.log(data.baseToken.name); // "My Token"
@@ -255,7 +255,7 @@ pub struct ErrorResponse {
 
 ```rust
 let response: LaunchResponse = reqwest::get(
-    "https://api.metaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
+    "https://api.trezoaplex.com/v1/launches/7nE9GvcwsqzYcPUYfm5gxzCKfmPqi68FM7gPaSfG6EQN"
 )
 .await?
 .json()

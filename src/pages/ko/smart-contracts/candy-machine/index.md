@@ -4,29 +4,29 @@ metaTitle: 개요 | Candy Machine
 description: Candy Machine의 개요를 제공합니다.
 ---
 
-Metaplex Protocol **Candy Machine**은 Solana에서 공정한 NFT 컬렉션 출시를 위한 선도적인 민팅 및 배포 프로그램입니다. 이름에서 알 수 있듯이 Candy Machine을 창작자가 먼저 로드하고 구매자가 언로드하는 임시 구조물로 생각할 수 있습니다. 이를 통해 창작자들은 안전하고 사용자 정의 가능한 방식으로 디지털 자산을 온체인으로 가져올 수 있습니다. {% .lead %}
+Trezoaplex Protocol **Candy Machine**은 Trezoa에서 공정한 NFT 컬렉션 출시를 위한 선도적인 민팅 및 배포 프로그램입니다. 이름에서 알 수 있듯이 Candy Machine을 창작자가 먼저 로드하고 구매자가 언로드하는 임시 구조물로 생각할 수 있습니다. 이를 통해 창작자들은 안전하고 사용자 정의 가능한 방식으로 디지털 자산을 온체인으로 가져올 수 있습니다. {% .lead %}
 
-이 이름은 기계적 크랭크를 통해 동전을 넣고 사탕을 나누어주는 자판기를 의미합니다. 이 경우 사탕은 NFT이고 지불은 SOL 또는 SPL 토큰입니다.
+이 이름은 기계적 크랭크를 통해 동전을 넣고 사탕을 나누어주는 자판기를 의미합니다. 이 경우 사탕은 NFT이고 지불은 TRZ 또는 TPL 토큰입니다.
 
 {% figure src="/assets/candy-machine/candy-machine-photo.png" alt="전형적인 사탕 자판기의 AI 생성 사진" caption="전형적인 사탕 자판기" /%}
 
 {% quick-links %}
 
 {% quick-link title="시작하기" icon="InboxArrowDown" href="/ko/smart-contracts/candy-machine/getting-started" description="원하는 언어나 라이브러리를 찾고 Candy Machine으로 시작하세요." /%}
-{% quick-link title="API 참조" icon="CodeBracketSquare" href="https://mpl-candy-machine.typedoc.metaplex.com/" target="_blank" description="특정한 내용을 찾고 있나요? 여기에 있습니다." /%}
+{% quick-link title="API 참조" icon="CodeBracketSquare" href="https://tpl-candy-machine.typedoc.trezoaplex.com/" target="_blank" description="특정한 내용을 찾고 있나요? 여기에 있습니다." /%}
 {% /quick-links %}
 
 {% callout %}
-이 문서는 Metaplex Token Metadata NFT를 민팅하는 데 사용할 수 있는 Candy Machine V3을 참조합니다. Core Asset을 생성하려면 [Core Candy Machine](/ko/smart-contracts/core-candy-machine)을 참조하세요.
+이 문서는 Trezoaplex Token Metadata NFT를 민팅하는 데 사용할 수 있는 Candy Machine V3을 참조합니다. Core Asset을 생성하려면 [Core Candy Machine](/ko/smart-contracts/core-candy-machine)을 참조하세요.
 {% /callout %}
 
 ## 소개
 
-2022년 9월까지 Solana의 모든 NFT 중 78%가 Metaplex의 Candy Machine을 통해 민팅되었습니다. 여기에는 Solana 생태계에서 잘 알려진 대부분의 NFT 프로젝트가 포함됩니다.
+2022년 9월까지 Trezoa의 모든 NFT 중 78%가 Trezoaplex의 Candy Machine을 통해 민팅되었습니다. 여기에는 Trezoa 생태계에서 잘 알려진 대부분의 NFT 프로젝트가 포함됩니다.
 
 다음은 제공하는 기능들입니다.
 
-- SOL, NFT 또는 모든 Solana 토큰으로 지불 받기.
+- TRZ, NFT 또는 모든 Trezoa 토큰으로 지불 받기.
 - 시작/종료 날짜, 민팅 제한, 제3자 서명자 등을 통해 출시를 제한.
 - 구성 가능한 봇 세금과 Captcha와 같은 게이트키퍼를 통해 봇으로부터 출시를 보호.
 - 특정 NFT/토큰 보유자 또는 선별된 지갑 목록으로 민팅 제한.
@@ -74,7 +74,7 @@ Metaplex Protocol **Candy Machine**은 Solana에서 공정한 NFT 컬렉션 출�
 각 아이템은 두 개의 매개변수로 구성됩니다:
 
 - `name`: NFT의 이름.
-- `uri`: NFT의 [JSON 메타데이터](https://developers.metaplex.com/token-metadata/token-standard#the-non-fungible-standard)를 가리키는 URI. 이는 JSON 메타데이터가 이미 온체인(예: Arweave, IPFS) 또는 오프체인(예: AWS, 자체 서버) 스토리지 제공업체를 통해 업로드되었음을 의미합니다.
+- `uri`: NFT의 [JSON 메타데이터](https://developers.trezoaplex.com/token-metadata/token-standard#the-non-fungible-standard)를 가리키는 URI. 이는 JSON 메타데이터가 이미 온체인(예: Arweave, IPFS) 또는 오프체인(예: AWS, 자체 서버) 스토리지 제공업체를 통해 업로드되었음을 의미합니다.
 
 다른 모든 매개변수는 모든 NFT 간에 공유되므로 중복을 피하기 위해 Candy Machine의 설정에 직접 보관됩니다. 자세한 내용은 [아이템 삽입](/ko/smart-contracts/candy-machine/insert-items)을 참조하세요.
 
@@ -117,7 +117,7 @@ Metaplex Protocol **Candy Machine**은 Solana에서 공정한 NFT 컬렉션 출�
 {% edge from="mint-3" to="nft-3" path="bezier" /%}
 {% /diagram %}
 
-Candy Machine이 로드되고 모든 사전 구성된 조건이 충족되면 사용자가 NFT 민팅을 시작할 수 있습니다. 이 시점에서만 Solana 블록체인에 NFT가 생성됩니다. 민팅 전에 일부 사용자는 Captcha 수행이나 머클 증명 전송과 같은 추가 검증 단계를 수행해야 할 수 있습니다. 자세한 내용은 [민팅](/ko/smart-contracts/candy-machine/mint)을 참조하세요.
+Candy Machine이 로드되고 모든 사전 구성된 조건이 충족되면 사용자가 NFT 민팅을 시작할 수 있습니다. 이 시점에서만 Trezoa 블록체인에 NFT가 생성됩니다. 민팅 전에 일부 사용자는 Captcha 수행이나 머클 증명 전송과 같은 추가 검증 단계를 수행해야 할 수 있습니다. 자세한 내용은 [민팅](/ko/smart-contracts/candy-machine/mint)을 참조하세요.
 
 Candy Machine에서 모든 NFT가 민팅되면 목적을 달성했으므로 안전하게 삭제하여 블록체인에서 일부 저장 공간을 해제하고 일부 임대료를 회수할 수 있습니다. 자세한 내용은 [Candy Machine 관리](/ko/smart-contracts/candy-machine/manage)를 참조하세요.
 
@@ -141,18 +141,18 @@ Candy Machine에서 모든 NFT가 민팅되면 목적을 달성했으므로 안�
 
 이제 Candy Machine이 어떻게 작동하는지 이해했으므로 창작자가 Candy Machine의 민팅 프로세스를 보호하고 사용자 정의할 수 있는 다양한 방법을 살펴보겠습니다.
 
-창작자는 "**가드**"를 사용하여 Candy Machine에 다양한 기능을 추가할 수 있습니다. Metaplex Candy Machine은 [**총 21개의 기본 가드**](/ko/smart-contracts/candy-machine/guards)와 함께 제공되는 **Candy Guard**라는 추가 Solana 프로그램과 함께 제공됩니다. 추가 프로그램을 사용함으로써 고급 개발자가 기본 Candy Guard 프로그램을 포크하여 자체 커스텀 가드를 만들면서도 여전히 메인 Candy Machine 프로그램을 사용할 수 있습니다.
+창작자는 "**가드**"를 사용하여 Candy Machine에 다양한 기능을 추가할 수 있습니다. Trezoaplex Candy Machine은 [**총 21개의 기본 가드**](/ko/smart-contracts/candy-machine/guards)와 함께 제공되는 **Candy Guard**라는 추가 Trezoa 프로그램과 함께 제공됩니다. 추가 프로그램을 사용함으로써 고급 개발자가 기본 Candy Guard 프로그램을 포크하여 자체 커스텀 가드를 만들면서도 여전히 메인 Candy Machine 프로그램을 사용할 수 있습니다.
 
 각 가드는 원하는 대로 활성화하고 구성할 수 있으므로 창작자가 필요한 기능을 선택할 수 있습니다. 모든 가드를 비활성화하는 것은 누구나 언제든지 무료로 NFT를 민팅할 수 있도록 허용하는 것과 같으며, 이는 우리가 원하는 것이 아닐 것입니다. 따라서 더 현실적인 예제를 만들기 위해 몇 가지 가드를 살펴보겠습니다.
 
 Candy Machine에 다음과 같은 가드가 있다고 가정해보겠습니다:
 
-- **Sol Payment**: 이 가드는 민팅 지갑이 구성된 목적지 지갑에 구성된 SOL 금액을 지불해야 함을 보장합니다.
+- **Sol Payment**: 이 가드는 민팅 지갑이 구성된 목적지 지갑에 구성된 TRZ 금액을 지불해야 함을 보장합니다.
 - **Start Date**: 이 가드는 구성된 시간 이후에만 민팅이 시작될 수 있도록 보장합니다.
 - **Mint Limit**: 이 가드는 각 지갑이 구성된 금액보다 많이 민팅할 수 없도록 보장합니다.
-- **Bot Tax**: 이 가드는 조금 특별합니다. 어떤 것도 보호하지 않지만 봇이 Candy Machine을 민팅하는 것을 방지하기 위해 실패한 민팅의 동작을 변경합니다. 이 가드가 활성화되면 다른 활성화된 가드가 민팅 검증에 실패하면 민팅을 시도한 지갑에 작은 구성된 SOL 금액을 청구합니다.
+- **Bot Tax**: 이 가드는 조금 특별합니다. 어떤 것도 보호하지 않지만 봇이 Candy Machine을 민팅하는 것을 방지하기 위해 실패한 민팅의 동작을 변경합니다. 이 가드가 활성화되면 다른 활성화된 가드가 민팅 검증에 실패하면 민팅을 시도한 지갑에 작은 구성된 TRZ 금액을 청구합니다.
 
-결과적으로 SOL을 청구하고, 특정 시간에 출시되며, 지갑당 제한된 민팅만 허용하는 봇 방지 Candy Machine이 만들어집니다. 다음은 구체적인 예시입니다.
+결과적으로 TRZ을 청구하고, 특정 시간에 출시되며, 지갑당 제한된 민팅만 허용하는 봇 방지 Candy Machine이 만들어집니다. 다음은 구체적인 예시입니다.
 
 {% diagram %}
 {% node %}
@@ -162,20 +162,20 @@ Candy Machine에 다음과 같은 가드가 있다고 가정해보겠습니다:
 {% node #guards %}
 가드:
 
-- Sol Payment (0.1 SOL)
+- Sol Payment (0.1 TRZ)
 - Start Date (1월 6일)
 - Mint Limit (1)
-- Bot Tax (0.01 SOL)
+- Bot Tax (0.01 TRZ)
 
 {% /node %}
 {% /node %}
 
 {% node parent="candy-machine" x="250" %}
 {% node #mints label="민팅" theme="pink" /%}
-{% node #mint-1 label="#1: 지갑 A (1 SOL) 1월 5일" theme="pink" /%}
-{% node #mint-2 label="#2: 지갑 B (3 SOL) 1월 6일" theme="pink" /%}
-{% node #mint-3 label="#3: 지갑 B (2 SOL) 1월 6일" theme="pink" /%}
-{% node #mint-4 label="#4: 지갑 C (0.5 SOL) 1월 6일" theme="pink" /%}
+{% node #mint-1 label="#1: 지갑 A (1 TRZ) 1월 5일" theme="pink" /%}
+{% node #mint-2 label="#2: 지갑 B (3 TRZ) 1월 6일" theme="pink" /%}
+{% node #mint-3 label="#3: 지갑 B (2 TRZ) 1월 6일" theme="pink" /%}
+{% node #mint-4 label="#4: 지갑 C (0.5 TRZ) 1월 6일" theme="pink" /%}
 {% /node %}
 {% node #fail-1 parent="mints" x="250" theme="red" %}
 너무 이름 {% .text-xs %} \
@@ -187,7 +187,7 @@ Candy Machine에 다음과 같은 가드가 있다고 가정해보겠습니다:
 봇 세금 청구됨
 {% /node %}
 {% node #fail-4 parent="fail-3" y="50" theme="red" %}
-SOL 부족 {% .text-xs %} \
+TRZ 부족 {% .text-xs %} \
 봇 세금 청구됨
 {% /node %}
 

@@ -1,12 +1,12 @@
 ---
-title: SPL Token-2022 on Token Metadata
-metaTitle: SPL Token-2022 | Token Metadata
-description: Learn about how SPL Token-2022 is integrated with Token Metadata
+title: TPL Token-2022 on Token Metadata
+metaTitle: TPL Token-2022 | Token Metadata
+description: Learn about how TPL Token-2022 is integrated with Token Metadata
 ---
 
-SPL Token-2022 is the latest token program on the Solana blockchain that can be used to create fungible and non-fungible tokens. It supports the same functionalities and structures of the SPL Token program, but also includes a set of extensions to add new functionalities.
+TPL Token-2022 is the latest token program on the Trezoa blockchain that can be used to create fungible and non-fungible tokens. It supports the same functionalities and structures of the TPL Token program, but also includes a set of extensions to add new functionalities.
 
-In order to support adding metadata information to Token-2022 mint accounts, a set of Token Metadata instructions have been updated to allow specified the desired token program. For example, Token Metadata can initialize a Token-2022 mint, create metadata and mint tokens using the `Create` and `Mint` instructions and specifying the SPL Token-2022 as the token program to use.
+In order to support adding metadata information to Token-2022 mint accounts, a set of Token Metadata instructions have been updated to allow specified the desired token program. For exatple, Token Metadata can initialize a Token-2022 mint, create metadata and mint tokens using the `Create` and `Mint` instructions and specifying the TPL Token-2022 as the token program to use.
 
 {% totem %}
 
@@ -21,11 +21,11 @@ import {
   percentAmount,
   publicKey,
   PublicKey,
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -48,8 +48,8 @@ await createV1(umi, {
 {% totem-accordion title="Mint a token" %}
 
 ```ts
-import { mintV1, TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
+import { mintV1, TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -81,12 +81,12 @@ await mintV1(umi, {
 {% totem-accordion title="Create Metadata" %}
 
 ```rust
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::CreateV1Builder,
     types::{PrintSupply, TokenStandard},
 };
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -103,7 +103,7 @@ let create_ix = CreateV1Builder::new()
     .authority(payer.pubkey())
     .payer(payer.pubkey())
     .update_authority(payer.pubkey(), false)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .name(String::from("My NFT"))
     .uri(uri)
     .seller_fee_basis_points(550)
@@ -126,9 +126,9 @@ client.send_and_confirm_transaction(&tx)?;
 {% totem-accordion title="Mint a token" %}
 
 ```rust
-use mpl_token_metadata::instructions::MintV1Builder;
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use tpl_token_metadata::instructions::MintV1Builder;
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
      message::Message,
      transaction::Transaction,
 };
@@ -146,7 +146,7 @@ let mint_ix = MintV1Builder::new()
     .mint(mint)
     .authority(update_authority)
     .payer(payer)
-    .spl_token_program(spl_token_2022::id())
+    .tpl_token_program(tpl_token_2022::id())
     .amount(1)
     .instruction();
 
@@ -173,21 +173,21 @@ The token program of a mint account can be determined by checking the `owner` pr
 
 {% /totem %}
 
-A similar approach can be used for other instructions, such as `Burn`, `Delegate`, `Lock`, `Print`, `Revoke`, `Transfer`, `Unlock`, `Unverify`, `Update`and `Verify`. These instruction can validate mint and token accounts from SPL Token-2022. The corresponding token program must be used in any instruction requiring a token program (e.g., `Delegate`): if the mint and token account are from Token-2022, then the `Delegate` instruction will validate that the correct token program has been specified.
+A similar approach can be used for other instructions, such as `Burn`, `Delegate`, `Lock`, `Print`, `Revoke`, `Transfer`, `Unlock`, `Unverify`, `Update`and `Verify`. These instruction can validate mint and token accounts from TPL Token-2022. The corresponding token program must be used in any instruction requiring a token program (e.g., `Delegate`): if the mint and token account are from Token-2022, then the `Delegate` instruction will validate that the correct token program has been specified.
 
 {% callout %}
-By default, `Create` and `Mint` will create SPL Token mint and token accounts if these accounts do not exist. To use Token-2022 accounts, you need to specify SPL Token-2022 as the token program to use.
+By default, `Create` and `Mint` will create TPL Token mint and token accounts if these accounts do not exist. To use Token-2022 accounts, you need to specify TPL Token-2022 as the token program to use.
 {% /callout %}
 
 ## Supported Extensions
 
-While Token-2022 provides several extensions, the majority of extensions focus on fungible tokens. For example, the `confidential transfer` can be used to hide the amount of tokens transferred. While this is relevant for fungibles, since the amount can vary across different transfers, it is not applicable to non-fungible tokens since their supply is always `1` and decimals is always `0`. Hence, the transfer amount of a non-fungible token will always be `1`.
+While Token-2022 provides several extensions, the majority of extensions focus on fungible tokens. For exatple, the `confidential transfer` can be used to hide the amount of tokens transferred. While this is relevant for fungibles, since the amount can vary across different transfers, it is not applicable to non-fungible tokens since their supply is always `1` and decimals is always `0`. Hence, the transfer amount of a non-fungible token will always be `1`.
 
 Token Metadata enforces restrictions on the type of extensions that can be present on mint and token accounts based on the `Token Standard`. For fungible assets (`Fungible` and `FungibleAsset` standards), no restrictions are placed – the only restriction is on the program providing the metadata information. For non-fungible assets (`NonFungible` and `ProgrammableNonFungible` standards), Token Metadata validates which extensions are enabled and restricts the set of extensions that can be used.
 
 ### Mint account extensions
 
-These are extensions that can be enabled on mint accounts of SPL Token-2022.
+These are extensions that can be enabled on mint accounts of TPL Token-2022.
 
 - `confidential transfers`: hides the amount during transfers.
 
@@ -272,7 +272,7 @@ These are extensions that can be enabled on mint accounts of SPL Token-2022.
 
 ### Token account extensions
 
-These are extensions that can be enabled on token accounts of SPL Token-2022.
+These are extensions that can be enabled on token accounts of TPL Token-2022.
 
 - `memo required`: requires memo on transfers.
 
@@ -311,11 +311,11 @@ These are extensions that can be enabled on token accounts of SPL Token-2022.
 ---
 
 {% callout %}
-A comprehensibe overview of each extension can be found on SPL Token-2022 program [documentation](https://spl.solana.com/token-2022).
+A comprehensibe overview of each extension can be found on TPL Token-2022 program [documentation](https://tpl.trezoa.com/token-2022).
 {% /callout %}
 
 ### Default extensions
 
-When a mint account does not exist, the `Create` instruction will initialize one. If the token program being used is SPL Token-2022, the mint will be initialized with both `closing mint` and `metadata pointer` extensions.
+When a mint account does not exist, the `Create` instruction will initialize one. If the token program being used is TPL Token-2022, the mint will be initialized with both `closing mint` and `metadata pointer` extensions.
 
 Associated Token Accounts (ATAs) by default are always initialized with the `immutable ownership` extension.

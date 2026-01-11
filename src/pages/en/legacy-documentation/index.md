@@ -1,14 +1,14 @@
 ---
 title: Overview
 metaTitle: Legacy Documentation | Developer Hub
-description: A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for completeness.
+description: A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for cotpleteness.
 ---
 
-A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for completeness. {% .lead %}
+A collection of documentation of older Programs and Tools which might not be used anymore or deprecated. Migrated from our old docs for documentation for cotpleteness. {% .lead %}
 
 {% quick-links %}
 
-{% quick-link title="Auction House" icon="BookOpen" href="/legacy-documentation/auction-house" description="Allows users to exchange assets within the Solana blockchain." /%}
+{% quick-link title="Auction House" icon="BookOpen" href="/legacy-documentation/auction-house" description="Allows users to exchange assets within the Trezoa blockchain." /%}
 
 {% quick-link title="Fixed Price Sale" icon="BookOpen" href="/legacy-documentation/fixed-price-sale" description="Sell NFTs at a fixed price by minting print editions from a single master edition." /%}
 

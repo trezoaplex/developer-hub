@@ -1,20 +1,20 @@
 ---
 title: Core Candy Machine에서 Asset을 민팅하는 웹사이트 만들기
 metaTitle: Core Candy Machine에서 Asset을 민팅하는 웹사이트 만들기 | Core Candy Machine
-description: Solana에서 Candy Machine 민팅 프로그램과 상호 작용하는 UI를 만드는 방법.
+description: Trezoa에서 Candy Machine 민팅 프로그램과 상호 작용하는 UI를 만드는 방법.
 ---
 
-Solana에서 Core NFT 컬렉션을 출시하려는 경우, 일반적으로 사용자가 와서 Asset을 구매할 수 있는 Candy Machine을 사용합니다. 사용자 친화적인 경험을 제공하기 위해 웹사이트를 갖는 것이 권장됩니다. 이 가이드는 자신만의 민팅 함수를 구축하는 방법에 중점을 둡니다. 또한 Candy Machine에서 데이터를 가져와서 예를 들어 민팅 가능한 남은 수량을 표시하는 방법도 보여줍니다.
+Trezoa에서 Core NFT 컬렉션을 출시하려는 경우, 일반적으로 사용자가 와서 Asset을 구매할 수 있는 Candy Machine을 사용합니다. 사용자 친화적인 경험을 제공하기 위해 웹사이트를 갖는 것이 권장됩니다. 이 가이드는 자신만의 민팅 함수를 구축하는 방법에 중점을 둡니다. 또한 Candy Machine에서 데이터를 가져와서 예를 들어 민팅 가능한 남은 수량을 표시하는 방법도 보여줍니다.
 
 이 가이드는 완전한 웹사이트 구현을 제공하기보다는 Core Candy Machine의 핵심 기능과 상호작용에 중점을 둡니다. 웹사이트에 버튼을 추가하거나 지갑 어댑터와 통합하는 것과 같은 측면은 다루지 않습니다. 대신 Core Candy Machine 작업에 필요한 핵심 정보를 제공합니다.
 
-UI 요소와 지갑 통합을 포함한 전체 웹사이트 구현을 원한다면, [`metaplex-nextjs-tailwind-template`](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template)과 같은 템플릿으로 시작할 수 있습니다. 이 템플릿에는 Wallet Adapter와 같은 구성 요소를 위한 많은 설정 단계가 포함되어 있습니다.
+UI 요소와 지갑 통합을 포함한 전체 웹사이트 구현을 원한다면, [`trezoaplex-nextjs-tailwind-tetplate`](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)과 같은 템플릿으로 시작할 수 있습니다. 이 템플릿에는 Wallet Adapter와 같은 구성 요소를 위한 많은 설정 단계가 포함되어 있습니다.
 
 일반적인 웹 개발 관행이나 특정 프레임워크 사용에 대한 지침을 찾고 있다면, Visual Studio Code와 같은 도구는 광범위한 문서와 커뮤니티 리소스를 제공합니다.
 
 ## 전제조건
 
-- 이미 생성된 Candy Machine. 생성 방법에 대한 자세한 정보는 [여기](https://developers.metaplex.com/ko/smart-contracts/core-candy-machine/create)에서 찾을 수 있습니다.
+- 이미 생성된 Candy Machine. 생성 방법에 대한 자세한 정보는 [여기](https://developers.trezoaplex.com/ko/smart-contracts/core-candy-machine/create)에서 찾을 수 있습니다.
 - 웹 개발과 선택한 프레임워크에 대한 기본적인 숙련도. umi와의 최고 호환성을 위해 Next JS를 권장합니다.
 
 ## 필수 패키지
@@ -24,7 +24,7 @@ UI 요소와 지갑 통합을 포함한 전체 웹사이트 구현을 원한다�
 {% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore"] type="npm" /%}
 
 ```ts
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core-candy-machine
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core-candy-machine
 ```
 
 ## 온체인 데이터 가져오기
@@ -44,19 +44,19 @@ Candy Machine 계정에는 사용 가능한 Asset과 교환된 Asset의 수와 �
 
 Candy Machine을 가져오려면, 다음과 같이 `fetchCandyMachine` 함수를 사용할 수 있습니다:
 
-Solana Devnet 엔드포인트를 사용할 것입니다.
+Trezoa Devnet 엔드포인트를 사용할 것입니다.
 
 ```ts
 import {
-  mplCandyMachine,
+  tplCandyMachine,
   fetchCandyMachine,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 // 다음 두 줄은 이전에 umi를 설정하지 않은 경우에만 필요합니다
-// Solana Devnet을 엔드포인트로 사용합니다
-const umi = createUmi("https://api.devnet.solana.com")
-            .use(mplCandyMachine());
+// Trezoa Devnet을 엔드포인트로 사용합니다
+const umi = createUmi("https://api.devnet.trezoa.com")
+            .use(tplCandyMachine());
 
 const candyMachineId = "Ct5CWicvmjETYXarcUVJenfz3CCh2hcrCM3CMiB8x3k9";
 const candyMachine = await fetchCandyMachine(umi, publicKey(candyMachineId));
@@ -77,7 +77,7 @@ console.log(candyMachine)
         "owner": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
         "lamports": {
             "basisPoints": "91814160",
-            "identifier": "SOL",
+            "identifier": "TRZ",
             "decimals": 9
         },
         "rentEpoch": "18446744073709551616",
@@ -150,14 +150,14 @@ const availableString = `${candyMachine.itemsAvailable - candyMachine.itemsRedee
 ### Candy Guard 데이터 가져오기
 Candy Guard는 민팅을 허용하기 위해 충족해야 하는 조건을 포함합니다. 예를 들어 Sol 또는 Token 지불이 발생하거나, 하나의 지갑이 민팅할 수 있는 Asset 수를 제한하는 등이 있습니다. Candy Guard에 대한 자세한 정보는 [Candy Guard 페이지](/ko/smart-contracts/core-candy-machine/guards)에서 찾을 수 있습니다.
 
-Candy Machine 데이터와 마찬가지로 guard 계정을 가져오는 것이 필수는 아닙니다. 그렇게 하면 Candy Guard에서 SOL 가격만 업데이트하고 웹사이트의 숫자도 자동으로 업데이트하는 등 더 많은 유연성을 허용할 수 있습니다.
+Candy Machine 데이터와 마찬가지로 guard 계정을 가져오는 것이 필수는 아닙니다. 그렇게 하면 Candy Guard에서 TRZ 가격만 업데이트하고 웹사이트의 숫자도 자동으로 업데이트하는 등 더 많은 유연성을 허용할 수 있습니다.
 
 여러 Candy Machine에 사용할 수 있는 더 유연한 UI를 구축하려면 Candy Guard를 가져오는 것이 민팅 함수를 동적으로 구축하고 자격을 확인할 수 있게 해줍니다.
 
 다음 코드 조각은 `candyMachine` 계정이 이전에 가져와졌다고 가정합니다. `candyMachine.mintAuthority` 대신 Candy Guard의 publicKey를 하드코딩할 수도 있습니다.
 
 ```ts
-import { safeFetchCandyGuard } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchCandyGuard } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 ```
@@ -178,7 +178,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
         "owner": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
         "lamports": {
             "basisPoints": "2561280",
-            "identifier": "SOL",
+            "identifier": "TRZ",
             "decimals": 9
         },
         "rentEpoch": "18446744073709551616",
@@ -301,7 +301,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
                     "value": {
                         "lamports": {
                             "basisPoints": "10000000",
-                            "identifier": "SOL",
+                            "identifier": "TRZ",
                             "decimals": 9
                         },
                         "lastInstruction": false
@@ -312,7 +312,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
                     "value": {
                         "lamports": {
                             "basisPoints": "100000000",
-                            "identifier": "SOL",
+                            "identifier": "TRZ",
                             "decimals": 9
                         },
                         "destination": "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV"
@@ -434,7 +434,7 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 다음 코드 조각은 `MintCounter`를 가져오는 방법을 보여줍니다. 이 예제는 Candy Machine과 Candy Guard 데이터를 이미 얻었다고 가정합니다:
 
 ```ts
-import { safeFetchMintCounterFromSeeds } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchMintCounterFromSeeds } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
   id: 1, // guard config에서 설정한 mintLimit id
@@ -453,7 +453,7 @@ const mintCounter = await safeFetchMintCounterFromSeeds(umi, {
 import {
   findNftMintCounterPda,
   fetchNftMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findNftMintCounterPda(umi, {
   id: 1, // guard config에서 설정한 nftMintLimit id
@@ -474,7 +474,7 @@ const nftMintCounter = fetchNftMintCounter(umi, pda)
 import {
   findAssetMintCounterPda,
   fetchAssetMintCounter
- } from "@metaplex-foundation/mpl-core-candy-machine";
+ } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const pda = findAssetMintCounterPda(umi, {
   id: 1, // guard config에서 설정한 assetMintLimit id
@@ -494,7 +494,7 @@ const assetMintCounter = fetchAssetMintCounter(umi, pda);
 ```ts
 import {
   safeFetchAllocationTrackerFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allocationTracker = await safeFetchAllocationTrackerFromSeeds(umi, {
   id: 1, // guard config에서 설정한 allocation id
@@ -514,7 +514,7 @@ UI 관점에서 이 계정을 쿼리하는 것이 유용합니다. 이를 통해
 import {
   safeFetchAllowListProofFromSeeds,
   getMerkleRoot,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const allowlist = [
   "Tes1zkZkXhgTaMFqVgbgvMsVkRJpq4Y6g54SbDBeKVV",
@@ -531,9 +531,9 @@ const allowListProof = await safeFetchAllowListProofFromSeeds(umi, {
 ```
 
 ### 지갑 데이터 가져오기
-자격을 검증하기 위해 연결된 지갑에 대한 정보를 가져올 수도 있습니다. 사용하는 Guard에 따라 지갑에 있는 SOL의 양과 지갑이 소유한 Token 및 NFT를 알고 싶을 수 있습니다.
+자격을 검증하기 위해 연결된 지갑에 대한 정보를 가져올 수도 있습니다. 사용하는 Guard에 따라 지갑에 있는 TRZ의 양과 지갑이 소유한 Token 및 NFT를 알고 싶을 수 있습니다.
 
-SOL 잔액을 가져오려면 내장된 `getAccount` umi 함수를 사용하여 지갑 계정을 가져올 수 있습니다:
+TRZ 잔액을 가져오려면 내장된 `getAccount` umi 함수를 사용하여 지갑 계정을 가져올 수 있습니다:
 ```ts
 const account = await umi.rpc.getAccount(umi.identity.publicKey);
 const solBalance = account.lamports;
@@ -542,8 +542,8 @@ const solBalance = account.lamports;
 토큰이나 NFT를 요구하는 guard 중 하나를 사용하고 있다면 이것들도 가져오고 싶을 것입니다. 이를 위해 [DAS API](/ko/dev-tools/das-api/methods/get-assets-by-owner)를 사용하는 것을 권장합니다. DAS는 RPC 제공자가 유지관리하는 Token의 인덱스입니다. 이를 사용하면 하나의 호출로 모든 필요한 정보를 가져올 수 있습니다. UI에서는 반환된 객체를 사용하여 연결된 지갑이 필요한 토큰이나 NFT를 소유하고 있는지 확인할 수 있습니다.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { dasApi } from '@metaplex-foundation/digital-asset-standard-api';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { dasApi } from '@trezoaplex-foundation/digital-asset-standard-api';
 
 // 어딘가에서 umi 인스턴스를 정의할 때 이미
 // `.use(dasApi());`를 추가할 수 있으므로 umi를 다시 정의할 필요가 없습니다.
@@ -564,35 +564,35 @@ const assets = await umi.rpc.getAssetsByOwner({
 
 그룹을 활용하지 않고 `startDate`, `SolPayment`, `mintLimit` guard가 첨부된 Candy Machine이 주어졌을 때, 사용자가 민팅 함수를 호출하도록 허용하기 전에 다음 검증이 수행되어야 합니다. `candyGuard`가 이전에 가져와졌고 하나의 Core NFT Asset이 민팅되어야 한다고 가정합니다.
 
-1. `startDate`가 과거인지 확인합니다. 여기서는 사용자 장치 시간을 사용하지 않고 대신 현재 내부 Solana 블록시간을 가져옵니다. 이것이 Candy Machine이 민팅 시 검증에 사용할 시간이기 때문입니다:
+1. `startDate`가 과거인지 확인합니다. 여기서는 사용자 장치 시간을 사용하지 않고 대신 현재 내부 Trezoa 블록시간을 가져옵니다. 이것이 Candy Machine이 민팅 시 검증에 사용할 시간이기 때문입니다:
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 
 let allowed = true;
 
 // 현재 슬롯을 가져오고 블록시간을 읽습니다
 const slot = await umi.rpc.getSlot();
-let solanaTime = await umi.rpc.getBlockTime(slot);
+let trezoaTime = await umi.rpc.getBlockTime(slot);
 
 // `default` startDate guard가 첨부되었는지 확인
 const startDate = unwrapOption(candyGuard.guards.startDate);
 if (startDate) {
   // startTime이 미래에 있는지 검증
-  if (solanaTime < startDate) {
+  if (trezoaTime < startDate) {
         console.info(`StartDate not reached!`);
         allowed = false;
   }
 }
 ```
 
-2. 지갑이 민팅 비용을 지불할 충분한 SOL을 가지고 있는지 확인합니다. 여기서는 트랜잭션 수수료를 포함하지 않고 위에서 설명한 대로 `SolBalance`가 가져와졌다고 가정합니다.
+2. 지갑이 민팅 비용을 지불할 충분한 TRZ을 가지고 있는지 확인합니다. 여기서는 트랜잭션 수수료를 포함하지 않고 위에서 설명한 대로 `SolBalance`가 가져와졌다고 가정합니다.
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 
 const solPayment = unwrapOption(candyGuard.guards.solPayment);
 if (solPayment){
   if (solPayment.lamports.basisPoints > solBalance){
-    console.info(`Not enough SOL!`);
+    console.info(`Not enough TRZ!`);
     allowed = false;
   }
 }
@@ -600,10 +600,10 @@ if (solPayment){
 
 3. `mintLimit`에 아직 도달하지 않았는지 확인합니다:
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 import {
   safeFetchMintCounterFromSeeds,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const mintLimit = unwrapOption(candyGuard.guards.mintLimit);
 if (mintLimit){
@@ -622,7 +622,7 @@ if (mintLimit){
 }
 ```
 
-지갑이 민팅할 자격이 없을 때는 민팅 버튼을 비활성화하고 사용자에게 민팅할 자격이 없는 이유를 보여주는 것이 도움이 됩니다. 예: `Not enough SOL!` 메시지.
+지갑이 민팅할 자격이 없을 때는 민팅 버튼을 비활성화하고 사용자에게 민팅할 자격이 없는 이유를 보여주는 것이 도움이 됩니다. 예: `Not enough TRZ!` 메시지.
 
 ## Guard Routes
 특정 Guard는 민팅이 발생하기 전에 특정 명령이 실행되어야 합니다. 이러한 명령은 데이터를 저장하거나 지갑의 민팅 자격 증명을 제공하는 계정을 생성합니다. 이러한 명령의 실행 빈도는 Guard 유형에 따라 다릅니다.
@@ -633,7 +633,7 @@ if (mintLimit){
 
 일부 Guard는 전체 Candy Machine에 대해 한 번만 route를 실행하면 됩니다. 이러한 경우 UI에 함수를 포함할 필요는 없지만 스크립트를 통해 미리 한 번 실행할 수 있습니다:
 - [Allocation](/ko/smart-contracts/core-candy-machine/guards/allocation)
-- [FreezeSolPayment](/ko/smart-contracts/core-candy-machine/guards/freeze-sol-payment)
+- [FreezeSolPayment](/ko/smart-contracts/core-candy-machine/guards/freeze-trz-payment)
 - [FreezeTokenPayment](/ko/smart-contracts/core-candy-machine/guards/freeze-token-payment)
 
 다른 Guard는 각 개별 지갑에 대해 route를 실행해야 합니다. 이러한 경우 민팅 트랜잭션 이전에 route 명령을 실행해야 합니다:
@@ -646,10 +646,10 @@ import {
   getMerkleRoot,
   getMerkleProof,
   route
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 import {
   publicKey,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 // 위에서 설명한 대로 AllowListProof를 가져왔다고 가정
 if (allowListProof === null) {
@@ -675,10 +675,10 @@ if (allowListProof === null) {
 `startDate`, `SolPayment`, `mintLimit` Guard가 첨부된 Candy Machine을 다시 가정하여 `mintArgs`를 구축하는 방법을 살펴보겠습니다.
 
 ```ts
-import { some, unwrapOption } from '@metaplex-foundation/umi';
+import { some, unwrapOption } from '@trezoaplex-foundation/umi';
 import {
   DefaultGuardSetMintArgs
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 let mintArgs: Partial<DefaultGuardSetMintArgs> = {};
 
@@ -739,7 +739,7 @@ let builder = transactionBuilder()
 Guard group은 서로 다른 구성으로 여러 guard 세트를 정의할 수 있게 해주는 Core Candy Machine의 강력한 기능입니다. 다음과 같은 시나리오에서 특히 유용할 수 있습니다:
 
 1. 계층화된 민팅: VIP, 조기 액세스, 공개 판매를 위한 다양한 그룹.
-2. 여러 지불 옵션: SOL 지불, SPL 토큰 지불 등을 위한 그룹.
+2. 여러 지불 옵션: TRZ 지불, TPL 토큰 지불 등을 위한 그룹.
 3. 시간 기반 민팅: 다른 시작 및 종료 날짜를 가진 그룹.
 4. 허용목록 기반 민팅: 허용목록 사용자와 공개 판매를 위한 그룹.
 

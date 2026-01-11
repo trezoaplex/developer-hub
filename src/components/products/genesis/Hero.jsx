@@ -6,7 +6,7 @@ const codeProps = {
     { name: 'createLaunch.ts', isActive: true },
   ],
   language: 'typescript',
-  code: `import { createLaunch } from '@metaplex-foundation/genesis';
+  code: `import { createLaunch } from '@trezoaplex-foundation/genesis';
 
 const launch = await createLaunch(umi, {
   name: 'My Token Launch',

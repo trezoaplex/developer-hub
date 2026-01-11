@@ -19,7 +19,7 @@ export function usePage(pageProps) {
     normalizedPathname = pathname.slice(`/${locale}`.length) || '/'
   }
   
-  const title = pageProps.markdoc?.frontmatter.title ?? t('meta.defaultTitle', 'Metaplex Documentation')
+  const title = pageProps.markdoc?.frontmatter.title ?? t('meta.defaultTitle', 'Trezoaplex Documentation')
   const rawProduct = getActiveProduct(normalizedPathname, pageProps)
   const product = rawProduct ? localizeProduct(rawProduct, locale) : rawProduct
   // Pass both normalized pathname (for section matching) and original pathname (for link matching after localization)
@@ -28,7 +28,7 @@ export function usePage(pageProps) {
 
   // Special handling for 404 pages - localize the title
   const localizedTitle = title === 'Page Not Found' ? t('404.title') : title
-  const localizedMetaTitle = pageProps.markdoc?.frontmatter.metaTitle === 'Page Not Found | Metaplex Developer Hub' 
+  const localizedMetaTitle = pageProps.markdoc?.frontmatter.metaTitle === 'Page Not Found | Trezoaplex Developer Hub' 
     ? t('404.metaTitle') 
     : (pageProps.markdoc?.frontmatter.metaTitle ?? localizedTitle)
 

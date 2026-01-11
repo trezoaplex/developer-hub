@@ -1,10 +1,10 @@
 ---
 title: Shankを始める
 metaTitle: はじめに | Shank
-description: Rust SolanaプログラムからのIDL抽出のためのShankのインストールとセットアップ方法を学習
+description: Rust TrezoaプログラムからのIDL抽出のためのShankのインストールとセットアップ方法を学習
 ---
 
-このガイドでは、Shankをセットアップし、Rust SolanaプログラムからIDLを初めて抽出する方法を説明します。
+このガイドでは、Shankをセットアップし、Rust TrezoaプログラムからIDLを初めて抽出する方法を説明します。
 
 ## 前提条件
 
@@ -12,8 +12,8 @@ Shankを開始する前に、以下を確保してください：
 
 - Rustツールチェーンがインストールされている（1.56.0以降）
 - Cargoパッケージマネージャー
-- Rustで書かれたSolanaプログラム
-- Solanaプログラム開発の基本的な知識
+- Rustで書かれたTrezoaプログラム
+- Trezoaプログラム開発の基本的な知識
 
 ## インストール
 
@@ -47,7 +47,7 @@ shank-cli = "0.4"
 
 ### 1. プログラムに注釈を付ける
 
-既存のSolanaプログラムにShank派生マクロを追加することから始めます：
+既存のTrezoaプログラムにShank派生マクロを追加することから始めます：
 
 ```rust
 use shank::ShankInstruction;
@@ -113,7 +113,7 @@ cat ./target/idl/my_program.json
 典型的なShank対応プロジェクト構造は次のようになります：
 
 ```
-my-solana-program/
+my-trezoa-program/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs
@@ -141,7 +141,7 @@ Shankは相互接続されたいくつかのクレートで構成されていま
 
 ### 派生マクロ
 
-ShankはSolanaプログラムコードに注釈を付けるための5つの重要な派生マクロを提供します：
+ShankはTrezoaプログラムコードに注釈を付けるための5つの重要な派生マクロを提供します：
 
 1. **`ShankAccount`**: シリアライゼーション可能なデータを持つアカウントを表す構造体に注釈
    - 型オーバーライドのための`#[idl_type()]`をサポート
@@ -165,9 +165,9 @@ ShankはSolanaプログラムコードに注釈を付けるための5つの重�
    - アカウントやインストラクションで参照されるカスタム型に使用
    - 複雑なデータ構造の適切なIDL生成を確保
 
-### Metaplexエコシステムとの統合
+### Trezoaplexエコシステムとの統合
 
-Shankは他のMetaplexツールとシームレスに統合します：
+Shankは他のTrezoaplexツールとシームレスに統合します：
 
 - **[Kinobi](/ja/dev-tools/umi/kinobi)**: IDL生成とクライアント作成にShank JSライブラリを使用
 - **[Solita](/ja/legacy-documentation/developer-tools/solita)**: Shankで抽出されたIDLからTypeScript SDKを生成
@@ -212,4 +212,4 @@ ShankをセットアップしてIDLファイルを生成できるようになっ
 - `shank-cli`がインストールされてPATHで利用可能であることを確認
 - ビルドスクリプトの権限と実行権限を確認
 
-詳細なヘルプについては、[GitHubリポジトリ](https://github.com/metaplex-foundation/shank)を訪問するか、[Metaplex Discord](https://discord.gg/metaplex)に参加してください。
+詳細なヘルプについては、[GitHubリポジトリ](https://github.com/metaplex-foundation/shank)を訪問するか、[Trezoaplex Discord](https://discord.gg/metaplex)に参加してください。

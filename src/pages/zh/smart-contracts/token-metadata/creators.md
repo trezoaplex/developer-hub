@@ -25,7 +25,7 @@ description: 了解如何在 Token Metadata 上验证资产的创作者
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { verifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { verifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await verifyCreatorV1(umi, {
   metadata,
@@ -44,7 +44,7 @@ await verifyCreatorV1(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { unverifyCreatorV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { unverifyCreatorV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await unverifyCreatorV1(umi, {
   metadata,

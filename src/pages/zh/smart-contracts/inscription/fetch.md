@@ -9,14 +9,14 @@ description: 学习如何获取您的inscriptions的各种链上账户
 
 ## 获取inscription元数据
 
-两种inscription类型都使用元数据账户。此账户包含例如`inscriptionRank`、`associatedInscriptions`、`updateAuthorities`等[更多内容](https://mpl-inscription.typedoc.metaplex.com/types/InscriptionMetadata.html)。元数据可以这样获取：
+两种inscription类型都使用元数据账户。此账户包含例如`inscriptionRank`、`associatedInscriptions`、`updateAuthorities`等[更多内容](https://tpl-inscription.typedoc.trezoaplex.com/types/InscriptionMetadata.html)。元数据可以这样获取：
 
 {% dialect-switcher title="获取Inscription元数据" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await safeFetchInscriptionMetadataFromSeeds(
   umi,
@@ -41,7 +41,7 @@ console.log(inscriptionMetadataAccount)
 {% totem %}
 
 ```ts
-import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription, safeFetchMintInscriptionFromSeeds, safeFetchInscriptionMetadataFromSeeds } from '@trezoaplex-foundation/tpl-inscription'
 
 const mintInscription = await safeFetchMintInscriptionFromSeeds(umi, {
   mint,
@@ -73,7 +73,7 @@ const imageData = await fetchInscription(umi, associatedInscriptionAccount[0])
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 ```js
-import { fetchInscription } from '@metaplex-foundation/mpl-inscription'
+import { fetchInscription } from '@trezoaplex-foundation/tpl-inscription'
 
 const inscription = fetchInscription(umi, inscriptionAddress)
 ```
@@ -93,7 +93,7 @@ const inscription = fetchInscription(umi, inscriptionAddress)
 import {
   fetchAllInscriptionShard,
   findInscriptionShardPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const shardKeys: Pda[]
 for (let shardNumber = 0; shardNumber < 32; shardNumber += 1) {
@@ -107,7 +107,7 @@ shards.forEach((shard) => {
   numInscriptions = Math.max(numInscriptions, rank)
 })
 
-console.log(`目前有${numInscriptions}个Metaplex Inscriptions`)
+console.log(`目前有${numInscriptions}个Trezoaplex Inscriptions`)
 ```
 
 {% /totem %}

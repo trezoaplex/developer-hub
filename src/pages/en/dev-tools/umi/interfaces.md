@@ -5,15 +5,15 @@ description: Overview over Umi's Interfaces
 ---
 ## The core interfaces
 
-Umi defines a set of core interfaces that makes it easy to interact with the Solana blockchain. Namely, they are:
-- [`Signer`](https://umi.typedoc.metaplex.com/interfaces/umi.Signer.html): An interface representing a wallet that can sign transactions and messages.
-- [`EddsaInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html): An interface to create keypairs, find PDAs and sign/verify messages using the EdDSA algorithm.
-- [`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html): An interface representing a Solana RPC client.
-- [`TransactionFactoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.TransactionFactoryInterface.html): An interface allowing us to create and serialize transactions.
-- [`UploaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html): An interface allowing us to upload files and get a URI to access them.
-- [`DownloaderInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.DownloaderInterface.html): An interface allowing us to download files from a given URI.
-- [`HttpInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.HttpInterface.html): An interface allowing us to send HTTP requests.
-- [`ProgramRepositoryInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.ProgramRepositoryInterface.html): An interface for registering and retrieving programs.
+Umi defines a set of core interfaces that makes it easy to interact with the Trezoa blockchain. Namely, they are:
+- [`Signer`](https://umi.typedoc.trezoaplex.com/interfaces/umi.Signer.html): An interface representing a wallet that can sign transactions and messages.
+- [`EddsaInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html): An interface to create keypairs, find PDAs and sign/verify messages using the EdDSA algorithm.
+- [`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html): An interface representing a Trezoa RPC client.
+- [`TransactionFactoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.TransactionFactoryInterface.html): An interface allowing us to create and serialize transactions.
+- [`UploaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html): An interface allowing us to upload files and get a URI to access them.
+- [`DownloaderInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.DownloaderInterface.html): An interface allowing us to download files from a given URI.
+- [`HttpInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.HttpInterface.html): An interface allowing us to send HTTP requests.
+- [`ProgramRepositoryInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.ProgramRepositoryInterface.html): An interface for registering and retrieving programs.
 
 ## The Context interface
 
@@ -39,7 +39,7 @@ As you can see the `Signer` interface is used twice in the context:
 
 ## The Umi interface
 
-The `Umi` interface is built on top of this `Context` interface and simply adds a `use` method which enables end-users to register plugins. It is defined as follows:
+The `Umi` interface is built on top of this `Context` interface and sitply adds a `use` method which enables end-users to register plugins. It is defined as follows:
 
 ```ts
 interface Umi extends Context {
@@ -50,12 +50,12 @@ interface Umi extends Context {
 Therefore, end-users can add plugins to their `Umi` instance like so:
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters';
-import { awsUploader } from '@metaplex-foundation/umi-uploader-aws';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters';
+import { awsUploader } from '@trezoaplex-foundation/umi-uploader-aws';
 import { myProgramRepository } from '../plugins';
 
-const umi = createUmi('https://api.mainnet-beta.solana.com')
+const umi = createUmi('https://api.mainnet-beta.trezoa.com')
   .use(walletAdapterIdentity(...))
   .use(awsUploader(...))
   .use(myProgramRepository());

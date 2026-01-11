@@ -6,7 +6,7 @@ description: ImmutableMetadataプラグインは、Core NFTアセットおよび
 
 immutableMetadataプラグインは「権限管理型（Authority Managed）」プラグインで、メタデータ（NameとURI）を不変化（変更不可）にします。追加できるのはアップデート権限のみです。
 
-このプラグインは`MPL Core Asset`と`MPL Core Collection`の両方で使用できます。
+このプラグインは`TPL Core Asset`と`TPL Core Collection`の両方で使用できます。
 
 [Royalties](/ja/smart-contracts/core/plugins/royalties)など他プラグイン同様、コレクションに割り当てるとアセットにも影響します。したがって、コレクションへ追加すると、アセットのメタデータも不変になります。
 
@@ -14,8 +14,8 @@ immutableMetadataプラグインは「権限管理型（Authority Managed）」�
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## 引数
 
@@ -23,11 +23,11 @@ immutableMetadataプラグインに引数は不要です。
 
 ## アセットへimmutableMetadataを追加（コード例）
 
-{% dialect-switcher title="MPL CoreアセットへImmutabilityプラグインを追加" %}
+{% dialect-switcher title="TPL CoreアセットへImmutabilityプラグインを追加" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addPlugin } from '@metaplex-foundation/mpl-core'
+import { addPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addPlugin(umi, {
   asset: asset.publicKey,
@@ -46,7 +46,7 @@ await addPlugin(umi, {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { addCollectionPlugin } from '@metaplex-foundation/mpl-core'
+import { addCollectionPlugin } from '@trezoaplex-foundation/tpl-core'
 
 await addCollectionPlugin(umi, {
   collection: collection.publicKey,

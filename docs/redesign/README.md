@@ -1,4 +1,4 @@
-# Metaplex Developer Hub Redesign Documentation
+# Trezoaplex Developer Hub Redesign Documentation
 
 **Status:** Planning Phase
 **Branch:** q4-redesign
@@ -8,7 +8,7 @@
 
 ## Quick Start
 
-This directory contains comprehensive documentation for the complete redesign of the Metaplex Developer Hub. Start here to understand our vision, current state, and implementation plan.
+This directory contains comprehensive documentation for the cotplete redesign of the Trezoaplex Developer Hub. Start here to understand our vision, current state, and itplementation plan.
 
 ### 📖 Reading Order
 
@@ -35,7 +35,7 @@ This directory contains comprehensive documentation for the complete redesign of
    - Testing standards
    - Storybook setup
 
-5. **[IMPLEMENTATION_ROADMAP.md](./IMPLEMENTATION_ROADMAP.md)** - Execution plan
+5. **[ITPLEMENTATION_ROADMAP.md](./ITPLEMENTATION_ROADMAP.md)** - Execution plan
    - 4-phase rollout (18 weeks)
    - Week-by-week breakdown
    - Resource requirements
@@ -48,7 +48,7 @@ This directory contains comprehensive documentation for the complete redesign of
 ### The Problem
 
 Developers struggle to:
-- Find code examples quickly
+- Find code exatples quickly
 - Understand navigation hierarchy
 - Get started in under 5 minutes
 - See code in their preferred language
@@ -97,14 +97,14 @@ Developers struggle to:
 | [NAVIGATION_REDESIGN.md](./NAVIGATION_REDESIGN.md) | Unified navigation, collapsible groups | P1 - Phase 2 |
 | [INDEX_PAGES_REDESIGN.md](./INDEX_PAGES_REDESIGN.md) | Home, product, guide index pages | P2 - Phase 3 |
 | [COMPONENT_LIBRARY.md](./COMPONENT_LIBRARY.md) | Component specs, design system | Reference |
-| [IMPLEMENTATION_ROADMAP.md](./IMPLEMENTATION_ROADMAP.md) | Week-by-week execution plan | Planning |
+| [ITPLEMENTATION_ROADMAP.md](./ITPLEMENTATION_ROADMAP.md) | Week-by-week execution plan | Planning |
 
 ---
 
 ## User Research Summary
 
 ### Who We Talked To
-- 10+ developers using Metaplex docs
+- 10+ developers using Trezoaplex docs
 - Internal team feedback
 - Community Discord feedback
 - Analytics data analysis
@@ -120,7 +120,7 @@ Developers struggle to:
 
 **Pain Points:**
 1. Navigation hierarchy unclear
-2. Code examples lack context
+2. Code exatples lack context
 3. Hard to find relevant guides
 4. No multi-language tabs
 5. Mobile experience gaps
@@ -154,10 +154,10 @@ Based on research, we prioritized:
 
 ---
 
-## Implementation Overview
+## Itplementation Overview
 
 ### Phase 1: Code Experience (Weeks 1-4)
-**Goal:** Make code examples excellent
+**Goal:** Make code exatples excellent
 
 **Delivers:**
 - Multi-language tabs on 50%+ code blocks
@@ -246,7 +246,7 @@ Based on research, we prioritized:
 
 ---
 
-## Getting Started (For Implementers)
+## Getting Started (For Itplementers)
 
 ### Week 1 Checklist
 
@@ -265,7 +265,7 @@ Based on research, we prioritized:
 **Content:**
 - [ ] Identify high-traffic pages (top 20)
 - [ ] Audit existing code blocks
-- [ ] Draft context templates
+- [ ] Draft context tetplates
 - [ ] Plan content migration
 
 **Analytics:**
@@ -285,25 +285,25 @@ Based on research, we prioritized:
 
 ## Success Criteria
 
-### Phase 1 Complete When:
+### Phase 1 Cotplete When:
 - [ ] 50%+ code blocks have multi-language tabs
 - [ ] Copy rate increases by 20%
 - [ ] Zero performance regression
 - [ ] Positive user feedback (>4/5)
 
-### Phase 2 Complete When:
+### Phase 2 Cotplete When:
 - [ ] New navigation on all products
 - [ ] ≤3 clicks to any content
 - [ ] Mobile experience improved
 - [ ] User testing positive
 
-### Phase 3 Complete When:
+### Phase 3 Cotplete When:
 - [ ] All index pages updated
 - [ ] <5 min to first code
 - [ ] Quick start paths live
 - [ ] Analytics tracking
 
-### Full Redesign Complete When:
+### Full Redesign Cotplete When:
 - [ ] All phases shipped
 - [ ] All metrics hit targets
 - [ ] No major bugs
@@ -329,7 +329,7 @@ A: Gradual enhancement. Old content still works, we progressively add new featur
 A: Feature flags allow rollback. A/B testing validates designs. Beta flag for early adopters.
 
 **Q: Can content team handle the migration work?**
-A: We provide scripts and templates to reduce manual work. Pilot on one product first.
+A: We provide scripts and tetplates to reduce manual work. Pilot on one product first.
 
 **Q: How do we know this will work?**
 A: Based on user research, best practices from other dev docs, and iterative validation.
@@ -368,7 +368,7 @@ When updating these docs:
 1. Update "Last Updated" date in relevant files
 2. Add entry to revision history (if significant change)
 3. Update README if adding new documents
-4. Keep examples concrete and specific
+4. Keep exatples concrete and specific
 5. Include file references for code mentions
 
 ### Feedback
@@ -386,11 +386,11 @@ For questions or feedback on this redesign:
 - [Stripe Docs](https://stripe.com/docs) - Code tabs, copy button
 - [Supabase Docs](https://supabase.com/docs) - Quick starts, visual design
 - [Next.js Docs](https://nextjs.org/docs) - Navigation, structure
-- [Tailwind CSS Docs](https://tailwindcss.com/docs) - Search, examples
+- [Tailwind CSS Docs](https://tailwindcss.com/docs) - Search, exatples
 - [Rust Docs](https://doc.rust-lang.org/) - Comprehensive, clear hierarchy
 
 ### Related Resources
-- [Metaplex CLAUDE.md](../../CLAUDE.md) - Project overview
+- [Trezoaplex CLAUDE.md](../../CLAUDE.md) - Project overview
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Markdoc Documentation](https://markdoc.dev/)
 - [Tailwind CSS Documentation](https://tailwindcss.com/)

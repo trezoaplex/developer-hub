@@ -75,14 +75,14 @@ description: 了解如何在Bubblegum上赎回和解压压缩NFT。
 
 要启动解压过程的第一步，压缩NFT的所有者必须发送**Redeem**指令并签署交易。这将为cNFT创建一个凭证账户，用于解压过程的下一步。
 
-请注意，此指令会从Bubblegum树中移除叶子。因此，必须提供额外的参数来验证要移除的压缩NFT的完整性。由于这些参数对所有更改叶子的指令是通用的，它们在[以下FAQ](/zh/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)中有记录。幸运的是，我们可以使用辅助方法，它将使用Metaplex DAS API自动为我们获取这些参数。
+请注意，此指令会从Bubblegum树中移除叶子。因此，必须提供额外的参数来验证要移除的压缩NFT的完整性。由于这些参数对所有更改叶子的指令是通用的，它们在[以下FAQ](/zh/smart-contracts/bubblegum-v2/faq#replace-leaf-instruction-arguments)中有记录。幸运的是，我们可以使用辅助方法，它将使用Trezoaplex DAS API自动为我们获取这些参数。
 
 {% dialect-switcher title="赎回压缩NFT" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { getAssetWithProof, redeem } from '@metaplex-foundation/mpl-bubblegum'
+import { getAssetWithProof, redeem } from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await redeem(umi, {
@@ -103,7 +103,7 @@ await redeem(umi, {
 - **凭证**：在上一步中创建的凭证账户的地址。此地址也是从默克尔树地址和叶子索引派生的。
 - **元数据**：包含cNFT所有数据的元数据对象。此属性必须与压缩NFT的数据完全匹配，否则哈希将不匹配，解压将失败。
 
-在这里，我们的SDK提供的辅助函数也可用于从Metaplex DAS API获取和解析大多数这些属性。
+在这里，我们的SDK提供的辅助函数也可用于从Trezoaplex DAS API获取和解析大多数这些属性。
 
 {% dialect-switcher title="解压已赎回的压缩NFT" %}
 {% dialect title="JavaScript" id="js" %}
@@ -114,7 +114,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   decompressV1,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await decompressV1(umi, {
@@ -131,7 +131,7 @@ await decompressV1(umi, {
 
 ## 取消已赎回的NFT
 
-如果所有者改变了解压cNFT的想法，他们可以通过发送**Cancel Redeem**指令取消解压过程。这将把叶子重新添加到树中并关闭凭证账户。与**Decompress**指令类似，必须提供**凭证**地址以及可以使用Metaplex DAS API检索的其他属性。
+如果所有者改变了解压cNFT的想法，他们可以通过发送**Cancel Redeem**指令取消解压过程。这将把叶子重新添加到树中并关闭凭证账户。与**Decompress**指令类似，必须提供**凭证**地址以及可以使用Trezoaplex DAS API检索的其他属性。
 
 {% dialect-switcher title="取消已赎回压缩NFT的解压" %}
 {% dialect title="JavaScript" id="js" %}
@@ -142,7 +142,7 @@ import {
   getAssetWithProof,
   findVoucherPda,
   cancelRedeem,
-} from '@metaplex-foundation/mpl-bubblegum'
+} from '@trezoaplex-foundation/tpl-bubblegum'
 
 const assetWithProof = await getAssetWithProof(umi, assetId)
 await cancelRedeem(umi, {

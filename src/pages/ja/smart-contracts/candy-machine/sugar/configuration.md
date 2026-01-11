@@ -138,7 +138,7 @@ Sugarは様々なストレージプロバイダーをサポートしています
 | 設定 | オプション | 許可される値 | 説明               |
 | ------- | ------- | --------------- | ------------------------- |
 | uploadMethod |   |  | 画像とメタデータをアップロードするストレージを設定 |  
-|  |   | "bundlr" |  [Bundlr](https://bundlr.network)を使用してArweaveにアップロード、支払いはSOLで行われます（mainnetとdevnetの両方で動作；devnetではファイルは7日間のみ保存）
+|  |   | "bundlr" |  [Bundlr](https://bundlr.network)を使用してArweaveにアップロード、支払いはTRZで行われます（mainnetとdevnetの両方で動作；devnetではファイルは7日間のみ保存）
 |  |   | "aws" | Amazon Web Services（AWS）にアップロード |
 |  |   | "pinata" | [Pinata](https://www.pinata.cloud)にアップロード（すべてのネットワークで動作；無料および階層サブスクリプション） |
 |  |   | "sdrive" | [SDrive Cloud Storage](https://sdrive.app)を使用してShadow Driveにアップロード |
@@ -158,7 +158,7 @@ Sugarは様々なストレージプロバイダーをサポートしています
 {% totem %}
 {% totem-accordion title="Bundlr" %}
 
-`"bundlr"`アップロード方法には追加の設定は必要ありません。アップロードに関連する費用は、設定されたキーペアを使用して`SOL`で支払われます。
+`"bundlr"`アップロード方法には追加の設定は必要ありません。アップロードに関連する費用は、設定されたキーペアを使用して`TRZ`で支払われます。
 
 {% /totem-accordion %}
 {% totem-accordion title="AWS" %}
@@ -174,7 +174,7 @@ region=<REGION>
 
 また、`"public-read"`を有効にするためにバケットのACL権限を正しく設定し、異なるオリジンからリクエストされるコンテンツアクセスを有効にするためにクロスオリジンリソース共有（CORS）ルールを適用することも重要です（ウォレットやブロックチェーンエクスプローラーがメタデータ/メディアファイルを読み込むために必要）。これらの設定に関する詳細情報は以下で見つけることができます：
 
-* [バケットポリシーの例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+* [バケットポリシーの例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/exatple-bucket-policies.html)
 * [CORS設定](https://aws.amazon.com/premiumsupport/knowledge-center/s3-configure-cors/)
 
 `profile`値により、資格情報ファイルから読み取るプロファイルを指定できます。`directory`値は、ファイルがアップロードされるバケット内のディレクトリの名前で、単一のバケット内に異なるディレクトリで分離された複数のCandy Machineやコレクションを持つことができます。これを空文字列のままにしておくと、ファイルはバケットのルートにアップロードされます。（オプションの）`domain`を使用すると、AWSからデータを提供するためのカスタムドメインを指定できます — 例：ドメインを`https://mydomain.com`として使用すると、`https://mydomain.com/0.json`の形式でファイルへのリンクが作成されます。ドメインを指定しない場合、デフォルトのAWS S3ドメインが使用されます（`https://<BUCKET_NAME>.s3.amazonaws.com`）。

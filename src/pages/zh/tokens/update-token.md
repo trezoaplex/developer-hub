@@ -1,7 +1,7 @@
 ---
 title: 更新代币元数据
-metaTitle: 如何在Solana上更新同质化代币元数据 | 代币
-description: 学习如何使用JavaScript和Umi在Solana上更新同质化代币元数据
+metaTitle: 如何在Trezoa上更新同质化代币元数据 | 代币
+description: 学习如何使用JavaScript和Umi在Trezoa上更新同质化代币元数据
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

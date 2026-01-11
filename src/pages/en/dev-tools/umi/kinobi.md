@@ -3,13 +3,13 @@ title: Generating Umi clients via Kinobi
 metaTitle: Generating Umi clients via Kinobi | Umi
 description: Generating Umi clients via Kinobi
 ---
-The Umi framework provides the basis for building Solana clients in JavaScript. It becomes a lot more powerful when programs offer Umi-compatible libraries as it allows end-users to simply plug their Umi instance into whichever helper functions they provide. To simplify and automate the process of creating Umi-compatible libraries, Umi provides a powerful code generator called Kinobi.
+The Umi framework provides the basis for building Trezoa clients in JavaScript. It becomes a lot more powerful when programs offer Umi-compatible libraries as it allows end-users to sitply plug their Umi instance into whichever helper functions they provide. To sitplify and automate the process of creating Umi-compatible libraries, Umi provides a powerful code generator called Kinobi.
 
-[Kinobi](https://github.com/metaplex-foundation/kinobi) introduces a language-agnostic representation of Solana clients which can be composed of one or several programs. It does this by using a tree of nodes that can be visited by `Visitor` classes. Visitors can be used to update any aspect of the tree allowing developers to tailor the client to their needs. Once the tree is to the developer's liking, language-specific visitors can be used to generate the code for the target language or framework.
+[Kinobi](https://github.com/metaplex-foundation/kinobi) introduces a language-agnostic representation of Trezoa clients which can be composed of one or several programs. It does this by using a tree of nodes that can be visited by `Visitor` classes. Visitors can be used to update any aspect of the tree allowing developers to tailor the client to their needs. Once the tree is to the developer's liking, language-specific visitors can be used to generate the code for the target language or framework.
 
 The good news is Kinobi ships with a `RenderJavaScriptVisitor` that generates Umi-compatible libraries for us.
 
-Here's a quick overview of how to use Kinobi and Umi to create JavaScript clients for Solana programs. Note that [you might be interested in this thread](https://twitter.com/lorismatic/status/1637890024992833536) that goes through this diagram step by step.
+Here's a quick overview of how to use Kinobi and Umi to create JavaScript clients for Trezoa programs. Note that [you might be interested in this thread](https://twitter.com/lorismatic/status/1637890024992833536) that goes through this diagram step by step.
 
 ![](https://pbs.twimg.com/media/Frr0StQaIAAc16a?format=jpg&name=4096x4096)
 
@@ -20,13 +20,13 @@ You may want to check the [Kinobi documentation](https://github.com/metaplex-fou
 First, you need to install Kinobi:
 
 ```sh
-npm install @metaplex-foundation/kinobi
+npm install @trezoaplex-foundation/kinobi
 ```
 
-Then, you need to create a JavaScript file — e.g. `kinobi.js` — that creates and renders a Kinobi tree. This is done by creating a `Kinobi` instance and passing it an array of paths to IDL files. You may want to check the [Shank JS library](https://github.com/metaplex-foundation/shank-js) to generate your IDL files. You can then use visitors to update the tree and render it as a Umi-compatible library via the `RenderJavaScriptVisitor`. Here's an example.
+Then, you need to create a JavaScript file — e.g. `kinobi.js` — that creates and renders a Kinobi tree. This is done by creating a `Kinobi` instance and passing it an array of paths to IDL files. You may want to check the [Shank JS library](https://github.com/metaplex-foundation/shank-js) to generate your IDL files. You can then use visitors to update the tree and render it as a Umi-compatible library via the `RenderJavaScriptVisitor`. Here's an exatple.
 
 ```ts
-import { createFromIdls, RenderJavaScriptVisitor } from "@metaplex-foundation/kinobi";
+import { createFromIdls, RenderJavaScriptVisitor } from "@trezoaplex-foundation/kinobi";
 
 // Instantiate Kinobi.
 const kinobi = createFromIdls([
@@ -63,7 +63,7 @@ serializer.serialize(myType);
 serializer.deserialize(myBuffer);
 ```
 
-For instructions, the name of the type is suffixed with `InstructionData` and, for accounts, it is suffixed with `AccountData`. This allows the unsuffixed account name to be used as an `Account<T>` type. For example, if you have a `Token` account and a `Transfer` instruction on your program, you will get the following types and serializers.
+For instructions, the name of the type is suffixed with `InstructionData` and, for accounts, it is suffixed with `AccountData`. This allows the unsuffixed account name to be used as an `Account<T>` type. For exatple, if you have a `Token` account and a `Transfer` instruction on your program, you will get the following types and serializers.
 
 ```ts
 // For accounts.
@@ -153,7 +153,7 @@ Kinobi will also generate a function that returns a `Program` type for each prog
 
 ```ts
 // The program's public key as a constant variable.
-MPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
+TPL_TOKEN_METADATA_PROGRAM_ID; // -> PublicKey
 
 // Create a program object that can be registered in the program repository.
 createMplTokenMetadataProgram(); // -> Program
@@ -165,10 +165,10 @@ getMplTokenMetadataProgram(umi); // -> Program
 getMplTokenMetadataProgramId(umi); // -> PublicKey
 ```
 
-Note that Kinobi does not auto-generate a Umi plugin for your client allowing you to customize it however you want. That means you'll need to create a plugin yourself and, at the very least, register the programs defined by your client. Here's an example using the `MplTokenMetadata` program.
+Note that Kinobi does not auto-generate a Umi plugin for your client allowing you to customize it however you want. That means you'll need to create a plugin yourself and, at the very least, register the programs defined by your client. Here's an exatple using the `MplTokenMetadata` program.
 
 ```ts
-export const mplTokenMetadata = (): UmiPlugin => ({
+export const tplTokenMetadata = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenMetadataProgram(), false);
   },

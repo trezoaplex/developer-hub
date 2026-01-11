@@ -1,12 +1,12 @@
 ---
 title: 使用计算单元（CU）和优先费优化交易落地
 metaTitle: Umi - 使用计算单元（CU）和优先费优化交易落地
-description: 学习如何通过计算和设置适当的计算单元（CU）和优先费来优化您的 Solana 交易。
+description: 学习如何通过计算和设置适当的计算单元（CU）和优先费来优化您的 Trezoa 交易。
 created: '12-02-2024'
 updated: '12-02-2024'
 ---
 
-在 Solana 上发送交易时，优化两个关键参数可以显著提高交易的成功率和成本效益：
+在 Trezoa 上发送交易时，优化两个关键参数可以显著提高交易的成功率和成本效益：
 
 ## 优先费
 
@@ -57,7 +57,7 @@ updated: '12-02-2024'
 import {
   TransactionBuilder,
   Umi,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 
 export const getPriorityFee = async (
   umi: Umi,
@@ -184,30 +184,30 @@ export const getRequiredCU = async (
 {% totem %}
 {% totem-accordion title="完整代码示例" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import {
-  sol,
+  trz,
   publicKey,
   Transaction,
   Umi,
   generateSigner,
   keypairIdentity,
   TransactionBuilder,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   transferSol,
   setComputeUnitLimit,
   setComputeUnitPrice,
-  mplToolbox,
-} from "@metaplex-foundation/mpl-toolbox";
-import { base58, base64 } from "@metaplex-foundation/umi/serializers";
+  tplToolbox,
+} from "@trezoaplex-foundation/tpl-toolbox";
+import { base58, base64 } from "@trezoaplex-foundation/umi/serializers";
 
 /**
  * 根据最近的交易计算最优优先费
  * 这有助于确保我们的交易通过提供适当的费用快速处理
  * @param umi - Umi 实例
  * @param transaction - 要计算费用的交易
- * @returns 以 microLamports 为单位的平均优先费（1 lamport = 0.000000001 SOL）
+ * @returns 以 microLamports 为单位的平均优先费（1 lamport = 0.000000001 TRZ）
  */
 export const getPriorityFee = async (
   umi: Umi,
@@ -306,12 +306,12 @@ export const getRequiredCU = async (
 };
 
 /**
- * 使用示例：演示如何使用优化的计算单元和优先费发送 SOL
- * 此示例展示了创建和优化 Solana 交易的完整流程
+ * 使用示例：演示如何使用优化的计算单元和优先费发送 TRZ
+ * 此示例展示了创建和优化 Trezoa 交易的完整流程
  */
-const example = async () => {
+const exatple = async () => {
   // 步骤 1：使用您的 RPC 端点初始化 Umi
-  const umi = createUmi("YOUR-ENDPOINT").use(mplToolbox());
+  const umi = createUmi("YOUR-ENDPOINT").use(tplToolbox());
 
   // 步骤 2：设置测试钱包
   const signer = generateSigner(umi);
@@ -319,12 +319,12 @@ const example = async () => {
 
   // 步骤 3：为钱包充值（仅限 devnet）
   console.log("Requesting airdrop for testing...");
-  await umi.rpc.airdrop(signer.publicKey, sol(0.001));
+  await umi.rpc.airdrop(signer.publicKey, trz(0.001));
   await new Promise(resolve => setTimeout(resolve, 15000)); // 等待空投确认
 
   // 步骤 4：设置基本转账参数
   const destination = publicKey("BeeryDvghgcKPTUw3N3bdFDFFWhTWdWHnsLuVebgsGSD");
-  const transferAmount = sol(0.00001); // 0.00001 SOL
+  const transferAmount = trz(0.00001); // 0.00001 TRZ
 
   // 步骤 5：创建基础交易
   console.log("Creating base transfer transaction...");
@@ -364,7 +364,7 @@ const example = async () => {
 };
 
 // 运行示例
-example().catch(console.error);
+exatple().catch(console.error);
 
 ```
 {% /totem-accordion  %}

@@ -1,7 +1,7 @@
 ---
 title: 方法
 metaTitle: 方法 | DAS API
-description: Metaplex DAS API 客户端的可调用 API 方法。
+description: Trezoaplex DAS API 客户端的可调用 API 方法。
 ---
 
 DAS API 支持以下方法：

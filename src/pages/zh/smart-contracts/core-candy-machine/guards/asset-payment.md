@@ -120,7 +120,7 @@ create(umi, {
 });
 ```
 
-API 参考：[create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html)、[AssetPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPayment.html)
+API 参考：[create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html)、[AssetPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -133,7 +133,7 @@ Asset Payment 守卫包含以下铸造设置：
 - **Collection Address**：用于支付的 Collection 地址。
 - **Destination**：将接收所有资产的钱包地址。
 
-注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)。
+注意，如果您计划在没有我们 SDK 帮助的情况下构建指令，您需要将这些铸造设置和更多内容作为指令参数和剩余账户的组合提供。详情请参阅 [Core Candy Guard 的程序文档](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)。
 
 {% dialect-switcher title="使用 Asset Payment 守卫设置 Candy Machine" %}
 {% dialect title="JavaScript" id="js" %}
@@ -155,7 +155,7 @@ mintV1(umi, {
 });
 ```
 
-API 参考：[mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html)、[AssetPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPaymentMintArgs.html)
+API 参考：[mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html)、[AssetPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

@@ -74,7 +74,7 @@ End Date 가드에는 다음 설정이 포함됩니다:
 {% totem %}
 
 ```ts
-import { dateTime } from "@metaplex-foundation/umi";
+import { dateTime } from "@trezoaplex-foundation/umi";
 
 create(umi, {
   // ...
@@ -84,7 +84,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [EndDate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/EndDate.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [EndDate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/EndDate.html)
 
 {% /totem %}
 {% /dialect %}

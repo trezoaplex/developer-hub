@@ -1,17 +1,17 @@
 ---
 title: How to Create a Core NFT Asset with Javascript
 metaTitle: How to Create a Core NFT Asset with Javascript | Core Guides
-description: Learn how to create a Core NFT Asset on the Solana blockchain with the Metaplex Core javascript package.
+description: Learn how to create a Core NFT Asset on the Trezoa blockchain with the Trezoaplex Core javascript package.
 # remember to update dates also in /components/guides/index.js
 created: '06-16-2024'
 updated: '06-18-2024'
 ---
 
-This guide will demonstrate the use of the  `@metaplex-foundation/mpl-core` Javascript SDK package to create a **Core NFT Asset** using the Metaplex Core onchain program.
+This guide will demonstrate the use of the  `@trezoaplex-foundation/tpl-core` Javascript SDK package to create a **Core NFT Asset** using the Trezoaplex Core onchain program.
 
 {% callout title="What is Core?" %}
 
-**Core** uses a single account design, reducing minting costs and improving Solana network load compared to alternatives. It also has a flexible plugin system that allows for developers to modify the behavior and functionality of assets.
+**Core** uses a single account design, reducing minting costs and improving Trezoa network load compared to alternatives. It also has a flexible plugin system that allows for developers to modify the behavior and functionality of assets.
 
 {% /callout %}
 
@@ -19,7 +19,7 @@ But before starting, let's talk about Assets:
 
 {% callout title="What is an Asset?" %}
 
-Setting itself apart from existing Asset programs, like Solana’s Token program, Metaplex Core and Core NFT Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core NFT Assets store the relationship between a wallet and the "mint" account within the asset itself.
+Setting itself apart from existing Asset programs, like Trezoa’s Token program, Trezoaplex Core and Core NFT Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core NFT Assets store the relationship between a wallet and the "mint" account within the asset itself.
 
 {% /callout %}
 
@@ -35,7 +35,7 @@ This guide will teach you how to create an NFT Core Asset with Javascript based 
 
 ### Initializing
 
-Start by initializing a new project (optional) with the package manager of your choice (npm, yarn, pnpm, bun) and fill in required details when prompted.
+Start by initializing a new trezoa (optional) with the package manager of your choice (npm, yarn, pnpm, bun) and fill in required details when prompted.
 
 ```js
 npm init
@@ -45,22 +45,22 @@ npm init
 
 Install the required packages for this guide.
 
-{% packagesUsed packages=["umi", "umiDefaults", "core", "@metaplex-foundation/umi-uploader-irys"] type="npm" /%}
+{% packagesUsed packages=["umi", "umiDefaults", "core", "@trezoaplex-foundation/umi-uploader-irys"] type="npm" /%}
 
 ```js
-npm i @metaplex-foundation/umi
+npm i @trezoaplex-foundation/umi
 ```
 
 ```js
-npm i @metaplex-foundation/umi-bundle-defaults
+npm i @trezoaplex-foundation/umi-bundle-defaults
 ```
 
 ```js
-npm i @metaplex-foundation/mpl-core
+npm i @trezoaplex-foundation/tpl-core
 ```
 
 ```js
-npm i @metaplex-foundation/umi-uploader-irys;
+npm i @trezoaplex-foundation/umi-uploader-irys;
 ```
 
 ### Imports and Wrapper Function
@@ -68,16 +68,16 @@ npm i @metaplex-foundation/umi-uploader-irys;
 Here we will define all needed imports for this particular guide and create a wrapper function where all our code will execute.
 
 ```ts
-import { create, mplCore } from '@metaplex-foundation/mpl-core'
+import { create, tplCore } from '@trezoaplex-foundation/tpl-core'
 import {
   createGenericFile,
   generateSigner,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -98,15 +98,15 @@ createNft()
 
 While setting up Umi you can use or generate keypairs/wallets from different sources. You create a new wallet for testing, import an existing wallet from the filesystem, or use `walletAdapter` if you are creating a website/dApp.  
 
-**Note**: For this example we're going to set up Umi with a `generatedSigner()` but you can find all the possible setup down below!
+**Note**: For this exatple we're going to set up Umi with a `generatedSigner()` but you can find all the possible setup down below!
 
 {% totem %}
 
 {% totem-accordion title="With a New Wallet" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
   .use(
     irysUploader({
       // mainnet address: "https://node1.irys.xyz"
@@ -119,8 +119,8 @@ const signer = generateSigner(umi)
 
 umi.use(signerIdentity(signer))
 
-// This will airdrop SOL on devnet only for testing.
-console.log('Airdropping 1 SOL to identity')
+// This will airdrop TRZ on devnet only for testing.
+console.log('Airdropping 1 TRZ to identity')
 await umi.rpc.airdrop(umi.identity.publickey)
 ```
 
@@ -129,8 +129,8 @@ await umi.rpc.airdrop(umi.identity.publickey)
 {% totem-accordion title="With an Existing Wallet" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
     .use(
     irysUploader({
       // mainnet address: "https://node1.irys.xyz"
@@ -159,13 +159,13 @@ umi.use(keypairIdentity(umiSigner));
 {% totem-accordion title="With the Wallet Adapter" %}
 
 ```ts
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters'
-import { useWallet } from '@solana/wallet-adapter-react'
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters'
+import { useWallet } from '@trezoa/wallet-adapter-react'
 
 const wallet = useWallet()
 
-const umi = createUmi('https://api.devnet.solana.com')
-.use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+.use(tplCore())
 // Register Wallet Adapter to Umi
 .use(walletAdapterIdentity(wallet))
 ```
@@ -184,16 +184,16 @@ To display a recognisable image for your Asset in the Wallets or on the Explorer
 
 Umi comes with downloadable storage plugins that allow you to upload to storage solutions such `Arweave`, `NftStorage`, `AWS`, and `ShdwDrive`. For this guide we're going to use the `irysUploader()` plugin which stores content on  Arweave.
 
-In this example we're going to use a local approach using Irys to upload to Arweave; if you wish to upload files to a different storage provider or from the browser you will need to take a different approach. Importing and using `fs` won't work in a browser scenario.
+In this exatple we're going to use a local approach using Irys to upload to Arweave; if you wish to upload files to a different storage provider or from the browser you will need to take a different approach. Importing and using `fs` won't work in a browser scenario.
 
 ```ts
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 import fs from 'fs'
 import path from 'path'
 
 // Create Umi and tell it to use Irys
-const umi = createUmi('https://api.devnet.solana.com')
+const umi = createUmi('https://api.devnet.trezoa.com')
   .use(irysUploader())
 
 // use `fs` to read file via a string path.
@@ -231,9 +231,9 @@ We are going to look at the JavaScript object approach.
 ```ts
 const metadata = {
   name: 'My NFT',
-  description: 'This is an NFT on Solana',
+  description: 'This is an NFT on Trezoa',
   image: imageUri[0],
-  external_url: 'https://example.com',
+  external_url: 'https://exatple.com',
   attributes: [
     {
       trait_type: 'trait1',
@@ -284,7 +284,7 @@ Now we should finally have the URI of JSON file stored in the `metadataUri` prov
 
 ### Minting the NFT Core Asset
 
-From here we can use the `create` function from the `@metaplex-foundation/mpl-core` package to create our Core NFT Asset.
+From here we can use the `create` function from the `@trezoaplex-foundation/tpl-core` package to create our Core NFT Asset.
 
 ```ts
 const asset = generateSigner(umi)
@@ -303,11 +303,11 @@ And log out the detail as follow:
 ```ts
   // Log out the signature and the links to the transaction and the NFT.
   console.log('\nNFT Created')
-  console.log('View Transaction on Solana Explorer')
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`)
+  console.log('View Transaction on Trezoa Explorer')
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`)
   console.log('\n')
-  console.log('View NFT on Metaplex Explorer')
-  console.log(`https://core.metaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
+  console.log('View NFT on Trezoaplex Explorer')
+  console.log(`https://core.trezoaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
 ```
 
 ### Additional Actions
@@ -316,7 +316,7 @@ Before moving on, what if we want to create an asset with plugins and/or externa
 
 The `create()` instruction supports adding both normal and external plugin through the `plugins` field. So we can just easily add all the required field for the specific plugins, and everything it will be handled by the instruction.
 
-Here's an example on how to do it:
+Here's an exatple on how to do it:
 
 ```typescript
 const asset = generateSigner(umi)
@@ -344,18 +344,18 @@ const signature = base58.deserialize(tx.signature)[0]
 
 **Note**: Refer to the [documentation](/smart-contracts/core/plugins) if you're not sure on what fields and plugin to use! 
 
-## Full Code Example
+## Full Code Exatple
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core'
+import { create } from '@trezoaplex-foundation/tpl-core'
 import {
   createGenericFile,
   generateSigner,
   signerIdentity,
-  sol,
-} from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers'
+  trz,
+} from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers'
 import fs from 'fs'
 import path from 'path'
 
@@ -364,8 +364,8 @@ const createNft = async () => {
   // ** Setting Up Umi **
   //
 
-  const umi = createUmi('https://api.devnet.solana.com')
-    .use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com')
+    .use(tplCore())
     .use(
       irysUploader({
         // mainnet address: "https://node1.irys.xyz"
@@ -378,11 +378,11 @@ const createNft = async () => {
 
   umi.use(signerIdentity(signer))
 
-  // Airdrop 1 SOL to the identity
+  // Airdrop 1 TRZ to the identity
   // if you end up with a 429 too many requests error, you may have to use
   // the filesystem wallet method or change rpcs.
-  console.log('Airdropping 1 SOL to identity')
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1))
+  console.log('Airdropping 1 TRZ to identity')
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1))
 
   //
   // ** Upload an image to Arweave **
@@ -420,9 +420,9 @@ const createNft = async () => {
 
   const metadata = {
     name: 'My NFT',
-    description: 'This is an NFT on Solana',
+    description: 'This is an NFT on Trezoa',
     image: imageUri[0],
-    external_url: 'https://example.com',
+    external_url: 'https://exatple.com',
     attributes: [
       {
         trait_type: 'trait1',
@@ -470,11 +470,11 @@ const createNft = async () => {
 
   // Log out the signature and the links to the transaction and the NFT.
   console.log('\nNFT Created')
-  console.log('View Transaction on Solana Explorer')
-  console.log(`https://explorer.solana.com/tx/${signature}?cluster=devnet`)
+  console.log('View Transaction on Trezoa Explorer')
+  console.log(`https://explorer.trezoa.com/tx/${signature}?cluster=devnet`)
   console.log('\n')
-  console.log('View NFT on Metaplex Explorer')
-  console.log(`https://core.metaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
+  console.log('View NFT on Trezoaplex Explorer')
+  console.log(`https://core.trezoaplex.com/explorer/${nftSigner.publicKey}?env=devnet`)
 }
 
 createNft()

@@ -8,7 +8,7 @@ description: Candy Machine 설정에 대해 자세히 설명합니다.
 
 ## 권한
 
-Solana에서 계정을 생성할 때 가장 중요한 정보 중 하나는 계정을 관리할 수 있는 지갑으로, 이를 **권한**이라고 합니다. 따라서 새로운 Candy Machine을 생성할 때는 나중에 업데이트, 아이템 삽입, 삭제 등을 할 수 있는 권한의 주소를 제공해야 합니다.
+Trezoa에서 계정을 생성할 때 가장 중요한 정보 중 하나는 계정을 관리할 수 있는 지갑으로, 이를 **권한**이라고 합니다. 따라서 새로운 Candy Machine을 생성할 때는 나중에 업데이트, 아이템 삽입, 삭제 등을 할 수 있는 권한의 주소를 제공해야 합니다.
 
 민팅 프로세스를 위한 추가 권한인 **민트 권한**이 있습니다. Candy Machine이 Candy Guard 없이 생성되면 이 권한이 Candy Machine에서 민팅할 수 있는 유일한 지갑입니다. 다른 누구도 민팅할 수 없습니다. 그러나 실제로는 이 민트 권한이 **가드**로 알려진 사전 구성된 규칙 세트를 기반으로 민팅 프로세스를 제어하는 Candy Guard의 주소로 설정됩니다.
 
@@ -20,7 +20,7 @@ Solana에서 계정을 생성할 때 가장 중요한 정보 중 하나는 계�
 새로운 Candy Machine을 생성할 때 권한은 기본적으로 Umi identity로 설정됩니다. `authority` 속성에 유효한 서명자를 제공하여 이 권한을 명시적으로 설정할 수 있습니다.
 
 ```tsx
-import { generateSigner } from '@metaplex-foundation/umi'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const myCustomAuthority = generateSigner(umi)
 const candyMachineSettings = {
@@ -59,8 +59,8 @@ Candy Machine 설정의 큰 부분은 해당 Candy Machine에서 민팅될 NFT�
 다음과 같이 이러한 속성을 명시적으로 제공할 수 있습니다.
 
 ```tsx
-import { percentAmount, generateSigner, some } from '@metaplex-foundation/umi'
-import { TokenStandard } from '@metaplex-foundation/mpl-token-metadata'
+import { percentAmount, generateSigner, some } from '@trezoaplex-foundation/umi'
+import { TokenStandard } from '@trezoaplex-foundation/tpl-token-metadata'
 
 const creatorA = generateSigner(umi).publicKey
 const creatorB = generateSigner(umi).publicKey
@@ -80,9 +80,9 @@ const candyMachineSettings = {
 {% /dialect %}
 {% /dialect-switcher %}
 
-## Metaplex 인증 컬렉션
+## Trezoaplex 인증 컬렉션
 
-각 Candy Machine은 [Metaplex 인증 컬렉션(MCC)](/ko/smart-contracts/token-metadata/collections)으로 알려진 특별한 NFT와 연결되어야 합니다. 이 **컬렉션 NFT**는 민팅된 NFT를 함께 그룹화하고 해당 정보가 온체인에서 검증될 수 있도록 합니다.
+각 Candy Machine은 [Trezoaplex 인증 컬렉션(MCC)](/ko/smart-contracts/token-metadata/collections)으로 알려진 특별한 NFT와 연결되어야 합니다. 이 **컬렉션 NFT**는 민팅된 NFT를 함께 그룹화하고 해당 정보가 온체인에서 검증될 수 있도록 합니다.
 
 다른 사람이 자신의 Candy Machine에서 귀하의 컬렉션 NFT를 사용할 수 없도록 하기 위해 **컬렉션의 업데이트 권한**이 Candy Machine의 컬렉션을 변경하는 모든 트랜잭션에 서명해야 합니다. 결과적으로 Candy Machine은 모든 민팅된 NFT의 컬렉션을 자동으로 안전하게 검증할 수 있습니다.
 
@@ -97,8 +97,8 @@ const candyMachineSettings = {
 다음은 예시입니다.
 
 ```tsx
-import { generateSigner, percentAmount } from '@metaplex-foundation/umi'
-import { createNft } from '@metaplex-foundation/mpl-token-metadata'
+import { generateSigner, percentAmount } from '@trezoaplex-foundation/umi'
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // 컬렉션 NFT 생성.
 const collectionUpdateAuthority = generateSigner(umi)
@@ -107,7 +107,7 @@ await createNft(umi, {
   mint: collectionMint,
   authority: collectionUpdateAuthority,
   name: 'My Collection NFT',
-  uri: 'https://example.com/path/to/some/json/metadata.json',
+  uri: 'https://exatple.com/path/to/some/json/metadata.json',
   sellerFeeBasisPoints: percentAmount(9.99, 2), // 9.99%
   isCollection: true,
     collectionDetails: {
@@ -211,7 +211,7 @@ Umi를 사용할 때 `some` 및 `none` 도우미 함수를 사용하여 라이�
 다음은 Umi 라이브러리를 사용하여 위의 예시를 설정하는 방법을 보여주는 코드 스니펫입니다.
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   hiddenSettings: none(),
@@ -260,9 +260,9 @@ const candyMachineSettings = {
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -276,13 +276,13 @@ Umi를 사용할 때 `some` 및 `none` 도우미 함수를 사용하여 라이�
 다음은 Umi 라이브러리를 사용하여 위의 예시를 설정하는 방법을 보여주는 코드 스니펫입니다.
 
 ```tsx
-import { some, none } from '@metaplex-foundation/umi'
+import { some, none } from '@trezoaplex-foundation/umi'
 
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
     name: 'My NFT Project #$ID+1$',
-    uri: 'https://example.com/path/to/teaser.json',
+    uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),
 }

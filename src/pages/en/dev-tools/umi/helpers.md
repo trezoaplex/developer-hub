@@ -3,14 +3,14 @@ title: Umi helpers
 metaTitle: Umi Helpers | Umi
 description: Overview over Helpers built into Umi
 ---
-On top of the core interfaces, Umi provides a set of helper functions that can be used to make working with Solana programs easier.
+On top of the core interfaces, Umi provides a set of helper functions that can be used to make working with Trezoa programs easier.
 
 ## Amounts
 
 An `Amount` is a special type that allows us to define big decimal numbers. It does this by representing the number in its lowest possible unit (e.g. lamports) and then keeping track of the decimal number of that unit (e.g. 9). This allows for a more accurate representation of the number and avoids JavaScript rounding errors caused by IEEE 754 floating point numbers. It also uses a string identifier to ensure that we are dealing with amounts in the same unit when performing operations. Here's how the `Amount` generic type is defined:
 
 ```ts
-type AmountIdentifier = 'SOL' | 'USD' | '%' | 'splToken' | string;
+type AmountIdentifier = 'TRZ' | 'USD' | '%' | 'splToken' | string;
 type AmountDecimals = number;
 type Amount<
   I extends AmountIdentifier = AmountIdentifier,
@@ -28,7 +28,7 @@ type Amount<
 Umi also provides specific versions of this `Amount` type for specific cases like SOLs, micro SOLs, and USDs.
 
 ```ts
-type SolAmount = Amount<'SOL', 9>;
+type SolAmount = Amount<'TRZ', 9>;
 type MicroSolAmount = Amount<'uSOL', 15>;
 type UsdAmount = Amount<'USD', 2>;
 type PercentAmount<D extends AmountDecimals> = Amount<'%', D>;
@@ -36,7 +36,7 @@ type PercentAmount<D extends AmountDecimals> = Amount<'%', D>;
 
 To make it easier for developers to handle amounts, Umi provides a set of helper functions that can be used to create, format, and perform operations on amounts.
 
-You may want to [check out the "Utils — Amounts" section of the API references](https://umi.typedoc.metaplex.com/modules/umi.html) to learn more about all these helpers but here's a quick list of functions that can help create new amount types.
+You may want to [check out the "Utils — Amounts" section of the API references](https://umi.typedoc.trezoaplex.com/modules/umi.html) to learn more about all these helpers but here's a quick list of functions that can help create new amount types.
 
 ```ts
 // Creates an amount from basis points.
@@ -48,9 +48,9 @@ createAmountFromDecimals(1.23, 'USD', 2); // -> Amount for "USD 1.23"
 // Helper functions to create USD amounts.
 usd(1.23) // -> Amount for "USD 1.23"
 
-// Helper functions to handle SOL amounts.
-sol(1.23) // -> Amount for "1.23 SOL"
-lamports(1_230_000_000) // -> Amount for "1.23 SOL"
+// Helper functions to handle TRZ amounts.
+trz(1.23) // -> Amount for "1.23 TRZ"
+lamports(1_230_000_000) // -> Amount for "1.23 TRZ"
 
 // Helper function to create percent amounts.
 percentAmount(50.42); // -> Amount for "50.42%"
@@ -67,7 +67,7 @@ tokenAmount(123.45, 'splToken.BONK', 2); // -> Amount for "123.45 BONK"
 
 In Rust, we define optional values as an `Option<T>` enum which can either be `Some(T)` or `None`. This is usually represented as `T | null` in the JavaScript world. The issue with this approach is it doesn't work with nested options. For instance, an `Option<Option<T>>` in Rust would become a `T | null | null` in JavaScript which is equivalent to `T | null`. That means, there is no way for us to represent the `Some(None)` value in JavaScript or any other nested option.
 
-To solve this issue, Umi provides [an `Option<T>` union type](https://umi.typedoc.metaplex.com/types/umi.Option.html) that works very similarly to the Rust `Option<T>` type. It is defined as follows:
+To solve this issue, Umi provides [an `Option<T>` union type](https://umi.typedoc.trezoaplex.com/types/umi.Option.html) that works very similarly to the Rust `Option<T>` type. It is defined as follows:
 
 ```ts
 type Option<T> = Some<T> | None;
@@ -114,7 +114,7 @@ unwrapOptionRecursively({
 
 ## DateTimes
 
-Umi provides a `DateTime` type that can be used to represent a date and time using a timestamp in seconds. It is simply defined as a `bigint` number and offers a set of helper functions to create and format date times.
+Umi provides a `DateTime` type that can be used to represent a date and time using a timestamp in seconds. It is sitply defined as a `bigint` number and offers a set of helper functions to create and format date times.
 
 ```ts
 // Create a new DateTime.
@@ -132,7 +132,7 @@ formatDateTime(now(), 'fr-FR', myFormatOptions);
 
 ## GpaBuilders
 
-To help prepare `getProgramAccounts` RPC requests, Umi provides [an immutable `GpaBuilder` helper class](https://umi.typedoc.metaplex.com/classes/umi.GpaBuilder.html). It can be used to add filters, slice data and fetch the raw accounts whilst mapping them to whatever we want. Here are some examples.
+To help prepare `getProgramAccounts` RPC requests, Umi provides [an immutable `GpaBuilder` helper class](https://umi.typedoc.trezoaplex.com/classes/umi.GpaBuilder.html). It can be used to add filters, slice data and fetch the raw accounts whilst mapping them to whatever we want. Here are some exatples.
 
 ```ts
 // Get all accounts for a program.
@@ -173,8 +173,8 @@ const accounts: Metadata[] = await metadataGpaBuilder.getDeserialized();
 Additionally, we can pass a set of fields with their offsets to a `GpaBuilder` to improve the developer experience around filtering and slicing data. To do so, we can use the `registerFields` method. For instance, say we know that starting from byte 16, the next 32 bytes represent a `name` via a fixed size string and the next 4 bytes after that represent an `age`. Here's how we could register those fields.
 
 ```ts
-import { gpaBuilder } from '@metaplex-foundation/umi';
-import { string, u32 } from '@metaplex-foundation/umi/serializers';
+import { gpaBuilder } from '@trezoaplex-foundation/umi';
+import { string, u32 } from '@trezoaplex-foundation/umi/serializers';
 
 const myGpaBuilderWithFields = gpaBuilder(umi, programId)
   .registerFields<{ name: string; age: number; }>({

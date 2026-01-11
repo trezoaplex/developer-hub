@@ -46,7 +46,7 @@ export function Header({ page }) {
             <Link href={getLocalizedHref('/', locale)}>
               <img
                 src="/metaplex-logo-white.png"
-                alt="Metaplex"
+                alt="Trezoaplex"
                 className="h-4 w-auto no-lightense"
               />
             </Link>

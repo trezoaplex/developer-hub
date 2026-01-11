@@ -1,7 +1,7 @@
 ---
-title: Soulbound Assets in MPL Core
-metaTitle: Soulbound Assets in MPL Core | Core Guides
-description: This Guide explores the different options for soulbound Assets in MPL Core
+title: Soulbound Assets in TPL Core
+metaTitle: Soulbound Assets in TPL Core | Core Guides
+description: This Guide explores the different options for soulbound Assets in TPL Core
 ---
 
 
@@ -9,24 +9,24 @@ Soulbound NFTs are non-fungible tokens that are permanently bound to a specific 
 
 ## Overview
 
-In this guide, we'll explore how to create soulbound assets using MPL Core and the Umi Framework. Whether you're a developer looking to implement soulbound NFTs in TypeScript or just want to understand how they work, we'll cover everything from basic concepts to practical implementation. We'll examine different approaches for making assets soulbound and walk through creating your first soulbound NFT within a collection.
+In this guide, we'll explore how to create soulbound assets using TPL Core and the Umi Framework. Whether you're a developer looking to itplement soulbound NFTs in TypeScript or just want to understand how they work, we'll cover everything from basic concepts to practical itplementation. We'll examine different approaches for making assets soulbound and walk through creating your first soulbound NFT within a collection.
 
 
-In MPL Core, there are two main approaches to create soulbound NFTs:
+In TPL Core, there are two main approaches to create soulbound NFTs:
 
 ### 1. Permanent Freeze Delegate Plugin
-- Makes assets completely non-transferrable and non-burnable
+- Makes assets cotpletely non-transferrable and non-burnable
 - Can be applied at either:
   - Individual asset level
   - Collection level (more rent efficient)
-- Collection-level implementation allows thawing all assets in a single transaction
+- Collection-level itplementation allows thawing all assets in a single transaction
 
 ### 2. Oracle Plugin
 - Makes assets non-transferrable but still burnable
 - Can also be applied at:
   - Individual asset level  
   - Collection level (more rent efficient)
-- Collection-level implementation allows thawing all assets in a single transaction
+- Collection-level itplementation allows thawing all assets in a single transaction
 
 ## Creating Soulbound NFTs with the Permanent Freeze Delegate Plugin
 
@@ -43,7 +43,7 @@ This effectively creates a permanently soulbound asset that cannot be transferre
     asset: assetSigner,
     collection: collection,
     name: "My Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: 'PermanentFreezeDelegate', // Include the Permanent Freeze plugin
@@ -55,28 +55,28 @@ This effectively creates a permanently soulbound asset that cannot be transferre
 ```
 
 
-### Asset-Level Implementation
+### Asset-Level Itplementation
 The Permanent Freeze Delegate Plugin can be attached to individual assets to make them soulbound. This provides more granular control but requires more rent and separate thaw transactions per asset in case it ever should not be soulbound anymore.
 
 {% totem %}
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
   fetchCollection,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // Define a dummy destination wallet for testing transfer restrictions
 const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
@@ -84,15 +84,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // Step 1: Initialize Umi with devnet RPC endpoint
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // Step 2: Create and fund a test wallet
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // Step 3: Create a new collection to hold our frozen asset
   console.log("Creating parent collection...");
@@ -100,7 +100,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
   }).sendAndConfirm(umi);
   
   // Wait for transaction confirmation
@@ -119,7 +119,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "My Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         // The PermanentFreezeDelegate plugin permanently freezes the asset
@@ -160,28 +160,28 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 {% /totem-accordion  %}
 {% /totem %}
 
-### Collection-Level Implementation
+### Collection-Level Itplementation
 For collections where all assets should be soulbound, applying the plugin at the collection level is more efficient. This requires less rent and enables thawing the entire collection in one transaction.
 
 {% totem %}
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
   fetchCollection,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // Define a dummy destination wallet for testing transfer restrictions
 const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
@@ -189,15 +189,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // Step 1: Initialize Umi with devnet RPC endpoint
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // Step 2: Create and fund a test wallet
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
   
   // Wait for airdrop confirmation
   await new Promise(resolve => setTimeout(resolve, 15000));
@@ -208,7 +208,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "Frozen Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
     plugins: [
       {
         // The PermanentFreezeDelegate plugin permanently freezes the collection
@@ -233,7 +233,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "Frozen Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
   }).sendAndConfirm(umi);
 
   // Wait for asset creation confirmation
@@ -268,9 +268,9 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 
 ## Creating Soulbound NFTs with the Oracle Plugin
 
-The Oracle Plugin provides a way to approve or reject different lifecycle events for an asset. To create soulbound NFTs, we can use a special Oracle deployed by Metaplex that always rejects transfer events while still allowing other operations like burning. This differs from the Permanent Freeze Delegate Plugin approach since assets remain burnable even though they cannot be transferred.
+The Oracle Plugin provides a way to approve or reject different lifecycle events for an asset. To create soulbound NFTs, we can use a special Oracle deployed by Trezoaplex that always rejects transfer events while still allowing other operations like burning. This differs from the Permanent Freeze Delegate Plugin approach since assets remain burnable even though they cannot be transferred.
 
-When creating a soulbound asset using the Oracle Plugin, one would attach the plugin to the asset. This can be done on creation or afterwards. In this example we are using a [default Oracle](/smart-contracts/core/external-plugins/oracle#default-oracles-deployed-by-metaplex) that will always reject and has been deployed by Metaplex.
+When creating a soulbound asset using the Oracle Plugin, one would attach the plugin to the asset. This can be done on creation or afterwards. In this exatple we are using a [default Oracle](/smart-contracts/core/external-plugins/oracle#default-oracles-deployed-by-trezoaplex) that will always reject and has been deployed by Trezoaplex.
 
 This effectively creates a permanently soulbound asset that cannot be transferred but burned. In the following code snippet it is shown how:
 
@@ -283,13 +283,13 @@ await create(umi, {
   asset: assetSigner,
   collection: collection,
   name: "My Soulbound Asset",
-  uri: "https://example.com/my-asset.json",
+  uri: "https://exatple.com/my-asset.json",
   plugins: [
     {
       // The Oracle plugin allows us to control transfer permissions
       type: "Oracle",
       resultsOffset: {
-        type: "Anchor",
+        type: "Trezoa",
       },
       baseAddress: ORACLE_ACCOUNT,
       lifecycleChecks: {
@@ -302,20 +302,20 @@ await create(umi, {
 })
 ```
 
-### Asset-Level Implementation
+### Asset-Level Itplementation
 The Oracle Plugin can make individual assets non-transferrable while preserving the ability to burn them. This provides flexibility for cases where assets may need to be destroyed.
 
 {% totem %}
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
@@ -323,11 +323,11 @@ import {
   CheckResult,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // Define the Oracle account that will control transfer permissions
-// This is an Oracle deployed by Metaplex that always rejects tranferring
+// This is an Oracle deployed by Trezoaplex that always rejects tranferring
 const ORACLE_ACCOUNT = publicKey(
   "GxaWxaQVeaNeFHehFQEDeKR65MnT6Nup81AGwh2EEnuq"
 );
@@ -338,15 +338,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // Step 1: Initialize Umi with devnet RPC endpoint
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // Step 2: Create and fund a test wallet
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
 
   // Step 3: Create a new collection to hold our soulbound asset
   console.log("Creating parent collection...");
@@ -354,7 +354,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "My Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
   }).sendAndConfirm(umi);
   
   // Wait for transaction confirmation
@@ -373,13 +373,13 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "My Soulbound Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         // The Oracle plugin allows us to control transfer permissions
         type: "Oracle",
         resultsOffset: {
-          type: "Anchor",
+          type: "Trezoa",
         },
         baseAddress: ORACLE_ACCOUNT,
         lifecycleChecks: {
@@ -421,20 +421,20 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 {% /totem-accordion  %}
 {% /totem %}
 
-### Collection-Level Implementation
+### Collection-Level Itplementation
 Applying the Oracle Plugin at the collection level makes all assets in the collection non-transferrable but burnable. This is more rent efficient and allows managing permissions for the entire collection at once.
 
 {% totem %}
-{% totem-accordion title="Code Example" %}
+{% totem-accordion title="Code Exatple" %}
 ```js
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { mplCore } from "@metaplex-foundation/mpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { tplCore } from "@trezoaplex-foundation/tpl-core";
 import {
   generateSigner,
   keypairIdentity,
   publicKey,
-  sol,
-} from "@metaplex-foundation/umi";
+  trz,
+} from "@trezoaplex-foundation/umi";
 import {
   createCollection,
   create,
@@ -442,11 +442,11 @@ import {
   CheckResult,
   transfer,
   fetchAssetV1,
-} from "@metaplex-foundation/mpl-core";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-core";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // Define the Oracle account that will control transfer permissions
-// This is an Oracle deployed by Metaplex that always rejects transferring
+// This is an Oracle deployed by Trezoaplex that always rejects transferring
 const ORACLE_ACCOUNT = publicKey(
   "GxaWxaQVeaNeFHehFQEDeKR65MnT6Nup81AGwh2EEnuq"
 );
@@ -457,15 +457,15 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
 (async () => {
   // Step 1: Initialize Umi with devnet RPC endpoint
   const umi = createUmi(
-    "https://api.devnet.solana.com"
-  ).use(mplCore());
+    "https://api.devnet.trezoa.com"
+  ).use(tplCore());
 
   // Step 2: Create and fund a test wallet
   const walletSigner = generateSigner(umi);
   umi.use(keypairIdentity(walletSigner));
 
-  console.log("Funding test wallet with devnet SOL...");
-  await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1));
+  console.log("Funding test wallet with devnet TRZ...");
+  await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1));
   
   // Wait for airdrop confirmation
   await new Promise(resolve => setTimeout(resolve, 15000));
@@ -476,13 +476,13 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
   await createCollection(umi, {
     collection: collectionSigner,
     name: "Soulbound Collection",
-    uri: "https://example.com/my-collection.json",
+    uri: "https://exatple.com/my-collection.json",
     plugins: [
       {
         // The Oracle plugin allows us to control transfer permissions
         type: "Oracle",
         resultsOffset: {
-          type: "Anchor",
+          type: "Trezoa",
         },
         baseAddress: ORACLE_ACCOUNT,
         lifecycleChecks: {
@@ -508,7 +508,7 @@ const DESTINATION_WALLET = publicKey("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX
     asset: assetSigner,
     collection: collection,
     name: "Soulbound Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
   }).sendAndConfirm(umi);
 
   // Wait for asset creation confirmation

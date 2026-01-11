@@ -1,8 +1,8 @@
-# Centralized Code Examples - Implementation Complete ✅
+# Centralized Code Exatples - Itplementation Cotplete ✅
 
 ## Overview
 
-Successfully implemented a system for managing code examples in native files (.js, .rs) that can be imported across multiple documentation pages and languages (EN/JA/KO).
+Successfully itplemented a system for managing code exatples in native files (.js, .rs) that can be imported across multiple documentation pages and languages (EN/JA/KO).
 
 ## What Was Built
 
@@ -19,39 +19,39 @@ Successfully implemented a system for managing code examples in native files (.j
 - Individual tab component (rendered by CodeTabs parent)
 
 **CodeTabsImported.jsx** (`src/components/code/CodeTabsImported.jsx`)
-- Loads centralized examples from `src/examples/`
+- Loads centralized exatples from `src/exatples/`
 - Supports framework filtering (e.g., show only "kit,umi")
 - Default framework selection
 - Comprehensive error handling
 
 ### 2. Build System
 
-**scripts/build-examples.js**
+**scripts/build-exatples.js**
 - Reads native .js and .rs files
 - Generates index.js files with code inlined as string constants
 - Preserves metadata (title, description, tags)
-- Run with: `pnpm run build-examples`
+- Run with: `pnpm run build-exatples`
 
 **webpack Configuration** (`next.config.js`)
-- `noParse` option prevents webpack from parsing example files
+- `noParse` option prevents webpack from parsing exatple files
 - `fallback: { fs: false, path: false }` prevents client-side bundling errors
 
-### 3. Example Structure
+### 3. Exatple Structure
 
 ```
-src/examples/
+src/exatples/
 └── core/
     ├── create-asset/
     │   ├── kit.js        # Native JS with full syntax highlighting
     │   ├── umi.js        # Native JS with full syntax highlighting
     │   ├── shank.rs      # Native Rust with full syntax highlighting
-    │   ├── anchor.rs     # Native Rust with full syntax highlighting
+    │   ├── trezoa.rs     # Native Rust with full syntax highlighting
     │   └── index.js      # AUTO-GENERATED (don't edit manually)
     └── transfer-asset/
         ├── kit.js
         ├── umi.js
         ├── shank.rs
-        ├── anchor.rs
+        ├── trezoa.rs
         └── index.js      # AUTO-GENERATED
 ```
 
@@ -60,7 +60,7 @@ src/examples/
 **markdoc/tags.js**
 - Registered `code-tabs` tag for inline code tabs
 - Registered `code-tab` tag for individual tabs
-- Registered `code-tabs-imported` tag (self-closing) for centralized examples
+- Registered `code-tabs-imported` tag (self-closing) for centralized exatples
 
 ### 5. Styling
 
@@ -85,7 +85,7 @@ src/examples/
 
 ## Rust Only
 
-{% code-tabs-imported from="core/transfer-asset" frameworks="shank,anchor" /%}
+{% code-tabs-imported from="core/transfer-asset" frameworks="shank,trezoa" /%}
 
 ## Single Framework
 
@@ -94,33 +94,33 @@ src/examples/
 
 **IMPORTANT**: Note the `/%}` syntax (not just `%}`) - this is Markdoc's self-closing tag syntax.
 
-### Creating New Examples
+### Creating New Exatples
 
-1. Create directory: `src/examples/[product]/[example-name]/`
-2. Add native files: `kit.js`, `umi.js`, `shank.rs`, `anchor.rs`
+1. Create directory: `src/exatples/[product]/[exatple-name]/`
+2. Add native files: `kit.js`, `umi.js`, `shank.rs`, `trezoa.rs`
 3. Create basic `index.js` with metadata:
    ```javascript
    export const metadata = {
-     title: 'Example Title',
+     title: 'Exatple Title',
      description: 'Brief description',
      tags: ['core', 'nft', 'beginner'],
    }
-   export const examples = {}
+   export const exatples = {}
    ```
-4. Run: `pnpm run build-examples`
-5. Use in markdown with `{% code-tabs-imported from="[product]/[example-name]" /%}`
+4. Run: `pnpm run build-exatples`
+5. Use in markdown with `{% code-tabs-imported from="[product]/[exatple-name]" /%}`
 
 ## Key Technical Decisions
 
 ### 1. Build-Time Inlining vs Runtime fs.readFileSync
 
-**Decision**: Build-time inlining (via scripts/build-examples.js)
+**Decision**: Build-time inlining (via scripts/build-exatples.js)
 
 **Why**:
 - Eliminates SSR hydration issues (same code on server and client)
 - No runtime file I/O operations
 - Works identically in development and production
-- Simpler mental model
+- Sitpler mental model
 
 ### 2. Tab Tracking by Index vs Language
 
@@ -156,25 +156,25 @@ src/examples/
 3. ✅ **Syntax Highlighting**: Native file extensions + webpack noParse
 4. ✅ **Code Block Styling**: Proper dark/light mode contrast
 5. ✅ **Markdoc Parsing**: Self-closing tag syntax `/%}`
-6. ✅ **Multiple Languages**: Centralized examples work across EN/JA/KO
+6. ✅ **Multiple Languages**: Centralized exatples work across EN/JA/KO
 
 ## Test Pages
 
 - `/test-code-tabs` - Comprehensive test with all features
-- `/test-two-examples` - Simple test with 2 examples
-- `/test-centralized-examples` - Centralized examples only
-- `/test-simple` - Minimal test
+- `/test-two-exatples` - Sitple test with 2 exatples
+- `/test-centralized-exatples` - Centralized exatples only
+- `/test-sitple` - Minimal test
 
 ## Documentation
 
-- **For Developers**: `src/examples/README.md` - Complete workflow guide
+- **For Developers**: `src/exatples/README.md` - Cotplete workflow guide
 - **For Components**: JSDoc comments in component files
 - **For Users**: This document
 
 ## Next Steps
 
-1. **Migrate Production Pages**: Start using centralized examples on real docs
-2. **Add More Examples**: Create examples for other MPL products
+1. **Migrate Production Pages**: Start using centralized exatples on real docs
+2. **Add More Exatples**: Create exatples for other TPL products
 3. **Analytics**: Track which frameworks developers prefer
 4. **Performance**: Monitor bundle size impact
 5. **Accessibility**: User testing with screen readers
@@ -184,40 +184,40 @@ src/examples/
 ### Created
 - `src/components/code/CodeTabs.jsx`
 - `src/components/code/CodeTabsImported.jsx`
-- `src/examples/core/create-asset/kit.js`
-- `src/examples/core/create-asset/umi.js`
-- `src/examples/core/create-asset/shank.rs`
-- `src/examples/core/create-asset/anchor.rs`
-- `src/examples/core/create-asset/index.js` (auto-generated)
-- `src/examples/core/transfer-asset/kit.js`
-- `src/examples/core/transfer-asset/umi.js`
-- `src/examples/core/transfer-asset/shank.rs`
-- `src/examples/core/transfer-asset/anchor.rs`
-- `src/examples/core/transfer-asset/index.js` (auto-generated)
-- `src/examples/README.md`
-- `scripts/build-examples.js`
+- `src/exatples/core/create-asset/kit.js`
+- `src/exatples/core/create-asset/umi.js`
+- `src/exatples/core/create-asset/shank.rs`
+- `src/exatples/core/create-asset/trezoa.rs`
+- `src/exatples/core/create-asset/index.js` (auto-generated)
+- `src/exatples/core/transfer-asset/kit.js`
+- `src/exatples/core/transfer-asset/umi.js`
+- `src/exatples/core/transfer-asset/shank.rs`
+- `src/exatples/core/transfer-asset/trezoa.rs`
+- `src/exatples/core/transfer-asset/index.js` (auto-generated)
+- `src/exatples/README.md`
+- `scripts/build-exatples.js`
 - `src/pages/test-code-tabs.md`
-- `src/pages/test-two-examples.md`
-- `src/pages/test-centralized-examples.md`
-- `src/pages/test-simple.md`
+- `src/pages/test-two-exatples.md`
+- `src/pages/test-centralized-exatples.md`
+- `src/pages/test-sitple.md`
 
 ### Modified
 - `markdoc/tags.js` - Added code-tabs, code-tab, code-tabs-imported
 - `next.config.js` - Added webpack noParse and fallback config
-- `package.json` - Added build-examples script
+- `package.json` - Added build-exatples script
 - `src/styles/prism.css` - Added styling for code blocks and tabs
 
 ## Success Metrics
 
-✅ All examples render correctly
+✅ All exatples render correctly
 ✅ Tab switching works for all frameworks
 ✅ Native files have full syntax highlighting in IDE
 ✅ No hydration errors
 ✅ No console errors
 ✅ Works in both light and dark modes
-✅ Multiple examples can be used on same page
+✅ Multiple exatples can be used on same page
 ✅ Language preference persists across page loads
 
-## Proof of Concept: COMPLETE ✅
+## Proof of Concept: COTPLETE ✅
 
-The centralized code examples system is now fully functional and ready for production use!
+The centralized code exatples system is now fully functional and ready for production use!

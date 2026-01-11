@@ -4,17 +4,17 @@ metaTitle: Rust SDK | Token Metadata
 description: Get started with NFTs using the Token Metadata Rust SDK
 ---
 
-If you are a Rust developer, you can also use a Rust client SDK to interact with the Token Metadata program. Metaplex provides a dedicated Rust client crate, which is a lightweight crate with minimal dependencies.
+If you are a Rust developer, you can also use a Rust client SDK to interact with the Token Metadata program. Trezoaplex provides a dedicated Rust client crate, which is a lightweight crate with minimal dependencies.
 
-To get started, you'll need to add the `mpl-token-metadata` dependency to your project. From a terminal on the root folder of your project:
+To get started, you'll need to add the `tpl-token-metadata` dependency to your trezoa. From a terminal on the root folder of your trezoa:
 ```
-cargo add mpl-token-metadata
+cargo add tpl-token-metadata
 ```
-This will all the latest version of the crate in your project's dependency list.
+This will all the latest version of the crate in your trezoa's dependency list.
 
 {% callout %}
 
-If you are using a solana-program version prior to 1.16, first add the `solana-program` dependency to your project and then add `mpl-token-metadata`. This will make sure you only have a single copy of the `borsh` crate.
+If you are using a trezoa-program version prior to 1.16, first add the `trezoa-program` dependency to your trezoa and then add `tpl-token-metadata`. This will make sure you only have a single copy of the `borsh` crate.
 
 {% /callout %}
 
@@ -72,15 +72,15 @@ pub struct CreateV1 {
     /// Instructions sysvar account
     pub sysvar_instructions: Pubkey,
 
-    /// SPL Token program
-    pub spl_token_program: Pubkey,
+    /// TPL Token program
+    pub tpl_token_program: Pubkey,
 }
 ```
 
 {% /totem %}
 
 
-After filling in the instruction account fields, you can use the `instruction(...)` method to generate the corresponding Solana `Instruction`:
+After filling in the instruction account fields, you can use the `instruction(...)` method to generate the corresponding Trezoa `Instruction`:
 
 {% totem %}
 {% totem-prose %}
@@ -117,8 +117,8 @@ let create_ix = CreateV1 {
     payer: payer_pubkey,
     update_authority: (payer_pubkey, true),
     system_program: system_program::ID,
-    sysvar_instructions: solana_program::sysvar::instructions::ID,
-    spl_token_program: spl_token::ID,
+    sysvar_instructions: trezoa_program::sysvar::instructions::ID,
+    tpl_token_program: tpl_token::ID,
 };
 
 // creates the instruction
@@ -129,7 +129,7 @@ let create_ix = create_ix.instruction(args);
 
 At this point, `create_ix` is an `Instruction` ready to be added to a transaction and sent for processing.
 
-In the example above, you probably noticed that even when we do not need to provide a value for an optional argument, we still need to specify `None`. To facilitate the creation of instructions even further, you can use the `*Builder` _companion_ struct.
+In the exatple above, you probably noticed that even when we do not need to provide a value for an optional argument, we still need to specify `None`. To facilitate the creation of instructions even further, you can use the `*Builder` _companion_ struct.
 
 {% totem %}
 {% totem-prose %}
@@ -215,10 +215,10 @@ pub struct TransferV1Cpi<'a> {
     /// Instructions sysvar account
     pub sysvar_instructions: &'a AccountInfo<'a>,
 
-    /// SPL Token Program
-    pub spl_token_program: &'a AccountInfo<'a>,
+    /// TPL Token Program
+    pub tpl_token_program: &'a AccountInfo<'a>,
 
-    /// SPL Associated Token Account program
+    /// TPL Associated Token Account program
     pub spl_ata_program: &'a AccountInfo<'a>,
 
     /// Token Authorization Rules Program
@@ -234,7 +234,7 @@ pub struct TransferV1Cpi<'a> {
 
 {% /totem %}
 
-The instruction struct requires three different pieces of information: (1) the program to CPI into it – `__program` field; (2) a variable list of accounts represented by references to `AccountInfo`; (3) the instruction args – `__args` field. To simplify the creation of the struct, there is a `new(...)` factory method. After filling in the program, instruction accounts and argument fields, you can use the `invoke()` or `invoke_signed(...)` method to perform the CPI.
+The instruction struct requires three different pieces of information: (1) the program to CPI into it – `__program` field; (2) a variable list of accounts represented by references to `AccountInfo`; (3) the instruction args – `__args` field. To sitplify the creation of the struct, there is a `new(...)` factory method. After filling in the program, instruction accounts and argument fields, you can use the `invoke()` or `invoke_signed(...)` method to perform the CPI.
 
 {% totem %}
 {% totem-prose %}
@@ -258,7 +258,7 @@ let cpi_transfer = TransferV1Cpi::new(
         payer: payer_info,
         system_program: system_program_info,
         sysvar_instructions: sysvar_instructions_info,
-        spl_token_program: spl_token_program_info,
+        tpl_token_program: tpl_token_program_info,
         spl_ata_program: spl_ata_program_info,
         edition: edition_info,
         token_record: None,
@@ -301,7 +301,7 @@ let cpi_transfer = TransferV1CpiBuilder::new(metadata_program_info)
     .payer(payer_info)
     .system_program(system_program_info)
     .sysvar_instructions(sysvar_instructions_info)
-    .spl_token_program(spl_token_program_info)
+    .tpl_token_program(tpl_token_program_info)
     .spl_ata_program(spl_ata_program_info)
     .amount(amount);
 
@@ -318,20 +318,20 @@ Another set of useful helpers of the SDK are the PDA lookups. Account types repr
 {% totem %}
 {% totem-prose %}
 
-Implementation of `find_pda` and `create_pda` helper methods:
+Itplementation of `find_pda` and `create_pda` helper methods:
 
 {% /totem-prose %}
 
 ```rust
-impl Metadata {
+itpl Metadata {
     pub fn find_pda(mint: Pubkey) -> (Pubkey, u8) {
         Pubkey::find_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 
@@ -342,11 +342,11 @@ impl Metadata {
         Pubkey::create_program_address(
             &[
                 "metadata".as_bytes(),
-                crate::MPL_TOKEN_METADATA_ID.as_ref(),
+                crate::TPL_TOKEN_METADATA_ID.as_ref(),
                 mint.as_ref(),
                 &[bump],
             ],
-            &crate::MPL_TOKEN_METADATA_ID,
+            &crate::TPL_TOKEN_METADATA_ID,
         )
     }
 }
@@ -374,6 +374,6 @@ let metadata_pubkey = Metadata::create_pda(mint, bump)?;
 
 ## 🔗 Helpful links
 
-- [GitHub repository](https://github.com/metaplex-foundation/mpl-token-metadata/blob/main/clients/rust)
-- [Crate page](https://crates.io/crates/mpl-token-metadata)
-- [API references](https://docs.rs/mpl-token-metadata/latest/mpl_token_metadata/index.html)
+- [GitHub repository](https://github.com/trezoaplex-foundation/tpl-token-metadata/blob/main/clients/rust)
+- [Crate page](https://crates.io/crates/tpl-token-metadata)
+- [API references](https://docs.rs/tpl-token-metadata/latest/tpl_token_metadata/index.html)

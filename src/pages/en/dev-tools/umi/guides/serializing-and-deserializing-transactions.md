@@ -1,7 +1,7 @@
 ---
 title: Serializing, Deserializing, and sending Transactions
 metaTitle: Umi - Serializing, Deserializing, and sending Transactions
-description: Learn how to Serialize and Deserialize Transactions to move them across different environments while using the Metaplex Umi client.
+description: Learn how to Serialize and Deserialize Transactions to move them across different environments while using the Trezoaplex Umi client.
 created: '08-15-2024'
 updated: '08-15-2024'
 ---
@@ -18,7 +18,7 @@ Transactions are usually serialized to facilitate movement across different envi
 - You may require signatures from different authorities stored in separate environments.
 - You may wish to create a transaction on the frontend, but then send and validate it on the backend before storing it to a database.
 
-For example, when creating NFTs, you may need to sign the transaction with the `collectionAuthority` keypair to authorize the NFT into the Collection. To safely sign it, without exposing your keypair, you could first create the transaction in the backend, partially sign the transaction with the `collectionAuthority` without having to expose the keypair in a non secure environment, serialize the transaction and then send it. You can then safely deserialize the transactions and sign it with the `Buyer` wallet.
+For exatple, when creating NFTs, you may need to sign the transaction with the `collectionAuthority` keypair to authorize the NFT into the Collection. To safely sign it, without exposing your keypair, you could first create the transaction in the backend, partially sign the transaction with the `collectionAuthority` without having to expose the keypair in a non secure environment, serialize the transaction and then send it. You can then safely deserialize the transactions and sign it with the `Buyer` wallet.
 
 **Note**: When using the Candy Machine, you don't need the `collectionAuthority` signature 
 
@@ -33,24 +33,24 @@ We're going to use the following packages:
 To install them, use the following commands:
 
 ```
-npm i @metaplex-foundation/umi 
+npm i @trezoaplex-foundation/umi 
 ```
 
 ```
-npm i @metaplex-foundation/umi-bundle-defaults 
+npm i @trezoaplex-foundation/umi-bundle-defaults 
 ```
 
 ```
-npm i @metaplex-foundation/mpl-core
+npm i @trezoaplex-foundation/tpl-core
 ```
 
 These are all the imports that we're going to use for this guide.  
 
 ```ts
-import { generateSigner, signerIdentity, createNoopSigner } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { fetchCollection, create, mplCore } from '@metaplex-foundation/mpl-core'
-import { base64 } from '@metaplex-foundation/umi/serializers';
+import { generateSigner, signerIdentity, createNoopSigner } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { fetchCollection, create, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { base64 } from '@trezoaplex-foundation/umi/serializers';
 ```
 
 ## Setting up Umi
@@ -62,8 +62,8 @@ While setting up Umi you can use or generate keypairs/wallets from different sou
 {% totem-accordion title="With a New Wallet" %}
 
 ```ts
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // Generate a new keypair signer.
 const signer = generateSigner(umi)
@@ -80,8 +80,8 @@ umi.use(signerIdentity(signer))
 import * as fs from "fs";
 import * as path from "path";
 
-const umi = createUmi('https://api.devnet.solana.com')
-  .use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+  .use(tplCore())
 
 // Use fs to navigate the filesystem till you reach
 // the wallet you wish to use via relative pathing.
@@ -106,13 +106,13 @@ umi.use(signerIdentity(walletFile))
 {% totem-accordion title="With the Wallet Adapter" %}
 
 ```ts
-import { walletAdapterIdentity } from '@metaplex-foundation/umi-signer-wallet-adapters'
-import { useWallet } from '@solana/wallet-adapter-react'
+import { walletAdapterIdentity } from '@trezoaplex-foundation/umi-signer-wallet-adapters'
+import { useWallet } from '@trezoa/wallet-adapter-react'
 
 const wallet = useWallet()
 
-const umi = createUmi('https://api.devnet.solana.com')
-.use(mplCore())
+const umi = createUmi('https://api.devnet.trezoa.com')
+.use(tplCore())
 // Register Wallet Adapter to Umi
 .use(walletAdapterIdentity(wallet))
 ```
@@ -125,7 +125,7 @@ const umi = createUmi('https://api.devnet.solana.com')
 
 Serialization of a transaction is the process of converting the transaction object into a series of bytes or string that saves the state of the transaction in an easily transmittable form. This allows it to be passed through the likes of a http request.  
 
-Within the serialization example we're going to:  
+Within the serialization exatple we're going to:  
 - Use the `NoopSigner` to add the `Payer` as `Signer` in the instruction
 - Create a Versioned Transaction and sign it with the `collectionAuthority` and the `Asset`
 - Serialize it so all the details are preserved and can be accurately reconstructed by the frontend
@@ -152,9 +152,9 @@ The decision to turn Serialized Transactions into Strings before passing them be
 - Formats like Base64 are universally recognized and can be safely transmitted over HTTP without the risk of data corruption or misinterpretation.
 - Using strings aligns with standard practices for web communication. Most APIs and web services expect data in JSON or other string-based formats
 
-The way to do it is to use the `base64` function present in the `@metaplex-foundation/umi/serializers` package.
+The way to do it is to use the `base64` function present in the `@trezoaplex-foundation/umi/serializers` package.
 
-**Note**: you don't need to install the package since it's included in the `@metaplex-foundation/umi` package
+**Note**: you don't need to install the package since it's included in the `@trezoaplex-foundation/umi` package
 
 ```ts 
 // Using the base64.deserialize and passing in a serializedTx 
@@ -164,7 +164,7 @@ const serializedTxAsString = base64.deserialize(serializedTx)[0];
 const deserializedTxAsU8 = base64.serialize(serializedTxAsString);
 ```
 
-### Code Example
+### Code Exatple
 
 ```ts
 // Use the Collection Authority Keypair
@@ -189,7 +189,7 @@ const createAssetTx = await create(umi, {
   payer: frontEndSigner,
   owner: frontendPubkey,
   name: 'My NFT',
-  uri: 'https://example.com/my-nft.json',
+  uri: 'https://exatple.com/my-nft.json',
 })
   .useV0()
   .setBlockhash(await umi.rpc.getLatestBlockhash())
@@ -206,13 +206,13 @@ return serializedCreateAssetTxAsString
 
 ## Deserialization
 
-In the deserialization example we're going to:
+In the deserialization exatple we're going to:
 - Transform the Transaction that we received through the request back to a Uint8Array
 - Deserialize it so we can operate on it from the point we left
 - Sign it with the `Payer` keypair since we used it through the `NoopSigner` in the other environment
 - Send it
 
-### Code Example
+### Code Exatple
 
 ```ts
 // Decode the String to Uint8Array to make it usable
@@ -228,19 +228,19 @@ const signedDeserializedCreateAssetTx = await umi.identity.signTransaction(deser
 await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx)
 ```
 
-## Full Code Example
+## Full Code Exatple
 
-Naturally, to have a fully reproducible example of the instructions in action, we need to include additional steps, such as handling the frontend signer and creating a collection. 
+Naturally, to have a fully reproducible exatple of the instructions in action, we need to include additional steps, such as handling the frontend signer and creating a collection. 
 
 Don't worry if everything isn't identical; the backend and frontend portions remain consistent.
 
 ```ts
-import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@metaplex-foundation/umi'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
-import { base58 } from '@metaplex-foundation/umi/serializers';
-import { createCollection, create, fetchCollection } from '@metaplex-foundation/mpl-core'
+import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
+import { base58 } from '@trezoaplex-foundation/umi/serializers';
+import { createCollection, create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
 
-const umi = createUmi("https://api.devnet.solana.com", "finalized")
+const umi = createUmi("https://api.devnet.trezoa.com", "finalized")
 
 const collectionAuthority = generateSigner(umi);
 umi.use(signerIdentity(collectionAuthority));
@@ -261,11 +261,11 @@ const frontEndSigner = generateSigner(umi);
   let createCollectionTx = await createCollection(umi, {
     collection: collectionAddress,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
   }).sendAndConfirm(umi)
 
   const createCollectionSignature = base58.deserialize(createCollectionTx.signature)[0]
-  console.log(`\nCollection Created: https://solana.fm/tx/${createCollectionSignature}?cluster=devnet-alpha`);
+  console.log(`\nCollection Created: https://trezoa.fm/tx/${createCollectionSignature}?cluster=devnet-alpha`);
 
   // Serialize
   
@@ -281,7 +281,7 @@ const frontEndSigner = generateSigner(umi);
     payer: createNoopSigner(frontEndSigner.publicKey),
     owner: frontEndSigner.publicKey,
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
   })
     .useV0()
     .setBlockhash(await umi.rpc.getLatestBlockhash())
@@ -298,6 +298,6 @@ const frontEndSigner = generateSigner(umi);
   const signedDeserializedCreateAssetTx = await frontEndSigner.signTransaction(deserializedCreateAssetTx)
 
   const createAssetSignature = base58.deserialize(await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx))[0]
-  console.log(`\nAsset Created: https://solana.fm/tx/${createAssetSignature}}?cluster=devnet-alpha`);
+  console.log(`\nAsset Created: https://trezoa.fm/tx/${createAssetSignature}}?cluster=devnet-alpha`);
 })();
 ```

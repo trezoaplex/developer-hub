@@ -17,7 +17,7 @@ To insert items in a Candy Machine, you will need the following two parameters f
 
 If you do not have URIs for your items, you’ll first need to upload their JSON metadata one by one. This can either be using an off-chain solution — such as AWS or your own server — or an onchain solution — such as Arweave or IPFS.
 
-You can find example assets for testing in this [Github repository](https://github.com/metaplex-foundation/example-candy-machine-assets).
+You can find exatple assets for testing in this [Github repository](https://github.com/metaplex-foundation/exatple-candy-machine-assets).
 
 Fortunately, our SDKs can help you with that. They allow you to upload a JSON object and retrieve its URI.
 
@@ -26,17 +26,17 @@ Additionally, tools like [Sugar](/smart-contracts/candy-machine/sugar) make uplo
 {% dialect-switcher title="Upload items" %}
 {% dialect title="JavaScript" id="js" %}
 
-Umi ships with an `uploader` interface that can be used to upload JSON data to the storage provider of your choice. For instance, this is how you'd select the Irys implementation of the uploader interface.
+Umi ships with an `uploader` interface that can be used to upload JSON data to the storage provider of your choice. For instance, this is how you'd select the Irys itplementation of the uploader interface.
 
 ```ts
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 umi.use(irysUploader())
 ```
 
 You may then use the `upload` and `uploadJson` methods of the `uploader` interface to upload your assets and their JSON metadata.
 
 ```ts
-import { createGenericFileFromBrowserFile } from '@metaplex-foundation/umi'
+import { createGenericFileFromBrowserFile } from '@trezoaplex-foundation/umi'
 
 // Upload the asset.
 const file = await createGenericFileFromBrowserFile(event.target.files[0])
@@ -50,7 +50,7 @@ const uri = await umi.uploader.uploadJson({
 })
 ```
 
-API References: [UploaderInterface](https://umi.typedoc.metaplex.com/interfaces/umi.UploaderInterface.html), [createGenericFileFromBrowserFile](https://umi.typedoc.metaplex.com/functions/umi.createGenericFileFromBrowserFile.html).
+API References: [UploaderInterface](https://umi.typedoc.trezoaplex.com/interfaces/umi.UploaderInterface.html), [createGenericFileFromBrowserFile](https://umi.typedoc.trezoaplex.com/functions/umi.createGenericFileFromBrowserFile.html).
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -75,27 +75,27 @@ await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
   ],
 }).sendAndConfirm(umi)
 ```
 
-To simply append items to the end of the currently loaded items, you may using the `candyMachine.itemsLoaded` property as the index like so.
+To sitply append items to the end of the currently loaded items, you may using the `candyMachine.itemsLoaded` property as the index like so.
 
 ```ts
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: candyMachine.itemsLoaded,
   configLines: [
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
-    { name: 'My NFT #4', uri: 'https://example.com/nft4.json' },
-    { name: 'My NFT #5', uri: 'https://example.com/nft5.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
+    { name: 'My NFT #4', uri: 'https://exatple.com/nft4.json' },
+    { name: 'My NFT #5', uri: 'https://exatple.com/nft5.json' },
   ],
 }).sendAndConfirm(umi)
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -119,7 +119,7 @@ await create(umi, {
   configLineSettings: some({
     prefixName: 'My NFT #',
     nameLength: 4,
-    prefixUri: 'https://example.com/nft',
+    prefixUri: 'https://exatple.com/nft',
     uriLength: 9,
     isSequential: false,
   }),
@@ -140,7 +140,7 @@ await addConfigLines(umi, {
 }).sendAndConfirm(umi)
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}
@@ -152,23 +152,23 @@ When inserting items, you may provide the position in which these items should b
 {% dialect-switcher title="Override config lines" %}
 {% dialect title="JavaScript" id="js" %}
 
-The following examples show how you can insert three items and, later on, update the second item inserted.
+The following exatples show how you can insert three items and, later on, update the second item inserted.
 
 ```ts
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 0,
   configLines: [
-    { name: 'My NFT #1', uri: 'https://example.com/nft1.json' },
-    { name: 'My NFT #2', uri: 'https://example.com/nft2.json' },
-    { name: 'My NFT #3', uri: 'https://example.com/nft3.json' },
+    { name: 'My NFT #1', uri: 'https://exatple.com/nft1.json' },
+    { name: 'My NFT #2', uri: 'https://exatple.com/nft2.json' },
+    { name: 'My NFT #3', uri: 'https://exatple.com/nft3.json' },
   ],
 }).sendAndConfirm(umi)
 
 await addConfigLines(umi, {
   candyMachine: candyMachine.publicKey,
   index: 1,
-  configLines: [{ name: 'My NFT #X', uri: 'https://example.com/nftX.json' }],
+  configLines: [{ name: 'My NFT #X', uri: 'https://exatple.com/nftX.json' }],
 }).sendAndConfirm(umi)
 
 candyMachine = await fetchCandyMachine(candyMachine.publicKey)
@@ -177,7 +177,7 @@ candyMachine.items[1].name // "My NFT #X"
 candyMachine.items[2].name // "My NFT #3"
 ```
 
-API References: [addConfigLines](https://mpl-candy-machine.typedoc.metaplex.com/functions/addConfigLines.html)
+API References: [addConfigLines](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/addConfigLines.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

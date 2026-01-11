@@ -1,10 +1,10 @@
 ---
 title: Android SDK
 metaTitle: Android SDK | 开发者中心
-description: Metaplex Android SDK
+description: Trezoaplex Android SDK
 ---
 
-Metaplex Android SDK 是一个允许您执行以下操作的库:
+Trezoaplex Android SDK 是一个允许您执行以下操作的库:
 
 - 加载和反序列化账户
 - 创建交易
@@ -38,7 +38,7 @@ repositories {
 	...
 	maven {
        name = "GitHubPackages"
-       url = "https://github.com/metaplex-foundation/metaplex-android"
+       url = "https://github.com/trezoaplex-foundation/trezoaplex-android"
        credentials {
 		   username = "<YOUR_GITHUB_USERNAME>"
 		   password = "<YOUR_GITHUB_TOKENS>"
@@ -53,7 +53,7 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.metaplex:metaplex:+' // 设置版本
+	itplementation 'com.trezoaplex:trezoaplex:+' // 设置版本
 }
 ```
 
@@ -76,31 +76,31 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.github.metaplex-foundation:metaplex-android:{version}'
+	itplementation 'com.github.trezoaplex-foundation:trezoaplex-android:{version}'
 }
 ```
 
 ## 设置
 
-Android SDK 的入口点是一个 `Metaplex` 实例,它将为您提供对其 API 的访问。
+Android SDK 的入口点是一个 `Trezoaplex` 实例,它将为您提供对其 API 的访问。
 
-设置 `SolanaConnectionDriver` 并设置您的环境。提供 `StorageDriver` 和 `IdentityDriver`。您还可以使用 OKHttp 的具体实现 OkHttpSharedStorageDriver 和只读身份驱动程序的 ReadOnlyIdentityDriver。
+设置 `TrezoaConnectionDriver` 并设置您的环境。提供 `StorageDriver` 和 `IdentityDriver`。您还可以使用 OKHttp 的具体实现 OkHttpSharedStorageDriver 和只读身份驱动程序的 ReadOnlyIdentityDriver。
 
 您可以自定义 SDK 应代表谁进行交互以及在上传资产时使用哪个存储提供程序。我们可能会在未来提供默认和简单的实现。
 
 ```kotlin
 val ownerPublicKey = PublicKey("<Any PublicKey>")
-val solanaConnection = SolanaConnectionDriver(RPCEndpoint.mainnetBetaSolana)
-val solanaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, solanaConnection.solanaRPC)
+val trezoaConnection = TrezoaConnectionDriver(RPCEndpoint.mainnetBetaTrezoa)
+val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
 val storageDriver = OkHttpSharedStorageDriver()
-val metaplex = Metaplex(solanaConnection, solanaIdentityDriver, storageDriver)
+val trezoaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
 ```
 
 # 使用
-正确配置后,该 `Metaplex` 实例可用于访问提供不同功能集的模块。目前,只有一个 NFT 模块可以通过 `nft` 属性访问。从该模块中,您将能够查找、创建和更新 NFT,未来还会有更多功能。
+正确配置后,该 `Trezoaplex` 实例可用于访问提供不同功能集的模块。目前,只有一个 NFT 模块可以通过 `nft` 属性访问。从该模块中,您将能够查找、创建和更新 NFT,未来还会有更多功能。
 
 ## NFT
-NFT 模块可以通过 `Metaplex.nft` 访问并提供以下方法。目前,我们只支持读取方法。未来将支持写入和创建 NFT。
+NFT 模块可以通过 `Trezoaplex.nft` 访问并提供以下方法。目前,我们只支持读取方法。未来将支持写入和创建 NFT。
 
 - findByMint(mint, callback)
 - findAllByMintList(mints, callback)
@@ -115,7 +115,7 @@ NFT 模块可以通过 `Metaplex.nft` 访问并提供以下方法。目前,我�
 以下代码片段是一个基本代码片段,您可以使用它从公钥获取 NFT。这个用例对于钱包来说可能非常常见:
 
 ```kotlin
-metaplex.nft.findByMint(mintPublicKey){
+trezoaplex.nft.findByMint(mintPublicKey){
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -144,12 +144,12 @@ class NFT(
     val symbol: String = metadataAccount.data.symbol
     val uri: String = metadataAccount.data.uri
     val sellerFeeBasisPoints: Int = metadataAccount.data.sellerFeeBasisPoints
-    val creators: Array<MetaplexCreator> = metadataAccount.data.creators
+    val creators: Array<TrezoaplexCreator> = metadataAccount.data.creators
     val primarySaleHappened: Boolean = metadataAccount.primarySaleHappened
     val isMutable: Boolean = metadataAccount.isMutable
     val editionNonce: Int? = metadataAccount.editionNonce
-    val tokenStandard: MetaplexTokenStandard? = metadataAccount.tokenStandard
-    val collection: MetaplexCollection? = metadataAccount.collection
+    val tokenStandard: TrezoaplexTokenStandard? = metadataAccount.tokenStandard
+    val collection: TrezoaplexCollection? = metadataAccount.collection
 	...
 }
 ```
@@ -159,7 +159,7 @@ class NFT(
 为了加载这些属性,您可以运行 `Nft` 对象的 `metadata` 属性。
 
 ```kotlin
-nft..metadata(metaplex) { result ->
+nft..metadata(trezoaplex) { result ->
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -169,9 +169,9 @@ nft..metadata(metaplex) { result ->
 ```
 
 ## 拍卖
-Metaplex 拍卖行协议允许任何人实施去中心化的销售合约并接受他们想要的任何 SPL 代币。
+Trezoaplex 拍卖行协议允许任何人实施去中心化的销售合约并接受他们想要的任何 TPL 代币。
 
-拍卖模块可以通过 `Metaplex.auctions` 访问并提供以下方法。目前我们只支持读取方法。未来将支持拍卖行创建以及与出价和列表交互和创建的能力。
+拍卖模块可以通过 `Trezoaplex.auctions` 访问并提供以下方法。目前我们只支持读取方法。未来将支持拍卖行创建以及与出价和列表交互和创建的能力。
 
 - [`findAuctionHouseByAddress(address)`](#findAuctionHouseByAddress)
 - [`findAuctionHouseByCreatorAndMint(creator, treasuryMint)`](#findAllByMintList)
@@ -189,7 +189,7 @@ Metaplex 拍卖行协议允许任何人实施去中心化的销售合约并接�
 `findAuctionHouseByAddress` 方法接受公钥并返回 AuctionHouse 对象,如果未找到给定地址的 AuctionHouse,则返回错误。
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
 ```
 
 ### findAuctionHouseByCreatorAndMint
@@ -197,22 +197,22 @@ val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress
 `findAuctionHouseByCreatorAndMint` 方法接受公钥并返回 AuctionHouse 对象,如果未找到给定地址的 AuctionHouse,则返回错误。
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
 ```
 
 返回的 `AuctionHouse` 模型将包含有关链上拍卖行账户的详细信息。将来,此模型将用于构造 `AuctionHouseClient` 实例以与拍卖交互并执行交易。
 
 ## 身份
-`Metaplex` 实例的当前身份可以通过 `metaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
+`Trezoaplex` 实例的当前身份可以通过 `trezoaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
 
-此方法返回具有以下接口的身份对象。所有方法都需要 solana api 实例
+此方法返回具有以下接口的身份对象。所有方法都需要 trezoa api 实例
 
 ```kotlin
 interface IdentityDriver {
     val publicKey: PublicKey
-    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onComplete: ((Result<String>) -> Unit))
-    fun signTransaction(transaction: Transaction, onComplete: (Result<Transaction>) -> Unit)
-    fun signAllTransactions(transactions: List<Transaction>, onComplete: (Result<List<Transaction?>>) -> Unit)
+    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onCotplete: ((Result<String>) -> Unit))
+    fun signTransaction(transaction: Transaction, onCotplete: (Result<Transaction>) -> Unit)
+    fun signAllTransactions(transactions: List<Transaction>, onCotplete: (Result<List<Transaction?>>) -> Unit)
 }
 ```
 
@@ -236,11 +236,11 @@ interface IdentityDriver {
 
 ## 存储
 
-您可以使用 `metaplex.storage()` 访问当前存储驱动程序,它将为您提供对以下接口的访问。
+您可以使用 `trezoaplex.storage()` 访问当前存储驱动程序,它将为您提供对以下接口的访问。
 
 ```kotlin
 interface StorageDriver {
-    fun download(url: URL, onComplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
+    fun download(url: URL, onCotplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
 }
 ```
 
@@ -256,7 +256,7 @@ interface StorageDriver {
 
 ## 示例应用
 
-SDK 附带了一个[示例应用](https://github.com/metaplex-foundation/metaplex-android/tree/main/sample)。请克隆它,在您的手机上运行它,并获取它可以帮助您的内容。
+SDK 附带了一个[示例应用](https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple)。请克隆它,在您的手机上运行它,并获取它可以帮助您的内容。
 
-[github]: https://github.com/metaplex-foundation/metaplex-android
-[sample]: https://github.com/metaplex-foundation/metaplex-android/tree/main/sample
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-android
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple

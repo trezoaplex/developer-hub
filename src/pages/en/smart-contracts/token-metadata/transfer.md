@@ -9,7 +9,7 @@ The owner of an asset can transfer it to another account by sending a **Transfer
 - **Authority**: The signer that authorized the transfer. Typically, this is the owner of the asset but note that certain delegated authorities can also transfer assets on behalf of the owner as discussed in the "[Delegated Authorities](/smart-contracts/token-metadata/delegates)" page.
 - **Token Owner**: The public key of the current owner of the asset.
 - **Destination Owner**: The public key of the new owner of the asset.
-- **Token Standard**: The standard of the asset being transferred. This instruction works for all Token Standards in order to provide a unified interface for transferring assets. That being said, it is worth noting that non-programmable assets can be transferred using the **Transfer** instruction of the SPL Token program directly.
+- **Token Standard**: The standard of the asset being transferred. This instruction works for all Token Standards in order to provide a unified interface for transferring assets. That being said, it is worth noting that non-programmable assets can be transferred using the **Transfer** instruction of the TPL Token program directly.
 
 Here is how you can use our SDKs to transfer an asset on Token Metadata.
 
@@ -19,7 +19,7 @@ Here is how you can use our SDKs to transfer an asset on Token Metadata.
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { transferV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { transferV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 await transferV1(umi, {
   mint,
@@ -35,22 +35,22 @@ await transferV1(umi, {
 
 ## Transfer pNFT
 
-The following code is an example of transferring a pNFT to a new owner.
+The following code is an exatple of transferring a pNFT to a new owner.
 
 {% dialect-switcher title="Transfer a pNFT" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { getMplTokenAuthRulesProgramId } from "@metaplex-foundation/mpl-candy-machine";
+import { getMplTokenAuthRulesProgramId } from "@trezoaplex-foundation/tpl-candy-machine";
 import {
   fetchDigitalAssetWithAssociatedToken,
   findTokenRecordPda,
   TokenStandard,
   transferV1,
-} from "@metaplex-foundation/mpl-token-metadata";
-import { findAssociatedTokenPda } from "@metaplex-foundation/mpl-toolbox";
-import { publicKey, unwrapOptionRecursively } from "@metaplex-foundation/umi";
-import { base58 } from "@metaplex-foundation/umi/serializers";
+} from "@trezoaplex-foundation/tpl-token-metadata";
+import { findAssociatedTokenPda } from "@trezoaplex-foundation/tpl-toolbox";
+import { publicKey, unwrapOptionRecursively } from "@trezoaplex-foundation/umi";
+import { base58 } from "@trezoaplex-foundation/umi/serializers";
 
 // The NFT Asset Mint ID
 const mintId = publicKey("11111111111111111111111111111111");

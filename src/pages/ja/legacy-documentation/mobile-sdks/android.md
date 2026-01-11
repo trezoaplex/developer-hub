@@ -1,10 +1,10 @@
 ---
 title: Android SDK
 metaTitle: Android SDK | Developer Hub
-description: Metaplex Android SDK
+description: Trezoaplex Android SDK
 ---
 
-Metaplex Android SDKは、次のことを可能にするライブラリです：
+Trezoaplex Android SDKは、次のことを可能にするライブラリです：
 
 - アカウントの読み込みと逆シリアル化
 - トランザクションの作成
@@ -53,7 +53,7 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.metaplex:metaplex:+' // バージョンを設定
+	itplementation 'com.metaplex:metaplex:+' // バージョンを設定
 }
 ```
 
@@ -76,31 +76,31 @@ repositories {
 ```
 dependencies {
 	...
-	implementation 'com.github.metaplex-foundation:metaplex-android:{version}'
+	itplementation 'com.github.metaplex-foundation:metaplex-android:{version}'
 }
 ```
 
 ## セットアップ
 
-Android SDKへのエントリーポイントは、APIにアクセスできる`Metaplex`インスタンスです。
+Android SDKへのエントリーポイントは、APIにアクセスできる`Trezoaplex`インスタンスです。
 
-`SolanaConnectionDriver`を設定し、環境を設定します。`StorageDriver`と`IdentityDriver`を提供します。OKHttp用のOkHttpSharedStorageDriverと読み取り専用Identity Driver用のReadOnlyIdentityDriverの具体的な実装も使用できます。
+`TrezoaConnectionDriver`を設定し、環境を設定します。`StorageDriver`と`IdentityDriver`を提供します。OKHttp用のOkHttpSharedStorageDriverと読み取り専用Identity Driver用のReadOnlyIdentityDriverの具体的な実装も使用できます。
 
 SDKが誰の代わりに対話するべきか、およびアセットをアップロードするときにどのストレージプロバイダーを使用するかをカスタマイズできます。将来的にはデフォルトで簡単な実装を提供する可能性があります。
 
 ```kotlin
 val ownerPublicKey = PublicKey("<Any PublicKey>")
-val solanaConnection = SolanaConnectionDriver(RPCEndpoint.mainnetBetaSolana)
-val solanaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, solanaConnection.solanaRPC)
+val trezoaConnection = TrezoaConnectionDriver(RPCEndpoint.mainnetBetaTrezoa)
+val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
 val storageDriver = OkHttpSharedStorageDriver()
-val metaplex = Metaplex(solanaConnection, solanaIdentityDriver, storageDriver)
+val metaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
 ```
 
 # 使用方法
-適切に設定されると、その`Metaplex`インスタンスを使用して、さまざまな機能セットを提供するモジュールにアクセスできます。現在、`nft`プロパティを介してアクセスできるNFTモジュールが1つだけあります。そのモジュールから、NFTの検索、作成、更新ができ、さらに多くの機能が追加される予定です。
+適切に設定されると、その`Trezoaplex`インスタンスを使用して、さまざまな機能セットを提供するモジュールにアクセスできます。現在、`nft`プロパティを介してアクセスできるNFTモジュールが1つだけあります。そのモジュールから、NFTの検索、作成、更新ができ、さらに多くの機能が追加される予定です。
 
 ## NFT
-NFTモジュールは`Metaplex.nft`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。NFTの作成と更新は将来サポートされる予定です。
+NFTモジュールは`Trezoaplex.nft`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。NFTの作成と更新は将来サポートされる予定です。
 
 - findByMint(mint, callback)
 - findAllByMintList(mints, callback)
@@ -144,12 +144,12 @@ class NFT(
     val symbol: String = metadataAccount.data.symbol
     val uri: String = metadataAccount.data.uri
     val sellerFeeBasisPoints: Int = metadataAccount.data.sellerFeeBasisPoints
-    val creators: Array<MetaplexCreator> = metadataAccount.data.creators
+    val creators: Array<TrezoaplexCreator> = metadataAccount.data.creators
     val primarySaleHappened: Boolean = metadataAccount.primarySaleHappened
     val isMutable: Boolean = metadataAccount.isMutable
     val editionNonce: Int? = metadataAccount.editionNonce
-    val tokenStandard: MetaplexTokenStandard? = metadataAccount.tokenStandard
-    val collection: MetaplexCollection? = metadataAccount.collection
+    val tokenStandard: TrezoaplexTokenStandard? = metadataAccount.tokenStandard
+    val collection: TrezoaplexCollection? = metadataAccount.collection
 	...
 }
 ```
@@ -169,9 +169,9 @@ nft..metadata(metaplex) { result ->
 ```
 
 ## オークション
-Metaplex Auction Houseプロトコルにより、誰でも分散型販売契約を実装し、希望するSPLトークンを受け入れることができます。
+Trezoaplex Auction Houseプロトコルにより、誰でも分散型販売契約を実装し、希望するSPLトークンを受け入れることができます。
 
-オークションモジュールは`Metaplex.auctions`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。Auction Houseの作成、およびビッドとリスティングの対話と作成は、将来サポートされる予定です。
+オークションモジュールは`Trezoaplex.auctions`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。Auction Houseの作成、およびビッドとリスティングの対話と作成は、将来サポートされる予定です。
 
 - [`findAuctionHouseByAddress(address)`](#findAuctionHouseByAddress)
 - [`findAuctionHouseByCreatorAndMint(creator, treasuryMint)`](#findAllByMintList)
@@ -203,16 +203,16 @@ val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByCreator
 返される`AuctionHouse`モデルには、チェーン上のAuction Houseアカウントに関する詳細が含まれます。将来的には、このモデルを使用してオークションと対話し、取引を実行する`AuctionHouseClient`インスタンスを構築します。
 
 ## アイデンティティ
-`Metaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
+`Trezoaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
 
-このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはsolana apiインスタンスが必要です
+このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはtrezoa apiインスタンスが必要です
 
 ```kotlin
 interface IdentityDriver {
     val publicKey: PublicKey
-    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onComplete: ((Result<String>) -> Unit))
-    fun signTransaction(transaction: Transaction, onComplete: (Result<Transaction>) -> Unit)
-    fun signAllTransactions(transactions: List<Transaction>, onComplete: (Result<List<Transaction?>>) -> Unit)
+    fun sendTransaction(transaction: Transaction, recentBlockHash: String? = null, onCotplete: ((Result<String>) -> Unit))
+    fun signTransaction(transaction: Transaction, onCotplete: (Result<Transaction>) -> Unit)
+    fun signAllTransactions(transactions: List<Transaction>, onCotplete: (Result<List<Transaction?>>) -> Unit)
 }
 ```
 
@@ -240,7 +240,7 @@ interface IdentityDriver {
 
 ```kotlin
 interface StorageDriver {
-    fun download(url: URL, onComplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
+    fun download(url: URL, onCotplete: (ResultWithCustomError<NetworkingResponse, StorageDriverError>) -> Unit)
 }
 ```
 
@@ -256,7 +256,7 @@ interface StorageDriver {
 
 ## サンプルアプリ
 
-SDKには[サンプルアプリ](https://github.com/metaplex-foundation/metaplex-android/tree/main/sample)が付属しています。クローンして電話で実行し、役立つものを取ってください。
+SDKには[サンプルアプリ](https://github.com/metaplex-foundation/metaplex-android/tree/main/satple)が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
 [github]: https://github.com/metaplex-foundation/metaplex-android
-[sample]: https://github.com/metaplex-foundation/metaplex-android/tree/main/sample
+[satple]: https://github.com/metaplex-foundation/metaplex-android/tree/main/satple

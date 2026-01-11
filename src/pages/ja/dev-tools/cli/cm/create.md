@@ -1,27 +1,27 @@
 ---
 title: "キャンディマシンを作成"
-metaTitle: "MPLX CLI - キャンディマシン作成コマンド"
-description: "MPLX CLIを使用してMPL Coreキャンディマシンを作成します。検証、アセットアップロード、完全なセットアップ自動化を備えたインタラクティブウィザードモード。"
+metaTitle: "TPLX CLI - キャンディマシン作成コマンド"
+description: "TPLX CLIを使用してTPL Coreキャンディマシンを作成します。検証、アセットアップロード、完全なセットアップ自動化を備えたインタラクティブウィザードモード。"
 ---
 
-`mplx cm create`コマンドは、設定可能な設定とアセットアップロードを持つ新しいMPL Coreキャンディマシンを作成します。初心者向けのインタラクティブウィザードと上級ユーザー向けの手動設定の両方を提供します。
+`tplx cm create`コマンドは、設定可能な設定とアセットアップロードを持つ新しいTPL Coreキャンディマシンを作成します。初心者向けのインタラクティブウィザードと上級ユーザー向けの手動設定の両方を提供します。
 
 ## 使用方法
 
 ```bash
 # インタラクティブウィザード (推奨)
-mplx cm create --wizard
+tplx cm create --wizard
 
 # ディレクトリテンプレートを作成
-mplx cm create --template
+tplx cm create --tetplate
 
 # 手動作成 (既存のcm-config.jsonが必要)
-mplx cm create
+tplx cm create
 ```
 
 ## 前提条件アセット
 
-選択したモード(ウィザードまたは手動)に関係なく、アセットを準備する必要があります。ダミーアセットで試したい場合は、`mplx cm create --template`を使用して作成できます。すべての画像とメタデータファイルは、独自の`assets`フォルダーにある必要があります。
+選択したモード(ウィザードまたは手動)に関係なく、アセットを準備する必要があります。ダミーアセットで試したい場合は、`tplx cm create --tetplate`を使用して作成できます。すべての画像とメタデータファイルは、独自の`assets`フォルダーにある必要があります。
 
 *画像ファイル:*
 
@@ -32,7 +32,7 @@ mplx cm create
 
 - **フォーマット**: JSON
 - **命名**: 画像ファイルと一致 (0.json、1.json、2.json、...)
-- **スキーマ**: 標準[Metaplex Coreメタデータフォーマット](/ja/smart-contracts/core/json-schema)
+- **スキーマ**: 標準[Trezoaplex Coreメタデータフォーマット](/ja/smart-contracts/core/json-schema)
 
 *コレクションファイル:*
 
@@ -44,13 +44,13 @@ mplx cm create
 開始するための基本的なディレクトリ構造を作成します:
 
 ```bash
-mplx cm create --template
+tplx cm create --tetplate
 ```
 
 これにより、以下の構造が作成されますが、キャンディマシンは作成されません。
 
 ```text
-candy-machine-template/
+candy-machine-tetplate/
 ├── assets/
 │   ├── 0.png              # サンプル画像
 │   ├── 0.json             # サンプルメタデータ
@@ -63,7 +63,7 @@ candy-machine-template/
 
 1. サンプルアセットを実際のファイルに置き換える
 2. `cm-config.json`の設定を更新
-3. `mplx cm create`を実行してデプロイ
+3. `tplx cm create`を実行してデプロイ
 
 ## インタラクティブウィザードモード
 
@@ -151,16 +151,16 @@ my-candy-machine/
 cd ./my-candy-machine
 
 # 2. 既存の設定を使用してキャンディマシンを作成
-mplx cm create
+tplx cm create
 
 # 3. アセットをストレージにアップロード
-mplx cm upload
+tplx cm upload
 
 # 4. アイテムをキャンディマシンに挿入
-mplx cm insert
+tplx cm insert
 
 # 5. セットアップを検証 (オプション)
-mplx cm validate
+tplx cm validate
 ```
 
 ## 設定オプション
@@ -231,15 +231,15 @@ mplx cm validate
 
 ### ヘルプの取得
 
-- コマンドオプションについては`mplx cm create --help`を使用
-- サポートについては[Metaplex Discord](https://discord.gg/metaplex)に参加
+- コマンドオプションについては`tplx cm create --help`を使用
+- サポートについては[Trezoaplex Discord](https://discord.gg/metaplex)に参加
 
 ## 関連コマンド
 
-- [`mplx cm upload`](/ja/dev-tools/cli/cm/upload) - アセットをストレージにアップロード
-- [`mplx cm insert`](/ja/dev-tools/cli/cm/insert) - アイテムをキャンディマシンに挿入
-- [`mplx cm validate`](/ja/dev-tools/cli/cm/validate) - アセットキャッシュを検証
-- [`mplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシン情報を表示
+- [`tplx cm upload`](/ja/dev-tools/cli/cm/upload) - アセットをストレージにアップロード
+- [`tplx cm insert`](/ja/dev-tools/cli/cm/insert) - アイテムをキャンディマシンに挿入
+- [`tplx cm validate`](/ja/dev-tools/cli/cm/validate) - アセットキャッシュを検証
+- [`tplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシン情報を表示
 
 ## 次のステップ
 

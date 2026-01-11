@@ -1,17 +1,17 @@
 ---
 title: 发行代币
 metaTitle: 发行代币 | 代币
-description: 使用Solana上的Genesis Launch Pools发行代币的端到端指南。
+description: 使用Trezoa上的Genesis Launch Pools发行代币的端到端指南。
 ---
 
-使用[Genesis](/zh/smart-contracts/genesis) Launch Pools发行代币。用户在您设定的期间内存入SOL，并按其在总存款中的份额比例获得代币。 {% .lead %}
+使用[Genesis](/zh/smart-contracts/genesis) Launch Pools发行代币。用户在您设定的期间内存入TRZ，并按其在总存款中的份额比例获得代币。 {% .lead %}
 
 ## 概述
 
 Launch Pool代币发行有三个阶段：
 
 1. **设置**（运行一次） - 创建代币，配置发行并激活
-2. **存款期间**（用户参与） - 用户在您设定的期间内存入SOL
+2. **存款期间**（用户参与） - 用户在您设定的期间内存入TRZ
 3. **发行后**（您 + 用户） - 执行转换，用户领取代币，撤销权限
 
 本指南将向您展示如何创建**4个独立的脚本**，在不同阶段运行：
@@ -19,7 +19,7 @@ Launch Pool代币发行有三个阶段：
 | 脚本 | 何时运行 | 目的 |
 |--------|-------------|---------|
 | `launch.ts` | 一次，开始时 | 创建代币并激活发行 |
-| `transition.ts` | 存款结束后 | 将收集的SOL移至解锁桶 |
+| `transition.ts` | 存款结束后 | 将收集的TRZ移至解锁桶 |
 | `claim.ts` | 转换后 | 用户运行以领取代币 |
 | `revoke.ts` | 发行完成时 | 永久移除铸币/冻结权限 |
 
@@ -31,7 +31,7 @@ Launch Pool代币发行有三个阶段：
 mkdir my-token-launch
 cd my-token-launch
 npm init -y
-npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-toolbox
+npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-toolbox
 ```
 
 ## 完整发行脚本
@@ -39,15 +39,15 @@ npm install @metaplex-foundation/genesis @metaplex-foundation/umi @metaplex-foun
 以下是带有解释性注释的完整可运行脚本。运行此脚本**一次**以设置发行。
 
 {% callout type="warning" title="需要密钥对" %}
-您需要在机器上有Solana密钥对文件来签署交易。这通常是位于`~/.config/solana/id.json`的Solana CLI钱包。更新脚本中的`walletFile`路径以指向您的密钥对文件。确保此钱包有SOL用于交易费用。
+您需要在机器上有Trezoa密钥对文件来签署交易。这通常是位于`~/.config/trezoa/id.json`的Trezoa CLI钱包。更新脚本中的`walletFile`路径以指向您的密钥对文件。确保此钱包有TRZ用于交易费用。
 {% /callout %}
 
 创建名为`launch.ts`的文件：
 
 ```typescript
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
 import {
-  mplGenesis,
+  tplGenesis,
   initializeV2,
   findGenesisAccountV2Pda,
   findLaunchPoolBucketV2Pda,
@@ -56,19 +56,19 @@ import {
   addUnlockedBucketV2,
   finalizeV2,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { generateSigner, publicKey, keypairIdentity } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { generateSigner, publicKey, keypairIdentity } from '@trezoaplex-foundation/umi';
 
 async function main() {
   // ============================================
   // 设置：配置连接和钱包
   // ============================================
 
-  const umi = createUmi('https://api.devnet.solana.com')
-    .use(mplGenesis());
+  const umi = createUmi('https://api.devnet.trezoa.com')
+    .use(tplGenesis());
 
   // 从机器上的文件加载钱包密钥对
-  // 这通常是位于~/.config/solana/id.json的Solana CLI钱包
+  // 这通常是位于~/.config/trezoa/id.json的Trezoa CLI钱包
   // 或者，使用您有权访问的任何密钥对文件
   const walletFile = '/path/to/your/keypair.json'; // <-- 更新此路径
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
@@ -82,7 +82,7 @@ async function main() {
   // 代币详情
   const TOKEN_NAME = 'My Token';
   const TOKEN_SYMBOL = 'MTK';
-  const TOKEN_URI = 'https://example.com/metadata.json'; // 元数据JSON URL
+  const TOKEN_URI = 'https://exatple.com/metadata.json'; // 元数据JSON URL
   const TOTAL_SUPPLY = 1_000_000_000_000n; // 1万亿代币（根据需要调整）
 
   // 时间（从现在起的秒数）
@@ -141,14 +141,14 @@ npx ts-node launch.ts
 
 ### 存款期间
 
-用户通过前端或直接使用SDK存入SOL。每次存款：
+用户通过前端或直接使用SDK存入TRZ。每次存款：
 - 收取2%的费用
 - 通过存款PDA跟踪
 - 可以部分或全部提取（收取2%费用）
 
 ### 存款结束后
 
-存款期结束后，您需要运行**转换**以将收集的SOL移至解锁桶。
+存款期结束后，您需要运行**转换**以将收集的TRZ移至解锁桶。
 
 ### 用户领取代币
 

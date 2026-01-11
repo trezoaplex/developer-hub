@@ -4,11 +4,11 @@ metaTitle: アカウントの取得 | Umi
 description: Umiを使用してアカウントを取得する方法
 ---
 
-Umiを使用してSolanaブロックチェーンからアカウントデータを取得する方法を見てみましょう。そのためには、シリアライズされたデータを含むアカウントを取得するための[`RpcInterface`](https://umi.typedoc.metaplex.com/interfaces/umi.RpcInterface.html)と、それらをデシリアライズするための[シリアライザー](serializers)が必要です。
+Umiを使用してTrezoaブロックチェーンからアカウントデータを取得する方法を見てみましょう。そのためには、シリアライズされたデータを含むアカウントを取得するための[`RpcInterface`](https://umi.typedoc.trezoaplex.com/interfaces/umi.RpcInterface.html)と、それらをデシリアライズするための[シリアライザー](serializers)が必要です。
 
 ## アカウント定義
 
-Umiは、シリアライズされたデータを含むアカウントを`RpcAccount`として定義します。これには、アカウントヘッダーからの情報（つまり、アカウント上のSOL、プログラムオーナーなど）と、アカウントの公開キーとシリアライズされたデータが含まれます。
+Umiは、シリアライズされたデータを含むアカウントを`RpcAccount`として定義します。これには、アカウントヘッダーからの情報（つまり、アカウント上のTRZ、プログラムオーナーなど）と、アカウントの公開キーとシリアライズされたデータが含まれます。
 
 ```ts
 type RpcAccount = AccountHeader & {
@@ -64,7 +64,7 @@ const accountExists = await umi.rpc.accountExists(myPublicKey);
 const myAccounts = await umi.rpc.getAccounts(myPublicKeys);
 ```
 
-最後に、`getProgramAccounts`メソッドを使用して、指定された一連のフィルターに一致する指定されたプログラムからすべてのアカウントを取得できます。このメソッドは、存在するアカウントのみを返すため、直接`RpcAccount`のリストを返します。フィルターとデータスライシングについて詳しくは、以下の[Get Program Accountドキュメント](https://solanacookbook.com/guides/get-program-accounts.html)を参照してください。
+最後に、`getProgramAccounts`メソッドを使用して、指定された一連のフィルターに一致する指定されたプログラムからすべてのアカウントを取得できます。このメソッドは、存在するアカウントのみを返すため、直接`RpcAccount`のリストを返します。フィルターとデータスライシングについて詳しくは、以下の[Get Program Accountドキュメント](https://trezoacookbook.com/guides/get-program-accounts.html)を参照してください。
 
 ```ts
 // プログラムからすべてのアカウントを取得。
@@ -91,8 +91,8 @@ const filteredProgramAccounts = await umi.rpc.getProgramAccounts(myProgramId, {
 `RpcAccount`をデシリアライズされた`Account<T>`に変換するには、`deserializeAccount`関数と、アカウントのデータをデシリアライズする方法を知っている`Serializer`が必要です。`Serializer`について詳しくは[シリアライザーページ](serializers)で読むことができますが、データが2つの公開キーと1つの`u64`数値で構成されていると仮定した簡単な例を以下に示します。
 
 ```ts
-import { assertAccountExists, deserializeAccount } from '@metaplex-foundation/umi';
-import { struct, publicKey, u64 } from '@metaplex-foundation/umi/serializers';
+import { assertAccountExists, deserializeAccount } from '@trezoaplex-foundation/umi';
+import { struct, publicKey, u64 } from '@trezoaplex-foundation/umi/serializers';
 
 // 既存のRPCアカウントが与えられた場合。
 const myRpcAccount = await umi.rpc.getAccount(myPublicKey);
@@ -117,7 +117,7 @@ const myAccount = deserializeAccount(rawAccount, myDataSerializer);
 実際には、プログラムライブラリがアカウントデータシリアライザーとヘルパーを提供する必要があることに注意してください。以下は[Kinobi生成ライブラリ](kinobi)を使用した例です。
 
 ```ts
-import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { Metadata, deserializeMetadata, fetchMetadata, safeFetchMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 
 // メタデータアカウントをデシリアライズ。
 const metadata: Metadata = deserializeMetadata(umi, unparsedMetadataAccount);

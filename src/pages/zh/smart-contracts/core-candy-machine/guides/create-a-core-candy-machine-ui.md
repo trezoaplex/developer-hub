@@ -1,18 +1,18 @@
 ---
 title: 为 Core Candy Machine 创建铸造资产网站
 metaTitle: 为 Core Candy Machine 创建铸造资产网站 | Core Candy Machine
-description: 如何创建与 Solana 上 Candy Machine 铸造程序交互的 UI。
+description: 如何创建与 Trezoa 上 Candy Machine 铸造程序交互的 UI。
 ---
 
-如果您想在 Solana 上发布 Core NFT 集合，您通常会使用 Candy Machine，让用户可以来购买您的资产。为了提供用户友好的体验，建议为其创建一个网站。本指南将重点介绍如何构建自己的铸造功能。它还将展示如何从 Candy Machine 获取数据，例如显示可铸造的剩余数量。
+如果您想在 Trezoa 上发布 Core NFT 集合，您通常会使用 Candy Machine，让用户可以来购买您的资产。为了提供用户友好的体验，建议为其创建一个网站。本指南将重点介绍如何构建自己的铸造功能。它还将展示如何从 Candy Machine 获取数据，例如显示可铸造的剩余数量。
 
 本指南侧重于核心 Candy Machine 功能和交互，而不是提供完整的网站实现。它不会涵盖向网站添加按钮或与钱包适配器集成等方面。相反，它提供了有关使用 Core Candy Machine 的基本信息。
 
-对于完整的网站实现，包括 UI 元素和钱包集成，您可能需要从 [`metaplex-nextjs-tailwind-template`](https://github.com/metaplex-foundation/metaplex-nextjs-tailwind-template) 等模板开始。此模板包含钱包适配器等组件的许多设置步骤。
+对于完整的网站实现，包括 UI 元素和钱包集成，您可能需要从 [`trezoaplex-nextjs-tailwind-tetplate`](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate) 等模板开始。此模板包含钱包适配器等组件的许多设置步骤。
 
 ## 前提条件
 
-- 已创建的 Candy Machine。在[这里](https://developers.metaplex.com/core-candy-machine/create)找到有关如何创建的更多信息。
+- 已创建的 Candy Machine。在[这里](https://developers.trezoaplex.com/core-candy-machine/create)找到有关如何创建的更多信息。
 - 对 Web 开发和您选择的框架有基本了解。我们推荐 Next JS 以便与 umi 最容易兼容。
 
 ## 所需包
@@ -22,7 +22,7 @@ description: 如何创建与 Solana 上 Candy Machine 铸造程序交互的 UI�
 {% packagesUsed packages=["umi", "umiDefaults", "core", "candyMachineCore"] type="npm" /%}
 
 ```ts
-npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaplex-foundation/mpl-core-candy-machine
+npm i @trezoaplex-foundation/umi @trezoaplex-foundation/umi-bundle-defaults @trezoaplex-foundation/tpl-core-candy-machine
 ```
 
 ## 获取链上数据
@@ -43,19 +43,19 @@ npm i @metaplex-foundation/umi @metaplex-foundation/umi-bundle-defaults @metaple
 
 要获取 Candy Machine，可以使用如下所示的 `fetchCandyMachine` 函数：
 
-我们将使用 Solana Devnet 端点。
+我们将使用 Trezoa Devnet 端点。
 
 ```ts
 import {
-  mplCandyMachine,
+  tplCandyMachine,
   fetchCandyMachine,
-} from "@metaplex-foundation/mpl-core-candy-machine";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 // 仅当您之前未设置 umi 时才需要以下两行
-// 我们将使用 Solana Devnet 作为端点
-const umi = createUmi("https://api.devnet.solana.com")
-            .use(mplCandyMachine());
+// 我们将使用 Trezoa Devnet 作为端点
+const umi = createUmi("https://api.devnet.trezoa.com")
+            .use(tplCandyMachine());
 
 const candyMachineId = "Ct5CWicvmjETYXarcUVJenfz3CCh2hcrCM3CMiB8x3k9";
 const candyMachine = await fetchCandyMachine(umi, publicKey(candyMachineId));
@@ -81,7 +81,7 @@ const availableString = `${candyMachine.itemsAvailable - candyMachine.itemsRedee
 Candy Guard 包含必须满足才能允许铸造的条件。例如，发生 Sol 或代币支付、限制一个钱包允许铸造的资产数量等等。您可以在 [Candy Guard 页面](/zh/smart-contracts/core-candy-machine/guards)找到有关 Candy Guards 的更多信息。
 
 ```ts
-import { safeFetchCandyGuard } from "@metaplex-foundation/mpl-core-candy-machine";
+import { safeFetchCandyGuard } from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 ```
@@ -96,31 +96,31 @@ const candyGuard = await safeFetchCandyGuard(umi, candyMachine.mintAuthority);
 
 1. 验证 `startDate` 在过去：
 ```ts
-import { unwrapOption } from '@metaplex-foundation/umi';
+import { unwrapOption } from '@trezoaplex-foundation/umi';
 
 let allowed = true;
 
 // 获取当前 slot 并读取区块时间
 const slot = await umi.rpc.getSlot();
-let solanaTime = await umi.rpc.getBlockTime(slot);
+let trezoaTime = await umi.rpc.getBlockTime(slot);
 
 // 检查是否附加了 `default` startDate 守卫
 const startDate = unwrapOption(candyGuard.guards.startDate);
 if (startDate) {
   // 验证开始时间是否在未来
-  if (solanaTime < startDate) {
+  if (trezoaTime < startDate) {
         console.info(`StartDate 未到达！`);
         allowed = false;
   }
 }
 ```
 
-2. 检查钱包是否有足够的 SOL 支付铸造费用：
+2. 检查钱包是否有足够的 TRZ 支付铸造费用：
 ```ts
 const solPayment = unwrapOption(candyGuard.guards.solPayment);
 if (solPayment){
   if (solPayment.lamports.basisPoints > solBalance){
-    console.info(`SOL 不足！`);
+    console.info(`TRZ 不足！`);
     allowed = false;
   }
 }
@@ -153,10 +153,10 @@ if (mintLimit){
 假设再次是附加了 `startDate`、`SolPayment` 和 `mintLimit` 守卫的 Candy Machine，让我们看看如何构建 `mintArgs`：
 
 ```ts
-import { some, unwrapOption } from '@metaplex-foundation/umi';
+import { some, unwrapOption } from '@trezoaplex-foundation/umi';
 import {
   DefaultGuardSetMintArgs
-} from "@metaplex-foundation/mpl-core-candy-machine";
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 
 let mintArgs: Partial<DefaultGuardSetMintArgs> = {};
 

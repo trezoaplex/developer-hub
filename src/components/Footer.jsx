@@ -18,12 +18,12 @@ export function Footer() {
             <Link href={getLocalizedHref('/', locale)} className="flex items-center gap-3">
               <img
                 src="/metaplex-logo-white.png"
-                alt="Metaplex"
+                alt="Trezoaplex"
                 className="h-4 w-auto"
               />
             </Link>
             <p className="text-sm text-neutral-400">
-              &copy; {new Date().getFullYear()} Metaplex Foundation.
+              &copy; {new Date().getFullYear()} Trezoaplex Foundation.
               <br />{t('allRightsReserved', 'All rights reserved.')}
             </p>
           </div>

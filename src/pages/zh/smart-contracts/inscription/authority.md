@@ -5,7 +5,7 @@ description: 了解什么是Inscription权限以及它存储在哪里
 ---
 
 
-Metaplex Inscriptions可以有**多个**更新权限。这与只能有一个更新权限加委托人的Metaplex NFT不同。
+Trezoaplex Inscriptions可以有**多个**更新权限。这与只能有一个更新权限加委托人的Trezoaplex NFT不同。
 
 权限可以被每个权限_添加_和_移除_。一旦不再存在更新权限，Inscription就被视为**不可变的**。
 
@@ -21,7 +21,7 @@ Metaplex Inscriptions可以有**多个**更新权限。这与只能有一个更�
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,
@@ -49,7 +49,7 @@ await addAuthority(umi, {
 import {
   addAuthority,
   findInscriptionMetadataPda,
-} from '@metaplex-foundation/mpl-inscription'
+} from '@trezoaplex-foundation/tpl-inscription'
 
 const inscriptionMetadataAccount = await findInscriptionMetadataPda(umi, {
   inscriptionAccount: inscriptionAccount.publicKey,

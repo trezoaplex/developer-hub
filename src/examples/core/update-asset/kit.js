@@ -1,5 +1,5 @@
 // [IMPORTS]
-import { update } from '@metaplex-foundation/mpl-core-kit'
+import { update } from '@trezoaplex-foundation/tpl-core-kit'
 // [/IMPORTS]
 
 // [SETUP]
@@ -11,7 +11,7 @@ const client = createClient()
 const result = await update({
   asset: assetAddress,
   name: 'Updated NFT Name',
-  uri: 'https://updated-example.com/metadata.json',
+  uri: 'https://updated-exatple.com/metadata.json',
 })
 // [/MAIN]
 

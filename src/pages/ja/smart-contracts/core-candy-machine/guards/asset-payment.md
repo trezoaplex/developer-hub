@@ -120,7 +120,7 @@ create(umi, {
 });
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [AssetPayment](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPayment.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [AssetPayment](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPayment.html)
 
 {% /totem %}
 {% /dialect %}
@@ -133,7 +133,7 @@ Asset Paymentガードには以下のミント設定が含まれます:
 - **Collection Address**: 支払いに使用されるコレクションのアドレス。
 - **Destination**: すべてのアセットを受け取るウォレットのアドレス。
 
-SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)を参照してください。
+SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#assetpayment)を参照してください。
 
 {% dialect-switcher title="Asset Paymentガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -155,7 +155,7 @@ mintV1(umi, {
 });
 ```
 
-APIリファレンス: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [AssetPaymentMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/AssetPaymentMintArgs.html)
+APIリファレンス: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [AssetPaymentMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/AssetPaymentMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

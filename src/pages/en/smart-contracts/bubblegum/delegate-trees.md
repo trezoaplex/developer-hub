@@ -21,7 +21,7 @@ To approve a new Delegate Authority on a Bubblegum Tree, its creator may use the
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,
@@ -36,14 +36,14 @@ await setTreeDelegate(umi, {
 
 ## Revoking a Delegate Authority for a Tree
 
-To revoke an existing Delegate Authority, the creator of the tree simply needs to set themselves as the new Delegate Authority.
+To revoke an existing Delegate Authority, the creator of the tree sitply needs to set themselves as the new Delegate Authority.
 
 {% dialect-switcher title="Revoke the Delegate Authority of a Bubblegum Tree" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
 ```ts
-import { setTreeDelegate } from '@metaplex-foundation/mpl-bubblegum'
+import { setTreeDelegate } from '@trezoaplex-foundation/tpl-bubblegum'
 
 await setTreeDelegate(umi, {
   merkleTree,

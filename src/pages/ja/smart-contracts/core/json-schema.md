@@ -1,16 +1,16 @@
 ---
 title: JSONスキーマ
 metaTitle: JSONスキーマ | Core
-description: Metaplex CoreアセットのオフチェーンJSONスキーマの構造と要件について理解しましょう。
+description: Trezoaplex CoreアセットのオフチェーンJSONスキーマの構造と要件について理解しましょう。
 ---
 
-Metaplex CoreアセットのオフチェーンJSONメタデータは、Metaplex Token Metadata標準に似ています。ただし、プラグインを用いてアセット自体により多くのデータをオンチェーン保存できるため、たとえばAttributesなど一部のデータはオンチェーンにも格納できます。
+Trezoaplex CoreアセットのオフチェーンJSONメタデータは、Trezoaplex Token Metadata標準に似ています。ただし、プラグインを用いてアセット自体により多くのデータをオンチェーン保存できるため、たとえばAttributesなど一部のデータはオンチェーンにも格納できます。
 
 ## スキーマ例
 
 以下は、代表的なNFTタイプごとの例です。これらはすべて、`image`、`animation_url`、`properties`フィールドを使うことで、単一のアセット内に共存できます。各フィールドの詳細は[JSONスキーマのフィールド](#json-schema-fields)で説明します。
 
-{% totem title="Examples" id="schema-examples" %}
+{% totem title="Exatples" id="schema-exatples" %}
 
 {% totem-accordion title="画像（Image）" %}
 
@@ -20,7 +20,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
   "image": "https://arweave.net/swS5eZNrKGtuu5ebdqotzPny4OBoM4wHneZ_Ld17ZU8?ext=png",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "attributes": [
     {
       "trait_type": "trait1",
@@ -52,7 +52,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "name": "Number #0001",
   "description": "Collection of 10 numbers on the blockchain. This is the number 1/10.",
   "image": "https://nftstorage.link/ipfs/bafybeihh2fcxwvm5qj555hfeywikptip5olyizdbkwkoxspt63332x2tpe/5307.gif?ext=gif",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
@@ -75,7 +75,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "image": "https://arweave.net/uMH-lDz73Q5LQQAdb2HlGu_6KzAgL7pkIKGq1tjqmJc",
   "animation_url": "https://arweave.net/b2oifxVmEaHQVTko9l1tEx-eaTLwKErBn-GRRDy2qvM",
   "description": "This is a video Asset. It has an image and animation URL with it's category set to 'video'.",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
@@ -102,7 +102,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "image": "https://arweave.net/bc5-O7d81hO6F54wFkQHFlCxMQJy9azsWcAL63uYZpg?ext=png",
   "animation_url": "https://arweave.net/Ymlb5ONszJKIH405I2ZqgLJec-J5Wf1UjJs4K8LPz5M?ext=wav",
   "description": "This is a audio NFT to test how explorers and wallets handle this NFT type. It has an image and the animation url is linked to an MP3. The metadata category is set to audio.",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
@@ -130,7 +130,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "image": "https://arweave.net/2MZgcwIbuSRndVW2jz6M85RgAbNBP2r52PM4vkaE4vA",
   "animation_url": "https://arweave.net/x-aTcZDaSIUGHkyee3j7Z158754oQijs2bStmbjOi1g",
   "description": "This is a VR Asset. It has an image and the animation url is linked to a glb file. The metadata category is set to vr.",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
@@ -159,7 +159,7 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
   "image": "https://arweave.net/UV74zleArOaBkmIamruFZDrRWru3wEfwmdOJFgOSKIE",
   "animation_url": "https://arweave.net/b0Ww2l2Qq62WwH6nRwwn2784a9RJWLBi21HVLELvpVQ",
   "description": "This is a html NFT showing a clock. It has an image and the animation url is linked to a html file.",
-  "external_url": "https://example.com",
+  "external_url": "https://exatple.com",
   "properties": {
     "files": [
       {
@@ -184,15 +184,15 @@ Attributesは[Attributesプラグイン](/ja/smart-contracts/core/plugins/attrib
 
 各フィールドの説明です。
 
-Metaplex Token Metadataで存在した一部のフィールドはCoreでは廃止されている可能性があります。たとえば`creators`は現在[Royaltiesプラグイン](/ja/smart-contracts/core/plugins/royalties)の一部です。
+Trezoaplex Token Metadataで存在した一部のフィールドはCoreでは廃止されている可能性があります。たとえば`creators`は現在[Royaltiesプラグイン](/ja/smart-contracts/core/plugins/royalties)の一部です。
 
 ### 必須フィールド
 
 - **name**: NFTアセットの名前
-  - 例: "Solana Monkey #123", "Degen Ape #45"
+  - 例: "Trezoa Monkey #123", "Degen Ape #45"
 
 - **description**: NFTの詳細説明
-  - 例: "A rare cosmic monkey floating through the Solana blockchain"
+  - 例: "A rare cosmic monkey floating through the Trezoa blockchain"
 
 - **image**: NFTのメイン画像のURI
   - 例: `https://arweave.net/123abc...?ext=png`

@@ -9,22 +9,22 @@ Launch Pool은 자연스러운 가격 발견과 제한된 스나이핑 또는 �
 작동 방식:
 
 1. 특정 수량의 토큰이 Launch Pool 컨트랙트에 할당됩니다. Launch Pool은 정해진 기간 동안 열려 있습니다.
-2. Launch Pool이 열려 있는 동안 사용자는 SOL을 예치하거나 출금할 수 있습니다 (출금 수수료 적용).
+2. Launch Pool이 열려 있는 동안 사용자는 TRZ을 예치하거나 출금할 수 있습니다 (출금 수수료 적용).
 3. Launch Pool이 종료되면 각 사용자의 총 예치금 대비 비율에 따라 토큰이 배포됩니다.
 
 ## 개요
 
 Launch Pool 생명주기:
 
-1. **예치 기간** - 사용자가 정해진 기간 동안 SOL 예치
-2. **전환** - 종료 동작 실행 (예: 수집된 SOL을 다른 버킷으로 전송)
+1. **예치 기간** - 사용자가 정해진 기간 동안 TRZ 예치
+2. **전환** - 종료 동작 실행 (예: 수집된 TRZ을 다른 버킷으로 전송)
 3. **청구 기간** - 사용자가 예치 비중에 비례하여 토큰 청구
 
 ## 수수료
 
 {% protocol-fees program="genesis" config="launchPool" showTitle=false /%}
 
-예치 수수료 예시: 10 SOL 예치 시 9.8 SOL이 사용자의 예치 계정에 적립됩니다.
+예치 수수료 예시: 10 TRZ 예치 시 9.8 TRZ이 사용자의 예치 계정에 적립됩니다.
 
 ## Launch Pool 설정
 
@@ -38,8 +38,8 @@ import {
   findLaunchPoolBucketV2Pda,
   findUnlockedBucketV2Pda,
   NOT_TRIGGERED_TIMESTAMP,
-} from '@metaplex-foundation/genesis';
-import { publicKey } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/genesis';
+import { publicKey } from '@trezoaplex-foundation/umi';
 
 // 버킷 PDA 유도
 const [launchPoolBucket] = findLaunchPoolBucketV2Pda(umi, {
@@ -101,7 +101,7 @@ await addLaunchPoolBucketV2(umi, {
   withdrawPenalty: defaultSchedule,
   bonusSchedule: defaultSchedule,
   minimumDepositAmount: null,
-  // 예치 종료 후 수집된 SOL의 100%를 잠금 해제 버킷으로 전송
+  // 예치 종료 후 수집된 TRZ의 100%를 잠금 해제 버킷으로 전송
   endBehaviors: [
     {
       __kind: 'SendQuoteTokenPercentage',
@@ -116,10 +116,10 @@ await addLaunchPoolBucketV2(umi, {
 
 ### 2. 잠금 해제 버킷 추가 (선택사항)
 
-Launch Pool이 `SendQuoteTokenPercentage`를 사용하여 수집된 SOL을 전달하는 경우 목적지 버킷이 필요합니다:
+Launch Pool이 `SendQuoteTokenPercentage`를 사용하여 수집된 TRZ을 전달하는 경우 목적지 버킷이 필요합니다:
 
 ```typescript
-import { addUnlockedBucketV2 } from '@metaplex-foundation/genesis';
+import { addUnlockedBucketV2 } from '@trezoaplex-foundation/genesis';
 
 await addUnlockedBucketV2(umi, {
   genesisAccount,
@@ -147,7 +147,7 @@ await addUnlockedBucketV2(umi, {
 모든 버킷이 구성되면 런칭 구성을 확정합니다:
 
 ```typescript
-import { finalizeV2 } from '@metaplex-foundation/genesis';
+import { finalizeV2 } from '@trezoaplex-foundation/genesis';
 
 await finalizeV2(umi, {
   baseMint: baseMint.publicKey,
@@ -159,15 +159,15 @@ await finalizeV2(umi, {
 
 ### 예치
 
-사용자는 예치 기간 동안 wSOL을 예치합니다. 예치에는 2% 수수료가 적용됩니다.
+사용자는 예치 기간 동안 wTRZ을 예치합니다. 예치에는 2% 수수료가 적용됩니다.
 
 ```typescript
 import {
   depositLaunchPoolV2,
   findLaunchPoolDepositV2Pda,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
-const depositAmount = 10_000_000_000n; // 램포트 단위로 10 SOL
+const depositAmount = 10_000_000_000n; // 램포트 단위로 10 TRZ
 
 await depositLaunchPoolV2(umi, {
   genesisAccount,
@@ -193,14 +193,14 @@ console.log('예치됨 (2% 수수료 후):', deposit.amountQuoteToken);
 사용자는 예치 기간 동안 출금할 수 있습니다. 출금에는 2% 수수료가 적용됩니다.
 
 ```typescript
-import { withdrawLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { withdrawLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 // 부분 출금
 await withdrawLaunchPoolV2(umi, {
   genesisAccount,
   bucket: launchPoolBucket,
   baseMint: baseMint.publicKey,
-  amountQuoteToken: 3_000_000_000n, // 3 SOL
+  amountQuoteToken: 3_000_000_000n, // 3 TRZ
 }).sendAndConfirm(umi);
 ```
 
@@ -211,7 +211,7 @@ await withdrawLaunchPoolV2(umi, {
 예치 기간이 종료되고 청구가 시작되면 사용자는 예치 비중에 비례하여 토큰을 청구합니다:
 
 ```typescript
-import { claimLaunchPoolV2 } from '@metaplex-foundation/genesis';
+import { claimLaunchPoolV2 } from '@trezoaplex-foundation/genesis';
 
 await claimLaunchPoolV2(umi, {
   genesisAccount,
@@ -231,8 +231,8 @@ userTokens = (userDeposit / totalDeposits) * bucketTokenAllocation
 예치 기간 종료 후 전환을 실행하여 종료 동작을 처리합니다:
 
 ```typescript
-import { transitionV2, WRAPPED_SOL_MINT } from '@metaplex-foundation/genesis';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
+import { transitionV2, WRAPPED_SOL_MINT } from '@trezoaplex-foundation/genesis';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
 
 // 목적지 버킷의 기준 토큰 계정 가져오기
 const unlockedBucketQuoteTokenAccount = findAssociatedTokenPda(umi, {
@@ -266,7 +266,7 @@ await transitionV2(umi, {
 
 ### SendQuoteTokenPercentage
 
-수집된 SOL의 일정 비율을 다른 버킷으로 전송:
+수집된 TRZ의 일정 비율을 다른 버킷으로 전송:
 
 ```typescript
 endBehaviors: [
@@ -328,7 +328,7 @@ Launch Pool 타이밍은 4가지 조건으로 제어됩니다:
 ### 버킷 상태
 
 ```typescript
-import { fetchLaunchPoolBucketV2 } from '@metaplex-foundation/genesis';
+import { fetchLaunchPoolBucketV2 } from '@trezoaplex-foundation/genesis';
 
 const bucket = await fetchLaunchPoolBucketV2(umi, launchPoolBucket);
 
@@ -344,7 +344,7 @@ console.log('토큰 할당량:', bucket.bucket.baseTokenAllocation);
 import {
   fetchLaunchPoolDepositV2,
   safeFetchLaunchPoolDepositV2,
-} from '@metaplex-foundation/genesis';
+} from '@trezoaplex-foundation/genesis';
 
 // 찾지 못하면 에러 발생
 const deposit = await fetchLaunchPoolDepositV2(umi, depositPda);
@@ -362,4 +362,4 @@ if (deposit) {
 
 - [Presale](/ko/smart-contracts/genesis/presale) - 고정 가격 토큰 판매
 - [어그리게이션 API](/ko/smart-contracts/genesis/aggregation) - API를 통한 런칭 데이터 조회
-- [Launch Pool](https://github.com/metaplex-foundation/mpl-genesis/tree/main/clients/js/examples/launch-pool) - GitHub의 예제 구현
+- [Launch Pool](https://github.com/trezoaplex-foundation/tpl-genesis/tree/main/clients/js/exatples/launch-pool) - GitHub의 예제 구현

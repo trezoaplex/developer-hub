@@ -1,24 +1,24 @@
 ---
-title: MPL-Bubblegum Rust SDK
-metaTitle: Rust SDK | MPL-Bubblegum
-description: 了解如何设置您的项目以运行MPL-Bubblegum Rust SDK。
+title: TPL-Bubblegum Rust SDK
+metaTitle: Rust SDK | TPL-Bubblegum
+description: 了解如何设置您的项目以运行TPL-Bubblegum Rust SDK。
 ---
 
-Metaplex提供了一个Rust库，可用于与MPL-Bubblegum程序交互。Rust库可用于Rust脚本/构建以及通过CPI指令的链上程序。
+Trezoaplex提供了一个Rust库，可用于与TPL-Bubblegum程序交互。Rust库可用于Rust脚本/构建以及通过CPI指令的链上程序。
 
 ## 安装
 
-MPL-Bubblegum Rust SDK可用于脚本/桌面/移动应用程序以及Solana链上程序。
+TPL-Bubblegum Rust SDK可用于脚本/桌面/移动应用程序以及Trezoa链上程序。
 
 ```rust
-cargo add mpl-bubblegum
+cargo add tpl-bubblegum
 ```
 
 {% quick-links %}
 
-{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/mpl-bubblegum" description="开始使用我们的MPL-Bubblegum Rust crate。" /%}
+{% quick-link title="crates.io" target="_blank" icon="Rust" href="https://crates.io/crates/tpl-bubblegum" description="开始使用我们的TPL-Bubblegum Rust crate。" /%}
 
-{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/MPL-Bubblegum/latest/mpl_bubblegum/" description="MPL-Bubblegum的Rust SDK typedoc平台。" /%}
+{% quick-link title="docs.rs" target="_blank" icon="Rust" href="https://docs.rs/TPL-Bubblegum/latest/tpl_bubblegum/" description="TPL-Bubblegum的Rust SDK typedoc平台。" /%}
 
 {% /quick-links %}
 
@@ -26,20 +26,20 @@ cargo add mpl-bubblegum
 
 对于本地脚本，我们建议使用列出的所有指令的`Builder`版本。这些构建器为您抽象了大量工作，并返回可添加到交易的指令。
 
-所有Bubblegum指令的列表可在此处找到：[MPL-Bubblegum - Rust指令](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+所有Bubblegum指令的列表可在此处找到：[TPL-Bubblegum - Rust指令](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-有关使用Rust的更全面指南，请查看[Metaplex Rust SDK指南](/zh/guides/rust/metaplex-rust-sdks)页面。
+有关使用Rust的更全面指南，请查看[Trezoaplex Rust SDK指南](/zh/guides/rust/metaplex-rust-sdks)页面。
 
 #### CreateTreeConfigBuilder - 示例
 
 ```rust
-use mpl_bubblegum::{instructions::CreateTreeConfigV2Builder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
-use solana_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
-use solana_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
+use tpl_bubblegum::{instructions::CreateTreeConfigV2Builder, programs::{SPL_ACCOUNT_COMPRESSION_ID, SPL_NOOP_ID}};
+use trezoa_client::{nonblocking::rpc_client, rpc_config::RpcSendTransactionConfig};
+use trezoa_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey, signature::Keypair, signer::Signer, system_program, transaction::Transaction};
 
 #[tokio::main]
 pub async fn create_tree(keypair: Keypair) {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com/".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com/".to_string());
 
     let payer = keypair;
 
@@ -52,7 +52,7 @@ pub async fn create_tree(keypair: Keypair) {
         &[
             &merkle_tree.pubkey().to_bytes(),
         ],
-        &mpl_bubblegum::ID,
+        &tpl_bubblegum::ID,
     );
 
     let create_tree_config_ix = CreateTreeConfigV2Builder::new()
@@ -92,11 +92,11 @@ pub async fn create_tree(keypair: Keypair) {
 
 ## CPI（跨程序调用）
 
-从您自己的程序执行CPI指令可以通过使用`MPL-Bubblegum` Rust crate中所有指令可用的指令函数的`CpiBuilder`版本轻松实现。
+从您自己的程序执行CPI指令可以通过使用`TPL-Bubblegum` Rust crate中所有指令可用的指令函数的`CpiBuilder`版本轻松实现。
 
-所有Bubblegum指令的列表可在此处找到：[Metaplex Bubblegum - Rust指令](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/instructions/index.html)
+所有Bubblegum指令的列表可在此处找到：[Trezoaplex Bubblegum - Rust指令](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-有关使用Metaplex crate创建CPI指令的更全面指南，请查看[如何CPI到Metaplex程序指南](/zh/guides/rust/how-to-cpi-into-a-metaplex-program)页面。
+有关使用Trezoaplex crate创建CPI指令的更全面指南，请查看[如何CPI到Trezoaplex程序指南](/zh/guides/rust/how-to-cpi-into-a-metaplex-program)页面。
 
 #### CreateTreeConfigCpiBuilder - 示例
 

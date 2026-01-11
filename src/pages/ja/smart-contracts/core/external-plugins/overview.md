@@ -1,7 +1,7 @@
 ---
 title: 外部プラグイン
 metaTitle: 外部プラグイン | Core
-description: MPL Coreの外部プラグインとその機能について学びます。
+description: TPL Coreの外部プラグインとその機能について学びます。
 ---
 
 ## 外部プラグインとは？
@@ -45,7 +45,7 @@ description: MPL Coreの外部プラグインとその機能について学び�
 
 ### Oracleプラグイン
 
-OracleプラグインはWeb2.0/3.0のワークフローをシンプルに扱えるよう設計されています。MPL Coreアセット外部のオンチェーンOracleアカウントにアクセスし、権限設定に基づいてライフサイクルイベントを拒否できます。Oracleアカウントは動的に更新可能で、柔軟な体験を提供します。
+OracleプラグインはWeb2.0/3.0のワークフローをシンプルに扱えるよう設計されています。TPL Coreアセット外部のオンチェーンOracleアカウントにアクセスし、権限設定に基づいてライフサイクルイベントを拒否できます。Oracleアカウントは動的に更新可能で、柔軟な体験を提供します。
 
 Oracleプラグインの詳細は[こちら](/ja/smart-contracts/core//external-plugins/oracle)。
 

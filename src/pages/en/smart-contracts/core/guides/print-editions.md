@@ -1,7 +1,7 @@
 ---
-title: Print Editions with MPL Core
+title: Print Editions with TPL Core
 metaTitle: Print Editions | Core Guides
-description: This guide shows you how to combine plugins to create Editions with the Metaplex Core protocol.
+description: This guide shows you how to combine plugins to create Editions with the Trezoaplex Core protocol.
 ---
 
 ## Introduction
@@ -12,7 +12,7 @@ An Edition is a copy of the same "Master Edition". To understand the concept it 
 
 ### Editions with Core
 
-MPL Core Edition support was added close after to the mainnet release. Different to Token Metadata Editions the Edition Numbers and Supply are not enforced, but informational.
+TPL Core Edition support was added close after to the mainnet release. Different to Token Metadata Editions the Edition Numbers and Supply are not enforced, but informational.
 
 To achieve the Edition concept in Core two [Plugins](/smart-contracts/core/plugins) are used: [Master Edition](/smart-contracts/core/plugins/master-edition) in the Collection and [Edition](/smart-contracts/core/plugins/edition) in the Asset, which are the prints. The hierarchy looks like this:
 
@@ -62,21 +62,21 @@ First all the required functions are imported and Umi set up with your RPC and W
 ```ts
 import {
   create,
-  mplCandyMachine,
-} from "@metaplex-foundation/mpl-core-candy-machine";
+  tplCandyMachine,
+} from "@trezoaplex-foundation/tpl-core-candy-machine";
 import { 
     createCollection, 
     ruleSet 
-} from "@metaplex-foundation/mpl-core";
+} from "@trezoaplex-foundation/tpl-core";
 import crypto from "crypto";
 import {
   generateSigner,
   keypairIdentity,
-} from "@metaplex-foundation/umi";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+} from "@trezoaplex-foundation/umi";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 // Use the RPC endpoint of your choice.
-const umi = createUmi("http://127.0.0.1:8899").use(mplCandyMachine());
+const umi = createUmi("http://127.0.0.1:8899").use(tplCandyMachine());
 
 // use your keypair or Wallet Adapter here.
 const keypair = generateSigner(umi);
@@ -92,7 +92,7 @@ const collectionSigner = generateSigner(umi);
 await createCollection(umi, {
   collection: collectionSigner,
   name: "Master Edition",
-  uri: "https://example.com/master-edition.json",
+  uri: "https://exatple.com/master-edition.json",
   plugins: [
     {
       type: "MasterEdition",
@@ -120,7 +120,7 @@ After the creation of the Collection we can create the candy machine using `hidd
 // The Name and off chain Metadata of your Editions
 const editionData = {
   name: "Edition Name",
-  uri: "https://example.com/edition-asset.json",
+  uri: "https://exatple.com/edition-asset.json",
 };
 
 // This creates a hash that editions do not 
@@ -158,22 +158,22 @@ Now users can mint editions from your candy machine.
 ## Create Editions without Core Candy Machine
 
 {% callout type="note" %}
-We strongly recommend to use Core Candy Machine for MPL Core Editions. Candy Machine handles the creation and also the correct numbering of the editions for you.
+We strongly recommend to use Core Candy Machine for TPL Core Editions. Candy Machine handles the creation and also the correct numbering of the editions for you.
 {% /callout %}
 
 To create an Edition without Core Candy Machine you would:
 
 1. Create a Collection using the [Master Edition](/smart-contracts/core/plugins/master-edition) Plugin
 
-{% dialect-switcher title="Create a MPL Core Collection with Master Edition Plugin" %}
+{% dialect-switcher title="Create a TPL Core Collection with Master Edition Plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
 import {
   createCollection,
   ruleSet,
-} from '@metaplex-foundation/core'
+} from '@trezoaplex-foundation/core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -183,7 +183,7 @@ const creator2 = publicKey('22222222222222222222222222222222')
 await createCollection(umi, {
   collection: collectionSigner,
   name: "Master Edition",
-  uri: "https://example.com/master-edition.json",
+  uri: "https://exatple.com/master-edition.json",
   plugins: [
     {
       type: "MasterEdition",
@@ -210,16 +210,16 @@ await createCollection(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::CreateCollectionV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn create_collection_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let collection = Keypair::new();
@@ -230,12 +230,12 @@ pub async fn create_collection_with_plugin() {
         .collection(collection.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::MasterEdition(MasterEdition {
                 max_supply: 100,
                 name: "My Master Edition"
-                uri: "https://example.com/my-master-edition",
+                uri: "https://exatple.com/my-master-edition",
             }),
             authority: Some(PluginAuthority::UpdateAuthority),
         }])
@@ -267,21 +267,21 @@ pub async fn create_collection_with_plugin() {
 
 2. Create Assets with the [Edition](/smart-contracts/core/plugins/edition) Plugin. Remember to increase the number in the plugin.
 
-{% dialect-switcher title="Creating an MPL Core Asset with the Edition Plugin" %}
+{% dialect-switcher title="Creating an TPL Core Asset with the Edition Plugin" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
+import { publicKey } from '@trezoaplex-foundation/umi'
 import { 
     create, 
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const asset = generateSigner(umi)
 
 const result = create(umi, {
   asset: asset,
   name: 'My Nft',
-  uri: 'https://example.com/my-nft',
+  uri: 'https://exatple.com/my-nft',
   collection: collectionSigner.publicKey,
   plugins: [
     {
@@ -298,15 +298,15 @@ const result = create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -318,7 +318,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Edition(Edition {
                 number: 1,

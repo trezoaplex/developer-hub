@@ -15,8 +15,8 @@ Core Candy Machine 측면에서는 설정할 것이 많지 않지만, 선택한 
 다음은 Gatekeep Network 설정 시 도움이 될 수 있는 추가 권장 자료입니다.
 
 - [The CIVIC Documentation](https://docs.civic.com/civic-pass/overview)
-- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/solana-gateway-ts)
-- [Gateway React Components](https://www.npmjs.com/package/@civic/solana-gateway-react)
+- [Gateway JS Library](https://www.npmjs.com/package/@identity.com/trezoa-gateway-ts)
+- [Gateway React Components](https://www.npmjs.com/package/@civic/trezoa-gateway-react)
 
 {% diagram  %}
 
@@ -117,7 +117,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [Gatekeeper](https://mpl-core-candy-machine.typedoc.metaplex.com/types/Gatekeeper.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [Gatekeeper](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/Gatekeeper.html)
 
 {% /totem %}
 {% /dialect %}
@@ -145,7 +145,7 @@ Gatekeeper 가드는 다음 민팅 설정을 받습니다:
 - **Expire On Use**: NFT가 민팅된 후 민팅 지갑의 Gateway Token을 만료된 것으로 표시할지 여부입니다.
 - **Token Account** (선택사항): 작은 면책 조항으로, 이 설정을 제공해야 하는 경우는 매우 드물지만 필요한 경우를 위해 여기에 있습니다. 이는 지불자와 Gatekeeper Network에서 파생된 Gateway Token PDA를 참조하며, 지불자의 민팅 자격을 확인하는 데 사용됩니다. 이 PDA 주소는 SDK에서 유추할 수 있으므로 제공할 필요가 없습니다. 그러나 일부 Gatekeeper Network는 같은 지갑에 여러 Gateway Token을 발급할 수 있습니다. 이들의 PDA 주소를 구분하기 위해 기본값이 `[0, 0, 0, 0, 0, 0, 0, 0]`인 **Seeds** 배열을 사용합니다.
 
-참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)를 참조하세요.
+참고로, SDK의 도움 없이 직접 지시문을 구성할 계획이라면, 이러한 민팅 설정과 추가 항목들을 지시문 인수와 나머지 계정의 조합으로 제공해야 합니다. 자세한 내용은 [Candy Guard의 프로그램 문서](https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#gatekeeper)를 참조하세요.
 
 {% dialect-switcher title="Gatekeeper 가드로 민팅하기" %}
 {% dialect title="JavaScript" id="js" %}

@@ -6,7 +6,7 @@ description: Practical guides for common DAS API use cases
 
 # DAS API Guides
 
-Welcome to the DAS API guides! These practical examples will help you solve common use cases when working with digital assets on Solana.
+Welcome to the DAS API guides! These practical exatples will help you solve common use cases when working with digital assets on Trezoa.
 
 ## Getting Started
 
@@ -33,17 +33,17 @@ Welcome to the DAS API guides! These practical examples will help you solve comm
 ### Collection Management
 - [Analyze Collection Statistics](/dev-tools/das-api/guides/collection-statistics) - Get insights about collection distribution and ownership
 
-## Code Examples
+## Code Exatples
 
-All guides include practical code examples using:
+All guides include practical code exatples using:
 - **UMI** - Modern TypeScript SDK
 - **JavaScript** - Direct API calls
-- **cURL** - Command line examples
+- **cURL** - Command line exatples
 
 ## Need Help?
 
 If you can't find what you're looking for, check out:
-- [API Methods](/dev-tools/das-api/methods) - Complete method reference
+- [API Methods](/dev-tools/das-api/methods) - Cotplete method reference
 - [Core Extension](/dev-tools/das-api/core-extension) - Advanced SDK features
 - [DAS API UMI typedoc](https://digital-asset-standard-api-js-docs.vercel.app) - UMI typedoc for the DAS API
 - [GitHub Repository](https://github.com/metaplex-foundation/digital-asset-standard-api) - Source code and issues 

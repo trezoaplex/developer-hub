@@ -4,7 +4,7 @@ metaTitle: 圧縮NFTの更新 | Bubblegum V2
 description: Bubblegum V2で圧縮NFTを更新する方法を学びます。
 ---
 
-**updateMetadataV2**命令は、圧縮NFTのメタデータを変更するために使用できます。マークルルートは、データの伝播されたハッシュを反映するように更新され、[Metaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)に準拠するRPCプロバイダーは、cNFTのインデックスを更新します。
+**updateMetadataV2**命令は、圧縮NFTのメタデータを変更するために使用できます。マークルルートは、データの伝播されたハッシュを反映するように更新され、[Trezoaplex DAS API](https://github.com/metaplex-foundation/digital-asset-standard-api)に準拠するRPCプロバイダーは、cNFTのインデックスを更新します。
 
 メタデータは、圧縮NFTがコレクション内の検証されたアイテムかどうかによって、2つの権限のうちの1つによって更新できます。
 
@@ -43,8 +43,8 @@ import {
   getAssetWithProof,
   updateMetadataV2,
   UpdateArgsArgs,
-} from '@metaplex-foundation/mpl-bubblegum'
-import { some } from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/tpl-bubblegum'
+import { some } from '@trezoaplex-foundation/umi'
 
 // ヘルパーを使用してアセットと証明を取得します。
 const assetWithProof = await getAssetWithProof(umi, assetId, {
@@ -54,7 +54,7 @@ const assetWithProof = await getAssetWithProof(umi, assetId, {
 // その後、NFTのメタデータを更新するために使用できます。
 const updateArgs: UpdateArgsArgs = {
   name: some('新しい名前'),
-  uri: some('https://updated-example.com/my-nft.json'),
+  uri: some('https://updated-exatple.com/my-nft.json'),
 }
 await updateMetadataV2(umi, {
   ...assetWithProof,

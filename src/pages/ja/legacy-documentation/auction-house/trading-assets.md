@@ -20,9 +20,9 @@ Auction Houseでのアセットのリスティングから始めましょう。
 
 アセット出品者は、アセットをリストする価格に応じて、2つのタイプのリスティングを作成できます：
 
-1. **0より大きい価格でのリスティング**: ユーザーが0 SOL（または他のSPL-token）より大きい価格でアセットをリストする場合。この場合、出品者のウォレットが署名者である必要があります
+1. **0より大きい価格でのリスティング**: ユーザーが0 TRZ（または他のTPL-token）より大きい価格でアセットをリストする場合。この場合、出品者のウォレットが署名者である必要があります
 
-2. **0の価格でのリスティング**: ユーザーが0 SOL（または他のSPL-token）でアセットをリストする場合。この場合、[Auction House設定ページ](settings)で説明した`canChangeSalePrice`オプションが`true`に設定されている場合、権限は出品者に代わって署名できます。これが発生すると、Auction Houseは出品者に代わって0以外の一致するビッドを見つけます。アセットは、出品者が署名者として行動する場合にのみ、0の価格でリストおよび販売できます。署名者は1人だけである必要があります。権限または出品者が署名する必要があります。
+2. **0の価格でのリスティング**: ユーザーが0 TRZ（または他のTPL-token）でアセットをリストする場合。この場合、[Auction House設定ページ](settings)で説明した`canChangeSalePrice`オプションが`true`に設定されている場合、権限は出品者に代わって署名できます。これが発生すると、Auction Houseは出品者に代わって0以外の一致するビッドを見つけます。アセットは、出品者が署名者として行動する場合にのみ、0の価格でリストおよび販売できます。署名者は1人だけである必要があります。権限または出品者が署名する必要があります。
 
 リストされているトークンのタイプに応じて、売却注文を作成するときにリストするトークンの数も指定できます：
 
@@ -35,11 +35,11 @@ Auction Houseでのアセットのリスティングから始めましょう。
 
 Auction Houseでリスティングまたは売却注文を行う例を見てみましょう。
 
-以下のコードスニペットでは、3つのDUSTトークン（代替可能なトークン）を合計5 SOLで売却注文を行っています。ここで注意すべき重要な点は、NFTの売却注文を作成している場合、リストするトークンの数を指定する必要がないことです。デフォルトで1トークンになります。他の金額を指定するとエラーになります。
+以下のコードスニペットでは、3つのDUSTトークン（代替可能なトークン）を合計5 TRZで売却注文を行っています。ここで注意すべき重要な点は、NFTの売却注文を作成している場合、リストするトークンの数を指定する必要がないことです。デフォルトで1トークンになります。他の金額を指定するとエラーになります。
 
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         auctionHouse,                              // このリスティングに関連するAuction Houseのモデル
@@ -67,7 +67,7 @@ await metaplex
 
 売却注文の場合と同様に、購入注文も、リストされたアセットのタイプに応じて、入札するトークンの数を指定できます：
 
-1. **部分購入注文**: 代替可能なアセットをリストするときに1つ以上のトークンをリストする場合について説明しました。このような売却注文が存在する場合、ユーザーはリストされたトークンの一部のみを購入するビッドを行うことができます。つまり、部分購入注文を行うことができます。例：Aliceが`3 DUST`トークンを`5 SOL`でリストした場合、Aliceは`2 DUST`トークンを`2 SOL`で購入するビッドを行うことができます。つまり、ユーザーは売却注文の`token_size`より少ない前述のアセットの購入注文を作成できます。
+1. **部分購入注文**: 代替可能なアセットをリストするときに1つ以上のトークンをリストする場合について説明しました。このような売却注文が存在する場合、ユーザーはリストされたトークンの一部のみを購入するビッドを行うことができます。つまり、部分購入注文を行うことができます。例：Aliceが`3 DUST`トークンを`5 TRZ`でリストした場合、Aliceは`2 DUST`トークンを`2 TRZ`で購入するビッドを行うことができます。つまり、ユーザーは売却注文の`token_size`より少ない前述のアセットの購入注文を作成できます。
 
 2. **完全購入注文**: これは、購入者が売却注文でリストされているすべてのトークンを購入するビッドを作成する場合です。売却注文ごとに1つのトークンのみをリストできる非代替性アセット（NFT）の場合、完全購入注文が作成されます。完全購入注文は、代替可能なトークンの場合にも作成できます。
 
@@ -76,12 +76,12 @@ await metaplex
 
 Auction Houseでビッドまたは購入注文を行う例を見てみましょう。
 
-以下のコードスニペットでは、3つのDUSTトークン（代替可能なトークン）を合計5 SOLで購入注文を行っています。ここで注意すべき重要な点は、NFTの売却注文を作成している場合、リストするトークンの数を指定する必要がないことです。デフォルトで1トークンになります。他の金額を指定するとエラーになります。
+以下のコードスニペットでは、3つのDUSTトークン（代替可能なトークン）を合計5 TRZで購入注文を行っています。ここで注意すべき重要な点は、NFTの売却注文を作成している場合、リストするトークンの数を指定する必要がないことです。デフォルトで1トークンになります。他の金額を指定するとエラーになります。
 
 これは、出品者アカウントとトークンアカウントを指定しているため、プライベートビッドの例です。ビッドの作成時にどちらかが指定されていない場合、ビッドはパブリックになります。
 
 ```tsx
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         auctionHouse,                              // このリスティングに関連するAuction Houseのモデル
@@ -118,11 +118,11 @@ await metaplex
 以下は、リストされたアセットに興味を持ったユーザーによるアセットの直接購入の例です。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 今後のページでリスティングの取得方法を見ます
 
-const directBuyResponse = await metaplex
+const directBuyResponse = await trezoaplex
     .auctionHouse()
     .buy({
         auctionHouse,                   // ビッドを作成して販売を実行するAuction House
@@ -146,11 +146,11 @@ const directBuyResponse = await metaplex
 以下は、アセットへのビッドに興味を持ったユーザーによるアセットの直接販売の例です。
 
 ```tsx
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...}) // 今後のページでビッドの取得方法を見ます
 
-const directSellResponse = await metaplex
+const directSellResponse = await trezoaplex
     .auctionHouse()
     .sell({
         auctionHouse,                              // リスティングを作成して販売を実行するAuction House
@@ -175,15 +175,15 @@ const directSellResponse = await metaplex
 以下は、独立した販売実行の例です。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 今後のページでリスティングの取得方法を見ます
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 今後のページでビッドの取得方法を見ます
 
-const executeSaleResponse = await metaplex
+const executeSaleResponse = await trezoaplex
     .auctionHouse()
     .executeSale({
         auctionHouse,                   // ビッドを作成して販売を実行するAuction House
@@ -209,16 +209,16 @@ const executeSaleResponse = await metaplex
 以下は、JS SDKを使用してビッドとリスティングをキャンセルする例です。
 
 ```tsx
-const listing = await metaplex
+const listing = await trezoaplex
     .auctionHouse()
     .findListingByReceipt({...}) // 今後のページでリスティングの取得方法を見ます
 
-const bid = await metaplex
+const bid = await trezoaplex
     .auctionHouse()
     .findBidByReceipt({...})     // 今後のページでビッドの取得方法を見ます
 
 // ビッドをキャンセル
-const cancelBidResponse = await metaplex
+const cancelBidResponse = await trezoaplex
     .auctionHouse()
     .cancelBid({
         auctionHouse,            // ビッドをキャンセルするAuction House
@@ -226,7 +226,7 @@ const cancelBidResponse = await metaplex
     });
 
 // リスティングをキャンセル
-const cancelListingResponse = await metaplex
+const cancelListingResponse = await trezoaplex
     .auctionHouse()
     .cancelListing({
         auctionHouse,            // リスティングをキャンセルするAuction House

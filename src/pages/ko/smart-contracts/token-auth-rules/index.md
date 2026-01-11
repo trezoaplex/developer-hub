@@ -3,7 +3,7 @@ title: 개요
 metaTitle: 개요 | Token Auth Rules
 description: NFT 권한에 대한 높은 수준의 개요를 제공합니다.
 ---
-Token Authorization Rules (또는 Token Auth Rules)는 SPL Token에서 발생하는 명령의 권한을 평가하기 위한 고급 메타프로그래밍 도구입니다. 이 프로그램 자체는 특정 기준을 나타내는 Rules의 컬렉션인 Rule Sets를 생성하고 업데이트하는 데 사용될 수 있습니다.
+Token Authorization Rules (또는 Token Auth Rules)는 TPL Token에서 발생하는 명령의 권한을 평가하기 위한 고급 메타프로그래밍 도구입니다. 이 프로그램 자체는 특정 기준을 나타내는 Rules의 컬렉션인 Rule Sets를 생성하고 업데이트하는 데 사용될 수 있습니다.
 
 ## 소개
 토큰 작업이 수행될 때, 프로그램은 명령 세부사항(예: 토큰 전송을 위한 대상 주소)과 함께 호출될 수 있으며, 이러한 세부사항은 Rule Set에 대해 검증됩니다. Rules가 유효하지 않은 것으로 평가되면 명령이 실패하고 전체 트랜잭션이 되돌려집니다. 이를 통해 토큰 작업을 Token Auth Rules 프로그램과 결합하는 전체 트랜잭션을 구축할 수 있으므로, 관련 Rule Set의 Rules가 위반되면 모든 트랜잭션과 포함된 토큰 작업이 되돌려집니다.
@@ -40,5 +40,5 @@ Token Auth Rules 프로그램은 Rule Set에서 평가를 요청하는 프로그
 
 ## 리소스
 
-- [Token Auth Rule GitHub repository](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [TypeScript references for the JS client](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHub repository](https://github.com/trezoaplex-foundation/tpl-token-auth-rules)
+- [TypeScript references for the JS client](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

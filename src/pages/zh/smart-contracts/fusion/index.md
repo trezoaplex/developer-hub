@@ -14,8 +14,8 @@ Trifle程序构建于Token Metadata的托管扩展之上。它使用创作者拥
 
 🔗 **有用链接：**
 
-- [Token Metadata托管](https://github.com/metaplex-foundation/mpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
-- [Fusion程序](https://github.com/metaplex-foundation/mpl-trifle/tree/master/programs/trifle)
+- [Token Metadata托管](https://github.com/metaplex-foundation/tpl-token-metadata/tree/main/programs/token-metadata/program/src/processor/escrow)
+- [Fusion程序](https://github.com/metaplex-foundation/tpl-trifle/tree/master/programs/trifle)
 
 让我们通过查看Trifle程序提供的账户和指令来更详细地了解它。
 
@@ -43,7 +43,7 @@ Trifle账户用于跟踪COE在链上拥有的代币。它还链接到正在使�
 
 ### 转入
 
-将代币转入由Trifle账户管理的创作者拥有托管。虽然可以对COE进行标准的spl-token转账，但使用此指令是Trifle账户管理和跟踪所拥有代币的唯一方法。此指令还会对约束模型执行检查，以验证正在转入的代币是否有效。
+将代币转入由Trifle账户管理的创作者拥有托管。虽然可以对COE进行标准的tpl-token转账，但使用此指令是Trifle账户管理和跟踪所拥有代币的唯一方法。此指令还会对约束模型执行检查，以验证正在转入的代币是否有效。
 
 ### 转出
 

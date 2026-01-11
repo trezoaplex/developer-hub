@@ -40,5 +40,5 @@ Token Auth Rules程序依赖于从请求规则集评估的程序接收的负载�
 
 ## 资源
 
-- [Token Auth Rule GitHub仓库](https://github.com/metaplex-foundation/mpl-token-auth-rules)
-- [JS客户端的TypeScript参考](https://mpl-token-auth-rules.typedoc.metaplex.com/)
+- [Token Auth Rule GitHub仓库](https://github.com/metaplex-foundation/tpl-token-auth-rules)
+- [JS客户端的TypeScript参考](https://tpl-token-auth-rules.typedoc.trezoaplex.com/)

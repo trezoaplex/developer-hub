@@ -1,12 +1,12 @@
 ---
-title: Token MetadataでのSPL Token-2022
-metaTitle: SPL Token-2022 | Token Metadata
-description: SPL Token-2022がToken Metadataとどのように統合されているかを学習します
+title: Token MetadataでのTPL Token-2022
+metaTitle: TPL Token-2022 | Token Metadata
+description: TPL Token-2022がToken Metadataとどのように統合されているかを学習します
 ---
 
-SPL Token-2022は、Solanaブロックチェーン上でfungibleおよびnon-fungibleトークンを作成するために使用できる最新のトークンプログラムです。SPL Tokenプログラムと同じ機能と構造をサポートしていますが、新しい機能を追加する拡張機能セットも含まれています。
+TPL Token-2022は、Trezoaブロックチェーン上でfungibleおよびnon-fungibleトークンを作成するために使用できる最新のトークンプログラムです。TPL Tokenプログラムと同じ機能と構造をサポートしていますが、新しい機能を追加する拡張機能セットも含まれています。
 
-Token-2022 Mintアカウントにメタデータ情報を追加することをサポートするために、Token Metadataの一連の命令が更新され、希望するトークンプログラムを指定できるようになりました。例えば、Token MetadataはToken-2022 Mintを初期化し、`Create`および`Mint`命令を使用してメタデータを作成し、トークンをミントし、使用するトークンプログラムとしてSPL Token-2022を指定できます。
+Token-2022 Mintアカウントにメタデータ情報を追加することをサポートするために、Token Metadataの一連の命令が更新され、希望するトークンプログラムを指定できるようになりました。例えば、Token MetadataはToken-2022 Mintを初期化し、`Create`および`Mint`命令を使用してメタデータを作成し、トークンをミントし、使用するトークンプログラムとしてTPL Token-2022を指定できます。
 
 {% totem %}
 
@@ -21,11 +21,11 @@ import {
   percentAmount,
   publicKey,
   PublicKey,
-} from '@metaplex-foundation/umi'
+} from '@trezoaplex-foundation/umi'
 import {
   createV1,
   TokenStandard,
-} from '@metaplex-foundation/mpl-token-metadata'
+} from '@trezoaplex-foundation/tpl-token-metadata'
 
 const SPL_TOKEN_2022_PROGRAM_ID: PublicKey = publicKey(
   'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -48,8 +48,8 @@ await createV1(umi, {
 {% totem-accordion title="Mint a token" %}
 
 ```ts
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox'
-import { mintV1 } from '@metaplex-foundation/mpl-token-metadata'
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox'
+import { mintV1 } from '@trezoaplex-foundation/tpl-token-metadata'
 
 // Token-2022用のassociated token accountを見つける
 const token = findAssociatedTokenPda(umi, {
@@ -76,7 +76,7 @@ await mintV1(umi, {
 
 ## Token-2022拡張機能
 
-SPL Token-2022プログラムは、従来のSPL Tokenプログラムにはない追加機能を提供する様々な拡張機能をサポートしています：
+TPL Token-2022プログラムは、従来のTPL Tokenプログラムにはない追加機能を提供する様々な拡張機能をサポートしています：
 
 ### 転送不可拡張機能
 
@@ -88,7 +88,7 @@ import {
   createInitializeMintInstruction,
   getMintLen,
   createInitializeNonTransferableMintInstruction,
-} from '@solana/spl-token';
+} from '@trezoa/tpl-token';
 
 // 転送不可拡張機能付きでToken-2022 Mintを作成
 const extensions = [ExtensionType.NonTransferable];
@@ -112,13 +112,13 @@ Token-2022は以下を含む多くの他の拡張機能をサポートしてい�
 Token Metadataを使用する際、Token-2022のサポートは主に`splTokenProgram`パラメーターを指定することで実現されます：
 
 ```ts
-// 通常のSPL Token（デフォルト）
+// 通常のTPL Token（デフォルト）
 await createV1(umi, {
   // ... 他のパラメーター
   // splTokenProgram は指定しない（デフォルト値を使用）
 })
 
-// SPL Token-2022
+// TPL Token-2022
 await createV1(umi, {
   // ... 他のパラメーター
   splTokenProgram: SPL_TOKEN_2022_PROGRAM_ID,

@@ -1,10 +1,10 @@
 ---
 title: コレクションの作成
-metaTitle: コレクションの作成 | Metaplex CLI
-description: 異なる方法を使用してMPLコアコレクションを作成
+metaTitle: コレクションの作成 | Trezoaplex CLI
+description: 異なる方法を使用してTPLコアコレクションを作成
 ---
 
-`mplx core collection create`コマンドを使用すると、シンプルな作成、ファイルベースの作成、またはインタラクティブウィザードの3つの異なる方法でMPLコアコレクションを作成できます。このコマンドは、コレクション作成の方法において柔軟性を提供しながら、一貫した出力形式を維持します。
+`tplx core collection create`コマンドを使用すると、シンプルな作成、ファイルベースの作成、またはインタラクティブウィザードの3つの異なる方法でTPLコアコレクションを作成できます。このコマンドは、コレクション作成の方法において柔軟性を提供しながら、一貫した出力形式を維持します。
 
 ## 方法
 
@@ -12,21 +12,21 @@ description: 異なる方法を使用してMPLコアコレクションを作成
 コマンドライン引数を通じて、メタデータの名前とURIを直接提供して単一のコレクションを作成します。
 
 ```bash
-mplx core collection create --name "My Collection" --uri "https://example.com/metadata.json"
+tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. ファイルベースの作成
 画像ファイルとJSONメタデータファイルを提供して単一のコレクションを作成します。コマンドは両方のファイルのアップロードとコレクションの作成を処理します。
 
 ```bash
-mplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ### 3. インタラクティブウィザード
 ファイルのアップロードとメタデータの作成を含む全プロセスをガイドするインタラクティブウィザードを使用してコレクションを作成します。
 
 ```bash
-mplx core collection create --wizard
+tplx core collection create --wizard
 ```
 
 ## オプション
@@ -48,17 +48,17 @@ mplx core collection create --wizard
 
 1. インタラクティブウィザードを使用してコレクションを作成：
 ```bash
-mplx core collection create --wizard
+tplx core collection create --wizard
 ```
 
 2. 名前とURIを使用してコレクションを作成：
 ```bash
-mplx core collection create --name "My Collection" --uri "https://example.com/metadata.json"
+tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 3. ファイルからコレクションを作成：
 ```bash
-mplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ## 出力
@@ -69,7 +69,7 @@ mplx core collection create --files --image "./my-collection.png" --json "./meta
   Collection: <collection_address>
   Signature: <transaction_signature>
   Explorer: <explorer_url>
-  Core Explorer: https://core.metaplex.com/explorer/<collection_address>
+  Core Explorer: https://core.trezoaplex.com/explorer/<collection_address>
 --------------------------------
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: 자산 생성하기
 metaTitle: 자산 생성하기 | Core
-description: Metaplex Core 패키지를 사용하여 Core NFT 자산을 생성하는 방법을 알아보세요.
+description: Trezoaplex Core 패키지를 사용하여 Core NFT 자산을 생성하는 방법을 알아보세요.
 ---
 
 [Core 개요](/ko/smart-contracts/core)에서 논의한 바와 같이, Core의 디지털 자산은 정확히 하나의 온체인 계정과 토큰을 설명하는 오프체인 데이터로 구성됩니다. 이 페이지에서는 이러한 자산을 민팅하는 과정을 살펴보겠습니다. {% .lead %}
@@ -38,7 +38,7 @@ Umi를 사용하여 원하는 업로더를 선택하려면 업로더에서 제�
 예를 들어, Irys 플러그인을 설치하는 방법은 다음과 같습니다:
 
 ```ts
-import { irysUploader } from '@metaplex-foundation/umi-uploader-irys'
+import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
 
 umi.use(irysUploader())
 ```
@@ -63,25 +63,25 @@ umi.use(irysUploader())
 
 | 계정          | 설명                                                   |
 | ------------- | ------------------------------------------------------ |
-| asset         | MPL Core 자산의 주소                                   |
+| asset         | TPL Core 자산의 주소                                   |
 | collection    | Core 자산이 속한 컬렉션                               |
 | authority     | 새 자산의 권한                                         |
 | payer         | 저장 수수료를 지불하는 계정                            |
 | new owner     | 자산을 받을 소유자                                     |
 | systemProgram | 시스템 프로그램 계정                                   |
-| logWrapper    | SPL Noop 프로그램                                      |
+| logWrapper    | TPL Noop 프로그램                                      |
 
 **명령어 인수**
 
 | 인수      | 설명                                                        |
 | --------- | ----------------------------------------------------------- |
 | dataState | 데이터가 계정 상태에 저장되는지 장부 상태에 저장되는지      |
-| name      | MPL Core 자산의 이름                                        |
+| name      | TPL Core 자산의 이름                                        |
 | uri       | 오프체인 JSON 메타데이터 URI                                |
 | plugins   | 자산이 가져야 할 플러그인                                   |
 
 일부 계정/인수는 사용 편의성을 위해 SDK에서 추상화되거나 선택적일 수 있습니다.
-온체인 명령어에 대한 자세한 내용은 [Github](https://github.com/metaplex-foundation/mpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/mpl-core/src/instruction.rs#L18)에서 확인할 수 있습니다.
+온체인 명령어에 대한 자세한 내용은 [Github](https://github.com/trezoaplex-foundation/tpl-core/blob/5a45f7b891f2ca58ad1fc18e0ebdd0556ad59a4b/programs/tpl-core/src/instruction.rs#L18)에서 확인할 수 있습니다.
 
 {% /totem-accordion %}
 {% /totem %}
@@ -92,15 +92,15 @@ umi.use(irysUploader())
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
-import { create } from '@metaplex-foundation/mpl-core'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi)
 
 const result = await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   //owner: publicKey('11111111111111111111111111111111'), //다른 지갑으로 민팅하기 위한 선택 사항
 }).sendAndConfirm(umi)
 ```
@@ -110,14 +110,14 @@ const result = await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::CreateV1Builder;
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::CreateV1Builder;
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 
 pub async fn create_asset() {
 
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -126,7 +126,7 @@ pub async fn create_asset() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &payer];
@@ -171,18 +171,18 @@ let create_ix = CreateV1CpiBuilder::new()
 
 ## 컬렉션에 자산 생성
 
-MPL Core 자산은 MPL Core 컬렉션이 이미 존재하는 경우 컬렉션에 바로 생성할 수 있습니다. 컬렉션 자산을 생성하려면 [여기](/ko/smart-contracts/core/collections)를 방문하세요.
+TPL Core 자산은 TPL Core 컬렉션이 이미 존재하는 경우 컬렉션에 바로 생성할 수 있습니다. 컬렉션 자산을 생성하려면 [여기](/ko/smart-contracts/core/collections)를 방문하세요.
 
 {% dialect-switcher title="컬렉션에 자산 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey } from '@metaplex-foundation/umi'
+import { generateSigner, publicKey } from '@trezoaplex-foundation/umi'
 import {
   createCollection,
   create,
   fetchCollection,
-} from '@metaplex-foundation/mpl-core'
+} from '@trezoaplex-foundation/tpl-core'
 
 const collectionSigner = generateSigner(umi)
 
@@ -194,7 +194,7 @@ const collectionSigner = generateSigner(umi)
 await createCollection(umi, {
   collection: collectionSigner,
   name: 'My Collection',
-  uri: 'https://example.com/my-collection.json',
+  uri: 'https://exatple.com/my-collection.json',
 }).sendAndConfirm(umi)
 
 // 컬렉션 가져오기
@@ -208,7 +208,7 @@ await create(umi, {
   asset: assetSigner,
   collection: collection,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   //owner: publicKey('11111111111111111111111111111111'), //다른 지갑으로 민팅하기 위한 선택 사항
 }).sendAndConfirm(umi)
 ```
@@ -217,12 +217,12 @@ await create(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::instructions::{CreateCollectionV1Builder, CreateV1Builder};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::instructions::{CreateCollectionV1Builder, CreateV1Builder};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let signer = Keypair::new(); // 여기서 키페어 로드
 
@@ -232,7 +232,7 @@ pub async fn create_asset_with_collection() {
         .collection(collection.pubkey())
         .payer(signer.pubkey())
         .name("My Collection".into())
-        .uri("https://example.com/my-collection.json".into())
+        .uri("https://exatple.com/my-collection.json".into())
         .instruction();
 
     let signers = vec![&collection, &signer];
@@ -260,7 +260,7 @@ pub async fn create_asset_with_collection() {
         .collection(Some(collection.pubkey()))
         .payer(signer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .instruction();
 
     let signers = vec![&asset, &signer];
@@ -309,14 +309,14 @@ let create_ix = CreateV1CpiBuilder::new(input.program)
 
 ## 플러그인과 함께 자산 생성
 
-MPL Core 자산은 컬렉션과 자산 레벨 모두에서 플러그인 사용을 지원합니다. 플러그인과 함께 Core 자산을 생성하려면 생성 중에 `plugins` 배열 인수에 플러그인 타입과 매개변수를 전달합니다. 아래 예시는 `Freeze` 플러그인으로 민트를 생성합니다.
+TPL Core 자산은 컬렉션과 자산 레벨 모두에서 플러그인 사용을 지원합니다. 플러그인과 함께 Core 자산을 생성하려면 생성 중에 `plugins` 배열 인수에 플러그인 타입과 매개변수를 전달합니다. 아래 예시는 `Freeze` 플러그인으로 민트를 생성합니다.
 
 {% dialect-switcher title="플러그인과 함께 자산 생성" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { create, ruleSet } from '@metaplex-foundation/mpl-core'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { create, ruleSet } from '@trezoaplex-foundation/tpl-core'
 
 const creator1 = publicKey('11111111111111111111111111111111')
 const creator2 = publicKey('22222222222222222222222222222222')
@@ -326,7 +326,7 @@ const assetSigner = generateSigner(umi)
 await create(umi, {
   asset: assetSigner,
   name: 'My Asset',
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [
     {
       type: 'Royalties',
@@ -353,15 +353,15 @@ await create(umi, {
 
 ```rust
 use std::str::FromStr;
-use mpl_core::{
+use tpl_core::{
     instructions::CreateV1Builder,
     types::{Creator, Plugin, PluginAuthority, PluginAuthorityPair, Royalties, RuleSet},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 
 pub async fn create_asset_with_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let payer = Keypair::new();
     let asset = Keypair::new();
@@ -372,7 +372,7 @@ pub async fn create_asset_with_plugin() {
         .asset(asset.pubkey())
         .payer(payer.pubkey())
         .name("My Nft".into())
-        .uri("https://example.com/my-nft.json".into())
+        .uri("https://exatple.com/my-nft.json".into())
         .plugins(vec![PluginAuthorityPair {
             plugin: Plugin::Royalties(Royalties {
                 basis_points: 500,

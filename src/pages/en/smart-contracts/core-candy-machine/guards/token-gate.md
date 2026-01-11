@@ -1,7 +1,7 @@
 ---
 title: Token Gate Guard
 metaTitle: Token Gate Guard | Core Candy Machine
-description: "The Core Candy Machine 'Token Gate' guard restricts minting to holders of a configured SPL Token."
+description: "The Core Candy Machine 'Token Gate' guard restricts minting to holders of a configured TPL Token."
 ---
 
 ## Overview
@@ -83,7 +83,7 @@ contains x amount tokens{% .whitespace-nowrap %}
 The Token Gate guard contains the following settings:
 
 - **Amount**: The number of tokens required.
-- **Mint**: The address of the mint account defining the SPL Token we want to gate with.
+- **Mint**: The address of the mint account defining the TPL Token we want to gate with.
 
 {% dialect-switcher title="Set up a Candy Machine using the Token Gate guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -101,7 +101,7 @@ create(umi, {
 });
 ```
 
-API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [TokenGate](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenGateArgs.html)
+API References: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [TokenGate](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenGateArgs.html)
 
 {% /totem %}
 {% /dialect %}
@@ -111,9 +111,9 @@ API References: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/fun
 
 The Token Gate guard contains the following Mint Settings:
 
-- **Mint**: The address of the mint account defining the SPL Token we want to gate with.
+- **Mint**: The address of the mint account defining the TPL Token we want to gate with.
 
-Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/metaplex-foundation/mpl-core-candy-machine/tree/main/programs/candy-guard#tokengate) for more details.
+Note that, if you’re planning on constructing instructions without the help of our SDKs, you will need to provide these Mint Settings and more as a combination of instruction arguments and remaining accounts. See the [Core Candy Guard’s program documentation](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokengate) for more details.
 
 {% dialect-switcher title="Mint with the Token Gate Guard" %}
 {% dialect title="JavaScript" id="js" %}
@@ -130,7 +130,7 @@ mintV1(umi, {
 });
 ```
 
-API References: [mintV1](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/mintV1.html), [TokenGateMintArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/TokenGateMintArgs.html)
+API References: [mintV1](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/mintV1.html), [TokenGateMintArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/TokenGateMintArgs.html)
 
 {% /totem %}
 {% /dialect %}

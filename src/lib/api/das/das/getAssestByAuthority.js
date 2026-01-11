@@ -77,7 +77,7 @@ const getAssetsByAuthority = {
       },
     },
   ],
-  examples: null,
+  exatples: null,
 }
 
 export default getAssetsByAuthority

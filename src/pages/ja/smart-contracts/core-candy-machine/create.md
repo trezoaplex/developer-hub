@@ -18,8 +18,8 @@ Core Candy Machineアセットをコレクション（新規または既存）�
 
 ```ts
 // Candy Machineを作成します。
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
-import { generateSigner } from '@metaplex-foundation/umi'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
+import { generateSigner } from '@trezoaplex-foundation/umi'
 
 const candyMachine = generateSigner(umi)
 
@@ -169,7 +169,7 @@ sellerFeeBasisPoints: number
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { percentAmount } from '@metaplex-foundation/umi'
+import { percentAmount } from '@trezoaplex-foundation/umi'
 
 sellerFeeBasisPoints: percentageAmount(5)
 ```
@@ -219,7 +219,7 @@ Config Line Settingsは、Core Candy Machineにアセットデータを追加す
 
 アセットの名前とURIプレフィックスをCore Candy Machineに保存することで、すべてのアセットに同じ名前とURIを保存する必要がないため、保存に必要なデータが大幅に削減されます。
 
-例えば、すべてのアセットが`Example Asset #1`から`Example Asset #1000`まで同じ命名構造を持っている場合、通常は文字列`Example Asset #`を1000回保存する必要があり、15,000バイトを占有します。
+例えば、すべてのアセットが`Exatple Asset #1`から`Exatple Asset #1000`まで同じ命名構造を持っている場合、通常は文字列`Exatple Asset #`を1000回保存する必要があり、15,000バイトを占有します。
 
 名前のプレフィックスをCore Candy Machineに保存し、Core Candy Machineが作成されたインデックス番号を文字列に追加することで、レント費用でこれらの15,000バイトを節約できます。
 
@@ -245,7 +245,7 @@ ConfigLineSettings = {
 
 これはNFTの名前プレフィックスを保存し、ミント時に名前の末尾にミントされたインデックスを追加します。
 
-アセットの命名構造が`Example Asset #1`の場合、プレフィックスは`Example Asset #`になります。ミント時にCore Candy Machineは文字列の末尾にインデックスを追加します。
+アセットの命名構造が`Exatple Asset #1`の場合、プレフィックスは`Exatple Asset #`になります。ミント時にCore Candy Machineは文字列の末尾にインデックスを追加します。
 
 #### nameLength
 
@@ -253,7 +253,7 @@ ConfigLineSettings = {
 
 例：
 - 1000アイテムを含むCandy Machine
-- 各アイテムの名前は`Example Asset #X`（Xは1から始まるアイテムのインデックス）
+- 各アイテムの名前は`Exatple Asset #X`（Xは1から始まるアイテムのインデックス）
 
 この場合、19文字を保存する必要があります。"My NFT Project #"で15文字、最高数の"1000"で4文字。`prefixName`を使用する場合、`nameLength`は代わりに4に削減できます。
 
@@ -261,7 +261,7 @@ ConfigLineSettings = {
 
 可変識別IDを除く、メタデータのベースURI。
 
-アセットのメタデータURIが`https://example.com/metadata/0.json`の場合、ベースメタデータURIは`https://example.com/metadata/`になります。
+アセットのメタデータURIが`https://exatple.com/metadata/0.json`の場合、ベースメタデータURIは`https://exatple.com/metadata/`になります。
 
 #### uriLength
 
@@ -285,7 +285,7 @@ ConfigLineSettings = {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 
 const candyMachine = generateSigner(umi)
 
@@ -297,9 +297,9 @@ const createIx = await create(umi, {
   collectionUpdateAuthority: umi.identity,
   itemsAvailable: 5000,
   configLineSettings: some({
-    prefixName: 'Example Asset #',
+    prefixName: 'Exatple Asset #',
     nameLength: 15,
-    prefixUri: 'https://example.com/metadata/',
+    prefixUri: 'https://exatple.com/metadata/',
     uriLength: 29,
     isSequential: false,
   }),
@@ -353,9 +353,9 @@ Hidden Settingsが有効な状態でミントされるすべてのアセット�
 import crypto from 'crypto'
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -373,15 +373,15 @@ console.log(hash)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { create } from '@metaplex-foundation/mpl-core-candy-machine'
+import { create } from '@trezoaplex-foundation/tpl-core-candy-machine'
 import crypto from "crypto";
 
 const candyMachine = generateSigner(umi)
 
 const revealData = [
-  { name: 'Nft #1', uri: 'http://example.com/1.json' },
-  { name: 'Nft #2', uri: 'http://example.com/2.json' },
-  { name: 'Nft #3', uri: 'http://example.com/3.json' },
+  { name: 'Nft #1', uri: 'http://exatple.com/1.json' },
+  { name: 'Nft #2', uri: 'http://exatple.com/2.json' },
+  { name: 'Nft #3', uri: 'http://exatple.com/3.json' },
 ]
 
 const string = JSON.stringify(revealData)
@@ -395,7 +395,7 @@ const createIx = await create(umi, {
   itemsAvailable: 5000,
   hiddenSettings: {
     name: "Hidden Asset",
-    uri: "https://example.com/hidden-asset.json",
+    uri: "https://exatple.com/hidden-asset.json",
     hash,
   }
 })
@@ -420,7 +420,7 @@ await createIx.sendAndConfirm(umi)
 <!-- Umiライブラリでガードを有効にするには、`create`関数に`guards`属性を提供し、有効にしたいすべてのガードの設定を渡すだけです。`none()`に設定されているか、提供されていないガードは無効になります。 -->
 
 ```ts
-import { some, sol, dateTime } from '@metaplex-foundation/umi'
+import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
@@ -435,7 +435,7 @@ const createIx = await create(umi, {
 await createIx.sendAndConfirm(umi)
 ```
 
-APIリファレンス: [create](https://mpl-core-candy-machine.typedoc.metaplex.com/functions/create.html), [DefaultGuardSetArgs](https://mpl-core-candy-machine.typedoc.metaplex.com/types/DefaultGuardSetArgs.html)
+APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/functions/create.html), [DefaultGuardSetArgs](https://tpl-core-candy-machine.typedoc.trezoaplex.com/types/DefaultGuardSetArgs.html)
 
 {% /dialect %}
 {% /dialect-switcher %}

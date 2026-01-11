@@ -8,7 +8,7 @@ description: Trifle 합성 규칙의 다양한 옵션들.
 
 요구 사항이 없으며 모든 토큰의 전송을 허용합니다.
 
-## Metaplex Certified Collections
+## Trezoaplex Certified Collections
 
 토큰은 특정 컬렉션에 속해야 합니다.
 

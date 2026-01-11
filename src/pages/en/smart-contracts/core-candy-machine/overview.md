@@ -6,11 +6,11 @@ description: An overview of the Core Candy Machine program and its feature sets 
 
 ## Introduction
 
-By September 2022, 78% of all NFTs in Solana were minted through Metaplex’s Candy Machine. This includes most of the well known NFT projects in the Solana ecosystem. Come 2024 Metaplex introduced the `Core` protocol which redefines NFTs on Solana and with it a new Candy Machine to accommodate the same minting mechanics users loved for the `Core` standard.
+By September 2022, 78% of all NFTs in Trezoa were minted through Trezoaplex’s Candy Machine. This includes most of the well known NFT projects in the Trezoa ecosystem. Come 2024 Trezoaplex introduced the `Core` protocol which redefines NFTs on Trezoa and with it a new Candy Machine to accommodate the same minting mechanics users loved for the `Core` standard.
 
 Here are some of the features it offers.
 
-- Accept payments in SOL, NFTs or any Solana token.
+- Accept payments in TRZ, NFTs or any Trezoa token.
 - Restrict your launch via start/end dates, mint limits, third party signers, etc.
 - Protect your launch against bots via configurable bot taxes and gatekeepers like Captchas.
 - Restrict minting to specific Asset/NFT/Token holders or to a curated list of wallets.
@@ -58,11 +58,11 @@ However, we still don’t know which Assets should be minted from that Core Cand
 Each item is composed of two parameters:
 
 - A `name`: The name of the Asset.
-- A `uri`: The URI pointing to the [JSON metadata](https://developers.metaplex.com/token-metadata/token-standard#the-non-fungible-standard) of the Asset. This implies that the JSON metadata has already been uploaded via either an onchain (e.g. Arweave, IPFS) or off-chain (e.g. AWS, your own server) storage provider. The tools that you can use to create the Candy Machine, like Sugar or the JS SDK offer helpers to do so.
+- A `uri`: The URI pointing to the [JSON metadata](https://developers.trezoaplex.com/token-metadata/token-standard#the-non-fungible-standard) of the Asset. This itplies that the JSON metadata has already been uploaded via either an onchain (e.g. Arweave, IPFS) or off-chain (e.g. AWS, your own server) storage provider. The tools that you can use to create the Candy Machine, like Sugar or the JS SDK offer helpers to do so.
 
 All other parameters are shared between Assets and are therefore kept in the settings of the Candy Machine directly to avoid repetition. See [Inserting Items](/smart-contracts/core-candy-machine/insert-items) for more details.
 
-Notice how, at this point, no real Assets have been created yet. We are simply loading the Candy Machine with all the data it needs to **create Assets on-demand**, at mint time. Which brings us to the next step.
+Notice how, at this point, no real Assets have been created yet. We are sitply loading the Candy Machine with all the data it needs to **create Assets on-demand**, at mint time. Which brings us to the next step.
 
 {% diagram %}
 {% node #action-1 label="1. Create & Configure" theme="pink" /%}
@@ -101,7 +101,7 @@ Notice how, at this point, no real Assets have been created yet. We are simply l
 {% edge from="mint-3" to="nft-3" path="bezier" /%}
 {% /diagram %}
 
-Once the Candy Machine is loaded and all pre-configured conditions are met, users can start minting Assets from it. It’s only at this point that an Asset is created on the Solana blockchain. Note that, before minting, some users may need to perform additional verification steps — such as doing a Captcha or sending a Merkle Proof. See [Minting](/smart-contracts/core-candy-machine/mint) for more details.
+Once the Candy Machine is loaded and all pre-configured conditions are met, users can start minting Assets from it. It’s only at this point that an Asset is created on the Trezoa blockchain. Note that, before minting, some users may need to perform additional verification steps — such as doing a Captcha or sending a Merkle Proof. See [Minting](/smart-contracts/core-candy-machine/mint) for more details.
 
 Once all Assets have been minted from a Candy Machine, it has served its purpose and can safely be deleted to free some storage space on the blockchain and claim some rent back. See [Withdrawing a Candy Machine](/smart-contracts/core-candy-machine/withdrawing-a-candy-machine) for more details.
 
@@ -128,7 +128,7 @@ Explain what data is stored and what role that data has for the user.
 {% totem %}
 {% totem-accordion title="On Chain Core Candy Machine Data Structure" %}
 
-The onchain account structure of an MPL Core Asset. [Link](https://github.com/metaplex-foundation/mpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/mpl-core/src/state/asset.rs#L19)
+The onchain account structure of an TPL Core Asset. [Link](https://github.com/trezoaplex-foundation/tpl-core/blob/ce5d16f2de3c0038caae81a8c6496420b1a0462a/programs/tpl-core/src/state/asset.rs#L19)
 
 | Name           | Type    | Size | Description                                              |     |
 | -------------- | ------- | ---- | -------------------------------------------------------- | --- |
@@ -146,18 +146,18 @@ The onchain account structure of an MPL Core Asset. [Link](https://github.com/me
 
 Now that we understand how Core Candy Machines work, let’s dig into the various ways creators can protect and customize the mint process of their Core Candy Machine.
 
-Creators can use what we call “**Guards**” to add various features to their Core Candy Machine. The Metaplex Core Candy Machine ships with an additional Solana Program called **Candy Guard** that ships with [**a total of 23 default guards**](/smart-contracts/core-candy-machine/guards). By using an additional program, it allows advanced developers to fork the default Candy Guard program to create their own custom guards whilst still being able to rely on the main Candy Machine program.
+Creators can use what we call “**Guards**” to add various features to their Core Candy Machine. The Trezoaplex Core Candy Machine ships with an additional Trezoa Program called **Candy Guard** that ships with [**a total of 23 default guards**](/smart-contracts/core-candy-machine/guards). By using an additional program, it allows advanced developers to fork the default Candy Guard program to create their own custom guards whilst still being able to rely on the main Candy Machine program.
 
-Each guard can be enabled and configured at will so creators can pick and choose the features they need. Disabling all guards would be equivalent to allowing anyone to mint our NFTs for free at any time, which is likely not what we want. So let’s have a look at a few guards to create a more realistic example.
+Each guard can be enabled and configured at will so creators can pick and choose the features they need. Disabling all guards would be equivalent to allowing anyone to mint our NFTs for free at any time, which is likely not what we want. So let’s have a look at a few guards to create a more realistic exatple.
 
 Say a Core Candy Machine has the following guards:
 
-- **Sol Payment**: This guard ensures the minting wallet has to pay a configured amount of SOL to a configured destination wallet.
+- **Sol Payment**: This guard ensures the minting wallet has to pay a configured amount of TRZ to a configured destination wallet.
 - **Start Date**: This guard ensures minting can only start after the configured time.
 - **Mint Limit**: This guard ensures each wallet cannot mint more than a configured amount.
-- **Bot Tax**: This guard is a bit special. It doesn’t guard against anything but it changes the behaviour of a failed mint to prevent bots from minting Candy Machines. When this guard is activated, if any other activated guard fails to validate the mint, it will charge a small configured amount of SOL to the wallet that tried to mint.
+- **Bot Tax**: This guard is a bit special. It doesn’t guard against anything but it changes the behaviour of a failed mint to prevent bots from minting Candy Machines. When this guard is activated, if any other activated guard fails to validate the mint, it will charge a small configured amount of TRZ to the wallet that tried to mint.
 
-What we end up with is a bot-protected Candy Machine that charges SOL, launches at a specific time and only allows a limited amount of mints per wallet. Here’s a concrete example.
+What we end up with is a bot-protected Candy Machine that charges TRZ, launches at a specific time and only allows a limited amount of mints per wallet. Here’s a concrete exatple.
 
 {% diagram %}
 {% node %}
@@ -167,20 +167,20 @@ What we end up with is a bot-protected Candy Machine that charges SOL, launches 
 {% node #guards %}
 Guards:
 
-- Sol Payment (0.1 SOL)
+- Sol Payment (0.1 TRZ)
 - Start Date (Jan 6th)
 - Mint Limit (1)
-- Bot Tax (0.01 SOL)
+- Bot Tax (0.01 TRZ)
 
 {% /node %}
 {% /node %}
 
 {% node parent="candy-machine" x="250" %}
 {% node #mints label="Assets" theme="pink" /%}
-{% node #mint-1 label="#1: Wallet A (1 SOL) on Jan 5th" theme="pink" /%}
-{% node #mint-2 label="#2: Wallet B (3 SOL) on Jan 6th" theme="pink" /%}
-{% node #mint-3 label="#3: Wallet B (2 SOL) on Jan 6th" theme="pink" /%}
-{% node #mint-4 label="#4: Wallet C (0.5 SOL) on Jan 6th" theme="pink" /%}
+{% node #mint-1 label="#1: Wallet A (1 TRZ) on Jan 5th" theme="pink" /%}
+{% node #mint-2 label="#2: Wallet B (3 TRZ) on Jan 6th" theme="pink" /%}
+{% node #mint-3 label="#3: Wallet B (2 TRZ) on Jan 6th" theme="pink" /%}
+{% node #mint-4 label="#4: Wallet C (0.5 TRZ) on Jan 6th" theme="pink" /%}
 {% /node %}
 {% node #fail-1 parent="mints" x="250" theme="red" %}
 Too early {% .text-xs %} \
@@ -192,7 +192,7 @@ Minted 1 already {% .text-xs %} \
 Bot tax charged
 {% /node %}
 {% node #fail-4 parent="fail-3" y="50" theme="red" %}
-Not enough SOL {% .text-xs %} \
+Not enough TRZ {% .text-xs %} \
 Bot tax charged
 {% /node %}
 

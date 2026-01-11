@@ -1,7 +1,7 @@
 ---
 title: AppData 插件
 metaTitle: AppData 插件 | Core
-description: 了解 MPL Core AppData 插件，它为 Core Assets 提供一个安全的分区数据区域，只有数据权限才能写入。
+description: 了解 TPL Core AppData 插件，它为 Core Assets 提供一个安全的分区数据区域，只有数据权限才能写入。
 ---
 
 ## 什么是 AppData 插件？
@@ -16,10 +16,10 @@ description: 了解 MPL Core AppData 插件，它为 Core Assets 提供一个安
 
 |                       |     |
 | --------------------- | --- |
-| MPL Core Asset        | ✅  |
-| MPL Core Collection\* | ✅  |
+| TPL Core Asset        | ✅  |
+| TPL Core Collection\* | ✅  |
 
-\* MPL Core Collections 也可以使用 `LinkedAppData` 插件。
+\* TPL Core Collections 也可以使用 `LinkedAppData` 插件。
 
 ## 什么是 LinkedAppData 插件？
 
@@ -49,7 +49,7 @@ const dataAuthority = {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::types::{PluginAuthority}
+use tpl_core::types::{PluginAuthority}
 
 let data_authority = Some(PluginAuthority::Address {address: authority.key()}),
 ```
@@ -73,7 +73,7 @@ schema 确定存储在 `AppData` 插件中的数据类型。所有 schema 都将
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 // 从 Binary、Json 或 MsgPack 中选择
 const schema = ExternalPluginAdapterSchema.Json
@@ -95,12 +95,12 @@ let schema = ExternalPluginAdapterSchema::Json
 
 ## 向 Asset 添加 AppData 插件
 
-{% dialect-switcher title="向 MPL Core Asset 添加 Attribute 插件" %}
+{% dialect-switcher title="向 TPL Core Asset 添加 Attribute 插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, ExternalPluginAdapterSchema } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, ExternalPluginAdapterSchema } from '@trezoaplex-foundation/tpl-core'
 
 const assetSigner = generateSigner(umi);
 const dataAuthority = publicKey('11111111111111111111111111111111')
@@ -108,7 +108,7 @@ const dataAuthority = publicKey('11111111111111111111111111111111')
 await create(umi, {
   asset: asset.publicKey,
   name: "My Asset",
-  uri: "https://example.com/my-assets.json"
+  uri: "https://exatple.com/my-assets.json"
   plugins: [
         {
             type: 'AppData',
@@ -135,18 +135,18 @@ await addPlugin(umi, {
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddExternalPluginAdapterV1Builder,
     types::{Attribute, Attributes, Plugin,
     ExternalPluginAdapterInitInfo, AppDataInitInfo,
     PluginAuthority},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_app_data_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -300,7 +300,7 @@ let data = bincode::serialize(&data).unwrap();
 
 ### 写入数据
 
-{% dialect-switcher title="向 MPL Core Asset 添加 Attribute 插件" %}
+{% dialect-switcher title="向 TPL Core Asset 添加 Attribute 插件" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts

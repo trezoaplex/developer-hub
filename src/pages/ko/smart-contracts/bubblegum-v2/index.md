@@ -4,7 +4,7 @@ metaTitle: 개요 | Bubblegum V2
 description: Bubblegum V2와 압축된 NFT에 대한 고수준 개요를 제공합니다.
 ---
 
-Bubblegum V2는 Solana에서 압축된 NFT(cNFT)를 생성하고 상호 작용하기 위한 Metaplex Protocol 프로그램의 최신 반복입니다. 대규모 운영을 위해 구축된 Bubblegum V2는 원본 Bubblegum의 모든 장점을 유지하면서 강력한 새 기능을 도입합니다. 압축된 NFT는 온체인에서 데이터를 저장하는 방식을 재고함으로써 NFT 생성을 새로운 규모로 확장할 수 있게 합니다. {% .lead %}
+Bubblegum V2는 Trezoa에서 압축된 NFT(cNFT)를 생성하고 상호 작용하기 위한 Trezoaplex Protocol 프로그램의 최신 반복입니다. 대규모 운영을 위해 구축된 Bubblegum V2는 원본 Bubblegum의 모든 장점을 유지하면서 강력한 새 기능을 도입합니다. 압축된 NFT는 온체인에서 데이터를 저장하는 방식을 재고함으로써 NFT 생성을 새로운 규모로 확장할 수 있게 합니다. {% .lead %}
 
 {% callout %}
 Please note that certain Bubblegum V2 instructions will require protocol fees. Please review the [Protocol Fees](/protocol-fees) page for up-to-date information.
@@ -16,7 +16,7 @@ Please note that certain Bubblegum V2 instructions will require protocol fees. P
 
 {% quick-link title="시작하기" icon="InboxArrowDown" href="/ko/smart-contracts/bubblegum-v2/sdk" description="원하는 언어나 라이브러리를 찾아 압축된 NFT를 시작하세요." /%}
 
-{% quick-link title="API 참조" icon="CodeBracketSquare" href="https://mpl-bubblegum.typedoc.metaplex.com/" target="_blank" description="특정한 것을 찾고 계신가요? API 참조를 살펴보고 답을 찾아보세요." /%}
+{% quick-link title="API 참조" icon="CodeBracketSquare" href="https://tpl-bubblegum.typedoc.trezoaplex.com/" target="_blank" description="특정한 것을 찾고 계신가요? API 참조를 살펴보고 답을 찾아보세요." /%}
 
 {% /quick-links %}
 
@@ -25,12 +25,12 @@ Please note that certain Bubblegum V2 instructions will require protocol fees. P
 Bubblegum V2는 원본 Bubblegum 프로그램의 기반 위에 구축되면서 여러 강력한 새 기능을 도입합니다:
 
 - **동결 및 해동 기능**: 두 가지 유형의 동결/해동이 가능합니다: 1) cNFT 소유자는 자산 수준 제어를 위해 리프 위임자에게 동결 권한을 위임할 수 있어 특정 이벤트 중 전송을 방지하거나 베스팅 메커니즘을 구현하는 등 다양한 사용 사례에 유연성을 제공합니다. 2) 컬렉션 생성 시 `PermanentFreezeDelegate` 플러그인이 활성화된 경우, 프로젝트 제작자는 컬렉션 전체 제어를 위해 영구 동결 위임자를 통해 cNFT를 동결하고 해동할 수 있습니다
-- **MPL-Core 컬렉션 통합**: Bubblegum V2 NFT는 이제 토큰 메타데이터 컬렉션에 제한되지 않고 MPL-Core 컬렉션에 추가될 수 있어 더 넓은 Metaplex 생태계와의 유연성과 통합을 제공합니다.
-- **로열티 강제**: Bubblegum V2는 [MPL-Core](/smart-contracts/core) 컬렉션을 사용하므로 `ProgramDenyList`를 사용하여 cNFT에 로열티를 강제할 수 있습니다.
+- **TPL-Core 컬렉션 통합**: Bubblegum V2 NFT는 이제 토큰 메타데이터 컬렉션에 제한되지 않고 TPL-Core 컬렉션에 추가될 수 있어 더 넓은 Trezoaplex 생태계와의 유연성과 통합을 제공합니다.
+- **로열티 강제**: Bubblegum V2는 [TPL-Core](/smart-contracts/core) 컬렉션을 사용하므로 `ProgramDenyList`를 사용하여 cNFT에 로열티를 강제할 수 있습니다.
 - **소울바운드 NFT**: cNFT는 이제 소울바운드(양도 불가능)로 만들 수 있어 소유자의 지갑에 영구적으로 바인딩됩니다. 이는 자격증명, 참석 증명, 신원 확인 등에 완벽합니다. 컬렉션 생성 시 `PermanentFreezeDelegate` 플러그인이 활성화되어야 합니다.
 - **영구 전송 허용**: 컬렉션에서 `PermanentTransferDelegate` 플러그인이 활성화된 경우 영구 전송 위임자는 리프 소유자의 상호 작용 없이 cNFT를 새 소유자에게 전송할 수 있습니다.
 - **권한에 의한 소각**: 컬렉션에 `PermanentBurnDelegate` 플러그인이 활성화된 경우, 위임자는 리프 소유자의 서명 없이 NFT를 소각할 수 있습니다.
-- **속성**: MPL-Core `attributes` 플러그인을 사용하여 컬렉션 수준에서 속성 데이터를 추가할 수 있습니다.
+- **속성**: TPL-Core `attributes` 플러그인을 사용하여 컬렉션 수준에서 속성 데이터를 추가할 수 있습니다.
 
 위 기능들이 작동하도록 하기 위해 Bubblegum V2는 새로운 리프 스키마(`LeafSchemaV2`)를 도입합니다. Bubblegum V2에서 사용되는 리프에 대해 더 자세히 알아보려면 다음 섹션을 확인하세요.
 
@@ -38,7 +38,7 @@ Bubblegum V2는 원본 Bubblegum 프로그램의 기반 위에 구축되면서 �
 
 Bubblegum V2는 추가 기능을 지원하면서 이전 버전과의 호환성을 유지하는 새로운 리프 스키마(LeafSchemaV2)를 도입합니다. 이 새로운 스키마는 다음을 가능하게 합니다:
 
-- 기존 토큰 메타데이터 대신 MPL-Core 컬렉션과의 통합
+- 기존 토큰 메타데이터 대신 TPL-Core 컬렉션과의 통합
 - 동결/해동 기능 지원
 - 소울바운드 기능 활성화
 
@@ -105,7 +105,7 @@ Bubblegum V2는 추가 기능을 지원하면서 이전 버전과의 호환성�
 
 이는 중요한 질문으로 이어집니다: NFT 데이터는 어디에 저장되나요?
 
-## Metaplex DAS API
+## Trezoaplex DAS API
 
 새로운 압축된 NFT를 민팅할 때 해당 데이터가 해싱되어 머클 트리에 새로운 리프로 추가됩니다. 하지만 더 있습니다. 추가로 전체 NFT 데이터가 압축된 NFT를 생성한 트랜잭션에 저장됩니다. 마찬가지로 압축된 NFT가 업데이트되면 업데이트된 데이터가 다시 한 번 변경 로그로 트랜잭션에 저장됩니다. 따라서 해당 데이터를 추적하는 계정은 없지만 원장의 모든 이전 트랜잭션을 살펴보고 해당 정보를 찾을 수 있습니다.
 
@@ -128,9 +128,9 @@ Bubblegum V2는 추가 기능을 지원하면서 이전 버전과의 호환성�
 
 {% /diagram %}
 
-하나의 NFT 데이터를 가져오기 위해 수백만 개의 트랜잭션을 매번 크롤링하는 것은 최고의 사용자 경험이 아닙니다. 따라서 압축된 NFT는 일부 RPC가 실시간으로 해당 정보를 인덱싱하여 최종 사용자로부터 이를 추상화하는 것에 의존합니다. 압축된 NFT를 가져올 수 있게 하는 결과 RPC API를 **Metaplex DAS API**라고 합니다.
+하나의 NFT 데이터를 가져오기 위해 수백만 개의 트랜잭션을 매번 크롤링하는 것은 최고의 사용자 경험이 아닙니다. 따라서 압축된 NFT는 일부 RPC가 실시간으로 해당 정보를 인덱싱하여 최종 사용자로부터 이를 추상화하는 것에 의존합니다. 압축된 NFT를 가져올 수 있게 하는 결과 RPC API를 **Trezoaplex DAS API**라고 합니다.
 
-모든 RPC가 DAS API를 지원하는 것은 아닙니다. 따라서 애플리케이션에서 압축된 NFT를 사용할 때 적절한 RPC를 선택하려면 ["Metaplex DAS API RPC"](/ko/rpc-providers) 페이지에 관심이 있을 수 있습니다.
+모든 RPC가 DAS API를 지원하는 것은 아닙니다. 따라서 애플리케이션에서 압축된 NFT를 사용할 때 적절한 RPC를 선택하려면 ["Trezoaplex DAS API RPC"](/ko/rpc-providers) 페이지에 관심이 있을 수 있습니다.
 
 이에 대해 더 자세히 설명하는 고급 ["NFT 데이터 저장 및 인덱싱"](/ko/smart-contracts/bubblegum-v2/stored-nft-data) 가이드에서 다룹니다.
 

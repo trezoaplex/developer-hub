@@ -1,7 +1,7 @@
 ---
 title: Freeze Execute
 metaTitle: Freeze Execute Plugin | Core
-description: MPL Core Asset Freeze Execute Plugin에 대해 알아보세요. 'Freeze Execute' 플러그인은 Execute 라이프사이클 이벤트를 동결하여 에셋이 임의의 명령을 실행하는 것을 방지할 수 있습니다.
+description: TPL Core Asset Freeze Execute Plugin에 대해 알아보세요. 'Freeze Execute' 플러그인은 Execute 라이프사이클 이벤트를 동결하여 에셋이 임의의 명령을 실행하는 것을 방지할 수 있습니다.
 ---
 
 ## 개요
@@ -14,7 +14,7 @@ Freeze Execute Plugin은 Asset에서 Execute 라이프사이클 이벤트를 동
 
 Freeze Execute Plugin은 특히 다음과 같은 시나리오에서 유용합니다:
 
-- **Backed NFT**: 기본 에셋(SOL, 토큰)의 소유권을 나타내는 NFT를 잠가 무단 출금을 방지
+- **Backed NFT**: 기본 에셋(TRZ, 토큰)의 소유권을 나타내는 NFT를 잠가 무단 출금을 방지
 - **에스크로 없는 에셋 관리**: 소유권을 이전하지 않고 금융 운영에 관련된 동안 에셋을 동결
 - **스테이킹 프로토콜**: 소유권을 유지하면서 스테이킹 기간 동안 에셋 실행을 방지
 - **스마트 컨트랙트 보안**: 복잡한 작업을 실행할 수 있는 에셋에 보호 계층 추가
@@ -26,8 +26,8 @@ Freeze Execute Plugin은 특히 다음과 같은 시나리오에서 유용합니
 
 |                     |     |
 | ------------------- | --- |
-| MPL Core Asset      | ✅  |
-| MPL Core Collection | ✅  |
+| TPL Core Asset      | ✅  |
+| TPL Core Collection | ✅  |
 
 ## Arguments
 
@@ -41,16 +41,16 @@ Freeze Execute Plugin은 특히 다음과 같은 시나리오에서 유용합니
 
 `addPlugin` 명령은 Asset에 Freeze Execute Plugin을 추가합니다. 이 플러그인을 통해 Asset의 Execute 기능을 동결하여 임의의 명령 실행을 방지할 수 있습니다.
 
-{% dialect-switcher title="MPL Core Asset에 Freeze Execute Plugin 추가" %}
+{% dialect-switcher title="TPL Core Asset에 Freeze Execute Plugin 추가" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { addPlugin, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { addPlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
 
   const assetAddress = publicKey('11111111111111111111111111111111')
 
@@ -66,7 +66,7 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 {% dialect title="Rust CPI" id="rust-cpi" %}
 
 ```rust
-AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
+AddPluginV1CpiBuilder::new(ctx.accounts.tpl_core_program)
     .asset(ctx.accounts.asset)
     .collection(Some(ctx.accounts.collection))
     .authority(Some(ctx.accounts.authority))
@@ -80,16 +80,16 @@ AddPluginV1CpiBuilder::new(ctx.accounts.mpl_core_program)
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::AddPluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn add_freeze_execute_plugin() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -131,19 +131,19 @@ pub async fn add_freeze_execute_plugin() {
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { create, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { create, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetSigner = generateSigner(umi)
   const delegateAddress = generateSigner(umi)
 
   await create(umi, {
     asset: assetSigner,
     name: 'My Asset',
-    uri: 'https://example.com/my-asset.json',
+    uri: 'https://exatple.com/my-asset.json',
     plugins: [
       {
         type: 'FreezeExecute',
@@ -166,18 +166,18 @@ Freeze Execute Plugin은 컬렉션에도 적용할 수 있습니다:
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from '@metaplex-foundation/umi'
-import { createCollection, mplCore } from '@metaplex-foundation/mpl-core'
-import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
+import { generateSigner } from '@trezoaplex-foundation/umi'
+import { createCollection, tplCore } from '@trezoaplex-foundation/tpl-core'
+import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const collectionSigner = generateSigner(umi)
 
   await createCollection(umi, {
     collection: collectionSigner,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     plugins: [{ type: 'FreezeExecute', frozen: false }],
   }).sendAndConfirm(umi)
 })()
@@ -190,15 +190,15 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults'
 
 `updatePlugin` 명령을 사용하여 Asset의 Execute 기능을 동결하여 동결이 해제될 때까지 임의의 명령 실행을 방지할 수 있습니다.
 
-{% dialect-switcher title="MPL Core Asset에서 Execute 작업 동결" %}
+{% dialect-switcher title="TPL Core Asset에서 Execute 작업 동결" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -229,16 +229,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn freeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -280,15 +280,15 @@ pub async fn freeze_execute_operations() {
 
 `updatePlugin` 명령을 사용하여 Asset의 Execute 기능 동결을 해제하여 임의의 명령을 실행할 수 있는 기능을 복원할 수도 있습니다.
 
-{% dialect-switcher title="MPL Core Asset에서 Execute 작업 동결 해제" %}
+{% dialect-switcher title="TPL Core Asset에서 Execute 작업 동결 해제" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { createUmi, publicKey } from '@metaplex-foundation/umi'
-import { updatePlugin, mplCore } from '@metaplex-foundation/mpl-core'
+import { createUmi, publicKey } from '@trezoaplex-foundation/umi'
+import { updatePlugin, tplCore } from '@trezoaplex-foundation/tpl-core'
 
 ;(async () => {
-  const umi = createUmi('https://api.devnet.solana.com').use(mplCore())
+  const umi = createUmi('https://api.devnet.trezoa.com').use(tplCore())
   const assetAddress = publicKey('11111111111111111111111111111111')
 
   await updatePlugin(umi, {
@@ -319,16 +319,16 @@ UpdatePluginV1CpiBuilder::new(&ctx.accounts.core_program.to_account_info())
 {% dialect title="Rust" id="rust" %}
 
 ```rust
-use mpl_core::{
+use tpl_core::{
     instructions::UpdatePluginV1Builder,
     types::{FreezeExecute, Plugin},
 };
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn unfreeze_execute_operations() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -378,12 +378,12 @@ Freeze Execute Plugin은 누가 execute 작업을 동결/해제할 수 있는지
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner } from "@metaplex-foundation/umi";
-import { create, mplCore } from "@metaplex-foundation/mpl-core";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { generateSigner } from "@trezoaplex-foundation/umi";
+import { create, tplCore } from "@trezoaplex-foundation/tpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   const assetSigner = generateSigner(umi);
   const delegateAddress = generateSigner(umi);
@@ -391,7 +391,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "My Asset",
-    uri: "https://example.com/my-asset.json",
+    uri: "https://exatple.com/my-asset.json",
     plugins: [
       {
         type: "FreezeExecute",
@@ -421,7 +421,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
 
 ## 예시 사용 사례: Backed NFT
 
-Freeze Execute Plugin의 일반적인 사용 사례는 NFT가 기본 에셋(SOL이나 토큰 등)의 소유권을 나타내고 execute 명령을 통해 출금할 수 있는 "backed NFT"를 만드는 것입니다. 플러그인을 통해 이러한 execute 작업을 일시적으로 동결할 수 있습니다.
+Freeze Execute Plugin의 일반적인 사용 사례는 NFT가 기본 에셋(TRZ이나 토큰 등)의 소유권을 나타내고 execute 명령을 통해 출금할 수 있는 "backed NFT"를 만드는 것입니다. 플러그인을 통해 이러한 execute 작업을 일시적으로 동결할 수 있습니다.
 
 {% dialect-switcher title="Backed NFT 예시" %}
 {% dialect title="JavaScript" id="js" %}
@@ -430,23 +430,23 @@ Freeze Execute Plugin의 일반적인 사용 사례는 NFT가 기본 에셋(SOL�
 import {
   generateSigner,
   publicKey,
-  sol,
+  trz,
   createNoopSigner,
   keypairIdentity,
-} from "@metaplex-foundation/umi";
+} from "@trezoaplex-foundation/umi";
 import {
   create,
   execute,
   findAssetSignerPda,
   updatePlugin,
   fetchAsset,
-  mplCore,
-} from "@metaplex-foundation/mpl-core";
-import { transferSol } from "@metaplex-foundation/mpl-toolbox";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+  tplCore,
+} from "@trezoaplex-foundation/tpl-core";
+import { transferSol } from "@trezoaplex-foundation/tpl-toolbox";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 
 (async () => {
-  const umi = createUmi("https://api.devnet.solana.com").use(mplCore());
+  const umi = createUmi("https://api.devnet.trezoa.com").use(tplCore());
 
   //사용자의 지갑을 대신 사용하세요
   const wallet = generateSigner(umi);
@@ -458,7 +458,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
   await create(umi, {
     asset: assetSigner,
     name: "Backed NFT",
-    uri: "https://example.com/backed-nft.json",
+    uri: "https://exatple.com/backed-nft.json",
     plugins: [{ type: "FreezeExecute", frozen: true }],
   }).sendAndConfirm(umi);
 
@@ -467,11 +467,11 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     asset: assetSigner.publicKey,
   });
 
-  // 3. NFT를 "백업"하기 위해 SOL 입금
+  // 3. NFT를 "백업"하기 위해 TRZ 입금
   await transferSol(umi, {
     source: umi.identity,
     destination: publicKey(assetSignerPda),
-    amount: sol(0.01), // 0.01 SOL 백업
+    amount: trz(0.01), // 0.01 TRZ 백업
   }).sendAndConfirm(umi);
 
   // 4. 동결된 동안 Execute 작업이 차단됨
@@ -482,7 +482,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
       instructions: transferSol(umi, {
         source: createNoopSigner(publicKey(assetSignerPda)),
         destination: generateSigner(umi).publicKey,
-        amount: sol(0.001),
+        amount: trz(0.001),
       }),
     }).sendAndConfirm(umi, { send: { skipPreflight: true } });
   } catch (e) {
@@ -502,7 +502,7 @@ import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
     instructions: transferSol(umi, {
       source: createNoopSigner(publicKey(assetSignerPda)),
       destination: recipient.publicKey,
-      amount: sol(0.001),
+      amount: trz(0.001),
     }),
   }).sendAndConfirm(umi);
 })();

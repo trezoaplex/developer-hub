@@ -1,11 +1,11 @@
 ---
 title: 公開キーと署名者
 metaTitle: 公開キーと署名者 | Umi
-description: Metaplex Umiでの公開キーと署名者
+description: Trezoaplex Umiでの公開キーと署名者
 ---
 このページでは、EdDSAインターフェースによって部分的に可能になったUmiでの公開キーと署名者の管理方法を見ていきます。
 
-[EdDSAインターフェース](https://umi.typedoc.metaplex.com/interfaces/umi.EddsaInterface.html)は、EdDSAアルゴリズムを使用してキーペアの作成、PDAの検索、メッセージの署名/検証に使用されます。このインターフェースを直接使用するか、このインターフェースに委託してより良い開発者エクスペリエンスを提供するヘルパーメソッドを使用できます。
+[EdDSAインターフェース](https://umi.typedoc.trezoaplex.com/interfaces/umi.EddsaInterface.html)は、EdDSAアルゴリズムを使用してキーペアの作成、PDAの検索、メッセージの署名/検証に使用されます。このインターフェースを直接使用するか、このインターフェースに委託してより良い開発者エクスペリエンスを提供するヘルパーメソッドを使用できます。
 
 これをユースケースごとに取り組んでみましょう。
 
@@ -87,8 +87,8 @@ const pda = umi.eddsa.findPda(programId, seeds);
 各シードは`Uint8Array`としてシリアライズされる必要があります。シリアライザーについて詳しくは[シリアライザーページ](serializers)で学べますが、指定されたミントアドレスのメタデータPDAを見つける方法を示す簡単な例を以下に示します。
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi';
-import { publicKey as publicKeySerializer, string } from '@metaplex-foundation/umi/serializers';
+import { publicKey } from '@trezoaplex-foundation/umi';
+import { publicKey as publicKeySerializer, string } from '@trezoaplex-foundation/umi/serializers';
 
 const tokenMetadataProgramId = publicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
@@ -98,10 +98,10 @@ const metadata = umi.eddsa.findPda(tokenMetadataProgramId, [
 ]);
 ```
 
-ほとんどの場合、プログラムは特定のPDAを見つけるためのヘルパーメソッドを提供することに注意してください。たとえば、上記のコードスニペットは、[`@metaplex-foundation/mpl-token-metadata`](https://github.com/metaplex-foundation/mpl-token-metadata) [Kinobi](kinobi)生成ライブラリの`findMetadataPda`メソッドを使用して次のように簡略化できます。
+ほとんどの場合、プログラムは特定のPDAを見つけるためのヘルパーメソッドを提供することに注意してください。たとえば、上記のコードスニペットは、[`@trezoaplex-foundation/tpl-token-metadata`](https://github.com/metaplex-foundation/tpl-token-metadata) [Kinobi](kinobi)生成ライブラリの`findMetadataPda`メソッドを使用して次のように簡略化できます。
 
 ```ts
-import { findMetadataPda } from '@metaplex-foundation/mpl-token-metadata';
+import { findMetadataPda } from '@trezoaplex-foundation/tpl-token-metadata';
 
 const metadata = findMetadataPda(umi, { mint })
 ```

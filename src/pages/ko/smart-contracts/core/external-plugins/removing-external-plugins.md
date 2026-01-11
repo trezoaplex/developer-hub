@@ -12,8 +12,8 @@ description: Core Asset과 Collection에서 외부 플러그인 어댑터를 제
 Asset에서 외부 플러그인 어댑터를 제거하려면 `removePlugin()` 함수를 사용해야 합니다.
 
 ```ts
-import {publicKey } from '@metaplex-foundation/umi'
-import { removePlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import {publicKey } from '@trezoaplex-foundation/umi'
+import { removePlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const asset = publicKey('1111111111111111111111111111111')
 const oracleAccount = publicKey('2222222222222222222222222222222')
@@ -34,13 +34,13 @@ await removePlugin(umi, {
 Asset에서 외부 플러그인 어댑터를 제거하려면 `RemoveExternalPluginAdapterV1Builder()` 함수를 사용해야 합니다.
 
 ```rust
-use mpl_core::{instructions::RemoveExternalPluginAdapterV1Builder, types::ExternalPluginAdapterKey};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::RemoveExternalPluginAdapterV1Builder, types::ExternalPluginAdapterKey};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn remove_external_plugin_adapter_from_asset() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let asset = Pubkey::from_str("11111111111111111111111111111111").unwrap();
@@ -84,8 +84,8 @@ pub async fn remove_external_plugin_adapter_from_asset() {
 Collection에서 외부 플러그인 어댑터를 제거하려면 `removeCollectionPlugin()` 함수를 사용해야 합니다.
 
 ```ts
-import { publicKey } from '@metaplex-foundation/umi'
-import { removeCollectionPlugin, CheckResult } from '@metaplex-foundation/mpl-core'
+import { publicKey } from '@trezoaplex-foundation/umi'
+import { removeCollectionPlugin, CheckResult } from '@trezoaplex-foundation/tpl-core'
 
 const collection = publicKey('1111111111111111111111111111111')
 const oracleAccount = publicKey('2222222222222222222222222222222')
@@ -107,13 +107,13 @@ Collection에서 외부 플러그인 어댑터를 제거하려면 `RemoveCollect
 
 ```rust
 
-use mpl_core::{instructions::RemoveCollectionExternalPluginAdapterV1Builder, types::ExternalPluginAdapterKey};
-use solana_client::nonblocking::rpc_client;
-use solana_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
+use tpl_core::{instructions::RemoveCollectionExternalPluginAdapterV1Builder, types::ExternalPluginAdapterKey};
+use trezoa_client::nonblocking::rpc_client;
+use trezoa_sdk::{pubkey::Pubkey, signature::Keypair, signer::Signer, transaction::Transaction};
 use std::str::FromStr;
 
 pub async fn remove_external_plugin_adapter_from_collection() {
-    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.solana.com".to_string());
+    let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_string());
 
     let authority = Keypair::new();
     let collection = Pubkey::from_str("11111111111111111111111111111111").unwrap();

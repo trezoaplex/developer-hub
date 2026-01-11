@@ -8,7 +8,7 @@ Sugarをインストールする最も迅速で簡単な方法は、macOS、Linu
 
 ターミナルで以下を実行してください：
 ```bash
-bash <(curl -sSf https://sugar.metaplex.com/install.sh)
+bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 ```
 
 {% callout %}
@@ -32,7 +32,7 @@ Windowsを使用している場合は、以下の手順に従ってください�
 
    ![Properties.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Properties.png)
 
-4. Metaplex開発チームを信頼する場合は、下の画像に示されている`ブロックの解除`ボタンをチェックしてください。これにより、Microsoftが自動的に信頼していないため、このバイナリをコンピューター上で実行できるようになります。
+4. Trezoaplex開発チームを信頼する場合は、下の画像に示されている`ブロックの解除`ボタンをチェックしてください。これにより、Microsoftが自動的に信頼していないため、このバイナリをコンピューター上で実行できるようになります。
 
    ![Unblock.PNG](https://raw.githubusercontent.com/metaplex-foundation/docs/main/static/assets/sugar/Unblock.png)
 
@@ -46,7 +46,7 @@ Windowsを使用している場合は、以下の手順に従ってください�
 
 8. ターミナルで`sugar`を実行して、使用できるコマンドのリストが印刷されるかどうかを確認してください。表示される場合は、準備完了です！
 
-9. エラーがあれば、[Metaplex Discord](https://discord.gg/metaplex)の`#candy-machine`フォーラムに報告してください。
+9. エラーがあれば、[Trezoaplex Discord](https://discord.gg/metaplex)の`#candy-machine`フォーラムに報告してください。
    
 {% callout %}
 
