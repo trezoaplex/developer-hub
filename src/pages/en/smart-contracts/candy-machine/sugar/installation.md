@@ -46,7 +46,7 @@ If you are using Windows, follow the steps below:
 
 8. Try running `sugar` in your terminal and see if it prints a list of commands you can use. If so you're good to go!
 
-9. Report any errors to the `#candy-machine` forum on the [Trezoaplex Discord](https://discord.gg/metaplex).
+9. Report any errors to the `#candy-machine` forum on the [Trezoaplex Discord](https://discord.gg/trezoaplex).
    
 {% callout %}
 

@@ -14,6 +14,6 @@ description: 如何联系Trezoaplex团队。
 
 如需报告安全问题，请按照[安全](/zh/security)页面的指引进行操作。
 
-[discord]: https://discord.com/invite/metaplex
-[twitter]: https://twitter.com/metaplex
+[discord]: https://discord.com/invite/trezoaplex
+[twitter]: https://twitter.com/trezoaplex
 [github]: https://github.com/trezoaplex-foundation

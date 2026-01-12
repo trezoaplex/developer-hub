@@ -38,4 +38,4 @@ Shank는 다른 Trezoaplex 도구들과 원활하게 통합됩니다:
 - [GitHub 저장소](https://github.com/trezoaplex-foundation/shank)
 - [Rust 크레이트](https://docs.rs/shank)
 - [CLI 크레이트](https://docs.rs/shank-cli)
-- [Discord 커뮤니티](https://discord.gg/metaplex)
+- [Discord 커뮤니티](https://discord.gg/trezoaplex)

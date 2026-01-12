@@ -38,7 +38,7 @@ repositories {
 	...
 	maven {
        name = "GitHubPackages"
-       url = "https://github.com/trezoaplex-foundation/metaplex-android"
+       url = "https://github.com/trezoaplex-foundation/trezoaplex-android"
        credentials {
 		   username = "<YOUR_GITHUB_USERNAME>"
 		   password = "<YOUR_GITHUB_TOKENS>"
@@ -53,7 +53,7 @@ repositories {
 ```
 dependencies {
 	...
-	itplementation 'com.trezoaplex:metaplex:+' // バージョンを設定
+	itplementation 'com.trezoaplex:trezoaplex:+' // バージョンを設定
 }
 ```
 
@@ -76,7 +76,7 @@ repositories {
 ```
 dependencies {
 	...
-	itplementation 'com.github.trezoaplex-foundation:metaplex-android:{version}'
+	itplementation 'com.github.trezoaplex-foundation:trezoaplex-android:{version}'
 }
 ```
 
@@ -93,7 +93,7 @@ val ownerPublicKey = PublicKey("<Any PublicKey>")
 val trezoaConnection = TrezoaConnectionDriver(RPCEndpoint.mainnetBetaTrezoa)
 val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
 val storageDriver = OkHttpSharedStorageDriver()
-val metaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
+val trezoaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
 ```
 
 # 使用方法
@@ -115,7 +115,7 @@ NFTモジュールは`Trezoaplex.nft`を介してアクセスでき、以下の�
 以下のコードスニペットは、publicKeyからNFTを取得するために使用できる基本的なものです。このユースケースはウォレットにとって非常に一般的です：
 
 ```kotlin
-metaplex.nft.findByMint(mintPublicKey){
+trezoaplex.nft.findByMint(mintPublicKey){
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -159,7 +159,7 @@ class NFT(
 これらのプロパティを読み込むには、`Nft`オブジェクトの`metadata`プロパティを実行する必要があります。
 
 ```kotlin
-nft..metadata(metaplex) { result ->
+nft..metadata(trezoaplex) { result ->
 	it.onSuccess {
 		...
 	}.onFailure {
@@ -189,7 +189,7 @@ Trezoaplex Auction Houseプロトコルにより、誰でも分散型販売契�
 `findAuctionHouseByAddress`メソッドは公開鍵を受け入れ、AuctionHouseオブジェクトを返すか、指定されたアドレスにAuctionHouseが見つからなかった場合はエラーを返します。
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByAddress(addressPublicKey).getOrNull()
 ```
 
 ### findAuctionHouseByCreatorAndMint
@@ -197,13 +197,13 @@ val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByAddress
 `findAuctionHouseByCreatorAndMint`メソッドは公開鍵を受け入れ、AuctionHouseオブジェクトを返すか、指定されたアドレスにAuctionHouseが見つからなかった場合はエラーを返します。
 
 ```kotlin
-val theAuctionHouse: AuctionHouse? = metaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
+val theAuctionHouse: AuctionHouse? = trezoaplex.auctions.findAuctionHouseByCreatorAndMint(creatorPublicKey, mintPublicKey).getOrNull()
 ```
 
 返される`AuctionHouse`モデルには、チェーン上のAuction Houseアカウントに関する詳細が含まれます。将来的には、このモデルを使用してオークションと対話し、取引を実行する`AuctionHouseClient`インスタンスを構築します。
 
 ## アイデンティティ
-`Trezoaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
+`Trezoaplex`インスタンスの現在のアイデンティティは`trezoaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
 
 このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはtrezoa apiインスタンスが必要です
 
@@ -236,7 +236,7 @@ interface IdentityDriver {
 
 ## ストレージ
 
-`metaplex.storage()`を使用して現在のストレージドライバーにアクセスでき、次のインターフェースにアクセスできます。
+`trezoaplex.storage()`を使用して現在のストレージドライバーにアクセスでき、次のインターフェースにアクセスできます。
 
 ```kotlin
 interface StorageDriver {
@@ -256,7 +256,7 @@ interface StorageDriver {
 
 ## サンプルアプリ
 
-SDKには[サンプルアプリ](https://github.com/trezoaplex-foundation/metaplex-android/tree/main/satple)が付属しています。クローンして電話で実行し、役立つものを取ってください。
+SDKには[サンプルアプリ](https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple)が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
-[github]: https://github.com/trezoaplex-foundation/metaplex-android
-[satple]: https://github.com/trezoaplex-foundation/metaplex-android/tree/main/satple
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-android
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-android/tree/main/satple

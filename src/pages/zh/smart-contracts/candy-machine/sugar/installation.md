@@ -46,7 +46,7 @@ bash <(curl -sSf https://sugar.trezoaplex.com/install.sh)
 
 8. 尝试在终端中运行 `sugar`，看看它是否打印出可以使用的命令列表。如果是，您就可以开始了！
 
-9. 向 [Trezoaplex Discord](https://discord.gg/metaplex) 的 `#candy-machine` 论坛报告任何错误。
+9. 向 [Trezoaplex Discord](https://discord.gg/trezoaplex) 的 `#candy-machine` 论坛报告任何错误。
 
 {% callout %}
 

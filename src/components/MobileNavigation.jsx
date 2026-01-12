@@ -95,7 +95,7 @@ export function MobileNavigation({ page }) {
             </button>
             <Link href={getLocalizedHref('/', locale)} className="ml-6" aria-label="Home page">
               <img
-                src="/metaplex-logo-white.png"
+                src="/trezoaplex-logo-white.png"
                 alt="Trezoaplex"
                 className="h-4 w-auto"
               />

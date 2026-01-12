@@ -14,7 +14,7 @@ description: キャンディマシンの管理方法を説明します。
 
 SDKはこれをさらに推し進め、すべての新しいキャンディマシンアカウントを、ミントプロセスに影響を与えるすべてのアクティブなガードを追跡する新しいキャンディガードアカウントと関連付けます。このページではキャンディマシンアカウントに焦点を当てますが、キャンディガードアカウントとそれで何ができるかについては[専用ページ](/ja/smart-contracts/candy-machine/guards)で詳しく説明します。
 
-キャンディマシンは[コレクションNFTと関連付けられる必要があり](/ja/smart-contracts/candy-machine/settings#metaplex-certified-collections)、その更新権限がこの操作を承認する必要があることを覚えておいてください。キャンディマシン用のコレクションNFTをまだ持っていない場合、SDKがそれも支援できます。
+キャンディマシンは[コレクションNFTと関連付けられる必要があり](/ja/smart-contracts/candy-machine/settings#trezoaplex-certified-collections)、その更新権限がこの操作を承認する必要があることを覚えておいてください。キャンディマシン用のコレクションNFTをまだ持っていない場合、SDKがそれも支援できます。
 
 {% callout type="note" title="ランダム性" %}
 

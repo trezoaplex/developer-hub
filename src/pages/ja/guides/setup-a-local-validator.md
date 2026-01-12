@@ -144,26 +144,26 @@ console.log(`Transaction Submitted! https://trezoa.fm/tx/${signature}?cluster=lo
 
 ローカルバリデータのセットアップと管理の基本を理解したら、**bashスクリプト**を通じてパーソナライズされたローカルバリデータを作成・管理できます。
 
-例えば、主要なTrezoaplexプログラム（`tpl-token-metadata`、`tpl-bubblegum`、`tpl-core`）を含む`metaplex-local-validator`を作成できます。
+例えば、主要なTrezoaplexプログラム（`tpl-token-metadata`、`tpl-bubblegum`、`tpl-core`）を含む`trezoaplex-local-validator`を作成できます。
 
 ### ディレクトリの設定とプログラムデータのダウンロード
 
 まず、ローカルバリデータに必要なプログラムを保存するためのディレクトリをパス内に作成します。
 
 ```
-mkdir ~/.local/share/metaplex-local-validator
+mkdir ~/.local/share/trezoaplex-local-validator
 ```
 
 次に、指定されたアドレスからこのディレクトリにプログラムデータをダウンロードします。
 
 ```
-trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so
+trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so
 ```
 ```
-trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so
+trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so
 ```
 ```
-trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so
+trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so
 ```
 
 {% totem %}
@@ -198,7 +198,7 @@ trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/s
 次を使用して新しいスクリプトファイルを開くことから始めます：
 
 ```
-sudo nano /usr/local/bin/metaplex-local-validator
+sudo nano /usr/local/bin/trezoaplex-local-validator
 ```
 
 **注意**: /usr/local/binディレクトリが存在しない場合、`sudo mkdir -p -m 775 /usr/local/bin`を使用して作成できます。
@@ -209,7 +209,7 @@ sudo nano /usr/local/bin/metaplex-local-validator
 #!/bin/bash
 
 # バリデータコマンド
-COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so"
+COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so"
 
 # スクリプトに渡された追加引数を追加
 for arg in "$@"
@@ -226,11 +226,11 @@ eval $COMMAND
 スクリプトの準備ができたら、実行できるように権限を変更します：
 
 ```
-sudo chmod +x /usr/local/bin/metaplex-local-validator
+sudo chmod +x /usr/local/bin/trezoaplex-local-validator
 ```
 
 最後に、プロジェクトフォルダ内で新しいバリデータをテストします：
 
 ```
-metaplex-local-validator
+trezoaplex-local-validator
 ```

@@ -22,7 +22,7 @@ https://api.devnet.trezoa.com
 
 ![](https://i.imgur.com/1GmCbcu.png#radius")
 
-在上面来自[Trezoa文档](https://docs.trezoa.com/cluster/rpc-endpoints)的图片中，您可以看到Mainnet Beta使用主网API节点的速率限制。主网节点目前不支持[Trezoaplex DAS API](#metaplex-das-api)。
+在上面来自[Trezoa文档](https://docs.trezoa.com/cluster/rpc-endpoints)的图片中，您可以看到Mainnet Beta使用主网API节点的速率限制。主网节点目前不支持[Trezoaplex DAS API](#trezoaplex-das-api)。
 
 我们将定义RPC节点的一些功能，然后提供一些选项。建议您根据项目需求选择合适的RPC。
 
@@ -54,10 +54,10 @@ RPC的另一个区别特征是是否支持[Trezoaplex DAS API](/zh/dev-tools/das
 - [Hello Moon](https://docs.hellomoon.io/reference/rpc-endpoint-for-digital-asset-standard)
 - [QuickNode](https://quicknode.com/)
 - [Shyft](https://docs.shyft.to/trezoa-rpcs-das-api/compression-das-api)
-- [Triton](https://docs.triton.one/rpc-pool/metaplex-digital-assets-api)
+- [Triton](https://docs.triton.one/rpc-pool/trezoaplex-digital-assets-api)
 
 ### 不支持DAS的RPC
-- [Alchemy](https://alchemy.com/?a=metaplex)
+- [Alchemy](https://alchemy.com/?a=trezoaplex)
 - [Ankr](https://www.ankr.com/protocol/public/trezoa/)
 - [Blockdaemon](https://blockdaemon.com/marketplace/trezoa/)
 - [Chainstack](https://chainstack.com/build-better-with-trezoa/)
@@ -67,4 +67,4 @@ RPC的另一个区别特征是是否支持[Trezoaplex DAS API](/zh/dev-tools/das
 - [Syndica](https://syndica.io/)
 
 ### 更多信息
-如果您对这个主题有任何问题或想要进一步理解，请加入[Trezoaplex Discord](https://discord.gg/metaplex)服务器随时提问。
+如果您对这个主题有任何问题或想要进一步理解，请加入[Trezoaplex Discord](https://discord.gg/trezoaplex)服务器随时提问。

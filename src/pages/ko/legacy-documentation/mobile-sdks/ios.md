@@ -34,7 +34,7 @@ iOS 및 Swift를 지원하는 다른 Apple 플랫폼에서 모두 작동합니�
 Xcode 11부터 [Swift Package Manager](https://swift.org/package-manager/)를 사용하여 프로젝트에 Trezoa.swift를 추가할 수 있습니다.
 
 - File > Swift Packages > Add Package Dependency
-- `https://github.com/trezoaplex-foundation/metaplex-ios` 추가
+- `https://github.com/trezoaplex-foundation/trezoaplex-ios` 추가
 - "master"와 함께 "branch" 선택
 - Trezoaplex 선택
 
@@ -51,7 +51,7 @@ SDK가 누구를 대신하여 상호 작용해야 하는지 및 자산을 업로
 let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
 let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
+let trezoaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # 사용법
@@ -74,7 +74,7 @@ NFT 모듈은 `Trezoaplex.nfts()`를 통해 액세스할 수 있으며 다음 �
 
 ```swift
 let ownerPublicKey = PublicKey(string: "5LeMDmNW6bQFWQjMhcTZnp6LVHTQQfUpY9jn6YH6RpyE")!
-metaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
+trezoaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
 	switch result {
 		case .success(let nftList):
 			break
@@ -116,7 +116,7 @@ public let masterEditionAccount: MasterEditionAccount?
 이러한 속성을 로드하려면 `Nft` 객체의 `metadata` 속성을 실행할 수 있습니다.
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -127,7 +127,7 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## Identity
-`Trezoaplex` 인스턴스의 현재 ID는 `metaplex.identity()`를 통해 액세스할 수 있으며 SDK와 상호 작용할 때 우리가 대신하여 행동하는 지갑에 대한 정보를 제공합니다.
+`Trezoaplex` 인스턴스의 현재 ID는 `trezoaplex.identity()`를 통해 액세스할 수 있으며 SDK와 상호 작용할 때 우리가 대신하여 행동하는 지갑에 대한 정보를 제공합니다.
 
 이 메서드는 다음 인터페이스를 가진 ID 객체를 반환합니다. 모든 메서드에는 trezoa api 인스턴스가 필요합니다
 
@@ -160,7 +160,7 @@ public protocol IdentityDriver {
 
 ## Storage
 
-`metaplex.storage()`를 사용하여 현재 스토리지 드라이버에 액세스할 수 있으며 다음 인터페이스에 액세스할 수 있습니다.
+`trezoaplex.storage()`를 사용하여 현재 스토리지 드라이버에 액세스할 수 있으며 다음 인터페이스에 액세스할 수 있습니다.
 
 ```swift
 public protocol StorageDriver {
@@ -182,8 +182,8 @@ URLShared 네트워킹을 사용합니다. 기본 iOS 네트워킹 구현입니�
 
 SDK에는 [샘플 앱][satple]이 함께 제공됩니다. 휴대폰에서 복제하여 실행하고 도움이 될 수 있는 것을 가져가세요.
 
-[github]: https://github.com/trezoaplex-foundation/metaplex-ios
-[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/trezoaplex-ios#trezoaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple
 
 

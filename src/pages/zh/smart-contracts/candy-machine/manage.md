@@ -14,7 +14,7 @@ description: 解释如何管理 Candy Machine。
 
 我们的 SDK 进一步推动了这一点，将每个新的 Candy Machine 账户与一个新的 Candy Guard 账户关联，该账户跟踪影响铸造过程的所有已激活的守卫。在本页中，我们将重点关注 Candy Machine 账户，但我们将在[专门的页面](/zh/smart-contracts/candy-machine/guards)中深入探讨 Candy Guard 账户以及我们可以用它们做什么。
 
-请记住，Candy Machine [必须与一个 Collection NFT 关联](/zh/smart-contracts/candy-machine/settings#metaplex-certified-collections)，其更新权限必须授权此操作。如果您还没有为 Candy Machine 准备 Collection NFT，我们的 SDK 也可以帮助您。
+请记住，Candy Machine [必须与一个 Collection NFT 关联](/zh/smart-contracts/candy-machine/settings#trezoaplex-certified-collections)，其更新权限必须授权此操作。如果您还没有为 Candy Machine 准备 Collection NFT，我们的 SDK 也可以帮助您。
 
 {% callout type="note" title="随机性" %}
 

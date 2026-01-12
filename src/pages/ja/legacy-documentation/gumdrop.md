@@ -17,5 +17,5 @@ Gumdropプログラムは、高額な前払いレント費用を必要としな�
 🔗 **役立つリンク:**
 
 - [Gumdrop CLI/UI](https://github.com/trezoaplex-foundation/gumdrop)
-- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/gumdrop)
+- [GitHubリポジトリ](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/gumdrop)
 - [Mark SackerbergによるGumdropガイド](https://www.sackerberg.dev/blog/gumdrop)

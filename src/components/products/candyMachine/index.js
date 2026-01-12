@@ -202,7 +202,7 @@ export const candyMachine = {
     },
     {
       ...referencesSection('smart-contracts/candy-machine'),
-      href: `https://tpl-candy-machine.typedoc.metaplex.com/`,
+      href: `https://tpl-candy-machine.typedoc.trezoaplex.com/`,
       target: '_blank',
     }
   ],

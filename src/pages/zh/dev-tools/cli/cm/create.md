@@ -232,7 +232,7 @@ tplx cm validate
 ### 获取帮助
 
 - 使用 `tplx cm create --help` 查看命令选项
-- 加入 [Trezoaplex Discord](https://discord.gg/metaplex) 获取支持
+- 加入 [Trezoaplex Discord](https://discord.gg/trezoaplex) 获取支持
 
 ## 相关命令
 

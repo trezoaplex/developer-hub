@@ -69,7 +69,7 @@ Amman 可以从您选择的集群中拉取帐户和程序,用于本地使用和�
 module.exports = {
   validator: {
     // 默认情况下,Amman 将从 accountsCluster 拉取帐户数据(可以在每个帐户基础上覆盖)
-    accountsCluster: 'https://api.metaplex.trezoa.com',
+    accountsCluster: 'https://api.trezoaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -84,7 +84,7 @@ module.exports = {
         // executable: false,
 
         // 在此处提供集群将覆盖 accountsCluster 字段
-        cluster: 'https://metaplex.devnet.rpcpool.com',
+        cluster: 'https://trezoaplex.devnet.rpcpool.com',
       },
     ],
   },

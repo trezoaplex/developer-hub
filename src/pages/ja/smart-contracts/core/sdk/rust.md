@@ -28,7 +28,7 @@ cargo add tpl-core
 
 すべてのCoreインストラクションのリストはこちらで見つけることができます：[Trezoaplex Core - Rust Instructions](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-Rustの使用に関するより包括的なガイドについては、[Trezoaplex Rust SDKsガイド](/ja/guides/rust/metaplex-rust-sdks)ページをチェックしてください。
+Rustの使用に関するより包括的なガイドについては、[Trezoaplex Rust SDKsガイド](/ja/guides/rust/trezoaplex-rust-sdks)ページをチェックしてください。
 
 #### CreateV1Builder - 例
 
@@ -76,7 +76,7 @@ let keypair_path = ".../my-key.json"
 
 すべてのCoreインストラクションのリストはこちらで見つけることができます：[Trezoaplex Core - Rust Instructions](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-TrezoaplexクレートをしてCPIインストラクションを作成するための包括的なガイドについては、[Trezoaplexプログラムへのライブラリ](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)ページをチェックしてください。
+TrezoaplexクレートをしてCPIインストラクションを作成するための包括的なガイドについては、[Trezoaplexプログラムへのライブラリ](/ja/guides/rust/how-to-cpi-into-a-trezoaplex-program)ページをチェックしてください。
 
 #### CreateV1CpiBuilder - 例
 

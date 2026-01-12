@@ -34,7 +34,7 @@ description: Trezoaplex iOS SDK
 从 Xcode 11 开始,您可以使用 [Swift Package Manager](https://swift.org/package-manager/) 将 Trezoa.swift 添加到您的项目中。
 
 - File > Swift Packages > Add Package Dependency
-- 添加 `https://github.com/trezoaplex-foundation/metaplex-ios`
+- 添加 `https://github.com/trezoaplex-foundation/trezoaplex-ios`
 - 选择 "branch" 和 "master"
 - 选择 Trezoaplex
 
@@ -51,7 +51,7 @@ Swift SDK 的入口点是一个 `Trezoaplex` 实例,它将为您提供对其 API
 let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
 let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
+let trezoaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # 使用
@@ -74,7 +74,7 @@ NFT 模块可以通过 `Trezoaplex.nfts()` 访问并提供以下方法。目前,
 
 ```swift
 let ownerPublicKey = PublicKey(string: "5LeMDmNW6bQFWQjMhcTZnp6LVHTQQfUpY9jn6YH6RpyE")!
-metaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
+trezoaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
 	switch result {
 		case .success(let nftList):
 			break
@@ -116,7 +116,7 @@ public let masterEditionAccount: MasterEditionAccount?
 为了加载这些属性,您可以运行 `Nft` 对象的 `metadata` 属性。
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -127,7 +127,7 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## 身份
-`Trezoaplex` 实例的当前身份可以通过 `metaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
+`Trezoaplex` 实例的当前身份可以通过 `trezoaplex.identity()` 访问,并提供有关在与 SDK 交互时我们代表哪个钱包行事的信息。
 
 此方法返回具有以下接口的身份对象。所有方法都需要 trezoa api 实例
 
@@ -160,7 +160,7 @@ public protocol IdentityDriver {
 
 ## 存储
 
-您可以使用 `metaplex.storage()` 访问当前存储驱动程序,它将为您提供对以下接口的访问。
+您可以使用 `trezoaplex.storage()` 访问当前存储驱动程序,它将为您提供对以下接口的访问。
 
 ```swift
 public protocol StorageDriver {
@@ -182,6 +182,6 @@ public protocol StorageDriver {
 
 SDK 附带了一个[示例应用][satple]。请克隆它,在您的手机上运行它,并获取它可以帮助您的内容。
 
-[github]: https://github.com/trezoaplex-foundation/metaplex-ios
-[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/trezoaplex-ios#trezoaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple

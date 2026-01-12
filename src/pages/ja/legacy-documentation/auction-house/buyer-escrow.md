@@ -27,7 +27,7 @@ description: "バイヤーエスクローアカウントの管理方法を説明
 ```tsx
 import { Keypair } from "@trezoa/web3.js";
 
-const buyerBalance = await metaplex
+const buyerBalance = await trezoaplex
     .auctionHouse()
     .getBuyerBalance({
         auctionHouse,
@@ -52,14 +52,14 @@ Auction Houseのバイヤーのウォレットからバイヤーエスクロー�
 ```tsx
 import { Keypair } from "@trezoa/web3.js";
 
-const depositResponse = await metaplex
+const depositResponse = await trezoaplex
     .auctionHouse()
     .depositToBuyerAccount({
         auctionHouse,              // エスクローバイヤーが資金を入金するAuction House。
                                    // `AuctionHouse`モデルのサブセットのみが必要ですが、
                                    // 資金の入金方法を知るために、
                                    // その設定に関する十分な情報が必要です。
-        buyer: metaplex.identity() // 資金を入金するバイヤー。これはSignerを期待します
+        buyer: trezoaplex.identity() // 資金を入金するバイヤー。これはSignerを期待します
         amount: 10                 // 入金する資金の額。これは
                                    // SOLまたはAuction Houseが通貨として
                                    // 使用するSPLトークンのいずれかです。
@@ -81,11 +81,11 @@ Auction Houseは、ユーザーが資金を返却したい場合や入札をキ�
 ```tsx
 import { Keypair } from "@trezoa/web3.js";
 
-const withdrawResponse = await metaplex
+const withdrawResponse = await trezoaplex
     .auctionHouse()
     .withdrawFromBuyerAccount({
         auctionHouse,              // エスクローバイヤーが資金を引き出すAuction House
-        buyer: metaplex.identity() // 資金を引き出すバイヤー
+        buyer: trezoaplex.identity() // 資金を引き出すバイヤー
         amount: 10                 // 引き出す資金の額。これは
                                    // SOLまたはAuction Houseが通貨として
                                    // 使用するSPLトークンのいずれかです。

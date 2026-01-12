@@ -69,7 +69,7 @@ Ammanは、お好みのクラスターからローカル使用とテスト用に
 module.exports = {
   validator: {
     // デフォルトでは、Ammanはaccounts Clusterからアカウントデータを取得します（アカウント単位で上書き可能）
-    accountsCluster: 'https://api.metaplex.trezoa.com',
+    accountsCluster: 'https://api.trezoaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -84,7 +84,7 @@ module.exports = {
         // executable: false,
 
         // ここでクラスターを提供すると、accountsClusterフィールドを上書きします
-        cluster: 'https://metaplex.devnet.rpcpool.com',
+        cluster: 'https://trezoaplex.devnet.rpcpool.com',
       },
     ],
   },

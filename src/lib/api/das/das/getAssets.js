@@ -50,7 +50,7 @@ const getAssets = {
         "interface": "MplCoreAsset",
         "id": "5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa",
         "content": {
-          "$schema": "https://schema.metaplex.com/nft1.0.json",
+          "$schema": "https://schema.trezoaplex.com/nft1.0.json",
           "json_uri": "https://arweave.net/2xl-wNjCDAnCEtPbtUZRlXypSP6boMVTt5On8F7NPoc",
           "files": [
             {
@@ -139,7 +139,7 @@ const getAssets = {
         "interface": "V1_NFT",
         "id": "H6GDZujkpEcxbpDgEbSbNFxNtSi3RBJPJC5GZCvzagaP",
         "content": {
-          "$schema": "https://schema.metaplex.com/nft1.0.json",
+          "$schema": "https://schema.trezoaplex.com/nft1.0.json",
           "json_uri": "https://shdw-drive.genesysgo.net/5HXhJs7ScMnUEZPxmr1f4EMzwTVEhfV1TEXLW7qacMis/6233.json",
           "files": [
             {
@@ -257,7 +257,7 @@ const getAssets = {
         "interface": "ProgrammableNFT",
         "id": "G3nEdTzAvPvSuj2Z5oSSiMN42NayQDZvkC3usMrnGaTi",
         "content": {
-          "$schema": "https://schema.metaplex.com/nft1.0.json",
+          "$schema": "https://schema.trezoaplex.com/nft1.0.json",
           "json_uri": "https://madlads.s3.us-west-2.amazonaws.com/json/4221.json",
           "files": [
             {

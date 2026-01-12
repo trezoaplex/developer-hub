@@ -129,7 +129,7 @@ If you encounter any issues:
 
 1. Check the [documentation](https://developers.trezoaplex.com)
 2. Search [GitHub issues](https://github.com/trezoaplex-foundation/cli/issues)
-3. Join the [Discord community](https://discord.gg/metaplex)
+3. Join the [Discord community](https://discord.gg/trezoaplex)
 
 ## Next Steps
 

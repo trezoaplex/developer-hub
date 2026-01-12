@@ -85,7 +85,7 @@ const getTokenAccounts = {
           "interface": "FungibleToken",
           "id": "TokenAccount123456789abcdef",
           "content": {
-            "$schema": "https://schema.metaplex.com/nft1.0.json",
+            "$schema": "https://schema.trezoaplex.com/nft1.0.json",
             "json_uri": "https://arweave.net/token-metadata-uri",
             "files": [
               {

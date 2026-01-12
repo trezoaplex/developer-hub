@@ -26,17 +26,17 @@ description: "解释如何查找出价、列表和销售。"
 
 ```tsx
 // 在拍卖行中查找所有出价。
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse });
 
 // 按买方和铸造查找出价。
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, buyer, mint });
 
 // 按元数据查找出价。
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, metadata });
 ```
@@ -45,12 +45,12 @@ const bids = await metaplex
 
 ```tsx
 // 在拍卖行中查找所有列表。
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse });
 
 // 按卖方和铸造查找列表。
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse, seller, mint });
 ```
@@ -59,22 +59,22 @@ const listings = await metaplex
 
 ```ts
 // 在拍卖行中查找所有购买。
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse });
 
 // 按买方和铸造查找购买。
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, buyer, mint });
 
 // 按元数据查找购买。
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, metadata });
 
 // 按卖方和买方查找购买。
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, seller, buyer });
 ```
@@ -91,17 +91,17 @@ const purchases = await metaplex
 
 ```tsx
 // 按收据查找出价
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByReceipt({ receiptAddress, auctionHouse };
 
 // 按收据查找列表
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByReceipt({ receiptAddress, auctionHouse };
 
 // 按收据查找销售/购买
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByReceipt({ receiptAddress, auctionHouse };
 ```
@@ -117,17 +117,17 @@ const nft = await metaplex
 
 ```tsx
 // 按交易状态查找出价
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByTradeState({ tradeStateAddress, auctionHouse };
 
 // 按交易状态查找列表
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByTradeState({ tradeStateAddress, auctionHouse };
 
 // 按交易状态查找销售/购买
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByTradeState({ sellerTradeState, buyerTradeState, auctionHouse };
 ```

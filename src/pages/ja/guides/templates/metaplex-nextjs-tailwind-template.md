@@ -6,7 +6,7 @@ description: Nextjs、Tailwind、Trezoaplex Umi、Trezoa WalletAdapter、およ�
 
 Nextjsとは、使いやすくするために Trezoaplex Umi、Trezoa WalletAdapter、およびZustandグローバルストアがプリインストールされながら、フロントエンドフレームワークにNextjsとTailwindを利用したダウンロード可能で再利用可能なテンプレート。
 
-{% image src="/images/metaplex-next-js-tetplate.png" classes="m-auto" /%}
+{% image src="/images/trezoaplex-next-js-tetplate.png" classes="m-auto" /%}
 
 ## 機能
 
@@ -25,18 +25,18 @@ Nextjsとは、使いやすくするために Trezoaplex Umi、Trezoa WalletAdap
 ### Tailwind
 
 ```shell
-git clone https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate.git
 ```
 
-Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+Github Repo - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)
 
 ### Tailwind + Shadcn
 
 ```shell
-git clone https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate.git
+git clone https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate.git
 ```
 
-Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-shadcn-tetplate)
+Github Repo - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-shadcn-tetplate)
 
 _以下のセクションは、このページにリストされているすべてのテンプレートで共有される共通機能をカバーしています。テンプレート固有の機能はここに含まれていません。個々のテンプレートの詳細なドキュメントについては、それぞれのGitHubリポジトリを参照してください。_
 

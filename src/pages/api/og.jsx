@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       : ''
 
     // Fetch logo image
-    const logoUrl = 'https://developers.metaplex.com/metaplex-logo-white.png'
+    const logoUrl = 'https://developers.trezoaplex.com/trezoaplex-logo-white.png'
     const logoData = await fetch(logoUrl).then((r) => r.arrayBuffer())
 
     // Create ImageResponse
@@ -167,7 +167,7 @@ export default async function handler(req, res) {
                 color: '#737373',
               }}
             >
-              developers.metaplex.com
+              developers.trezoaplex.com
             </div>
           </div>
         </div>

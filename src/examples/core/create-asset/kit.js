@@ -1,5 +1,5 @@
 // [IMPORTS]
-import { create } from '@metaplex-kit/core'
+import { create } from '@trezoaplex-kit/core'
 // [/IMPORTS]
 
 // [SETUP]

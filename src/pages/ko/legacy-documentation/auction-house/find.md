@@ -26,17 +26,17 @@ Auction House에서 모든 입찰, 목록 및 판매(또는 *구매*)를 찾는 
 
 ```tsx
 // Auction House에서 모든 입찰 찾기.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse });
 
 // 구매자 및 민트로 입찰 찾기.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, buyer, mint });
 
 // 메타데이터로 입찰 찾기.
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, metadata });
 ```
@@ -45,12 +45,12 @@ const bids = await metaplex
 
 ```tsx
 // Auction House에서 모든 목록 찾기.
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse });
 
 // 판매자 및 민트로 목록 찾기.
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse, seller, mint });
 ```
@@ -59,22 +59,22 @@ const listings = await metaplex
 
 ```ts
 // Auction House에서 모든 구매 찾기.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse });
 
 // 구매자 및 민트로 구매 찾기.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, buyer, mint });
 
 // 메타데이터로 구매 찾기.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, metadata });
 
 // 판매자 및 구매자로 구매 찾기.
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, seller, buyer });
 ```
@@ -91,17 +91,17 @@ const purchases = await metaplex
 
 ```tsx
 // 영수증으로 입찰 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByReceipt({ receiptAddress, auctionHouse };
 
 // 영수증으로 목록 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByReceipt({ receiptAddress, auctionHouse };
 
 // 영수증으로 판매 / 구매 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByReceipt({ receiptAddress, auctionHouse };
 ```
@@ -117,17 +117,17 @@ const nft = await metaplex
 
 ```tsx
 // 거래 상태로 입찰 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByTradeState({ tradeStateAddress, auctionHouse };
 
 // 거래 상태로 목록 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByTradeState({ tradeStateAddress, auctionHouse };
 
 // 거래 상태로 판매 / 구매 찾기
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByTradeState({ sellerTradeState, buyerTradeState, auctionHouse };
 ```

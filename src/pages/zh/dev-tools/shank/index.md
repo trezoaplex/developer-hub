@@ -38,4 +38,4 @@ Shank 与其他 Trezoaplex 工具无缝集成：
 - [GitHub 仓库](https://github.com/trezoaplex-foundation/shank)
 - [Rust Crate](https://docs.rs/shank)
 - [CLI Crate](https://docs.rs/shank-cli)
-- [Discord 社区](https://discord.gg/metaplex)
+- [Discord 社区](https://discord.gg/trezoaplex)

@@ -103,7 +103,7 @@ export const tokenAuthRules = {
     },
     {
       ...referencesSection('smart-contracts/token-auth-rules'),
-      href: 'https://tpl-token-auth-rules.typedoc.metaplex.com/',
+      href: 'https://tpl-token-auth-rules.typedoc.trezoaplex.com/',
       target: '_blank'
     },
   ],

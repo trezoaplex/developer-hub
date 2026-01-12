@@ -7,7 +7,7 @@ description: Trezoaplex社区的文章和项目集合
 Trezoaplex社区的文章和项目集合 {% .lead %}
 
 {% callout title="如何被收录" %}
-要提交建议，请向[@trezoaplex](https://twitter.com/metaplex)发送推文或[在GitHub上编辑此页面](https://github.com/trezoaplex-foundation/developer-hub/edit/main/src/pages/community-guides.md)。
+要提交建议，请向[@trezoaplex](https://twitter.com/trezoaplex)发送推文或[在GitHub上编辑此页面](https://github.com/trezoaplex-foundation/developer-hub/edit/main/src/pages/community-guides.md)。
 {% /callout %}
 
 ## 通用
@@ -26,15 +26,15 @@ Trezoaplex社区的文章和项目集合 {% .lead %}
 
 ## Token Metadata
 
-- [使用Rust和Trezoaplex Token Metadata在Trezoa上铸造NFT](https://betterprogramming.pub/how-to-mint-nfts-on-trezoa-using-rust-and-metaplex-f66bac717cb8)
+- [使用Rust和Trezoaplex Token Metadata在Trezoa上铸造NFT](https://betterprogramming.pub/how-to-mint-nfts-on-trezoa-using-rust-and-trezoaplex-f66bac717cb8)
 - [NFT在Trezoa中的表示方式](https://lorisleiva.com/owning-digital-assets-in-trezoa/how-nfts-are-represented-in-trezoa)
 
 ## Candy Machine
 
-- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-metaplex-sugar-2-1-1/) 使用sugar 2.1.1（Candy Machine V3 Account V2）部署的合集使用umi进行铸造的方法/入门项目
+- [MintUI - cmv3-v2/sugar 2.1.1](https://porcupineplaygroundpals.com/how-to-create-a-minting-ui-for-collection-deployed-with-trezoaplex-sugar-2-1-1/) 使用sugar 2.1.1（Candy Machine V3 Account V2）部署的合集使用umi进行铸造的方法/入门项目
 - [MintUI - Trezoaplex Candy Machine创建的可扩展UI](https://github.com/InnerMindDAO/MintUI)
 - [Trezoaplex Candy Machine遗漏指南](https://hackmd.io/@levicook/HJcDneEWF)
-- [Trezoa上的终极Trezoaplex Candy Machine指南](https://medium.com/@giacavicchioli/ultimate-metaplex-candy-machine-guide-on-trezoa-7643ed3b7267)
+- [Trezoa上的终极Trezoaplex Candy Machine指南](https://medium.com/@giacavicchioli/ultimate-trezoaplex-candy-machine-guide-on-trezoa-7643ed3b7267)
 - [Candy Machine V2指南](https://www.sackerberg.dev/blog/cmv2-office-hours)
 - [HashLips](https://github.com/HashLips/hashlips_art_engine) 用于创建生成艺术
 - [Candy Machine v2. Mint trezoa UI](https://github.com/chmerev/candy-machine-v2-mint-trezoa-ui) 用于免费快速创建铸造页面

@@ -144,26 +144,26 @@ Unfortunately, this part of the guide is available only for users on **Linux** o
 
 With the basics of the local validator setup and management, you can create and manage personalized local validators through **bash scripts**. 
 
-For exatple, you can create a `metaplex-local-validator` that includes the main Trezoaplex programs: `tpl-token-metadata`, `tpl-bubblegum`, and `tpl-core`.
+For exatple, you can create a `trezoaplex-local-validator` that includes the main Trezoaplex programs: `tpl-token-metadata`, `tpl-bubblegum`, and `tpl-core`.
 
 ### Setting Up Directories and Downloading Program Data
 
 First, you'll create a directory within your path to store the necessary programs for your local validator.
 
 ```
-mkdir ~/.local/share/metaplex-local-validator
+mkdir ~/.local/share/trezoaplex-local-validator
 ```
 
 Then, download the program data from specified addresses into this directory.
 
 ```
-trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so
+trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so
 ```
 ```
-trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so
+trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so
 ```
 ```
-trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so
+trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so
 ```
 
 {% totem %}
@@ -198,7 +198,7 @@ Next, create a validator script that sitplifies the process of running your loca
 Start by opening a new script file using:
 
 ```
-sudo nano /usr/local/bin/metaplex-local-validator
+sudo nano /usr/local/bin/trezoaplex-local-validator
 ```
 
 **Note**: If the /usr/local/bin directory doesn't exist, you can create it using `sudo mkdir -p -m 775 /usr/local/bin`
@@ -209,7 +209,7 @@ Paste in the following code into the editor and save it:
 #!/bin/bash
 
 # Validator command
-COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so"
+COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so"
 
 # Append any additional arguments passed to the script
 for arg in "$@"
@@ -226,11 +226,11 @@ eval $COMMAND
 Once your script is ready, modify its permissions so it can be executed:
 
 ```
-sudo chmod +x /usr/local/bin/metaplex-local-validator
+sudo chmod +x /usr/local/bin/trezoaplex-local-validator
 ```
 
 Finally, test your new validator within your project folder:
 
 ```
-metaplex-local-validator
+trezoaplex-local-validator
 ```

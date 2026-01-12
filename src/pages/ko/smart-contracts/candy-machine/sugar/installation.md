@@ -46,7 +46,7 @@ Windows를 사용하는 경우 아래 단계를 따르세요:
 
 8. 터미널에서 `sugar`를 실행하여 사용할 수 있는 명령 목록이 출력되는지 확인하세요. 그렇다면 준비가 완료된 것입니다!
 
-9. [Trezoaplex Discord](https://discord.gg/metaplex)의 `#candy-machine` 포럼에 오류를 보고하세요.
+9. [Trezoaplex Discord](https://discord.gg/trezoaplex)의 `#candy-machine` 포럼에 오류를 보고하세요.
 
 {% callout %}
 

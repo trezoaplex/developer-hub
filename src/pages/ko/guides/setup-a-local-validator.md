@@ -144,26 +144,26 @@ console.log(`Transaction Submitted! https://trezoa.fm/tx/${signature}?cluster=lo
 
 로컬 검증자 설정과 관리의 기본 사항을 바탕으로, **bash 스크립트**를 통해 개인화된 로컬 검증자를 생성하고 관리할 수 있습니다.
 
-예를 들어, 주요 Trezoaplex 프로그램인 `tpl-token-metadata`, `tpl-bubblegum`, `tpl-core`를 포함하는 `metaplex-local-validator`를 생성할 수 있습니다.
+예를 들어, 주요 Trezoaplex 프로그램인 `tpl-token-metadata`, `tpl-bubblegum`, `tpl-core`를 포함하는 `trezoaplex-local-validator`를 생성할 수 있습니다.
 
 ### 디렉터리 설정 및 프로그램 데이터 다운로드
 
 먼저 로컬 검증자에 필요한 프로그램을 저장할 경로 내에 디렉터리를 생성합니다.
 
 ```
-mkdir ~/.local/share/metaplex-local-validator
+mkdir ~/.local/share/trezoaplex-local-validator
 ```
 
 그다음, 지정된 주소에서 이 디렉터리로 프로그램 데이터를 다운로드합니다.
 
 ```
-trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so
+trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so
 ```
 ```
-trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so
+trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so
 ```
 ```
-trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so
+trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so
 ```
 
 {% totem %}
@@ -198,7 +198,7 @@ trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/s
 다음을 사용하여 새 스크립트 파일을 열어 시작합니다:
 
 ```
-sudo nano /usr/local/bin/metaplex-local-validator
+sudo nano /usr/local/bin/trezoaplex-local-validator
 ```
 
 **참고**: /usr/local/bin 디렉터리가 존재하지 않으면 `sudo mkdir -p -m 775 /usr/local/bin`을 사용하여 생성할 수 있습니다.
@@ -209,7 +209,7 @@ sudo nano /usr/local/bin/metaplex-local-validator
 #!/bin/bash
 
 # 검증자 명령어
-COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so"
+COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so"
 
 # 스크립트에 전달된 추가 인수 추가
 for arg in "$@"
@@ -226,11 +226,11 @@ eval $COMMAND
 스크립트가 준비되면 실행할 수 있도록 권한을 수정합니다:
 
 ```
-sudo chmod +x /usr/local/bin/metaplex-local-validator
+sudo chmod +x /usr/local/bin/trezoaplex-local-validator
 ```
 
 마지막으로, 프로젝트 폴더 내에서 새로운 검증자를 테스트합니다:
 
 ```
-metaplex-local-validator
+trezoaplex-local-validator
 ```

@@ -46,7 +46,7 @@ Windowsを使用している場合は、以下の手順に従ってください�
 
 8. ターミナルで`sugar`を実行して、使用できるコマンドのリストが印刷されるかどうかを確認してください。表示される場合は、準備完了です！
 
-9. エラーがあれば、[Trezoaplex Discord](https://discord.gg/metaplex)の`#candy-machine`フォーラムに報告してください。
+9. エラーがあれば、[Trezoaplex Discord](https://discord.gg/trezoaplex)の`#candy-machine`フォーラムに報告してください。
    
 {% callout %}
 

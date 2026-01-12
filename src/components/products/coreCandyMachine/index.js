@@ -309,7 +309,7 @@ export const coreCandyMachine = {
 
     {
       ...referencesSection('smart-contracts/core-candy-machine'),
-      href: `https://tpl-core-candy-machine.typedoc.metaplex.com/`,
+      href: `https://tpl-core-candy-machine.typedoc.trezoaplex.com/`,
       title: 'Javascript API References',
       icon: 'JavaScript',
       target: '_blank',

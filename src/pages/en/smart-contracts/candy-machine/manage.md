@@ -14,7 +14,7 @@ You may use the settings discussed on the previous page to create a brand-new Ca
 
 Our SDKs push this even further and will associate every new Candy Machine account with a new Candy Guard account which keeps track of all activated guards affecting the minting process. On this page, we will focus on the Candy Machine account but we’ll dig into Candy Guard accounts and what we can do with them on [dedicated pages](/smart-contracts/candy-machine/guards).
 
-Remember that a Candy Machine [must be associated with a Collection NFT](/smart-contracts/candy-machine/settings#metaplex-certified-collections) and its update authority must authorize this operation. If you haven’t got a Collection NFT for your Candy Machine yet, our SDKs can help with that too.
+Remember that a Candy Machine [must be associated with a Collection NFT](/smart-contracts/candy-machine/settings#trezoaplex-certified-collections) and its update authority must authorize this operation. If you haven’t got a Collection NFT for your Candy Machine yet, our SDKs can help with that too.
 
 {% callout type="note" title="Randomness" %}
 

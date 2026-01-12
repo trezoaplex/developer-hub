@@ -13,7 +13,7 @@ description: 列出您可以用来管理拍卖行的各种库和 SDK。
 
 与拍卖行程序交互的主要模块是[拍卖行模块](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)。该模块包含几种使创建市场变得轻松的方法。您可以通过 `Trezoaplex` 实例的 `auctionHouse()` 方法访问此客户端。
 ```ts
-const auctionHouseClient = metaplex.auctionHouse();
+const auctionHouseClient = trezoaplex.auctionHouse();
 ```
 
 {% dialect-switcher title="JS SDK" %}
@@ -23,24 +23,24 @@ const auctionHouseClient = metaplex.auctionHouse();
 
 ```ts
 // 创建和更新拍卖行
-metaplex.auctionHouse().create();
-metaplex.auctionHouse().update();
+trezoaplex.auctionHouse().create();
+trezoaplex.auctionHouse().update();
 
 // 在拍卖行上交易
-metaplex.auctionHouse().bid();
-metaplex.auctionHouse().list();
-metaplex.auctionHouse().executeSale();
+trezoaplex.auctionHouse().bid();
+trezoaplex.auctionHouse().list();
+trezoaplex.auctionHouse().executeSale();
 
 // 取消出价或列表
-metaplex.auctionHouse().cancelBid();
-metaplex.auctionHouse().cancelListing();
+trezoaplex.auctionHouse().cancelBid();
+trezoaplex.auctionHouse().cancelListing();
 
 // 查找出价、列表和购买
-metaplex.auctionHouse().findBidBy();
-metaplex.auctionHouse().findBidByTradeState();
-metaplex.auctionHouse().findListingsBy();
-metaplex.auctionHouse().findListingByTradeState();
-metaplex.auctionHouse().findPurchasesBy();
+trezoaplex.auctionHouse().findBidBy();
+trezoaplex.auctionHouse().findBidByTradeState();
+trezoaplex.auctionHouse().findListingsBy();
+trezoaplex.auctionHouse().findListingByTradeState();
+trezoaplex.auctionHouse().findPurchasesBy();
 ```
 
 {% /dialect %}
@@ -62,7 +62,7 @@ metaplex.auctionHouse().findPurchasesBy();
 因此,此库适用于希望通过准备指令和直接发送交易来与程序交互的高级开发人员。
 
 **有用的链接:**
-* [Github 仓库](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
+* [Github 仓库](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/js)
 * [NPM 包](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-auction-house)
 
 ## Rust Crate
@@ -71,6 +71,6 @@ metaplex.auctionHouse().findPurchasesBy();
 这在开发 Rust 客户端时很有帮助,在您自己的程序中对 Trezoaplex 程序进行 CPI 调用时也很有帮助。
 
 **有用的链接:**
-* [Github 仓库](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
+* [Github 仓库](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/program)
 * [Crate 页面](https://crates.io/crates/tpl-auction-house)
 * [API 参考](https://docs.rs/tpl-auction-house/latest/tpl_auction_house/)

@@ -131,7 +131,7 @@ const getAsset = {
       "interface": "ProgrammableNFT",
       "id": "8aguf5d15kvHVsXyr8WfY73JgdQnWq1z6FhsUWqawivd",
       "content": {
-        "$schema": "https://schema.metaplex.com/nft1.0.json",
+        "$schema": "https://schema.trezoaplex.com/nft1.0.json",
         "json_uri": "https://arweave.net/7V_i2RU5fZO9UTtR5e04oCH-ySTmFAS_TISGfjeBkp4",
         "files": [
           {

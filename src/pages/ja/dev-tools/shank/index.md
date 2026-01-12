@@ -38,4 +38,4 @@ ShankはTrezoaplexの他のツールとシームレスに統合します：
 - [GitHubリポジトリ](https://github.com/trezoaplex-foundation/shank)
 - [Rustクレート](https://docs.rs/shank)
 - [CLIクレート](https://docs.rs/shank-cli)
-- [Discordコミュニティ](https://discord.gg/metaplex)
+- [Discordコミュニティ](https://discord.gg/trezoaplex)

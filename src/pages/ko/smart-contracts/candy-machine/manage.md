@@ -14,7 +14,7 @@ description: Candy Machine을 관리하는 방법을 설명합니다.
 
 우리의 SDK는 이를 한 단계 더 발전시켜 모든 새로운 Candy Machine 계정을 민팅 프로세스에 영향을 주는 모든 활성화된 가드를 추적하는 새로운 Candy Guard 계정과 연결합니다. 이 페이지에서는 Candy Machine 계정에 집중하지만 Candy Guard 계정과 이를 통해 할 수 있는 작업에 대해서는 [전용 페이지](/ko/smart-contracts/candy-machine/guards)에서 다루겠습니다.
 
-Candy Machine은 [컬렉션 NFT와 연결되어야 하고](/ko/smart-contracts/candy-machine/settings#metaplex-certified-collections) 해당 업데이트 권한이 이 작업을 승인해야 한다는 점을 기억하세요. 아직 Candy Machine용 컬렉션 NFT가 없다면 우리의 SDK가 도움을 줄 수 있습니다.
+Candy Machine은 [컬렉션 NFT와 연결되어야 하고](/ko/smart-contracts/candy-machine/settings#trezoaplex-certified-collections) 해당 업데이트 권한이 이 작업을 승인해야 한다는 점을 기억하세요. 아직 Candy Machine용 컬렉션 NFT가 없다면 우리의 SDK가 도움을 줄 수 있습니다.
 
 {% callout type="note" title="무작위성" %}
 

@@ -232,7 +232,7 @@ tplx cm validate
 ### ヘルプの取得
 
 - コマンドオプションについては`tplx cm create --help`を使用
-- サポートについては[Trezoaplex Discord](https://discord.gg/metaplex)に参加
+- サポートについては[Trezoaplex Discord](https://discord.gg/trezoaplex)に参加
 
 ## 関連コマンド
 

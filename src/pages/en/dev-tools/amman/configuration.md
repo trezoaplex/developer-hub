@@ -74,7 +74,7 @@ Amman can pull both accounts and programs for local use and testing from the clu
 module.exports = {
   validator: {
     // By default Amman will pull the account data from the accountsCluster (can be overridden on a per account basis)
-    accountsCluster: 'https://api.metaplex.trezoa.com',
+    accountsCluster: 'https://api.trezoaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -89,7 +89,7 @@ module.exports = {
         // executable: false,
 
         // Providing a cluster here will override the accountsCluster field
-        cluster: 'https://metaplex.devnet.rpcpool.com',
+        cluster: 'https://trezoaplex.devnet.rpcpool.com',
       },
     ],
   },

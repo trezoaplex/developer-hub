@@ -319,7 +319,7 @@ export const NAVIGATION_TRANSLATIONS = {
       zh: '类型转换'
     },
     // Bubblegum specific
-    metaplexDasApiRpcs: {
+    trezoaplexDasApiRpcs: {
       en: 'Trezoaplex DAS API RPCs',
       ja: 'Trezoaplex DAS API RPC',
       ko: 'Trezoaplex DAS API RPC',

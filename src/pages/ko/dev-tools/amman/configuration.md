@@ -69,7 +69,7 @@ Amman은 선택한 클러스터에서 로컬 사용 및 테스트를 위해 계�
 module.exports = {
   validator: {
     // 기본적으로 Amman은 accountsCluster에서 계정 데이터를 가져옵니다 (계정별로 재정의 가능)
-    accountsCluster: 'https://api.metaplex.trezoa.com',
+    accountsCluster: 'https://api.trezoaplex.trezoa.com',
     accounts: [
       {
         label: 'Token Metadata Program',
@@ -84,7 +84,7 @@ module.exports = {
         // executable: false,
 
         // 여기에 클러스터를 제공하면 accountsCluster 필드를 재정의합니다
-        cluster: 'https://metaplex.devnet.rpcpool.com',
+        cluster: 'https://trezoaplex.devnet.rpcpool.com',
       },
     ],
   },

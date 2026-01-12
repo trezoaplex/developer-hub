@@ -22,7 +22,7 @@ Trezoaplex TPL-404混合UI模板旨在为开发者和用户提供开发起点。
 
 此UI模板使用基础Trezoaplex UI模板创建。更多文档可在以下位置找到
 
-基础模板Github仓库 - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+基础模板Github仓库 - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)
 
 ## 安装
 

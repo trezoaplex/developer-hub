@@ -62,7 +62,7 @@ export const inscription = {
     },
     {
       ...referencesSection('smart-contracts/inscription'),
-      href: `https://tpl-inscription.typedoc.metaplex.com/`,
+      href: `https://tpl-inscription.typedoc.trezoaplex.com/`,
       target: '_blank',
     },
   ],

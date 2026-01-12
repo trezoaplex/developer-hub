@@ -17,5 +17,5 @@ Gumdrop 程序使简单的代币空投和印刷版空投成为可能,无需高�
 🔗 **有用的链接:**
 
 - [Gumdrop CLI/UI](https://github.com/trezoaplex-foundation/gumdrop)
-- [GitHub 仓库](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/gumdrop)
+- [GitHub 仓库](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/gumdrop)
 - [Mark Sackerberg 的 Gumdrop 指南](https://www.sackerberg.dev/blog/gumdrop)

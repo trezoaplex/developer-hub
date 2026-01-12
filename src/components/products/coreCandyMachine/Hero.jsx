@@ -6,7 +6,7 @@ export function Hero({ page }) {
     <BaseHero
       page={page}
       subDescription="Read our documentation to create your own applications and drops with the Trezoaplex Core Candy Machine."
-      // primaryCta={{ title: 'Sign Up for Creator Studio', href: 'https://studio.metaplex.com/' }}
+      // primaryCta={{ title: 'Sign Up for Creator Studio', href: 'https://studio.trezoaplex.com/' }}
     >
       <HeroScreenshot
         src="/assets/candy-machine/core-cm-v3.jpg"

@@ -13,7 +13,7 @@ Auction HouseはMainnet BetaとDevnet上で実行されているTrezoaプログ�
 
 Auction Houseプログラムと対話するメインモジュールは[Auction Houseモジュール](https://github.com/trezoaplex-foundation/js/tree/main/packages/js/src/plugins/auctionHouseModule)です。このモジュールには、マーケットプレイスの作成プロセスを簡単にするいくつかのメソッドが含まれています。このクライアントには、`Trezoaplex`インスタンスの`auctionHouse()`メソッドを介してアクセスできます。
 ```ts
-const auctionHouseClient = metaplex.auctionHouse();
+const auctionHouseClient = trezoaplex.auctionHouse();
 ```
 
 {% dialect-switcher title="JS SDK" %}
@@ -23,24 +23,24 @@ const auctionHouseClient = metaplex.auctionHouse();
 
 ```ts
 // オークションハウスの作成と更新
-metaplex.auctionHouse().create();
-metaplex.auctionHouse().update();
+trezoaplex.auctionHouse().create();
+trezoaplex.auctionHouse().update();
 
 // オークションハウスでの取引
-metaplex.auctionHouse().bid();
-metaplex.auctionHouse().list();
-metaplex.auctionHouse().executeSale();
+trezoaplex.auctionHouse().bid();
+trezoaplex.auctionHouse().list();
+trezoaplex.auctionHouse().executeSale();
 
 // ビッドまたはリスティングのキャンセル
-metaplex.auctionHouse().cancelBid();
-metaplex.auctionHouse().cancelListing();
+trezoaplex.auctionHouse().cancelBid();
+trezoaplex.auctionHouse().cancelListing();
 
 // ビッド、リスティング、購入の検索
-metaplex.auctionHouse().findBidBy();
-metaplex.auctionHouse().findBidByTradeState();
-metaplex.auctionHouse().findListingsBy();
-metaplex.auctionHouse().findListingByTradeState();
-metaplex.auctionHouse().findPurchasesBy();
+trezoaplex.auctionHouse().findBidBy();
+trezoaplex.auctionHouse().findBidByTradeState();
+trezoaplex.auctionHouse().findListingsBy();
+trezoaplex.auctionHouse().findListingByTradeState();
+trezoaplex.auctionHouse().findPurchasesBy();
 ```
 
 {% /dialect %}
@@ -62,7 +62,7 @@ Auction Houseモジュールには、すでに存在する他のメソッドも�
 したがって、このライブラリは、命令を準備してトランザクションを直接送信することでプログラムと対話したい上級開発者を対象としています。
 
 **役立つリンク:**
-* [Githubリポジトリ](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/js)
+* [Githubリポジトリ](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/js)
 * [NPMパッケージ](https://www.npmjs.com/package/@trezoaplex-foundation/tpl-auction-house)
 
 ## Rust Crate
@@ -71,6 +71,6 @@ Rustで開発している場合は、Rust crateを使用してTrezoaplexのプ�
 これは、Rustクライアントを開発する際に役立ちますが、独自のプログラム内でTrezoaplexプログラムへのCPI呼び出しを行う場合にも役立ちます。
 
 **役立つリンク:**
-* [Githubリポジトリ](https://github.com/trezoaplex-foundation/metaplex-program-library/tree/master/auction-house/program)
+* [Githubリポジトリ](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house/program)
 * [Crateページ](https://crates.io/crates/tpl-auction-house)
 * [APIリファレンス](https://docs.rs/tpl-auction-house/latest/tpl_auction_house/)

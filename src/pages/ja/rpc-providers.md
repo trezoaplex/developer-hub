@@ -22,7 +22,7 @@ Mainnet Betaクラスターでは、多くの開発者は、Trezoaのパブリ�
 
 ![](https://i.imgur.com/1GmCbcu.png#radius")
 
-上記の[Trezoa Docs](https://docs.trezoa.com/cluster/rpc-endpoints)からの写真では、Mainnet Beta用に、mainnet apiノードを使用することによるレート制限を確認できます。Mainnetノードは現在[Trezoaplex DAS API](#metaplex-das-api)をサポートしていません。
+上記の[Trezoa Docs](https://docs.trezoa.com/cluster/rpc-endpoints)からの写真では、Mainnet Beta用に、mainnet apiノードを使用することによるレート制限を確認できます。Mainnetノードは現在[Trezoaplex DAS API](#trezoaplex-das-api)をサポートしていません。
 
 RPCノードの機能をいくつか定義し、次にいくつかのオプションを提示します。プロジェクトのニーズに基づいて1つを選択することをお勧めします。
 
@@ -54,10 +54,10 @@ DAS APIの詳細については、[専用セクション](/ja/dev-tools/das-api)
 - [Hello Moon](https://docs.hellomoon.io/reference/rpc-endpoint-for-digital-asset-standard)
 - [QuickNode](https://quicknode.com/)
 - [Shyft](https://docs.shyft.to/trezoa-rpcs-das-api/compression-das-api)
-- [Triton](https://docs.triton.one/rpc-pool/metaplex-digital-assets-api)
+- [Triton](https://docs.triton.one/rpc-pool/trezoaplex-digital-assets-api)
 
 ### DASサポートなしRPC
-- [Alchemy](https://alchemy.com/?a=metaplex)
+- [Alchemy](https://alchemy.com/?a=trezoaplex)
 - [Ankr](https://www.ankr.com/protocol/public/trezoa/)
 - [Blockdaemon](https://blockdaemon.com/marketplace/trezoa/)
 - [Chainstack](https://chainstack.com/build-better-with-trezoa/)
@@ -67,4 +67,4 @@ DAS APIの詳細については、[専用セクション](/ja/dev-tools/das-api)
 - [Syndica](https://syndica.io/)
 
 ### さらに詳しい情報
-このトピックについて質問がある場合や、さらに理解を深めたい場合は、[Trezoaplex Discord](https://discord.gg/metaplex)サーバーに参加してお気軽にお尋ねください。
+このトピックについて質問がある場合や、さらに理解を深めたい場合は、[Trezoaplex Discord](https://discord.gg/trezoaplex)サーバーに参加してお気軽にお尋ねください。

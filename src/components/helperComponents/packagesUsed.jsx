@@ -20,13 +20,13 @@ export const PackagesUsed = ({ packages, type }) => {
   }
 
   const packageName = (installationPackage) => {
-    const metaplexPackage = installationPackages[installationPackage]
+    const trezoaplexPackage = installationPackages[installationPackage]
 
-    if (metaplexPackage) {
-      if (type == 'npm' && metaplexPackage.npm) {
-        return metaplexPackage.npm
-      } else if (type == 'crates' && metaplexPackage.crate) {
-        return metaplexPackage.crate
+    if (trezoaplexPackage) {
+      if (type == 'npm' && trezoaplexPackage.npm) {
+        return trezoaplexPackage.npm
+      } else if (type == 'crates' && trezoaplexPackage.crate) {
+        return trezoaplexPackage.crate
       }
     } else {
       return installationPackage

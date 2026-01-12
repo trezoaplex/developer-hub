@@ -29,7 +29,7 @@ export const umi = {
               href: '/dev-tools/umi/getting-started' },
             {
               title: 'Trezoaplex Umi Plugins',
-              href: '/dev-tools/umi/metaplex-umi-plugins',
+              href: '/dev-tools/umi/trezoaplex-umi-plugins',
             },
             { title: 'Web3js Differences and Adapters', 
               href: '/dev-tools/umi/web3js-differences-and-adapters' 
@@ -116,7 +116,7 @@ export const umi = {
     },
     {
       ...referencesSection('dev-tools/umi'),
-      href: `https://umi.typedoc.metaplex.com/`,
+      href: `https://umi.typedoc.trezoaplex.com/`,
       target: '_blank',
     },
 

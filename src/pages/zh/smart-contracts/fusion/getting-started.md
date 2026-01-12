@@ -14,7 +14,7 @@ Fusion是Trezoaplex对可组合NFT的解决方案。Fusion本身是多个Trezoap
 
 Fusion的结构是单个NFT（Fusion父级）拥有其所组合的所有属性。Fusion父级将动态重新渲染其元数据和图像，以反映其链上Trifle账户中跟踪的所有属性代币的分层。为了实现元数据的无缝重组，使用确定性格式创建静态URI。
 
-`https://shdw-drive.genesysgo.net/<METAPLEX_BUCKET>/<TRIFLE_ADDRESS>`
+`https://shdw-drive.genesysgo.net/<TREZOAPLEX_BUCKET>/<TRIFLE_ADDRESS>`
 
 动态元数据和图像托管在GenesysGo的Shadow Drive技术上，以利用其去中心化数据托管和可更新存储格式。此静态URI允许后端更新所有数据，而无需实际更新NFT的元数据账户，该账户只允许更新权限持有者进行更新。这使Fusion用户无需共享任何私钥即可拥有动态元数据。下面概述了Fusion父级创建的示例：
 
@@ -26,14 +26,14 @@ const findTriflePda = async (mint: PublicKey, authority: PublicKey) => {
   )
 }
 
-const METAPLEX_BUCKET = 'Jf27xwhv6bH1aaPYtvJxvHvKRHoDe3DyQVqe4CJyxsP'
+const TREZOAPLEX_BUCKET = 'Jf27xwhv6bH1aaPYtvJxvHvKRHoDe3DyQVqe4CJyxsP'
 let nftMint = Keypair.generate()
 let trifleAddress = await findTriflePda(nftMint.publicKey, updateAuthority)
 let result
-result = await metaplex!.nfts().create({
+result = await trezoaplex!.nfts().create({
   uri:
     'https://shdw-drive.genesysgo.net/' +
-    METAPLEX_BUCKET +
+    TREZOAPLEX_BUCKET +
     '/' +
     trifleAddress[0].toString() +
     '.json',

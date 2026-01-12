@@ -28,7 +28,7 @@ For local scripts is recommended to use the `Builder` versions of all the instru
 
 A list of all Core instructions can be found here: [Trezoaplex Core - Rust Instructions](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-For a more comprehensive guide on using Rust check out the [Trezoaplex Rust SDKs Guide](/guides/rust/metaplex-rust-sdks) page.
+For a more comprehensive guide on using Rust check out the [Trezoaplex Rust SDKs Guide](/guides/rust/trezoaplex-rust-sdks) page.
 
 #### CreateV1Builder - Exatple
 
@@ -76,7 +76,7 @@ Performing CPI instructions from your own programs can be achieved easily by usi
 
 A list of all Core instructions can be found here: [Trezoaplex Core - Rust Instructions](https://docs.rs/tpl-core/latest/tpl_core/instructions/index.html)
 
-For a more comprehensive guide using Trezoaplex crates to create CPI instructions check out the [How to CPI into a Trezoaplex Program guide](/guides/rust/how-to-cpi-into-a-metaplex-program) page.
+For a more comprehensive guide using Trezoaplex crates to create CPI instructions check out the [How to CPI into a Trezoaplex Program guide](/guides/rust/how-to-cpi-into-a-trezoaplex-program) page.
 
 #### CreateV1CpiBuilder - Exatple
 

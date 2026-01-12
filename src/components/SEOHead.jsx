@@ -21,7 +21,7 @@ import { LANGUAGES, generateAlternateUrls } from '@/config/languages'
  * />
  */
 
-const SITE_URL = 'https://developers.metaplex.com'
+const SITE_URL = 'https://developers.trezoaplex.com'
 
 /**
  * Get the base URL for the current environment
@@ -188,7 +188,7 @@ export function SEOHead({ title, description, metaTitle, locale = 'en', product:
       <meta name="twitter:title" content={finalMetaTitle} />
       {description && <meta name="twitter:description" content={description} />}
       <meta name="twitter:image" content={ogImageUrl} />
-      <meta property="twitter:domain" content="developers.metaplex.com" />
+      <meta property="twitter:domain" content="developers.trezoaplex.com" />
     </Head>
   )
 }

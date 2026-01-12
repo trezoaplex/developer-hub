@@ -17,7 +17,7 @@ export function Footer() {
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
             <Link href={getLocalizedHref('/', locale)} className="flex items-center gap-3">
               <img
-                src="/metaplex-logo-white.png"
+                src="/trezoaplex-logo-white.png"
                 alt="Trezoaplex"
                 className="h-4 w-auto"
               />
@@ -68,14 +68,14 @@ export function Footer() {
             </h3>
             <div className="flex flex-col gap-2 text-sm text-neutral-400">
               <Link
-                href="https://www.metaplex.com/terms-and-conditions"
+                href="https://www.trezoaplex.com/terms-and-conditions"
                 target="_blank"
                 className="hover:text-neutral-200 transition-colors"
               >
                 {t('termsAndConditions', 'Terms & Conditions')}
               </Link>
               <Link
-                href="https://www.metaplex.com/privacy-policy"
+                href="https://www.trezoaplex.com/privacy-policy"
                 target="_blank"
                 className="hover:text-neutral-200 transition-colors"
               >
@@ -91,7 +91,7 @@ export function Footer() {
             </h3>
             <div className="flex items-center gap-4">
               <Link
-                href="https://github.com/metaplex-foundation"
+                href="https://github.com/trezoaplex-foundation"
                 className="group"
                 aria-label="GitHub"
                 target="_blank"
@@ -99,7 +99,7 @@ export function Footer() {
                 <GitHubIcon className="h-5 w-5 fill-neutral-400 transition-colors group-hover:fill-neutral-200" />
               </Link>
               <Link
-                href="https://discord.com/invite/metaplex"
+                href="https://discord.com/invite/trezoaplex"
                 className="group"
                 aria-label="Discord"
                 target="_blank"
@@ -107,7 +107,7 @@ export function Footer() {
                 <DiscordIcon className="h-5 w-5 fill-neutral-400 transition-colors group-hover:fill-neutral-200" />
               </Link>
               <Link
-                href="https://x.com/metaplex"
+                href="https://x.com/trezoaplex"
                 className="group"
                 aria-label="X"
                 target="_blank"

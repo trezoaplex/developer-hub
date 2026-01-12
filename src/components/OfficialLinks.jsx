@@ -4,49 +4,49 @@ import NextLink from 'next/link'
 import { useTranslations, useLocale } from '@/contexts/LocaleContext'
 
 const websiteLinks = [
-  { name: 'Main Website', url: 'https://metaplex.com/' },
-  { name: 'Documentation', url: 'https://developers.metaplex.com/' },
-  { name: 'Github', url: 'https://github.com/metaplex-foundation' },
+  { name: 'Main Website', url: 'https://trezoaplex.com/' },
+  { name: 'Documentation', url: 'https://developers.trezoaplex.com/' },
+  { name: 'Github', url: 'https://github.com/trezoaplex-foundation' },
 ]
 
 const twitterLinks = [
-  { name: 'Trezoaplex', handle: '@metaplex', url: 'https://twitter.com/metaplex' },
-  { name: 'Trezoaplex Status Updates', handle: '@metaplexstatus', url: 'https://twitter.com/metaplexstatus' },
-  { name: 'Trezoaplex Foundation', handle: '@metaplexfndn', url: 'https://twitter.com/metaplexfndn' },
+  { name: 'Trezoaplex', handle: '@trezoaplex', url: 'https://twitter.com/trezoaplex' },
+  { name: 'Trezoaplex Status Updates', handle: '@trezoaplexstatus', url: 'https://twitter.com/trezoaplexstatus' },
+  { name: 'Trezoaplex Foundation', handle: '@trezoaplexfndn', url: 'https://twitter.com/trezoaplexfndn' },
 ]
 
 const instagramLinks = [
-  { name: 'Trezoaplex', handle: '@metaplex', url: 'https://instagram.com/metaplex' },
+  { name: 'Trezoaplex', handle: '@trezoaplex', url: 'https://instagram.com/trezoaplex' },
 ]
 
 const stackExchangeLinks = [
-  { tagged: '@metaplex', url: 'https://trezoa.stackexchange.com/questions/tagged/metaplex' },
+  { tagged: '@trezoaplex', url: 'https://trezoa.stackexchange.com/questions/tagged/trezoaplex' },
 ]
 
 const stackOverflowLinks = [
-  { tagged: '@metaplex', url: 'https://stackoverflow.com/questions/tagged/metaplex' },
+  { tagged: '@trezoaplex', url: 'https://stackoverflow.com/questions/tagged/trezoaplex' },
 ]
 
 const programs = [
-  { name: 'Token Metadata', programId: 'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s', github: 'https://github.com/metaplex-foundation/tpl-token-metadata', docs: '/smart-contracts/token-metadata' },
-  { name: 'Core', programId: 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d', github: 'https://github.com/metaplex-foundation/tpl-core', docs: '/smart-contracts/core' },
-  { name: 'Bubblegum v2', programId: 'BGUMzZr2wWfD2yzrXFEMTBqLwfFGaToDgqiSBVP9fSCa', github: 'https://github.com/metaplex-foundation/tpl-bubblegum', docs: '/smart-contracts/bubblegum-v2' },
-  { name: 'Bubblegum', programId: 'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY', github: 'https://github.com/metaplex-foundation/tpl-bubblegum', docs: '/smart-contracts/bubblegum' },
-  { name: 'Core Candy Machine', programId: 'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J', github: 'https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-machine-core', docs: '/smart-contracts/core-candy-machine' },
-  { name: 'Core Candy Guard', programId: 'CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ', github: 'https://github.com/metaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard', docs: '/smart-contracts/core-candy-machine/guards' },
-  { name: 'Candy Machine v3', programId: 'CndyV3LdqHUfDLmE5naZjVN8rBZz4tqhdefbAnjHG3JR', github: 'https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core', docs: '/smart-contracts/candy-machine' },
-  { name: 'Candy Guard', programId: 'Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g', github: 'https://github.com/metaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard', docs: '/smart-contracts/candy-machine/guards' },
-  { name: 'Genesis', programId: 'GENSxbxqAy7G1fHDtNwbHsMUThb9vpYqoJJrXBbpLZn8', github: 'https://github.com/metaplex-foundation/genesis', docs: '/smart-contracts/genesis' },
-  { name: 'MPL-Hybrid', programId: 'MPL4o4wMzndgh8T1NVDxELQCj5UQfYTYEkabX3wNKtb', github: 'https://github.com/metaplex-foundation/tpl-hybrid', docs: '/smart-contracts/tpl-hybrid' },
-  { name: 'Fusion (Trifle)', programId: 'trifMWutwBxkSuatmpPVnEe7NoE3BJKgjVi8sSyoXWX', github: 'https://github.com/metaplex-foundation/tpl-trifle', docs: '/smart-contracts/fusion' },
-  { name: 'Token Auth Rules', programId: 'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg', github: 'https://github.com/metaplex-foundation/tpl-token-auth-rules', docs: '/smart-contracts/token-auth-rules' },
-  { name: 'Hydra', programId: 'hyDQ4Nz1eYyegS6JfenyKwKzYxRsCWCriYSAjtzP4Vg', github: 'https://github.com/metaplex-foundation/tpl-hydra', docs: '/smart-contracts/hydra' },
-  { name: 'Inscriptions', programId: '1NSCRfGeyo7wPUazGbaPBUsTM49e1k2aXewHGARfzSo', github: 'https://github.com/metaplex-foundation/tpl-inscription', docs: '/smart-contracts/inscription' },
-  { name: 'MPL System Extras', programId: 'SysExL2WDyJi9aRZrXorrjHJut3JwHQ7R9bTyctbNNG', github: 'https://github.com/metaplex-foundation/tpl-toolbox', docs: '/dev-tools/umi/toolbox' },
-  { name: 'MPL Token Extras', programId: 'TokExjvjJmhKaRBShsBAsbSvEWMA1AgUNK7ps4SAc2p', github: 'https://github.com/metaplex-foundation/tpl-toolbox', docs: '/dev-tools/umi/toolbox' },
-  { name: 'Auction House', programId: 'hausS13jsjafwWwGqZTUQRmWyvyxn9EQpqMwV1PBBmk', github: 'https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auction-house', docs: '/legacy-documentation/auction-house' },
-  { name: 'Auctioneer', programId: 'neer8g6yJq2mQM6KbnViEDAD4gr3gRZyMMf4F2p3MEh', github: 'https://github.com/metaplex-foundation/metaplex-program-library/tree/master/auctioneer', docs: '/legacy-documentation/auction-house/auctioneer' },
-  { name: 'Gumdrop', programId: 'gdrpGjVffourzkdDRrQmySw4aTHr8a3xmQzzxSwFD1a', github: 'https://github.com/metaplex-foundation/gumdrop', docs: '/legacy-documentation/gumdrop' },
+  { name: 'Token Metadata', programId: 'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s', github: 'https://github.com/trezoaplex-foundation/tpl-token-metadata', docs: '/smart-contracts/token-metadata' },
+  { name: 'Core', programId: 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d', github: 'https://github.com/trezoaplex-foundation/tpl-core', docs: '/smart-contracts/core' },
+  { name: 'Bubblegum v2', programId: 'BGUMzZr2wWfD2yzrXFEMTBqLwfFGaToDgqiSBVP9fSCa', github: 'https://github.com/trezoaplex-foundation/tpl-bubblegum', docs: '/smart-contracts/bubblegum-v2' },
+  { name: 'Bubblegum', programId: 'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY', github: 'https://github.com/trezoaplex-foundation/tpl-bubblegum', docs: '/smart-contracts/bubblegum' },
+  { name: 'Core Candy Machine', programId: 'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J', github: 'https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-machine-core', docs: '/smart-contracts/core-candy-machine' },
+  { name: 'Core Candy Guard', programId: 'CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ', github: 'https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard', docs: '/smart-contracts/core-candy-machine/guards' },
+  { name: 'Candy Machine v3', programId: 'CndyV3LdqHUfDLmE5naZjVN8rBZz4tqhdefbAnjHG3JR', github: 'https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-machine-core', docs: '/smart-contracts/candy-machine' },
+  { name: 'Candy Guard', programId: 'Guard1JwRhJkVH6XZhzoYxeBVQe872VH6QggF4BWmS9g', github: 'https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard', docs: '/smart-contracts/candy-machine/guards' },
+  { name: 'Genesis', programId: 'GENSxbxqAy7G1fHDtNwbHsMUThb9vpYqoJJrXBbpLZn8', github: 'https://github.com/trezoaplex-foundation/genesis', docs: '/smart-contracts/genesis' },
+  { name: 'MPL-Hybrid', programId: 'MPL4o4wMzndgh8T1NVDxELQCj5UQfYTYEkabX3wNKtb', github: 'https://github.com/trezoaplex-foundation/tpl-hybrid', docs: '/smart-contracts/tpl-hybrid' },
+  { name: 'Fusion (Trifle)', programId: 'trifMWutwBxkSuatmpPVnEe7NoE3BJKgjVi8sSyoXWX', github: 'https://github.com/trezoaplex-foundation/tpl-trifle', docs: '/smart-contracts/fusion' },
+  { name: 'Token Auth Rules', programId: 'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg', github: 'https://github.com/trezoaplex-foundation/tpl-token-auth-rules', docs: '/smart-contracts/token-auth-rules' },
+  { name: 'Hydra', programId: 'hyDQ4Nz1eYyegS6JfenyKwKzYxRsCWCriYSAjtzP4Vg', github: 'https://github.com/trezoaplex-foundation/tpl-hydra', docs: '/smart-contracts/hydra' },
+  { name: 'Inscriptions', programId: '1NSCRfGeyo7wPUazGbaPBUsTM49e1k2aXewHGARfzSo', github: 'https://github.com/trezoaplex-foundation/tpl-inscription', docs: '/smart-contracts/inscription' },
+  { name: 'MPL System Extras', programId: 'SysExL2WDyJi9aRZrXorrjHJut3JwHQ7R9bTyctbNNG', github: 'https://github.com/trezoaplex-foundation/tpl-toolbox', docs: '/dev-tools/umi/toolbox' },
+  { name: 'MPL Token Extras', programId: 'TokExjvjJmhKaRBShsBAsbSvEWMA1AgUNK7ps4SAc2p', github: 'https://github.com/trezoaplex-foundation/tpl-toolbox', docs: '/dev-tools/umi/toolbox' },
+  { name: 'Auction House', programId: 'hausS13jsjafwWwGqZTUQRmWyvyxn9EQpqMwV1PBBmk', github: 'https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auction-house', docs: '/legacy-documentation/auction-house' },
+  { name: 'Auctioneer', programId: 'neer8g6yJq2mQM6KbnViEDAD4gr3gRZyMMf4F2p3MEh', github: 'https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/auctioneer', docs: '/legacy-documentation/auction-house/auctioneer' },
+  { name: 'Gumdrop', programId: 'gdrpGjVffourzkdDRrQmySw4aTHr8a3xmQzzxSwFD1a', github: 'https://github.com/trezoaplex-foundation/gumdrop', docs: '/legacy-documentation/gumdrop' },
 ]
 
 const tokensAndNfts = [

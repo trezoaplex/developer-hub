@@ -45,7 +45,7 @@ export function Header({ page }) {
           <div className="flex flex-shrink-0 flex-col">
             <Link href={getLocalizedHref('/', locale)}>
               <img
-                src="/metaplex-logo-white.png"
+                src="/trezoaplex-logo-white.png"
                 alt="Trezoaplex"
                 className="h-4 w-auto no-lightense"
               />
@@ -58,7 +58,7 @@ export function Header({ page }) {
 
         <div className="relative flex basis-0 items-center justify-end gap-4 sm:gap-6 lg:flex-grow">
           <Link
-            href="https://discord.com/invite/metaplex"
+            href="https://discord.com/invite/trezoaplex"
             target="_blank"
             className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-[#5865F2] px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#4752C4] md:flex"
           >

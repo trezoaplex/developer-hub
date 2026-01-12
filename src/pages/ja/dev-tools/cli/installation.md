@@ -131,7 +131,7 @@ npm link
 
 1. [ドキュメント](https://developers.trezoaplex.com)を確認
 2. [GitHubの課題](https://github.com/trezoaplex-foundation/cli/issues)を検索
-3. [Discordコミュニティ](https://discord.gg/metaplex)に参加
+3. [Discordコミュニティ](https://discord.gg/trezoaplex)に参加
 
 ## 次のステップ
 

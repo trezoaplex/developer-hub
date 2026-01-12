@@ -26,17 +26,17 @@ description: "ビッド、リスティング、販売を検索する方法につ
 
 ```tsx
 // オークションハウス内のすべてのビッドを検索
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse });
 
 // 購入者とミントでビッドを検索
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, buyer, mint });
 
 // メタデータでビッドを検索
-const bids = await metaplex
+const bids = await trezoaplex
   .auctionHouse()
   .findBids({ auctionHouse, metadata });
 ```
@@ -45,12 +45,12 @@ const bids = await metaplex
 
 ```tsx
 // オークションハウス内のすべてのリスティングを検索
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse });
 
 // 出品者とミントでリスティングを検索
-const listings = await metaplex
+const listings = await trezoaplex
   .auctionHouse()
   .findListings({ auctionHouse, seller, mint });
 ```
@@ -59,22 +59,22 @@ const listings = await metaplex
 
 ```ts
 // オークションハウス内のすべての購入を検索
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse });
 
 // 購入者とミントで購入を検索
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, buyer, mint });
 
 // メタデータで購入を検索
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, metadata });
 
 // 出品者と購入者で購入を検索
-const purchases = await metaplex
+const purchases = await trezoaplex
   .auctionHouse()
   .findPurchases({ auctionHouse, seller, buyer });
 ```
@@ -91,17 +91,17 @@ const purchases = await metaplex
 
 ```tsx
 // レシートでビッドを検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByReceipt({ receiptAddress, auctionHouse };
 
 // レシートでリスティングを検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByReceipt({ receiptAddress, auctionHouse };
 
 // レシートで販売 / 購入を検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByReceipt({ receiptAddress, auctionHouse };
 ```
@@ -117,17 +117,17 @@ const nft = await metaplex
 
 ```tsx
 // トレードステートでビッドを検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findBidByTradeState({ tradeStateAddress, auctionHouse };
 
 // トレードステートでリスティングを検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findListingByTradeState({ tradeStateAddress, auctionHouse };
 
 // トレードステートで販売 / 購入を検索
-const nft = await metaplex
+const nft = await trezoaplex
   .auctionHouse()
   .findPurchaseByTradeState({ sellerTradeState, buyerTradeState, auctionHouse };
 ```

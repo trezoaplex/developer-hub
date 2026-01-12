@@ -28,7 +28,7 @@ cargo add tpl-bubblegum
 
 すべてのBubblegum命令のリストはこちらで確認できます：[TPL-Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-Rustの使用に関するより包括的なガイドについては、[Trezoaplex Rust SDKガイド](/ja/guides/rust/metaplex-rust-sdks)ページをご覧ください。
+Rustの使用に関するより包括的なガイドについては、[Trezoaplex Rust SDKガイド](/ja/guides/rust/trezoaplex-rust-sdks)ページをご覧ください。
 
 #### CreateTreeConfigBuilder - 例
 
@@ -96,7 +96,7 @@ pub async fn create_tree(keypair: Keypair) {
 
 すべてのBubblegum命令のリストはこちらで確認できます：[Trezoaplex Bubblegum - Rust Instructions](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/instructions/index.html)
 
-TrezoaplexクレートとCPI命令の作成に関するより包括的なガイドについては、[TrezoaplexプログラムへのCPI方法ガイド](/ja/guides/rust/how-to-cpi-into-a-metaplex-program)ページをご覧ください。
+TrezoaplexクレートとCPI命令の作成に関するより包括的なガイドについては、[TrezoaplexプログラムへのCPI方法ガイド](/ja/guides/rust/how-to-cpi-into-a-trezoaplex-program)ページをご覧ください。
 
 #### CreateTreeConfigCpiBuilder - 例
 

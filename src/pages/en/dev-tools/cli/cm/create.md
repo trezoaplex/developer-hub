@@ -232,7 +232,7 @@ tplx cm validate
 ### Getting Help
 
 - Use `tplx cm create --help` for command options
-- Join the [Trezoaplex Discord](https://discord.gg/metaplex) for support
+- Join the [Trezoaplex Discord](https://discord.gg/trezoaplex) for support
 
 ## Related Commands
 

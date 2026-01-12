@@ -166,6 +166,6 @@ Gumdropを実装する際は：
 
 ## サポートが必要ですか？
 
-- サポートについては[Discord](https://discord.gg/metaplex)にご参加ください
+- サポートについては[Discord](https://discord.gg/trezoaplex)にご参加ください
 - [Trezoaplex Gumdrop Docs](https://developers.trezoaplex.com/legacy-documentation/gumdrop)を確認してください
 - [ソースコード](https://github.com/trezoaplex-foundation/gumdrop)をレビューしてください

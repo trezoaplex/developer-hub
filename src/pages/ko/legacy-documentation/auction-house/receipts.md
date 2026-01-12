@@ -23,7 +23,7 @@ description: Auction House 영수증 생성 방법을 설명합니다.
 
 1. `printReceipt`: 기본값이 `true`인 부울 필드입니다. 이 필드가 `true`로 설정되면 해당 함수에 대한 영수증이 인쇄됩니다.
 
-2. `bookkeeper`: 영수증을 담당하는 부기 지갑의 주소입니다. 즉, 부기는 영수증 비용을 지불한 지갑입니다. 현재의 유일한 책임은 영수증 지불자를 추적하여 향후 계정을 닫을 수 있는 경우 프로그램이 임대료를 환불해야 하는 사람을 알 수 있도록 하는 것입니다. 이 필드는 기본값이 `metaplex.identity()`입니다.
+2. `bookkeeper`: 영수증을 담당하는 부기 지갑의 주소입니다. 즉, 부기는 영수증 비용을 지불한 지갑입니다. 현재의 유일한 책임은 영수증 지불자를 추적하여 향후 계정을 닫을 수 있는 경우 프로그램이 임대료를 환불해야 하는 사람을 알 수 있도록 하는 것입니다. 이 필드는 기본값이 `trezoaplex.identity()`입니다.
 
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
@@ -31,27 +31,27 @@ description: Auction House 영수증 생성 방법을 설명합니다.
 
 ```tsx
 // ListReceipt 인쇄
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // BidReceipt 인쇄
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // PurchaseReceipt 인쇄
-await metaplex
+await trezoaplex
     .auctionHouse()
     .executeSale({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 ```
 

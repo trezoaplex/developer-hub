@@ -212,4 +212,4 @@ ShankをセットアップしてIDLファイルを生成できるようになっ
 - `shank-cli`がインストールされてPATHで利用可能であることを確認
 - ビルドスクリプトの権限と実行権限を確認
 
-詳細なヘルプについては、[GitHubリポジトリ](https://github.com/trezoaplex-foundation/shank)を訪問するか、[Trezoaplex Discord](https://discord.gg/metaplex)に参加してください。
+詳細なヘルプについては、[GitHubリポジトリ](https://github.com/trezoaplex-foundation/shank)を訪問するか、[Trezoaplex Discord](https://discord.gg/trezoaplex)に参加してください。

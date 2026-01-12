@@ -34,7 +34,7 @@ iOSおよびSwiftをサポートする他のAppleプラットフォームで動�
 Xcode 11から、[Swift Package Manager](https://swift.org/package-manager/)を使用してTrezoa.swiftをプロジェクトに追加できます。
 
 - File > Swift Packages > Add Package Dependency
-- `https://github.com/trezoaplex-foundation/metaplex-ios`を追加
+- `https://github.com/trezoaplex-foundation/trezoaplex-ios`を追加
 - 「branch」を選択し、「master」を選択
 - Trezoaplexを選択
 
@@ -51,7 +51,7 @@ SDKが誰の代わりに対話するべきか、およびアセットをアッ�
 let trezoaDriver = TrezoaConnectionDriver(endpoint: RPCEndpoint.mainnetBetaTrezoa)
 let identityDriver = GuestIdentityDriver(trezoaRPC: trezoa.trezoaRPC)
 let storageDriver = URLSharedStorageDriver(urlSession: URLSession.shared)
-let metaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
+let trezoaplex Trezoaplex(connection: trezoa, identityDriver: identityDriver, storageDriver: storageDriver)
 ```
 
 # 使用方法
@@ -74,7 +74,7 @@ NFTモジュールは`Trezoaplex.nfts()`を介してアクセスでき、以下�
 
 ```swift
 let ownerPublicKey = PublicKey(string: "5LeMDmNW6bQFWQjMhcTZnp6LVHTQQfUpY9jn6YH6RpyE")!
-metaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
+trezoaplex.nft.findNftsByOwner(publicKey: ownerPublicKey) { [weak self] result in
 	switch result {
 		case .success(let nftList):
 			break
@@ -116,7 +116,7 @@ public let masterEditionAccount: MasterEditionAccount?
 これらのプロパティを読み込むには、`Nft`オブジェクトの`metadata`プロパティを実行する必要があります。
 
 ```swift
-nft.metadata(metaplex: self.metaplex) { result in
+nft.metadata(trezoaplex: self.trezoaplex) { result in
     switch result {
     case .success(let metadata):
         ...
@@ -127,7 +127,7 @@ nft.metadata(metaplex: self.metaplex) { result in
 ```
 
 ## アイデンティティ
-`Trezoaplex`インスタンスの現在のアイデンティティは`metaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
+`Trezoaplex`インスタンスの現在のアイデンティティは`trezoaplex.identity()`を介してアクセスでき、SDKと対話するときに誰の代わりに行動しているかについての情報を提供します。
 
 このメソッドは、以下のインターフェースを持つアイデンティティオブジェクトを返します。すべてのメソッドにはtrezoa apiインスタンスが必要です
 
@@ -160,7 +160,7 @@ public protocol IdentityDriver {
 
 ## ストレージ
 
-`metaplex.storage()`を使用して現在のストレージドライバーにアクセスでき、次のインターフェースにアクセスできます。
+`trezoaplex.storage()`を使用して現在のストレージドライバーにアクセスでき、次のインターフェースにアクセスできます。
 
 ```swift
 public protocol StorageDriver {
@@ -182,6 +182,6 @@ public protocol StorageDriver {
 
 SDKには[サンプルアプリ][satple]が付属しています。クローンして電話で実行し、役立つものを取ってください。
 
-[github]: https://github.com/trezoaplex-foundation/metaplex-ios
-[docs]: https://github.com/trezoaplex-foundation/metaplex-ios#metaplex-ios-sdk
-[satple]: https://github.com/trezoaplex-foundation/metaplex-ios/tree/main/Satple
+[github]: https://github.com/trezoaplex-foundation/trezoaplex-ios
+[docs]: https://github.com/trezoaplex-foundation/trezoaplex-ios#trezoaplex-ios-sdk
+[satple]: https://github.com/trezoaplex-foundation/trezoaplex-ios/tree/main/Satple

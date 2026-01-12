@@ -23,7 +23,7 @@ description: Auction Houseレシートの生成方法について説明します
 
 1. `printReceipt`: これはデフォルトで`true`になるブールフィールドです。このフィールドが`true`に設定されている場合、対応する関数のレシートが印刷されます。
 
-2. `bookkeeper`: レシートを担当するブックキーパーウォレットのアドレス。つまり、ブックキーパーはレシートの支払いを行ったウォレットです。現時点でのその唯一の責任は、将来アカウントを閉じることが許可された場合にプログラムが家賃の払い戻しを受けるべき人を知ることができるように、レシートの支払者を追跡することです。このフィールドはデフォルトで`metaplex.identity()`になります。
+2. `bookkeeper`: レシートを担当するブックキーパーウォレットのアドレス。つまり、ブックキーパーはレシートの支払いを行ったウォレットです。現時点でのその唯一の責任は、将来アカウントを閉じることが許可された場合にプログラムが家賃の払い戻しを受けるべき人を知ることができるように、レシートの支払者を追跡することです。このフィールドはデフォルトで`trezoaplex.identity()`になります。
 
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
@@ -31,27 +31,27 @@ description: Auction Houseレシートの生成方法について説明します
 
 ```tsx
 // ListReceiptを印刷
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // BidReceiptを印刷
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // PurchaseReceiptを印刷
-await metaplex
+await trezoaplex
     .auctionHouse()
     .executeSale({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 ```
 

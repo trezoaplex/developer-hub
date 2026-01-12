@@ -22,7 +22,7 @@ The Trezoaplex TPL-404 Hybrid UI Tetplate has been built to give developers and 
 
 This UI Tetplate is created using the base Trezoaplex UI Tetplate. Aditional documentation can be found at the following
 
-Base Tetplate Github Repo - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+Base Tetplate Github Repo - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)
 
 ## Installation
 

@@ -22,7 +22,7 @@ Trezoaplex TPL-404 Hybrid UI 템플릿은 개발자와 사용자에게 개발 �
 
 이 UI 템플릿은 기본 Trezoaplex UI 템플릿을 사용하여 만들어졌습니다. 추가 문서는 다음에서 찾을 수 있습니다.
 
-기본 템플릿 Github 저장소 - [https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/metaplex-nextjs-tailwind-tetplate)
+기본 템플릿 Github 저장소 - [https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate](https://github.com/trezoaplex-foundation/trezoaplex-nextjs-tailwind-tetplate)
 
 ## 설치
 

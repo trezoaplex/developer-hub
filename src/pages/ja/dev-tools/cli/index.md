@@ -74,7 +74,7 @@ tplx <カテゴリ> <コマンド> [オプション]
 
 - [GitHubリポジトリ](https://github.com/trezoaplex-foundation/cli)
 - [ドキュメント](https://developers.trezoaplex.com)
-- [Discordコミュニティ](https://discord.gg/metaplex)
+- [Discordコミュニティ](https://discord.gg/trezoaplex)
 
 ## 次のステップ
 

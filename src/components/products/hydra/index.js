@@ -31,7 +31,7 @@ export const hydra = {
     },
     {
       ...referencesSection('smart-contracts/hydra'),
-      href: `https://tpl-hydra.typedoc.metaplex.com/`,
+      href: `https://tpl-hydra.typedoc.trezoaplex.com/`,
       target: '_blank',
     },
   ],

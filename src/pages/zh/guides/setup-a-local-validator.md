@@ -144,26 +144,26 @@ console.log(`Transaction Submitted! https://trezoa.fm/tx/${signature}?cluster=lo
 
 了解了本地验证者设置和管理的基础知识后，您可以通过 **bash 脚本**创建和管理个性化的本地验证者。
 
-例如，您可以创建一个包含主要 Trezoaplex 程序的 `metaplex-local-validator`：`tpl-token-metadata`、`tpl-bubblegum` 和 `tpl-core`。
+例如，您可以创建一个包含主要 Trezoaplex 程序的 `trezoaplex-local-validator`：`tpl-token-metadata`、`tpl-bubblegum` 和 `tpl-core`。
 
 ### 设置目录并下载程序数据
 
 首先，您将在路径中创建一个目录来存储本地验证者所需的程序。
 
 ```
-mkdir ~/.local/share/metaplex-local-validator
+mkdir ~/.local/share/trezoaplex-local-validator
 ```
 
 然后，将程序数据从指定地址下载到此目录中。
 
 ```
-trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so
+trezoa program dump -u m metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so
 ```
 ```
-trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so
+trezoa program dump -u m BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so
 ```
 ```
-trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so
+trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so
 ```
 
 {% totem %}
@@ -198,7 +198,7 @@ trezoa program dump -u m CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/s
 首先使用以下命令打开一个新的脚本文件：
 
 ```
-sudo nano /usr/local/bin/metaplex-local-validator
+sudo nano /usr/local/bin/trezoaplex-local-validator
 ```
 
 **注意**：如果 /usr/local/bin 目录不存在，您可以使用 `sudo mkdir -p -m 775 /usr/local/bin` 创建它
@@ -209,7 +209,7 @@ sudo nano /usr/local/bin/metaplex-local-validator
 #!/bin/bash
 
 # Validator command
-COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/metaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/metaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/metaplex-local-validator/tpl-core.so"
+COMMAND="trezoa-test-validator -r --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s ~/.local/share/trezoaplex-local-validator/tpl-token-metadata.so --bpf-program BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY ~/.local/share/trezoaplex-local-validator/tpl-bubblegum.so --bpf-program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d ~/.local/share/trezoaplex-local-validator/tpl-core.so"
 
 # Append any additional arguments passed to the script
 for arg in "$@"
@@ -226,11 +226,11 @@ eval $COMMAND
 脚本准备好后，修改其权限以便可以执行：
 
 ```
-sudo chmod +x /usr/local/bin/metaplex-local-validator
+sudo chmod +x /usr/local/bin/trezoaplex-local-validator
 ```
 
 最后，在项目文件夹中测试您的新验证者：
 
 ```
-metaplex-local-validator
+trezoaplex-local-validator
 ```

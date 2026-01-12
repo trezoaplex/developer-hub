@@ -115,7 +115,7 @@ export const bubblegum = {
     },
     {
       ...referencesSection('smart-contracts/bubblegum'),
-      href: 'https://tpl-bubblegum.typedoc.metaplex.com/',
+      href: 'https://tpl-bubblegum.typedoc.trezoaplex.com/',
       target: '_blank'
     },
   ],

@@ -1,5 +1,5 @@
 // [IMPORTS]
-import { transfer } from '@metaplex-kit/core'
+import { transfer } from '@trezoaplex-kit/core'
 // [/IMPORTS]
 
 // [MAIN]

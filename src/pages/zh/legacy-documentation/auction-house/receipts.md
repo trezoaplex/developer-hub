@@ -23,7 +23,7 @@ description: 解释如何生成拍卖行收据。
 
 1. `printReceipt`: 这是一个布尔字段,默认为 `true`。当此字段设置为 `true` 时,将为相应函数打印收据。
 
-2. `bookkeeper`: 负责收据的簿记员钱包的地址。换句话说,簿记员是支付收据的钱包。目前它的唯一责任是跟踪收据的付款人,以便将来如果允许关闭账户,程序知道应该将租金退还给谁。此字段默认为 `metaplex.identity()`。
+2. `bookkeeper`: 负责收据的簿记员钱包的地址。换句话说,簿记员是支付收据的钱包。目前它的唯一责任是跟踪收据的付款人,以便将来如果允许关闭账户,程序知道应该将租金退还给谁。此字段默认为 `trezoaplex.identity()`。
 
 {% dialect-switcher title="JS SDK" %}
 {% dialect title="JavaScript" id="js" %}
@@ -31,27 +31,27 @@ description: 解释如何生成拍卖行收据。
 
 ```tsx
 // 打印 ListReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createListing({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // 打印 BidReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .createBid({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 
 // 打印 PurchaseReceipt
-await metaplex
+await trezoaplex
     .auctionHouse()
     .executeSale({
         printReceipt: true,
-        bookkeeper: metaplex.identity()
+        bookkeeper: trezoaplex.identity()
     })
 ```
 
