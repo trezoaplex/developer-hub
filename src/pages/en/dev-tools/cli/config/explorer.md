@@ -4,13 +4,13 @@ metaTitle: Explorer Configuration | Trezoaplex CLI
 description: Set your preferred blockchain explorer
 ---
 
-The `tplx config explorer` command allows you to set your preferred blockchain explorer for viewing transactions and accounts.
+The `trz config explorer` command allows you to set your preferred blockchain explorer for viewing transactions and accounts.
 
 ## Basic Usage
 
 ### Set Explorer
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## Commands
@@ -20,7 +20,7 @@ Sets your preferred blockchain explorer from a list of available options.
 
 #### Exatples
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 #### Notes
@@ -34,7 +34,7 @@ tplx config explorer set
 
 ## Configuration File
 
-The explorer configuration is stored in your config file (default: `~/.tplx/config.json`). The structure looks like this:
+The explorer configuration is stored in your config file (default: `~/.trz/config.json`). The structure looks like this:
 
 ```json
 {

@@ -135,10 +135,10 @@ feeAmount: 100000,
 
 ```ts
 // 从代币交换为NFT时支付的可选费用。
-// 这以lamports为单位，因此您可以使用`sol()`来计算
+// 这以lamports为单位，因此您可以使用`trz()`来计算
 // lamports。
 
-solFeeAmount: sol(0.5).basisPoints,
+solFeeAmount: trz(0.5).basisPoints,
 ```
 
 ### path

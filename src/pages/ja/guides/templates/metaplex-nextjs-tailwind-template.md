@@ -228,14 +228,14 @@ export default umiWithSigner
 
 ```ts
 // ReactコンポーネントではないtsファイルでuseUmiStoreから
-// umiを引き出して、あるアカウントから別のアカウントにSOLを転送する関数の例
+// umiを引き出して、あるアカウントから別のアカウントにTRZを転送する関数の例
 
 import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
 import umiWithCurrentWalletAdapter from './umi/umiWithCurrentWalletAdapter'
-import { publicKey, sol } from '@trezoaplex-foundation/umi'
+import { publicKey, trz } from '@trezoaplex-foundation/umi'
 import sendAndConfirmWalletAdapter from './umi/sendAndConfirmWithWalletAdapter'
 
-// この関数は現在のウォレットから宛先アカウントにSOLを転送し、
+// この関数は現在のウォレットから宛先アカウントにTRZを転送し、
 // zustandグローバルストア設定のため、プロジェクト内の任意のtsx/tsまたは
 // コンポーネントファイルから呼び出し可能です
 
@@ -253,7 +253,7 @@ const transferSolToDestination = async ({
   // Umiはデフォルトで現在の署名者（walletAdapter）を使用して`from`アカウントも設定します
   const tx = transferSol(umi, {
     destination: publicKey(destination),
-    amount: sol(amount),
+    amount: trz(amount),
   })
 
   // sendAndConfirmWalletAdapterメソッドを使用してトランザクションを送信

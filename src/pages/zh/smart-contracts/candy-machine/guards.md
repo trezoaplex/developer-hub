@@ -186,7 +186,7 @@ guard不存在于主Candy Machine程序中的原因是为了将访问控制逻�
 - [**Allow List**](/zh/smart-contracts/candy-machine/guards/allow-list):使用钱包地址列表确定谁被允许铸造。
 - [**Bot Tax**](/zh/smart-contracts/candy-machine/guards/bot-tax):可配置的税收以对无效交易收费。
 - [**End Date**](/zh/smart-contracts/candy-machine/guards/end-date):确定铸造的结束日期。
-- [**Freeze Sol Payment**](/zh/smart-contracts/candy-machine/guards/freeze-sol-payment):以SOL设置铸造价格并设置冻结期。
+- [**Freeze Sol Payment**](/zh/smart-contracts/candy-machine/guards/freeze-trz-payment):以TRZ设置铸造价格并设置冻结期。
 - [**Freeze Token Payment**](/zh/smart-contracts/candy-machine/guards/freeze-token-payment):以代币金额设置铸造价格并设置冻结期。
 - [**Gatekeeper**](/zh/smart-contracts/candy-machine/guards/gatekeeper):通过Gatekeeper网络限制铸造,例如验证码集成。
 - [**Mint Limit**](/zh/smart-contracts/candy-machine/guards/mint-limit):指定每个钱包的铸造数量限制。
@@ -194,7 +194,7 @@ guard不存在于主Candy Machine程序中的原因是为了将访问控制逻�
 - [**Nft Gate**](/zh/smart-contracts/candy-machine/guards/nft-gate):将铸造限制为指定集合的持有者。
 - [**Nft Payment**](/zh/smart-contracts/candy-machine/guards/nft-payment):将铸造价格设置为指定集合的NFT。
 - [**Redeemed Amount**](/zh/smart-contracts/candy-machine/guards/redeemed-amount):根据铸造的总量确定铸造的结束。
-- [**Sol Payment**](/zh/smart-contracts/candy-machine/guards/sol-payment):以SOL设置铸造价格。
+- [**Sol Payment**](/zh/smart-contracts/candy-machine/guards/trz-payment):以TRZ设置铸造价格。
 - [**Start Date**](/zh/smart-contracts/candy-machine/guards/start-date):确定铸造的开始日期。
 - [**Third Party Signer**](/zh/smart-contracts/candy-machine/guards/third-party-signer):在交易上需要额外的签名者。
 - [**Token Burn**](/zh/smart-contracts/candy-machine/guards/token-burn):将铸造限制为指定代币的持有者,需要销毁代币。
@@ -213,13 +213,13 @@ guard不存在于主Candy Machine程序中的原因是为了将访问控制逻�
 要使用Umi库启用guard,只需向`create`函数提供`guards`属性,并传入要启用的每个guard的设置。任何设置为`none()`或未提供的guard都将被禁用。
 
 ```ts
-import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // 所有其他guard都被禁用...
   },
@@ -247,7 +247,7 @@ API参考:[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/cr
 因此,确保为要启用的所有guard提供设置,即使它们的设置没有更改。您可能希望首先获取candy guard账户以回退到其当前的guard。
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -255,7 +255,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
 })
 ```
@@ -332,7 +332,7 @@ Umi库的`create`函数已经负责为创建的每个Candy Machine账户创建�
 但是,如果您想分别创建它们并手动关联/解除关联它们,这是您的做法。
 
 ```ts
-import { some, percentAmount, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, percentAmount, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 // 创建一个没有Candy Guard的Candy Machine。
 const candyMachine = generateSigner(umi)
@@ -361,8 +361,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard(umi, {
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

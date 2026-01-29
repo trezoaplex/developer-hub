@@ -1,19 +1,19 @@
 ---
 title: "Upload Assets"
-metaTitle: "TPLX CLI - Upload Assets Command"
-description: "Upload candy machine assets to decentralized storage using the TPLX CLI. Intelligent caching, progress tracking, and comprehensive validation."
+metaTitle: "TRZ CLI - Upload Assets Command"
+description: "Upload candy machine assets to decentralized storage using the TRZ CLI. Intelligent caching, progress tracking, and comprehensive validation."
 ---
 
-The `tplx cm upload` command uploads assets to a decentralized storage and generates an `asset-cache.json` file containing upload URIs and metadata. This command provides intelligent caching, progress tracking, and comprehensive validation.
+The `trz cm upload` command uploads assets to a decentralized storage and generates an `asset-cache.json` file containing upload URIs and metadata. This command provides intelligent caching, progress tracking, and comprehensive validation.
 
 ## Usage
 
 ```bash
 # Upload assets from current candy machine directory
-tplx cm upload
+trz cm upload
 
 # Upload assets from specific candy machine directory
-tplx cm upload <directory>
+trz cm upload <directory>
 ```
 
 ### Directory Structure
@@ -74,10 +74,10 @@ Exatple:
 
 ## Related Commands
 
-- [`tplx cm create`](/dev-tools/cli/cm/create) - Create candy machine (can upload automatically)
-- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate uploaded assets
-- [`tplx cm insert`](/dev-tools/cli/cm/insert) - Insert uploaded assets into candy machine
-- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine and asset information
+- [`trz cm create`](/dev-tools/cli/cm/create) - Create candy machine (can upload automatically)
+- [`trz cm validate`](/dev-tools/cli/cm/validate) - Validate uploaded assets
+- [`trz cm insert`](/dev-tools/cli/cm/insert) - Insert uploaded assets into candy machine
+- [`trz cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine and asset information
 
 ## Next Steps
 

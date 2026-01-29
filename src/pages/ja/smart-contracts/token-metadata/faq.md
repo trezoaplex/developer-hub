@@ -26,7 +26,7 @@ description: Token Metadataについてよく聞かれる質問
 
 ## Soulbound Assetを作成するにはどうすればよいですか？
 
-Token Metadataでは、Soulbound Assetを作成できます。これを達成する最良の方法は、`non-transferrable` Token拡張機能とともに、基本SPLトークンとしてToken22を使用することです。
+Token Metadataでは、Soulbound Assetを作成できます。これを達成する最良の方法は、`non-transferrable` Token拡張機能とともに、基本TPLトークンとしてToken22を使用することです。
 
 {% dialect-switcher title="Create a Soulbound asset" %}
 {% dialect title="JavaScript" id="js" %}

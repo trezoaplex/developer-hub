@@ -4,12 +4,12 @@ metaTitle: TRZ転送 | Trezoaplex CLI
 description: 指定されたアドレスにTRZを転送
 ---
 
-`tplx toolbox trz transfer`コマンドを使用すると、現在のウォレットから任意のTrezoaアドレスにTRZを転送できます。
+`trz toolbox trz transfer`コマンドを使用すると、現在のウォレットから任意のTrezoaアドレスにTRZを転送できます。
 
 ## 基本的な使用法
 
 ```bash
-tplx toolbox trz transfer <amount> <address>
+trz toolbox trz transfer <amount> <address>
 ```
 
 ## 引数
@@ -21,7 +21,7 @@ tplx toolbox trz transfer <amount> <address>
 
 ### アドレスに1 TRZを転送
 ```bash
-tplx toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## 出力

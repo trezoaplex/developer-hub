@@ -114,7 +114,7 @@ Core Candy Machineのガードは、作成したのと同じ方法で更新で�
 したがって、設定が変更されていない場合でも、有効にしたいすべてのガードの設定を提供するようにしてください。現在のガードにフォールバックするために、最初にCandy Guardアカウントを取得したい場合があります。
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -122,7 +122,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
   groups: [
     // 空、またはグループを使用している場合はここにデータを追加
@@ -154,7 +154,7 @@ UmiライブラリーShopify`create`関数は、作成されたすべてのCandy
 import {
   some,
   percentAmount,
-  sol,
+  trz,
   dateTime
 } from '@trezoaplex-foundation/umi'
 import {
@@ -196,8 +196,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard({
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

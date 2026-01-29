@@ -13,9 +13,9 @@ description: 如何将 Core NFT 资产加载到 Core Candy Machine 中。
 此外，由于交易的大小有限制，我们不能在同一交易中插入数千个项目。我们每个交易可以插入的项目数量将取决于 Config Line Settings 中定义的 **Name Length** 和 **URI Length** 属性。我们的名称和 URI 越短，我们能在一个交易中容纳的项目就越多。
 
 {% callout title="CLI 替代方案" type="note" %}
-您也可以使用 TPLX CLI 插入项目，它会自动处理批量处理：
+您也可以使用 TRZ CLI 插入项目，它会自动处理批量处理：
 ```bash
-tplx cm insert
+trz cm insert
 ```
 CLI 提供智能加载检测、进度跟踪和最佳批量大小。有关更多详细信息，请参阅 [CLI insert 命令文档](/zh/dev-tools/cli/cm/insert)。
 {% /callout %}

@@ -9,7 +9,7 @@ Check the TRZ balance for a wallet address. This command allows you to quickly v
 ## Basic Usage
 
 ```bash
-tplx toolbox trz-balance <address>
+trz toolbox trz-balance <address>
 ```
 
 ## Arguments
@@ -23,13 +23,13 @@ tplx toolbox trz-balance <address>
 ### Check active wallet balance
 
 ```bash
-tplx toolbox trz-balance
+trz toolbox trz-balance
 ```
 
 ### Check specific wallet balance
 
 ```bash
-tplx toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
+trz toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ```
 
 ## Output

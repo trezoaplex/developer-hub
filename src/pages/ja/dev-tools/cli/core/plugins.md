@@ -4,7 +4,7 @@ metaTitle: プラグイン | Trezoaplex CLI
 description: TPLコアアセットとコレクションプラグインの管理
 ---
 
-`tplx core plugins`コマンドを使用すると、TPLコアアセットとコレクション用のプラグインを管理できます。プラグインは、追加の機能と能力でアセットとコレクションの機能を拡張します。
+`trz core plugins`コマンドを使用すると、TPLコアアセットとコレクション用のプラグインを管理できます。プラグインは、追加の機能と能力でアセットとコレクションの機能を拡張します。
 
 ## プラグインの追加
 
@@ -13,7 +13,7 @@ description: TPLコアアセットとコレクションプラグインの管理
 ### 基本的な使用法
 
 ```bash
-tplx core plugins add <assetId> [options]
+trz core plugins add <assetId> [options]
 ```
 
 ### オプション
@@ -24,7 +24,7 @@ tplx core plugins add <assetId> [options]
 
 #### 1. ウィザードモードの使用
 ```bash
-tplx core plugins add <assetId> --wizard
+trz core plugins add <assetId> --wizard
 ```
 これにより以下が行われます：
 1. プラグインタイプを選択するためのインタラクティブウィザードを起動
@@ -33,7 +33,7 @@ tplx core plugins add <assetId> --wizard
 
 #### 2. JSONファイルの使用
 ```bash
-tplx core plugins add <assetId> ./plugin.json
+trz core plugins add <assetId> ./plugin.json
 ```
 JSONファイルは、以下の形式でプラグイン設定を含む必要があります：
 ```json
@@ -49,17 +49,17 @@ JSONファイルは、以下の形式でプラグイン設定を含む必要が�
 
 #### アセットにプラグインを追加
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### コレクションにプラグインを追加
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### JSONを使用してプラグインを追加
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
 ```
 
 ## 出力

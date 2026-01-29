@@ -40,7 +40,7 @@ pnpm add -g @trezoaplex-foundation/cli
 After installation, verify that the CLI is properly installed:
 
 ```bash
-tplx --version
+trz --version
 ```
 
 You should see the current version of the CLI displayed.
@@ -49,7 +49,7 @@ You should see the current version of the CLI displayed.
 
 ### 1. Create Configuration Directory
 
-The CLI will automatically create a configuration file at `~/.config/tplx` when first setting config settings. This config stores:
+The CLI will automatically create a configuration file at `~/.config/trz` when first setting config settings. This config stores:
 - Wallet configurations
 - RPC endpoint settings
 - Explorer preferences
@@ -60,26 +60,26 @@ The CLI will automatically create a configuration file at `~/.config/tplx` when 
 #### Set up a Wallet
 ```bash
 # Create a new wallet
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 
 # Or add an existing wallet
-tplx config wallets add <name> <path>
-tplx config wallets add dev1 /path/to/keypair.json
+trz config wallets add <name> <path>
+trz config wallets add dev1 /path/to/keypair.json
 
 # After adding a wallet you'll need to set it
-tplx config wallets set
+trz config wallets set
 ```
 
 Further reading see 
 
 #### Configure RPC Endpoint
 ```bash
-tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
+trz config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### Set Preferred Explorer
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## Development Installation

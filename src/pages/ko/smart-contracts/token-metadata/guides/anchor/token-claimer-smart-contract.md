@@ -237,7 +237,7 @@ pub enum AirdropError {
 이 예제에서는 100개의 무작위 주소와 100개의 무작위 양을 생성하고 각 항목에 대해 `isClaimed` 플래그를 초기화하여 false로 설정합니다. 이러한 세부 정보는 머클 트리를 효율적으로 채우기 위해 이진 형식으로 직렬화되고, 방금 생성한 데이터를 머클화하여 루트를 생성합니다.
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
@@ -856,14 +856,14 @@ pub enum AirdropError {
 {% totem-accordion title="TypeScript 테스트 코드 예제" %}
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@trezoa-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {

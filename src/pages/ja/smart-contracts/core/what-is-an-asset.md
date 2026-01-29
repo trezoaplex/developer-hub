@@ -6,7 +6,7 @@ description: TPL Coreアセットとは何か、そしてなぜそれがTrezoa N
 
 ## 概要
 
-[TrezoaのTokenプログラム](https://spl.trezoa.com/token)などの既存のアセットプログラムとは異なり、Trezoaplex CoreとCore Asset（Core NFT Assetとも呼ばれる）は、Associated Token Accountなどの複数のアカウントに依存しません。代わりに、Core Assetはウォレットと「mint」アカウントとの関係をアセット自体の中に保存します。
+[TrezoaのTokenプログラム](https://tpl.trezoa.com/token)などの既存のアセットプログラムとは異なり、Trezoaplex CoreとCore Asset（Core NFT Assetとも呼ばれる）は、Associated Token Accountなどの複数のアカウントに依存しません。代わりに、Core Assetはウォレットと「mint」アカウントとの関係をアセット自体の中に保存します。
 
 {% diagram %}
 {% node %}

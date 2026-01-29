@@ -81,7 +81,7 @@ the payer's token account
 Token Burnガードには以下の設定が含まれます：
 
 - **Amount**: バーンするトークンの数。
-- **Mint**: バーンしたいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: バーンしたいTPLトークンを定義するミントアカウントのアドレス。
 
 {% dialect-switcher title="Token Burnガードを使用してCandy Machineを設定する" %}
 {% dialect title="JavaScript" id="js" %}
@@ -123,7 +123,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Token Burnガードには以下のミント設定が含まれます：
 
-- **Mint**: バーンしたいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: バーンしたいTPLトークンを定義するミントアカウントのアドレス。
 
 注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenburn)を参照してください。
 

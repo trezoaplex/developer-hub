@@ -4,7 +4,7 @@ metaTitle: 토큰 관리 | Toolbox
 description: Umi로 토큰을 관리하는 방법.
 ---
 
-다음 인스트럭션들은 Token Program, Associated Token Program, TPL Token Extras Program의 일부입니다. Token Program과 Associated Token 프로그램은 Mint 계정, Token 계정, Associated Token PDA 생성, 토큰 민팅, 토큰 전송, 토큰 위임 등을 가능하게 하므로 Trezoa에서 토큰을 관리하는 데 필수적입니다. 이러한 프로그램에 대한 자세한 내용은 [Trezoa의 공식 문서](https://spl.trezoa.com/token)에서 확인할 수 있습니다.
+다음 인스트럭션들은 Token Program, Associated Token Program, TPL Token Extras Program의 일부입니다. Token Program과 Associated Token 프로그램은 Mint 계정, Token 계정, Associated Token PDA 생성, 토큰 민팅, 토큰 전송, 토큰 위임 등을 가능하게 하므로 Trezoa에서 토큰을 관리하는 데 필수적입니다. 이러한 프로그램에 대한 자세한 내용은 [Trezoa의 공식 문서](https://tpl.trezoa.com/token)에서 확인할 수 있습니다.
 
 ## 민트 생성
 

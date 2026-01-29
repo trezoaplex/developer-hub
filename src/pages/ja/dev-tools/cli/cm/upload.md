@@ -1,19 +1,19 @@
 ---
 title: "アセットをアップロード"
-metaTitle: "TPLX CLI - アセットアップロードコマンド"
-description: "TPLX CLIを使用してキャンディマシンアセットを分散型ストレージにアップロードします。インテリジェントキャッシング、進行状況追跡、包括的な検証。"
+metaTitle: "TRZ CLI - アセットアップロードコマンド"
+description: "TRZ CLIを使用してキャンディマシンアセットを分散型ストレージにアップロードします。インテリジェントキャッシング、進行状況追跡、包括的な検証。"
 ---
 
-`tplx cm upload`コマンドは、アセットを分散型ストレージにアップロードし、アップロードURIとメタデータを含む`asset-cache.json`ファイルを生成します。このコマンドは、インテリジェントキャッシング、進行状況追跡、包括的な検証を提供します。
+`trz cm upload`コマンドは、アセットを分散型ストレージにアップロードし、アップロードURIとメタデータを含む`asset-cache.json`ファイルを生成します。このコマンドは、インテリジェントキャッシング、進行状況追跡、包括的な検証を提供します。
 
 ## 使用方法
 
 ```bash
 # 現在のキャンディマシンディレクトリからアセットをアップロード
-tplx cm upload
+trz cm upload
 
 # 特定のキャンディマシンディレクトリからアセットをアップロード
-tplx cm upload <directory>
+trz cm upload <directory>
 ```
 
 ### ディレクトリ構造
@@ -74,10 +74,10 @@ my-candy-machine/
 
 ## 関連コマンド
 
-- [`tplx cm create`](/ja/dev-tools/cli/cm/create) - キャンディマシンを作成 (自動的にアップロード可能)
-- [`tplx cm validate`](/ja/dev-tools/cli/cm/validate) - アップロードされたアセットを検証
-- [`tplx cm insert`](/ja/dev-tools/cli/cm/insert) - アップロードされたアセットをキャンディマシンに挿入
-- [`tplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシンとアセット情報を表示
+- [`trz cm create`](/ja/dev-tools/cli/cm/create) - キャンディマシンを作成 (自動的にアップロード可能)
+- [`trz cm validate`](/ja/dev-tools/cli/cm/validate) - アップロードされたアセットを検証
+- [`trz cm insert`](/ja/dev-tools/cli/cm/insert) - アップロードされたアセットをキャンディマシンに挿入
+- [`trz cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシンとアセット情報を表示
 
 ## 次のステップ
 

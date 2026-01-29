@@ -1,19 +1,19 @@
 ---
 title: "Insert Items"
-metaTitle: "TPLX CLI - Insert Items Command"
-description: "Insert uploaded assets into your TPL Core Candy Machine using the TPLX CLI."
+metaTitle: "TRZ CLI - Insert Items Command"
+description: "Insert uploaded assets into your TPL Core Candy Machine using the TRZ CLI."
 ---
 
-The `tplx cm insert` command inserts uploaded assets from your cache file into the on-chain candy machine, making them available for minting. It features smart loading detection, efficient batch processing, and detailed transaction tracking.
+The `trz cm insert` command inserts uploaded assets from your cache file into the on-chain candy machine, making them available for minting. It features smart loading detection, efficient batch processing, and detailed transaction tracking.
 
 ## Usage
 
 ```bash
 # Insert items from current candy machine directory
-tplx cm insert
+trz cm insert
 
 # Insert items from specific candy machine directory
-tplx cm insert <directory>
+trz cm insert <directory>
 ```
 
 ## Requirements
@@ -29,21 +29,21 @@ Before running the insert command, ensure you have:
 
 ```bash
 # 1. Candy machine must be created
-tplx cm create
+trz cm create
 
 # 2. Upload the assets
-tplx cm upload
+trz cm upload
 
 # 3. Then insert items
-tplx cm insert
+trz cm insert
 ```
 
 ## Related Commands
 
-- [`tplx cm upload`](/dev-tools/cli/cm/upload) - Upload assets (required before insert)
-- [`tplx cm create`](/dev-tools/cli/cm/create) - Create candy machine (required before insert)
-- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate cache and uploads
-- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - Verify insertion status
+- [`trz cm upload`](/dev-tools/cli/cm/upload) - Upload assets (required before insert)
+- [`trz cm create`](/dev-tools/cli/cm/create) - Create candy machine (required before insert)
+- [`trz cm validate`](/dev-tools/cli/cm/validate) - Validate cache and uploads
+- [`trz cm fetch`](/dev-tools/cli/cm/fetch) - Verify insertion status
 
 ## Next Steps
 

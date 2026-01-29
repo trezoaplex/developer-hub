@@ -3,7 +3,7 @@ title: 概述
 metaTitle: 概述 | Token Auth Rules
 description: 提供NFT权限的高级概述。
 ---
-Token Authorization Rules（又称Token Auth Rules）是一个高级元编程工具，用于评估在SPL代币上发生的指令的权限。该程序本身可用于创建和更新规则集，规则集是代表特定条件的规则集合。
+Token Authorization Rules（又称Token Auth Rules）是一个高级元编程工具，用于评估在TPL代币上发生的指令的权限。该程序本身可用于创建和更新规则集，规则集是代表特定条件的规则集合。
 
 ## 介绍
 当执行代币操作时，可以使用指令详情（例如代币转移的目标地址）调用该程序，这些详情将根据规则集进行验证。如果规则评估为无效，指令将失败，整个交易将被回滚。这使得可以构建将代币操作与Token Auth Rules程序耦合的完整交易，因此如果关联规则集中的规则被违反，任何交易以及其中包含的代币操作都将被回滚。

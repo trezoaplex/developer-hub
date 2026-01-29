@@ -109,9 +109,9 @@ const signer = generateSigner(umi)
 
 umi.use(signerIdentity(signer))
 
-// これはテスト用にdevnetのみでSOLをエアドロップします。
-console.log('アイデンティティに1 SOLをエアドロップしています')
-umi.rpc.airdrop(umi.identity.publicKey, sol(1));
+// これはテスト用にdevnetのみでTRZをエアドロップします。
+console.log('アイデンティティに1 TRZをエアドロップしています')
+umi.rpc.airdrop(umi.identity.publicKey, trz(1));
 ```
 
 {% /totem-accordion %}
@@ -215,7 +215,7 @@ function addZeros(num: number, numZeros: number): number {
 | ----------------- | --------------------------------------------------------------------------- |
 | **Amount**         | スワップ中にユーザーが受け取るトークンの量、小数点で調整済み。 |
 | **Fee Amount**     | NFTにスワップする際にユーザーが支払うトークン手数料の量。       |
-| **Sol Fee Amount** | NFTにスワップする際に請求される追加手数料（SOL単位）、Trezoaの9桁小数点で調整済み。 |
+| **Sol Fee Amount** | NFTにスワップする際に請求される追加手数料（TRZ単位）、Trezoaの9桁小数点で調整済み。 |
 
 ### エスクローの初期化
 
@@ -380,7 +380,7 @@ import {
 
 ```javascript
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
-import { publicKey, signerIdentity, generateSigner, sol } from '@trezoaplex-foundation/umi'
+import { publicKey, signerIdentity, generateSigner, trz } from '@trezoaplex-foundation/umi'
 import { tplHybrid, TPL_HYBRID_PROGRAM_ID, initEscrowV1 } from '@trezoaplex-foundation/tpl-hybrid'
 import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 import { string, base58, publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers'
@@ -393,7 +393,7 @@ import { string, base58, publicKey as publicKeySerializer } from '@trezoaplex-fo
 
   let signer = generateSigner(umi);
 
-  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, sol(1));
+  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, trz(1));
 
   /// ステップ2: エスクローのセットアップ
 
@@ -555,7 +555,7 @@ console.log(`Released! Check it out: https://explorer.trezoa.com/tx/${signature}
 
 ```javascript
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
-import { generateSigner, signerIdentity, publicKey, sol } from '@trezoaplex-foundation/umi'
+import { generateSigner, signerIdentity, publicKey, trz } from '@trezoaplex-foundation/umi'
 import { tplHybrid, TPL_HYBRID_PROGRAM_ID, captureV1 } from '@trezoaplex-foundation/tpl-hybrid'
 import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 import { base58, string, publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers'
@@ -569,7 +569,7 @@ import { fetchAssetsByCollection } from '@trezoaplex-foundation/tpl-core'
 
   let signer = generateSigner(umi);
 
-  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, sol(1));
+  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, trz(1));
 
   // ステップ2: エスクローアカウント - これらをあなたのニーズに変更してください
   const collection = publicKey('<YOUR-COLLECTION-ADDRESS>');  // スワップ対象のコレクション
@@ -609,7 +609,7 @@ import { fetchAssetsByCollection } from '@trezoaplex-foundation/tpl-core'
 
 ```javascript
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
-import { generateSigner, signerIdentity, publicKey, sol } from '@trezoaplex-foundation/umi'
+import { generateSigner, signerIdentity, publicKey, trz } from '@trezoaplex-foundation/umi'
 import { tplHybrid, TPL_HYBRID_PROGRAM_ID, releaseV1 } from '@trezoaplex-foundation/tpl-hybrid'
 import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata'
 import { base58, string, publicKey as publicKeySerializer } from '@trezoaplex-foundation/umi/serializers'
@@ -625,7 +625,7 @@ import walletFile from "/Users/leo/.config/trezoa/id.json";
 
   let signer = generateSigner(umi);
 
-  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, sol(1));
+  umi.use(signerIdentity(signer)).rpc.airdrop(umi.identity.publicKey, trz(1));
 
   // ステップ2: エスクローアカウント - これらをあなたのニーズに変更してください
   const collection = publicKey('<YOUR-COLLECTION-ADDRESS>');  // スワップ対象のコレクション

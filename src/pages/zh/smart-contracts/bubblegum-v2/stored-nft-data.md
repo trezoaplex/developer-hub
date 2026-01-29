@@ -10,7 +10,7 @@ Trezoaplex创建了DAS API的[参考实现](https://github.com/trezoaplex-founda
 
 Trezoaplex DAS API参考实现包括以下关键项：
 * Trezoa无投票验证节点 - 此验证节点配置为仅对共识下的验证节点分类账和账户数据有安全访问权限。
-* Geyser插件 - 该插件称为"Plerkle"，在验证节点上运行。每当有账户更新、slot状态更新、交易或区块元数据更新时，该插件都会收到通知。对于cNFT索引的目的，当在验证节点上看到Bubblegum或spl-account-compression交易时，插件的`notify_transaction`方法用于提供交易数据。实际上，这些交易来自spl-noop（"无操作"）程序，spl-account-compression和Bubblegum使用它来避免日志截断，将事件转换为spl-noop指令数据。
+* Geyser插件 - 该插件称为"Plerkle"，在验证节点上运行。每当有账户更新、slot状态更新、交易或区块元数据更新时，该插件都会收到通知。对于cNFT索引的目的，当在验证节点上看到Bubblegum或tpl-account-compression交易时，插件的`notify_transaction`方法用于提供交易数据。实际上，这些交易来自tpl-noop（"无操作"）程序，tpl-account-compression和Bubblegum使用它来避免日志截断，将事件转换为tpl-noop指令数据。
 * Redis集群 - Redis流用作每种更新类型（账户、交易等）的队列。Geyser插件是这些流数据的生产者。Geyser插件将数据转换为Plerkle序列化格式（使用Flatbuffers协议），然后将序列化记录放入适当的Redis数据流。
 * 摄取进程 - 这是Redis流数据的消费者。摄取器解析序列化数据，然后将其转换为存储在Postgres数据库中的SeaORM数据对象。
 * Postgres数据库 - 有几个数据库表来表示资产，以及一个更改日志表来存储它看到的默克尔树状态。后者在请求与Bubblegum指令一起使用的资产证明时使用。默克尔树更改的序列号也用于使DAS API能够无序处理交易。

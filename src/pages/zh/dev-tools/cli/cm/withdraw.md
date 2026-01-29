@@ -1,10 +1,10 @@
 ---
 title: "提取"
-metaTitle: "TPLX CLI - 提取 Candy Machine"
-description: "使用 TPLX CLI 提取和删除 TPL Core Candy Machine 以回收租金 TRZ。"
+metaTitle: "TRZ CLI - 提取 Candy Machine"
+description: "使用 TRZ CLI 提取和删除 TPL Core Candy Machine 以回收租金 TRZ。"
 ---
 
-`tplx cm withdraw` 命令提取并删除 candy machine,回收任何剩余的 TRZ 余额并清理链上账户。此操作是不可逆的,应在不再需要 candy machine 时使用。已铸造的 NFT 不受影响。
+`trz cm withdraw` 命令提取并删除 candy machine,回收任何剩余的 TRZ 余额并清理链上账户。此操作是不可逆的,应在不再需要 candy machine 时使用。已铸造的 NFT 不受影响。
 
 {% callout title="不可逆" type="warning" %}
 此命令是不可逆的。一旦执行,您的 candy machine 将被销毁且无法重新创建。
@@ -14,10 +14,10 @@ description: "使用 TPLX CLI 提取和删除 TPL Core Candy Machine 以回收�
 
 ```bash
 # 从当前目录提取 candy machine
-tplx cm withdraw
+trz cm withdraw
 
 # 通过地址提取特定 candy machine
-tplx cm withdraw --address <candy_machine_address>
+trz cm withdraw --address <candy_machine_address>
 
 ```
 
@@ -47,7 +47,7 @@ tplx cm withdraw --address <candy_machine_address>
 
 ## 相关命令
 
-- [`tplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 提取前检查状态
-- [`tplx cm create`](/zh/dev-tools/cli/cm/create) - 创建新的 candy machine
-- [`tplx cm validate`](/zh/dev-tools/cli/cm/validate) - 提取前验证
+- [`trz cm fetch`](/zh/dev-tools/cli/cm/fetch) - 提取前检查状态
+- [`trz cm create`](/zh/dev-tools/cli/cm/create) - 创建新的 candy machine
+- [`trz cm validate`](/zh/dev-tools/cli/cm/validate) - 提取前验证
 - [`trezoa balance`](https://docs.trezoa.com/cli) - 检查回收的余额

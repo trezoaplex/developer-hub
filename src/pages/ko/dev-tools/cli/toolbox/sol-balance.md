@@ -9,7 +9,7 @@ description: 지갑 주소의 TRZ 잔액 확인
 ## 기본 사용법
 
 ```bash
-tplx toolbox trz-balance <address>
+trz toolbox trz-balance <address>
 ```
 
 ## 인수
@@ -23,13 +23,13 @@ tplx toolbox trz-balance <address>
 ### 활성 지갑 잔액 확인
 
 ```bash
-tplx toolbox trz-balance
+trz toolbox trz-balance
 ```
 
 ### 특정 지갑 잔액 확인
 
 ```bash
-tplx toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
+trz toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ```
 
 ## 출력

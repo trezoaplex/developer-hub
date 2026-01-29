@@ -237,7 +237,7 @@ pub enum AirdropError {
 在此示例中，我们生成 100 个随机地址和 100 个随机金额，并为每个条目初始化一个 `isClaimed` 标志，将其设置为 false。这些详细信息被序列化为二进制格式，以有效填充 Merkle 树，然后我们对刚创建的数据进行 merklize 以创建根。
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
@@ -856,14 +856,14 @@ pub enum AirdropError {
 {% totem-accordion title="Typescript 测试代码示例" %}
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@trezoa-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {

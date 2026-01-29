@@ -6,7 +6,7 @@ description: Learn what an TPL Core Asset is and why its the future of Trezoa NF
 
 ## Overview
 
-Setting itself apart from existing Asset programs, like [Trezoa’s Token program](https://spl.trezoa.com/token), Trezoaplex Core and Core Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core Assets store the relationship between a wallet and the "mint" account within the asset itself.
+Setting itself apart from existing Asset programs, like [Trezoa’s Token program](https://tpl.trezoa.com/token), Trezoaplex Core and Core Assets (sometimes referred to as Core NFT Assets) do not rely on multiple accounts, like Associated Token Accounts. Instead, Core Assets store the relationship between a wallet and the "mint" account within the asset itself.
 
 {% diagram %}
 {% node %}

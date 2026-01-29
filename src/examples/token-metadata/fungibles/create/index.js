@@ -28,7 +28,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Create a Fungible Token using the Trezoaplex CLI\n\n# Interactive wizard mode (recommended for beginners)\ntplx toolbox token create --wizard\n\n# Basic token creation (required: --name, --symbol, --mint-amount)\ntplx toolbox token create \\\n  --name \"My Token\" \\\n  --symbol \"MYT\" \\\n  --mint-amount 1000000\n\n# Full token creation with all options\ntplx toolbox token create \\\n  --name \"My Token\" \\\n  --symbol \"MYT\" \\\n  --description \"A fungible token on Trezoa\" \\\n  --image ./token-image.png \\\n  --decimals 9 \\\n  --mint-amount 1000000000000000\n\n# Note: mint-amount is in smallest units\n# With --decimals 9, to mint 1,000,000 tokens: --mint-amount 1000000000000000\n# With --decimals 0 (default), to mint 1,000,000 tokens: --mint-amount 1000000\n"
+  "full": "# Create a Fungible Token using the Trezoaplex CLI\n\n# Interactive wizard mode (recommended for beginners)\ntrz toolbox token create --wizard\n\n# Basic token creation (required: --name, --symbol, --mint-amount)\ntrz toolbox token create \\\n  --name \"My Token\" \\\n  --symbol \"MYT\" \\\n  --mint-amount 1000000\n\n# Full token creation with all options\ntrz toolbox token create \\\n  --name \"My Token\" \\\n  --symbol \"MYT\" \\\n  --description \"A fungible token on Trezoa\" \\\n  --image ./token-image.png \\\n  --decimals 9 \\\n  --mint-amount 1000000000000000\n\n# Note: mint-amount is in smallest units\n# With --decimals 9, to mint 1,000,000 tokens: --mint-amount 1000000000000000\n# With --decimals 0 (default), to mint 1,000,000 tokens: --mint-amount 1000000\n"
 }
 
 export const metadata = {

@@ -80,16 +80,16 @@ matches the Regular Expression
 
 The Vanity Mint guard contains the following settings:
 
-- **Regular Expression**: A Regex that the mint address has to match. E.g. if you want all mints to start with string `tplx` you could use this as `regex` Parameter.
+- **Regular Expression**: A Regex that the mint address has to match. E.g. if you want all mints to start with string `trz` you could use this as `regex` Parameter.
 
 Ideas for regular expressions that can be used for exatple could be:
-- Starting with a specific pattern: `^tplx`
-- Ending with a specific pattern: `tplx$`
-- Starting and Ending with a specific pattern: `^tplx*tplx$`
-- Exactly matches a specific pattern: `^tplx1111111111111111111111111111111111111tplx$`
-The string `tplx` would need to be replaced with the expected characters. 
+- Starting with a specific pattern: `^trz`
+- Ending with a specific pattern: `trz$`
+- Starting and Ending with a specific pattern: `^trz*trz$`
+- Exactly matches a specific pattern: `^trz1111111111111111111111111111111111111trz$`
+The string `trz` would need to be replaced with the expected characters. 
 
-{% dialect-switcher title="Set up a Candy Machine using the Vanity Mint Guard where the mint starts and ends with `tplx`" %}
+{% dialect-switcher title="Set up a Candy Machine using the Vanity Mint Guard where the mint starts and ends with `trz`" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,7 +98,7 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^tplx*tplx$",
+      regex: "^trz*trz$",
     }),
   },
 });

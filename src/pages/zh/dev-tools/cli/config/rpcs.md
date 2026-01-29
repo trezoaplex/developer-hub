@@ -9,16 +9,16 @@ description: 在配置中管理 RPC 端点
 
 ```bash
 # 添加新的 RPC 端点
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 
 # 列出所有 RPC 端点
-tplx config rpcs list
+trz config rpcs list
 
 # 删除 RPC 端点
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 
 # 设置活动 RPC 端点
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 ## 命令
@@ -28,7 +28,7 @@ tplx config rpcs set <name>
 将新的 RPC 端点添加到您的配置中。
 
 ```bash
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 ```
 
 #### 参数
@@ -41,7 +41,7 @@ tplx config rpcs add <name> <endpoint>
 #### 示例
 
 ```bash
-tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
+trz config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### 列出 RPC
@@ -49,7 +49,7 @@ tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 显示所有已配置的 RPC 端点。
 
 ```bash
-tplx config rpcs list
+trz config rpcs list
 ```
 
 #### 输出
@@ -73,7 +73,7 @@ Active: false
 从您的配置中删除 RPC 端点。
 
 ```bash
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 ```
 
 #### 参数
@@ -85,7 +85,7 @@ tplx config rpcs remove <name>
 #### 示例
 
 ```bash
-tplx config rpcs remove devnet
+trz config rpcs remove devnet
 ```
 
 ### 设置活动 RPC
@@ -93,7 +93,7 @@ tplx config rpcs remove devnet
 为您的配置设置活动 RPC 端点。
 
 ```bash
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 #### 参数
@@ -105,12 +105,12 @@ tplx config rpcs set <name>
 #### 示例
 
 ```bash
-tplx config rpcs set mainnet
+trz config rpcs set mainnet
 ```
 
 ## 配置文件
 
-RPC 存储在 `~/.tplx/config.json` 的配置文件中:
+RPC 存储在 `~/.trz/config.json` 的配置文件中:
 
 ```json
 {

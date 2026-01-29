@@ -29,7 +29,7 @@ Royalties Plugin에는 다음 인수가 필요합니다.
 
 ## basisPoints
 
-creators 배열의 크리에이터들이 2차 판매에서 로열티로 받을 비율을 베이시스 포인트로 나타냅니다. Royalties Plugin이 500으로 설정되면 5%를 의미합니다. 따라서 TPL Core Asset을 1 SOL에 판매하면 Asset의 지정된 크리에이터들은 총 0.05 SOL을 받아 그들 사이에 분배합니다. 일부 SDK에서는 직접 계산할 필요가 없도록 umi의 `percentAmount`와 같은 헬퍼 메서드를 제공합니다.
+creators 배열의 크리에이터들이 2차 판매에서 로열티로 받을 비율을 베이시스 포인트로 나타냅니다. Royalties Plugin이 500으로 설정되면 5%를 의미합니다. 따라서 TPL Core Asset을 1 TRZ에 판매하면 Asset의 지정된 크리에이터들은 총 0.05 TRZ을 받아 그들 사이에 분배합니다. 일부 SDK에서는 직접 계산할 필요가 없도록 umi의 `percentAmount`와 같은 헬퍼 메서드를 제공합니다.
 
 ## Creators
 

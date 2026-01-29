@@ -43,7 +43,7 @@ npm install -g @trezoaplex-foundation/cli
 最初のトークンを作成します：
 
 ```bash
-tplx toolbox tm create --wizard --keypair <ウォレットファイルへのパス> --rpc-url <RPC URL>
+trz toolbox tm create --wizard --keypair <ウォレットファイルへのパス> --rpc-url <RPC URL>
 ```
 
 詳細については、[CLIドキュメント](/ja/dev-tools/cli)をご覧ください。

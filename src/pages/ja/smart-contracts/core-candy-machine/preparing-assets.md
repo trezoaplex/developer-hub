@@ -66,7 +66,7 @@ JSONメタデータファイルは、NFT、pNFT、cNFTの他のTrezoaplex標準�
 
 _「Arweaveネットワークは、データのためのBitcoinのようなものです：開かれた台帳の中の永続的で分散されたウェブ。」- [arweave.org](https://arweave.org)_
 
-Arweaveはそれ自身のブロックチェーンであるため、ファイルをArweaveに保存するためにはブリッジを使用する必要があります。[Irys](https://irys.xyz/)はTrezoaとArweaveの間の仲介者として機能し、ARの代わりにSOLでストレージの支払いを行えるようにし、Arweaveチェーンへのデータアップロードを代行してくれます。
+Arweaveはそれ自身のブロックチェーンであるため、ファイルをArweaveに保存するためにはブリッジを使用する必要があります。[Irys](https://irys.xyz/)はTrezoaとArweaveの間の仲介者として機能し、ARの代わりにTRZでストレージの支払いを行えるようにし、Arweaveチェーンへのデータアップロードを代行してくれます。
 
 独自の[SDK](https://docs.irys.xyz/)を通じて手動で実装するか、UMIプラグインを使用してIrys経由でArweaveにアップロードできます。
 

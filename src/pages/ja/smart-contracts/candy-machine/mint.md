@@ -35,7 +35,7 @@ description: キャンディマシンからのミント方法とミント前要�
 {% node #candy-guard-1 label="キャンディガード" theme="blue" /%}
 {% node label="所有者: キャンディガードプログラム" theme="dimmed" /%}
 {% node label="ガード" theme="mint" z=1 /%}
-{% node label="SOL支払い" /%}
+{% node label="TRZ支払い" /%}
 {% node label="トークン支払い" /%}
 {% node label="開始日" /%}
 {% node label="終了日" /%}
@@ -89,7 +89,7 @@ Aliceのみ \
 
 すべてがうまくいけば、キャンディマシンで設定されたパラメーターに従ってNFTが作成されます。例えば、指定されたキャンディマシンが**シーケンシャル**を`false`に設定した**コンフィグライン設定**を使用している場合、次のアイテムをランダムに取得します。
 
-キャンディガードプログラムのバージョン`1.0`以降、ミント命令は既存の`payer`署名者とは異なる可能性がある追加の`minter`署名者を受け入れます。これにより、NFTをミントするウォレットがSOL手数料（ストレージ手数料やSOLミント支払いなど）を支払う必要がなくなるミントワークフローを作成できます。`payer`署名者がそれらの手数料を抽象化するからです。`minter`署名者は依然としてトークンベースの手数料を支払う必要があり、設定されたガードの検証に使用されることに注意してください。
+キャンディガードプログラムのバージョン`1.0`以降、ミント命令は既存の`payer`署名者とは異なる可能性がある追加の`minter`署名者を受け入れます。これにより、NFTをミントするウォレットがTRZ手数料（ストレージ手数料やTRZミント支払いなど）を支払う必要がなくなるミントワークフローを作成できます。`payer`署名者がそれらの手数料を抽象化するからです。`minter`署名者は依然としてトークンベースの手数料を支払う必要があり、設定されたガードの検証に使用されることに注意してください。
 
 最新のミント命令は、大量の計算ユニットを使用する最新のトークンメタデータ命令に依存することに注意してください。そのため、成功を確実にするためにトランザクションの計算ユニット制限を増やす必要がある場合があります。SDKもこれを支援する場合があります。
 
@@ -312,7 +312,7 @@ APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com
 - **グループ2**
   - ラベル: "public"
   - ガード:
-    - SOL支払い
+    - TRZ支払い
 
 「nft」とラベル付けされたグループ1の解決されたガードは：
 
@@ -345,7 +345,7 @@ APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com
 {% node theme="mint" z=1 %}
 グループ2: "public"
 {% /node %}
-{% node label="SOL支払い" /%}
+{% node label="TRZ支払い" /%}
 {% /node %}
 
 {% node parent="candy-machine-1" x=700 %}
@@ -401,7 +401,7 @@ const thirdPartySigner = generateSigner()
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.001), lastInstruction: true }),
+    botTax: some({ lamports: trz(0.001), lastInstruction: true }),
     thirdPartySigner: some({ signer: thirdPartySigner.publicKey }),
     startDate: some({ date: dateTime('2022-10-18T17:00:00Z') }),
   },
@@ -416,7 +416,7 @@ await create(umi, {
     {
       label: 'public',
       guards: {
-        solPayment: some({ lamports: sol(1), destination: solTreasury }),
+        solPayment: some({ lamports: trz(1), destination: solTreasury }),
       },
     },
   ],
@@ -567,7 +567,7 @@ APIリファレンス: [mintV2](https://tpl-candy-machine.typedoc.trezoaplex.com
 
 ## ボット税付きミント
 
-キャンディマシンに含めたいガードの1つは、失敗したミントに設定可能なSOL量を請求することでキャンディマシンをボットから保護するボット税ガードです。この金額は通常、本物のユーザーからの純粋なミスに影響を与えることなくボットを傷つけるために小額に設定されます。すべてのボット税はキャンディマシンアカウントに転送されるため、ミントが終了した後、キャンディマシンアカウントを削除してこれらの資金にアクセスできます。
+キャンディマシンに含めたいガードの1つは、失敗したミントに設定可能なTRZ量を請求することでキャンディマシンをボットから保護するボット税ガードです。この金額は通常、本物のユーザーからの純粋なミスに影響を与えることなくボットを傷つけるために小額に設定されます。すべてのボット税はキャンディマシンアカウントに転送されるため、ミントが終了した後、キャンディマシンアカウントを削除してこれらの資金にアクセスできます。
 
 このガードは少し特別で、他のすべてのガードのミント動作に影響を与えます。ボット税が有効化され、他のガードがミントの検証に失敗した場合、**トランザクションは成功したふりをします**。つまり、プログラムからエラーは返されませんが、NFTもミントされません。これは、資金がボットからキャンディマシンアカウントに転送されるためにトランザクションが成功する必要があるためです。[ボット税ガードの専用ページで詳細を学ぶことができます](/ja/smart-contracts/candy-machine/guards/bot-tax)。
 

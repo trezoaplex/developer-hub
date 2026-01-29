@@ -4,13 +4,13 @@ metaTitle: 자산 업데이트 | Trezoaplex CLI
 description: TPL Core 자산 메타데이터 및 속성 업데이트
 ---
 
-`tplx core asset update` 명령어를 사용하면 메타데이터, 이름, URI 또는 이미지를 수정하여 TPL Core 자산을 업데이트할 수 있습니다. 단일 자산 또는 여러 자산을 한 번에 업데이트할 수 있습니다.
+`trz core asset update` 명령어를 사용하면 메타데이터, 이름, URI 또는 이미지를 수정하여 TPL Core 자산을 업데이트할 수 있습니다. 단일 자산 또는 여러 자산을 한 번에 업데이트할 수 있습니다.
 
 ## 기본 사용법
 
 ### 단일 자산 업데이트
 ```bash
-tplx core asset update <assetId> [options]
+trz core asset update <assetId> [options]
 ```
 
 ### 업데이트 옵션
@@ -23,39 +23,39 @@ tplx core asset update <assetId> [options]
 
 ### 1. 이름과 URI 업데이트
 ```bash
-tplx core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
+trz core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. JSON 파일로 업데이트
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json
+trz core asset update <assetId> --json ./asset/metadata.json
 ```
 
 ### 3. 이미지로 업데이트
 ```bash
-tplx core asset update <assetId> --image ./asset/image.jpg
+trz core asset update <assetId> --image ./asset/image.jpg
 ```
 
 ### 4. JSON과 이미지로 업데이트
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
+trz core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
 ```
 
 ## 예시
 
 ### 자산 이름 업데이트
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
 ```
 
 ### 새 이미지로 자산 업데이트
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
 ```
 
 ### 새 메타데이터로 자산 업데이트
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
 ```
 
 ## 출력

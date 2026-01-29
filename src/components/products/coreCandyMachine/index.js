@@ -124,7 +124,7 @@ export const coreCandyMachine = {
             { title: 'Edition', href: '/smart-contracts/core-candy-machine/guards/edition' },
             {
               title: 'Freeze Sol Payment',
-              href: '/smart-contracts/core-candy-machine/guards/freeze-sol-payment',
+              href: '/smart-contracts/core-candy-machine/guards/freeze-trz-payment',
             },
             {
               title: 'Freeze Token Payment',
@@ -158,11 +158,11 @@ export const coreCandyMachine = {
             },
             {
               title: 'Sol Fixed Fee',
-              href: '/smart-contracts/core-candy-machine/guards/sol-fixed-fee',
+              href: '/smart-contracts/core-candy-machine/guards/trz-fixed-fee',
             },
             {
               title: 'Sol Payment',
-              href: '/smart-contracts/core-candy-machine/guards/sol-payment',
+              href: '/smart-contracts/core-candy-machine/guards/trz-payment',
             },
             {
               title: 'Start Date',

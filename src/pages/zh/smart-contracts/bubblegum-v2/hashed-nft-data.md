@@ -242,4 +242,4 @@ itpl LeafSchema {
 }
 ```
 
-涉及更改叶子的Bubblegum操作（`transfer`、`delegate`、`burn`等）将向`spl-account-compression`或`tpl-account-compression`发送"之前"和"之后"的哈希叶节点，具体取决于叶子模式版本以验证默克尔树更改。
+涉及更改叶子的Bubblegum操作（`transfer`、`delegate`、`burn`等）将向`tpl-account-compression`或`tpl-account-compression`发送"之前"和"之后"的哈希叶节点，具体取决于叶子模式版本以验证默克尔树更改。

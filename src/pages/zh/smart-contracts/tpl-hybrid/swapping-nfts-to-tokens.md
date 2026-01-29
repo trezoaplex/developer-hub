@@ -16,7 +16,7 @@ await releaseV1(umi, {
     owner: umi.identity,
     // 托管配置地址。
     escrow: publicKey("11111111111111111111111111111111"),
-    // 将被交换为SPL代币的资产。
+    // 将被交换为TPL代币的资产。
     asset: publicKey("22222222222222222222222222222222"),
     // 分配给托管配置的集合。
     collection: publicKey("33333333333333333333333333333333"),

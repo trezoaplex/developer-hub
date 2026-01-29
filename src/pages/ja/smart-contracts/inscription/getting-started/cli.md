@@ -40,7 +40,7 @@ pnpm cli download hashlist -r <RPC_URL> -k <KEYPAIR_FILE> -h <HASHLIST_FILE>
 
 ## コストを見積もる（オプション）
 
-このコマンドを使用して、NFTをinscribeする総コストを決定できます。キャッシュディレクトリ内のアカウントオーバーヘッドとファイルサイズに基づいて、NFTをinscribeするSOLレントコストを計算します。
+このコマンドを使用して、NFTをinscribeする総コストを決定できます。キャッシュディレクトリ内のアカウントオーバーヘッドとファイルサイズに基づいて、NFTをinscribeするTRZレントコストを計算します。
 
 {% dialect-switcher title="総NFT Inscriptionコストを見積もります。" %}
 {% dialect title="Bash (Hashlist)" id="bash" %}

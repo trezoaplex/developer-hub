@@ -4,18 +4,18 @@ metaTitle: TRZ 에어드롭 | Trezoaplex CLI
 description: 지정된 주소로 TRZ 에어드롭
 ---
 
-`tplx toolbox trz airdrop` 명령어를 사용하면 지정된 주소로 TRZ을 에어드롭할 수 있습니다. 이는 테스트 및 개발 목적으로 유용합니다.
+`trz toolbox trz airdrop` 명령어를 사용하면 지정된 주소로 TRZ을 에어드롭할 수 있습니다. 이는 테스트 및 개발 목적으로 유용합니다.
 
 ## 기본 사용법
 
 ### 현재 지갑으로 에어드롭
 ```bash
-tplx toolbox trz airdrop <amount>
+trz toolbox trz airdrop <amount>
 ```
 
 ### 특정 주소로 에어드롭
 ```bash
-tplx toolbox trz airdrop <amount> <address>
+trz toolbox trz airdrop <amount> <address>
 ```
 
 ## 인수
@@ -27,12 +27,12 @@ tplx toolbox trz airdrop <amount> <address>
 
 ### 현재 지갑으로 1 TRZ 에어드롭
 ```bash
-tplx toolbox trz airdrop 1
+trz toolbox trz airdrop 1
 ```
 
 ### 특정 주소로 2 TRZ 에어드롭
 ```bash
-tplx toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## 출력

@@ -4,13 +4,13 @@ metaTitle: Update Asset | Trezoaplex CLI
 description: Update TPL Core Asset metadata and properties
 ---
 
-The `tplx core asset update` command allows you to update TPL Core Assets by modifying their metadata, name, URI, or image. You can update a single asset or multiple assets at once.
+The `trz core asset update` command allows you to update TPL Core Assets by modifying their metadata, name, URI, or image. You can update a single asset or multiple assets at once.
 
 ## Basic Usage
 
 ### Update Single Asset
 ```bash
-tplx core asset update <assetId> [options]
+trz core asset update <assetId> [options]
 ```
 
 ### Update Options
@@ -23,39 +23,39 @@ tplx core asset update <assetId> [options]
 
 ### 1. Update Name and URI
 ```bash
-tplx core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
+trz core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. Update with JSON File
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json
+trz core asset update <assetId> --json ./asset/metadata.json
 ```
 
 ### 3. Update with Image
 ```bash
-tplx core asset update <assetId> --image ./asset/image.jpg
+trz core asset update <assetId> --image ./asset/image.jpg
 ```
 
 ### 4. Update with JSON and Image
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
+trz core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
 ```
 
 ## Exatples
 
 ### Update Asset Name
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
 ```
 
 ### Update Asset with New Image
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
 ```
 
 ### Update Asset with New Metadata
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
 ```
 
 ## Output

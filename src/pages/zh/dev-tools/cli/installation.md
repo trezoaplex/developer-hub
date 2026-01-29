@@ -39,7 +39,7 @@ pnpm add -g @trezoaplex-foundation/cli
 安装后,验证 CLI 是否正确安装:
 
 ```bash
-tplx --version
+trz --version
 ```
 
 您应该看到显示 CLI 的当前版本。
@@ -48,7 +48,7 @@ tplx --version
 
 ### 1. 创建配置目录
 
-CLI 将在首次设置配置时自动在 `~/.config/tplx` 创建配置文件。此配置存储:
+CLI 将在首次设置配置时自动在 `~/.config/trz` 创建配置文件。此配置存储:
 - 钱包配置
 - RPC 端点设置
 - 浏览器首选项
@@ -59,26 +59,26 @@ CLI 将在首次设置配置时自动在 `~/.config/tplx` 创建配置文件。�
 #### 设置钱包
 ```bash
 # 创建一个新钱包
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 
 # 或添加现有钱包
-tplx config wallets add <name> <path>
-tplx config wallets add dev1 /path/to/keypair.json
+trz config wallets add <name> <path>
+trz config wallets add dev1 /path/to/keypair.json
 
 # 添加钱包后,您需要设置它
-tplx config wallets set
+trz config wallets set
 ```
 
 进一步阅读请参见
 
 #### 配置 RPC 端点
 ```bash
-tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
+trz config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 设置首选浏览器
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## 开发安装

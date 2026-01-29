@@ -28,7 +28,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Fetch an NFT using the Trezoaplex CLI\n\n# Fetch asset by ID\ntplx core fetch asset <assetId>\n\n# Download all files to a directory\ntplx core fetch asset <assetId> --download --output ./assets\n\n# Download only the image\ntplx core fetch asset <assetId> --download --image\n\n# Download only the metadata\ntplx core fetch asset <assetId> --download --metadata\n"
+  "full": "# Fetch an NFT using the Trezoaplex CLI\n\n# Fetch asset by ID\ntrz core fetch asset <assetId>\n\n# Download all files to a directory\ntrz core fetch asset <assetId> --download --output ./assets\n\n# Download only the image\ntrz core fetch asset <assetId> --download --image\n\n# Download only the metadata\ntrz core fetch asset <assetId> --download --metadata\n"
 }
 
 const curlSections = {

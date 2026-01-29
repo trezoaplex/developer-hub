@@ -10,16 +10,16 @@ description: 設定内のRPCエンドポイントの管理
 
 ```bash
 # 新しいRPCエンドポイントを追加
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 
 # すべてのRPCエンドポイントをリスト表示
-tplx config rpcs list
+trz config rpcs list
 
 # RPCエンドポイントを削除
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 
 # アクティブなRPCエンドポイントを設定
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 ## コマンド
@@ -29,7 +29,7 @@ tplx config rpcs set <name>
 設定に新しいRPCエンドポイントを追加します。
 
 ```bash
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 ```
 
 #### 引数
@@ -42,7 +42,7 @@ tplx config rpcs add <name> <endpoint>
 #### 例
 
 ```bash
-tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
+trz config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### RPCをリスト表示
@@ -50,7 +50,7 @@ tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 設定されたすべてのRPCエンドポイントを表示します。
 
 ```bash
-tplx config rpcs list
+trz config rpcs list
 ```
 
 #### 出力
@@ -74,7 +74,7 @@ Active: false
 設定からRPCエンドポイントを削除します。
 
 ```bash
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 ```
 
 #### 引数
@@ -86,7 +86,7 @@ tplx config rpcs remove <name>
 #### 例
 
 ```bash
-tplx config rpcs remove devnet
+trz config rpcs remove devnet
 ```
 
 ### アクティブなRPCを設定
@@ -94,7 +94,7 @@ tplx config rpcs remove devnet
 設定のアクティブなRPCエンドポイントを設定します。
 
 ```bash
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 #### 引数
@@ -106,12 +106,12 @@ tplx config rpcs set <name>
 #### 例
 
 ```bash
-tplx config rpcs set mainnet
+trz config rpcs set mainnet
 ```
 
 ## 設定ファイル
 
-RPCは`~/.tplx/config.json`の設定ファイルに保存されます：
+RPCは`~/.trz/config.json`の設定ファイルに保存されます：
 
 ```json
 {

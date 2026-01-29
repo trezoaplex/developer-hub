@@ -308,8 +308,8 @@ trezoa deploy
 以下是测试所需的所有导入和一般模板。
 
 ```ts
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { CreateCoreAssetExatple } from "../target/types/create_core_asset_exatple";
 import { Keypair, SystemProgram } from "@trezoa/web3.js";
 import { TPL_CORE_PROGRAM_ID } from "@trezoaplex-foundation/tpl-core";

@@ -25,7 +25,7 @@ description: 学习如何使用Trezoaplex Core在Trezoa上创建和管理NFT。
 在开始之前，请确保您具备：
 
 - 已安装Node.js 16或更高版本
-- 具有用于交易费用的SOL的Trezoa钱包
+- 具有用于交易费用的TRZ的Trezoa钱包
 - JavaScript/TypeScript基础知识
 
 ## 快速开始

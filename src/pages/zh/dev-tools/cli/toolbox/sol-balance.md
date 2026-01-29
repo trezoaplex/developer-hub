@@ -8,7 +8,7 @@ description: 检查钱包地址的 TRZ 余额
 ## 基本用法
 
 ```bash
-tplx toolbox trz-balance <address>
+trz toolbox trz-balance <address>
 ```
 
 ## 参数
@@ -22,13 +22,13 @@ tplx toolbox trz-balance <address>
 ### 检查活动钱包余额
 
 ```bash
-tplx toolbox trz-balance
+trz toolbox trz-balance
 ```
 
 ### 检查指定钱包余额
 
 ```bash
-tplx toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
+trz toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ```
 
 ## 输出

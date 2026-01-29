@@ -169,7 +169,7 @@ nft..metadata(trezoaplex) { result ->
 ```
 
 ## オークション
-Trezoaplex Auction Houseプロトコルにより、誰でも分散型販売契約を実装し、希望するSPLトークンを受け入れることができます。
+Trezoaplex Auction Houseプロトコルにより、誰でも分散型販売契約を実装し、希望するTPLトークンを受け入れることができます。
 
 オークションモジュールは`Trezoaplex.auctions`を介してアクセスでき、以下のメソッドを提供します。現在、読み取りメソッドのみをサポートしています。Auction Houseの作成、およびビッドとリスティングの対話と作成は、将来サポートされる予定です。
 

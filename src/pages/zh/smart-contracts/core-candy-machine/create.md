@@ -14,9 +14,9 @@ description: 学习如何在 Javascript 和 Rust 中创建 Core Candy Machine �
 ## 创建 Candy Machine
 
 {% callout title="CLI 替代方案" type="note" %}
-您也可以使用带有交互式向导的 TPLX CLI 创建 Core Candy Machine：
+您也可以使用带有交互式向导的 TRZ CLI 创建 Core Candy Machine：
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 这提供了逐步指导、资产验证和自动部署。有关详细说明，请参阅 [CLI Candy Machine 文档](/zh/dev-tools/cli/cm)。
 {% /callout %}
@@ -397,13 +397,13 @@ await createIx.sendAndConfirm(umi)
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // 所有其他守卫被禁用...
   },

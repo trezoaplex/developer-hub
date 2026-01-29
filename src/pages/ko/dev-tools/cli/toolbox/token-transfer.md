@@ -9,7 +9,7 @@ description: 대상 주소로 토큰 전송
 ## 기본 사용법
 
 ```bash
-tplx toolbox token transfer <mintAddress> <amount> <destination>
+trz toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 인수
@@ -25,7 +25,7 @@ tplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 대상 주소로 100 토큰 전송
 
 ```bash
-tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+trz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 출력

@@ -1,15 +1,15 @@
 ---
-title: TrezoaでSPLトークンを送信・転送する方法
-metaTitle: TrezoaでSPLトークンを送信・転送する方法 | ガイド
-description: TrezoaplexパッケージでTrezoaブロックチェーン上でJavaScriptを使用してSPLトークンを送信・転送する方法を学習します。
+title: TrezoaでTPLトークンを送信・転送する方法
+metaTitle: TrezoaでTPLトークンを送信・転送する方法 | ガイド
+description: TrezoaplexパッケージでTrezoaブロックチェーン上でJavaScriptを使用してTPLトークンを送信・転送する方法を学習します。
 # remember to update dates also in /components/guides/index.js
 created: '06-16-2024'
 updated: '06-24-2024'
 ---
 
-このガイドでは、Trezoaplex UmiクライアントラッパーとTPL Toolboxパッケージを利用してTrezoaブロックチェーン上でSPLトークンを送信・転送するJavaScript関数を構築する方法を紹介します。
+このガイドでは、Trezoaplex UmiクライアントラッパーとTPL Toolboxパッケージを利用してTrezoaブロックチェーン上でTPLトークンを送信・転送するJavaScript関数を構築する方法を紹介します。
 
-このガイドでは、転送するためのSPLトークンがウォレット内にある必要があります。ウォレット内にない場合は、誰かに転送してもらうか、他の[SPLトークン作成ガイド](/ja/guides/javascript/how-to-create-an-tpl-token-on-trezoa)に従う必要があります。
+このガイドでは、転送するためのTPLトークンがウォレット内にある必要があります。ウォレット内にない場合は、誰かに転送してもらうか、他の[TPLトークン作成ガイド](/ja/guides/javascript/how-to-create-an-tpl-token-on-trezoa)に従う必要があります。
 
 ## 前提条件
 
@@ -63,7 +63,7 @@ import path from 'path'
 const transferSplTokens = async () => {
   const umi = createUmi("https://api.devnet.trezoa.com").use(tplToolbox())
 
-  // 転送したいSPLトークンを持つウォレットをインポート
+  // 転送したいTPLトークンを持つウォレットをインポート
   const walletFile = fs.readFileSync('./keypair.json')
 
   // walletFileをキーペアに変換
@@ -82,20 +82,20 @@ const transferSplTokens = async () => {
   // トークンを転送したいウォレットのアドレス
   const destinationWallet = publicKey("22222222222222222222222222222222");
 
-  // 送信者のウォレットのSPLトークンに関連するトークンアカウントを見つける
+  // 送信者のウォレットのTPLトークンに関連するトークンアカウントを見つける
   const sourceTokenAccount = findAssociatedTokenPda(umi, {
     mint: splToken,
     owner: umi.identity.publicKey,
   });
 
-  // 受信者のウォレットのSPLトークンに関連するトークンアカウントを見つける
+  // 受信者のウォレットのTPLトークンに関連するトークンアカウントを見つける
   const destinationTokenAccount = findAssociatedTokenPda(umi, {
     mint: splToken,
     owner: destinationWallet,
   });
 
   //
-  // SPLトークンの転送
+  // TPLトークンの転送
   //
 
   const res = await transferTokens(umi, {

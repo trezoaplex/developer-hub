@@ -126,7 +126,7 @@ import {
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
 } from "@trezoaplex-foundation/umi";
@@ -160,8 +160,8 @@ const RPC_ENDPOINT = "https://api.devnet.trezoa.com";
     // 테스트 지갑 생성 및 자금 조달
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("devnet SOL로 테스트 지갑에 자금 조달 중...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("devnet TRZ로 테스트 지갑에 자금 조달 중...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 
@@ -312,7 +312,7 @@ import {
   keypairIdentity,
   percentAmount,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
 } from "@trezoaplex-foundation/umi";
@@ -347,8 +347,8 @@ const RPC_ENDPOINT = "ENDPOINT";
     // 테스트 지갑 생성 및 자금 조달
     const walletSigner = generateSigner(umi);
     umi.use(keypairIdentity(walletSigner));
-    console.log("devnet SOL로 테스트 지갑에 자금 조달 중...");
-    await umi.rpc.airdrop(walletSigner.publicKey, sol(0.1), {
+    console.log("devnet TRZ로 테스트 지갑에 자금 조달 중...");
+    await umi.rpc.airdrop(walletSigner.publicKey, trz(0.1), {
       commitment: "finalized",
     });
 

@@ -1,19 +1,19 @@
 ---
 title: "上传资产"
-metaTitle: "TPLX CLI - 上传资产命令"
-description: "使用 TPLX CLI 将 candy machine 资产上传到去中心化存储。智能缓存、进度跟踪和全面验证。"
+metaTitle: "TRZ CLI - 上传资产命令"
+description: "使用 TRZ CLI 将 candy machine 资产上传到去中心化存储。智能缓存、进度跟踪和全面验证。"
 ---
 
-`tplx cm upload` 命令将资产上传到去中心化存储,并生成包含上传 URI 和元数据的 `asset-cache.json` 文件。此命令提供智能缓存、进度跟踪和全面验证。
+`trz cm upload` 命令将资产上传到去中心化存储,并生成包含上传 URI 和元数据的 `asset-cache.json` 文件。此命令提供智能缓存、进度跟踪和全面验证。
 
 ## 用法
 
 ```bash
 # 从当前 candy machine 目录上传资产
-tplx cm upload
+trz cm upload
 
 # 从特定 candy machine 目录上传资产
-tplx cm upload <directory>
+trz cm upload <directory>
 ```
 
 ### 目录结构
@@ -74,10 +74,10 @@ my-candy-machine/
 
 ## 相关命令
 
-- [`tplx cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(可以自动上传)
-- [`tplx cm validate`](/zh/dev-tools/cli/cm/validate) - 验证上传的资产
-- [`tplx cm insert`](/zh/dev-tools/cli/cm/insert) - 将上传的资产插入 candy machine
-- [`tplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 查看 candy machine 和资产信息
+- [`trz cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(可以自动上传)
+- [`trz cm validate`](/zh/dev-tools/cli/cm/validate) - 验证上传的资产
+- [`trz cm insert`](/zh/dev-tools/cli/cm/insert) - 将上传的资产插入 candy machine
+- [`trz cm fetch`](/zh/dev-tools/cli/cm/fetch) - 查看 candy machine 和资产信息
 
 ## 下一步
 

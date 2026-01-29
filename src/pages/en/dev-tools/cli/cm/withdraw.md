@@ -1,10 +1,10 @@
 ---
 title: "Withdraw"
-metaTitle: "TPLX CLI - Withdraw Candy Machine"
-description: "Withdraw and delete TPL Core Candy Machines using the TPLX CLI to reclaim rent TRZ."
+metaTitle: "TRZ CLI - Withdraw Candy Machine"
+description: "Withdraw and delete TPL Core Candy Machines using the TRZ CLI to reclaim rent TRZ."
 ---
 
-The `tplx cm withdraw` command withdraws and deletes a candy machine, recovering any remaining TRZ balance and cleaning up the on-chain account. This operation is irreversible and should be used when the candy machine is no longer needed. Already minted NFTs are not affected.
+The `trz cm withdraw` command withdraws and deletes a candy machine, recovering any remaining TRZ balance and cleaning up the on-chain account. This operation is irreversible and should be used when the candy machine is no longer needed. Already minted NFTs are not affected.
 
 {% callout title="Irreversible" type="warning" %}
 This command is irreversible. Once executed your candy machine is destroyed and can not be recreated.
@@ -14,10 +14,10 @@ This command is irreversible. Once executed your candy machine is destroyed and 
 
 ```bash
 # Withdraw candy machine from current directory
-tplx cm withdraw
+trz cm withdraw
 
 # Withdraw specific candy machine by address
-tplx cm withdraw --address <candy_machine_address>
+trz cm withdraw --address <candy_machine_address>
 
 ```
 
@@ -47,7 +47,7 @@ Optional Flags that you can use:
 
 ## Related Commands
 
-- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - Check status before withdrawal
-- [`tplx cm create`](/dev-tools/cli/cm/create) - Create new candy machines
-- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate before withdrawal
+- [`trz cm fetch`](/dev-tools/cli/cm/fetch) - Check status before withdrawal
+- [`trz cm create`](/dev-tools/cli/cm/create) - Create new candy machines
+- [`trz cm validate`](/dev-tools/cli/cm/validate) - Validate before withdrawal
 - [`trezoa balance`](https://docs.trezoa.com/cli) - Check recovered balance

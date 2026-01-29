@@ -1,27 +1,27 @@
 ---
 title: "创建 Candy Machine"
-metaTitle: "TPLX CLI - 创建 Candy Machine 命令"
-description: "使用 TPLX CLI 创建 TPL Core Candy Machine。交互式向导模式,具有验证、资产上传和完整设置自动化。"
+metaTitle: "TRZ CLI - 创建 Candy Machine 命令"
+description: "使用 TRZ CLI 创建 TPL Core Candy Machine。交互式向导模式,具有验证、资产上传和完整设置自动化。"
 ---
 
-`tplx cm create` 命令创建一个新的 TPL Core Candy Machine,具有可配置的设置和资产上传。它为初学者提供交互式向导,为高级用户提供手动配置。
+`trz cm create` 命令创建一个新的 TPL Core Candy Machine,具有可配置的设置和资产上传。它为初学者提供交互式向导,为高级用户提供手动配置。
 
 ## 用法
 
 ```bash
 # 交互式向导(推荐)
-tplx cm create --wizard
+trz cm create --wizard
 
 # 创建目录模板
-tplx cm create --tetplate
+trz cm create --tetplate
 
 # 手动创建(需要现有的 cm-config.json)
-tplx cm create
+trz cm create
 ```
 
 ## 前置资产
 
-无论您选择哪种模式(向导或手动),您都需要准备好您的资产。如果您想使用虚拟资产试用,可以使用 `tplx cm create --tetplate` 创建它们。所有图像和元数据文件都应该在它们自己的 `assets` 文件夹中。
+无论您选择哪种模式(向导或手动),您都需要准备好您的资产。如果您想使用虚拟资产试用,可以使用 `trz cm create --tetplate` 创建它们。所有图像和元数据文件都应该在它们自己的 `assets` 文件夹中。
 
 *图像文件:*
 
@@ -44,7 +44,7 @@ tplx cm create
 创建一个基本的目录结构以开始:
 
 ```bash
-tplx cm create --tetplate
+trz cm create --tetplate
 ```
 
 这将创建以下结构,但不会创建 candy machine。
@@ -63,7 +63,7 @@ candy-machine-tetplate/
 
 1. 用您的实际文件替换示例资产
 2. 更新 `cm-config.json` 中的配置
-3. 运行 `tplx cm create` 进行部署
+3. 运行 `trz cm create` 进行部署
 
 ## 交互式向导模式
 
@@ -151,16 +151,16 @@ my-candy-machine/
 cd ./my-candy-machine
 
 # 2. 使用现有配置创建 candy machine
-tplx cm create
+trz cm create
 
 # 3. 将资产上传到存储
-tplx cm upload
+trz cm upload
 
 # 4. 将项目插入 candy machine
-tplx cm insert
+trz cm insert
 
 # 5. 验证设置(可选)
-tplx cm validate
+trz cm validate
 ```
 
 ## 配置选项
@@ -231,15 +231,15 @@ tplx cm validate
 
 ### 获取帮助
 
-- 使用 `tplx cm create --help` 查看命令选项
+- 使用 `trz cm create --help` 查看命令选项
 - 加入 [Trezoaplex Discord](https://discord.gg/trezoaplex) 获取支持
 
 ## 相关命令
 
-- [`tplx cm upload`](/zh/dev-tools/cli/cm/upload) - 将资产上传到存储
-- [`tplx cm insert`](/zh/dev-tools/cli/cm/insert) - 将项目插入 candy machine
-- [`tplx cm validate`](/zh/dev-tools/cli/cm/validate) - 验证资产缓存
-- [`tplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 查看 candy machine 信息
+- [`trz cm upload`](/zh/dev-tools/cli/cm/upload) - 将资产上传到存储
+- [`trz cm insert`](/zh/dev-tools/cli/cm/insert) - 将项目插入 candy machine
+- [`trz cm validate`](/zh/dev-tools/cli/cm/validate) - 验证资产缓存
+- [`trz cm fetch`](/zh/dev-tools/cli/cm/fetch) - 查看 candy machine 信息
 
 ## 下一步
 

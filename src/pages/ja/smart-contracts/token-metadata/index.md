@@ -22,9 +22,9 @@ Please note that certain Token Metadata instructions will require protocol fees.
 
 ## 紹介
 
-Token Metadataプログラムは、TrezoaブロックチェーンでNFTを扱う際に最も重要なプログラムの1つです。その主な目標は、**Trezoaの[Fungible](https://en.wikipedia.org/wiki/Fungibility)または非Fungible [トークン](https://spl.trezoa.com/token)に追加データを添付すること**です。
+Token Metadataプログラムは、TrezoaブロックチェーンでNFTを扱う際に最も重要なプログラムの1つです。その主な目標は、**Trezoaの[Fungible](https://en.wikipedia.org/wiki/Fungibility)または非Fungible [トークン](https://tpl.trezoa.com/token)に追加データを添付すること**です。
 
-これは、Mintアカウントのアドレスから_派生_される[Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA) を使用して実現されます。[TrezoaのTokenプログラム](https://spl.trezoa.com/token)に馴染みがない場合、_Mintアカウント_はトークンのグローバル情報を保存し、_トークンアカウント_はウォレットとMintアカウントの関係を保存する責任があります。
+これは、Mintアカウントのアドレスから_派生_される[Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA) を使用して実現されます。[TrezoaのTokenプログラム](https://tpl.trezoa.com/token)に馴染みがない場合、_Mintアカウント_はトークンのグローバル情報を保存し、_トークンアカウント_はウォレットとMintアカウントの関係を保存する責任があります。
 
 {% diagram %}
 {% node %}

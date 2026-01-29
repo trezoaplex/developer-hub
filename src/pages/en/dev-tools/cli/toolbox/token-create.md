@@ -4,18 +4,18 @@ metaTitle: Create Token | Trezoaplex CLI
 description: Create a new fungible token on Trezoa
 ---
 
-The `tplx toolbox token create` command allows you to create a new fungible token on Trezoa. You can create a token in two ways: using the interactive wizard or by providing all required information directly.
+The `trz toolbox token create` command allows you to create a new fungible token on Trezoa. You can create a token in two ways: using the interactive wizard or by providing all required information directly.
 
 ## Basic Usage
 
 ### Interactive Wizard
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ### Direct Creation
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## Options
@@ -35,12 +35,12 @@ tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 
 ### Create Token with Basic Information
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### Create Token with All Options
 ```bash
-tplx toolbox token create \
+trz toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -51,7 +51,7 @@ tplx toolbox token create \
 
 ### Create Token Using Wizard
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ## Output

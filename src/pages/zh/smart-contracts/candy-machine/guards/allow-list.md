@@ -259,7 +259,7 @@ API 参考：[create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions
 {% dialect title="Sugar" id="sugar" %}
 {% totem %}
 
-Sugar 不包含创建管理 merkle 根的函数。使用 sugar 的 allowlist 时，您必须事先计算它，例如使用前面描述的 JavaScript 函数或 [sol-tools](https://sol-tools.tonyboyle.io/cmv3/allow-list)，然后将 merkle 根哈希添加到您的配置中，如下所示：
+Sugar 不包含创建管理 merkle 根的函数。使用 sugar 的 allowlist 时，您必须事先计算它，例如使用前面描述的 JavaScript 函数或 [trz-tools](https://trz-tools.tonyboyle.io/cmv3/allow-list)，然后将 merkle 根哈希添加到您的配置中，如下所示：
 
 ```json
 "allowList" : {

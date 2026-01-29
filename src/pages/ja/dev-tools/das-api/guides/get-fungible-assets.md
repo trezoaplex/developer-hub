@@ -4,7 +4,7 @@ metaTitle: Fungible Asset取得 | DAS APIガイド
 description: 特定のウォレットが所有するすべてのfungibleトークンを取得する方法を学びます
 ---
 
-このガイドでは、DAS APIを使用して、特定のウォレットアドレスが所有するすべてのfungibleトークン(SPLトークン、SOLなど)を取得する方法を説明します。
+このガイドでは、DAS APIを使用して、特定のウォレットアドレスが所有するすべてのfungibleトークン(TPLトークン、TRZなど)を取得する方法を説明します。
 
 ## 方法1: インターフェースフィルターを使用したSearch Assets(推奨)
 

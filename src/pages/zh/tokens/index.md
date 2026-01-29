@@ -43,7 +43,7 @@ npm install -g @trezoaplex-foundation/cli
 创建您的第一个代币：
 
 ```bash
-tplx toolbox tm create --wizard --keypair <钱包文件路径> --rpc-url <RPC URL>
+trz toolbox tm create --wizard --keypair <钱包文件路径> --rpc-url <RPC URL>
 ```
 
 有关更多详情，请参阅[CLI文档](/zh/dev-tools/cli)。

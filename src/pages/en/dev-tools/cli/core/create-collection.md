@@ -4,7 +4,7 @@ metaTitle: Create Collection | Trezoaplex CLI
 description: Create an TPL Core Collection using different methods
 ---
 
-The `tplx core collection create` command allows you to create TPL Core Collections using three different methods: sitple creation, file-based creation, or an interactive wizard. This command provides flexibility in how you want to create your collections while maintaining a consistent output format.
+The `trz core collection create` command allows you to create TPL Core Collections using three different methods: sitple creation, file-based creation, or an interactive wizard. This command provides flexibility in how you want to create your collections while maintaining a consistent output format.
 
 ## Methods
 
@@ -12,21 +12,21 @@ The `tplx core collection create` command allows you to create TPL Core Collecti
 Create a single Collection by providing the name and URI of the metadata directly through command line arguments.
 
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. File-based Creation
 Create a single Collection by providing an image file and a JSON metadata file. The command will handle uploading both files and creating the collection.
 
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ### 3. Interactive Wizard
 Create a Collection using the interactive wizard which guides you through the entire process, including file uploads and metadata creation.
 
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 ## Options
@@ -48,17 +48,17 @@ tplx core collection create --wizard
 
 1. Create a collection using the interactive wizard:
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 2. Create a collection with name and URI:
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 3. Create a collection from files:
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ## Output

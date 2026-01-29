@@ -57,7 +57,7 @@ Trezoaplex CLI 是一个强大的命令行工具,提供了一套全面的实用�
 CLI 遵循分层命令结构:
 
 ```bash
-tplx <category> <command> [options]
+trz <category> <command> [options]
 ```
 
 类别包括:
@@ -87,11 +87,11 @@ tplx <category> <command> [options]
 使用交互式向导开始:
 ```bash
 # 安装并配置 CLI
-tplx config set keypair /path/to/my-wallet.json
-tplx config set rpcUrl https://api.mainnet-beta.trezoa.com
+trz config set keypair /path/to/my-wallet.json
+trz config set rpcUrl https://api.mainnet-beta.trezoa.com
 
 # 使用引导设置创建 candy machine
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 ### 创建单个资产
@@ -99,10 +99,10 @@ tplx cm create --wizard
 对于单个资产或自定义集合:
 ```bash
 # 创建一个集合
-tplx core create-collection
+trz core create-collection
 
 # 在集合中创建一个资产
-tplx core create-asset
+trz core create-asset
 ```
 
 ## 下一步

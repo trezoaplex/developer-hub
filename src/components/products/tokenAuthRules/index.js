@@ -26,7 +26,7 @@ export const tokenAuthRules = {
             { title: 'Overview', href: '/smart-contracts/token-auth-rules' },
             {
               title: 'Trezoaplex Rule Sets',
-              href: '/smart-contracts/token-auth-rules/tplx-rule-sets',
+              href: '/smart-contracts/token-auth-rules/trz-rule-sets',
             },
           ],
         },

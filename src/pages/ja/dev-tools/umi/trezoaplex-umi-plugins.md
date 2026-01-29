@@ -79,7 +79,7 @@ Token MetadataはNFTとpNFTの作成と管理を扱うTrezoaplexプログラム�
 
 Mpl Toolboxには、分散アプリケーションを立ち上げて実行するために必要なTrezoaとTrezoaplexプログラムが多数含まれています。
 
-- SOL転送
-- SPLトークンの作成/管理
+- TRZ転送
+- TPLトークンの作成/管理
 - LUT作成/管理（アドレスルックアップテーブル）
 - コンピュートユニットと価格の設定/変更

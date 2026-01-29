@@ -114,7 +114,7 @@ Note that the entire `guards` object will be updated meaning **it will override 
 Therefore, make sure to provide the settings for all guards you want to enable, even if their settings are not changing. You may want to fetch the candy guard account first to fallback to its current guards.
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -122,7 +122,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
   groups: [
     // Either empty, or if you are using groups add the data here
@@ -154,7 +154,7 @@ However, if you wanted to create them separately and manually associate/dissocia
 import {
   some,
   percentAmount,
-  sol,
+  trz,
   dateTime
 } from '@trezoaplex-foundation/umi'
 import {
@@ -196,8 +196,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard({
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

@@ -235,7 +235,7 @@ await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx)
 모든 것이 동일하지 않더라도 걱정하지 마세요. 백엔드와 프론트엔드 부분은 일관됩니다.
 
 ```ts
-import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
+import { generateSigner, createSignerFromKeypair, signerIdentity, trz, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { base58 } from '@trezoaplex-foundation/umi/serializers';
 import { createCollection, create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
@@ -250,8 +250,8 @@ const frontEndSigner = generateSigner(umi);
 (async () => {
 
   // 지갑에 토큰 에어드롭
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
-  await umi.rpc.airdrop(frontEndSigner.publicKey, sol(1));
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
+  await umi.rpc.airdrop(frontEndSigner.publicKey, trz(1));
 
   // 컬렉션 키페어 생성
   const collectionAddress = generateSigner(umi)

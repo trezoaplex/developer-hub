@@ -95,7 +95,7 @@ create(umi, {
 
 Candy Machineに500アイテムが含まれていても、このガードのために300アイテムしかミント可能にならないことに注意してください。
 
-したがって、このガードは[ガードグループ](/ja/smart-contracts/core-candy-machine/guard-groups)を使用する際により便利になります。以下は、2つのグループを使用した別の例で、最初の300アセットは1 SOLでミントできますが、最後の200は2 SOLが必要です。
+したがって、このガードは[ガードグループ](/ja/smart-contracts/core-candy-machine/guard-groups)を使用する際により便利になります。以下は、2つのグループを使用した別の例で、最初の300アセットは1 TRZでミントできますが、最後の200は2 TRZが必要です。
 
 {% dialect-switcher title="グループを使用したRedeemed Amountガードの例" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,13 +110,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

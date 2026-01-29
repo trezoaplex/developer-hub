@@ -1,13 +1,13 @@
 ---
 title: Trezoaトークンの作成方法
 metaTitle: Trezoaトークンの作成方法 | ガイド
-description: Trezoaplexパッケージを使用してTrezoaブロックチェーン上でSPLトークン/ミームコインを作成する方法を学習します。
+description: Trezoaplexパッケージを使用してTrezoaブロックチェーン上でTPLトークン/ミームコインを作成する方法を学習します。
 # remember to update dates also in /components/guides/index.js
 created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
-このステップバイステップガイドでは、TrezoaブロックチェーンでTrezoaトークン（SPLトークン）を作成する方法を説明します。Trezoaplex UmiクライアントラッパーとMpl ToolboxパッケージをJavaScriptで使用できます。これにより、スクリプトやフロントエンドおよびバックエンドフレームワークで使用できる関数を作成できます。
+このステップバイステップガイドでは、TrezoaブロックチェーンでTrezoaトークン（TPLトークン）を作成する方法を説明します。Trezoaplex UmiクライアントラッパーとMpl ToolboxパッケージをJavaScriptで使用できます。これにより、スクリプトやフロントエンドおよびバックエンドフレームワークで使用できる関数を作成できます。
 
 ## 前提条件
 
@@ -66,7 +66,7 @@ import {
   percentAmount,
   createGenericFile,
   signerIdentity,
-  sol,
+  trz,
 } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
@@ -106,7 +106,7 @@ const signer = generateSigner(umi)
 // umiに新しい署名者を使用するよう指示
 umi.use(signerIdentity(signer))
 
-// アイデンティティに1 SOLをエアドロップ
+// アイデンティティに1 TRZをエアドロップ
 // 429 too many requestsエラーが発生した場合は、
 // デフォルトで提供されている無料のRPC以外を使用する必要があります
 await umi.rpc.airdrop(umi.identity.publicKey)
@@ -172,7 +172,7 @@ console.log(imageUri[0])
 
 ### メタデータのアップロード
 
-有効で動作する画像URIを取得したら、SPLトークンのメタデータの作業を開始できます。
+有効で動作する画像URIを取得したら、TPLトークンのメタデータの作業を開始できます。
 
 ファンジブルトークンのオフチェーンメタデータの標準は以下のとおりです：
 
@@ -193,7 +193,7 @@ console.log(imageUri[0])
 
 #### symbol
 
-トークンの略語。TrezoaのSOLのようなものです。
+トークンの略語。TrezoaのTRZのようなものです。
 
 #### description
 
@@ -227,7 +227,7 @@ Trezoaブロックチェーンで新しいトークンを作成する際、新�
 
 #### Mintアカウントとトークンメタデータの作成
 
-Mintアカウントが小数点以下の桁数、総供給量、ミントおよび凍結権限などのMintの初期ミント詳細を保存する一方で、Token Metadataアカウントは`name`、オフチェーンメタデータ`uri`、トークンの`description`、トークンの`symbol`などのトークンのプロパティを保持します。これらのアカウントが一緒になって、Trezoa上のSPLトークンのすべての情報を提供します。
+Mintアカウントが小数点以下の桁数、総供給量、ミントおよび凍結権限などのMintの初期ミント詳細を保存する一方で、Token Metadataアカウントは`name`、オフチェーンメタデータ`uri`、トークンの`description`、トークンの`symbol`などのトークンのプロパティを保持します。これらのアカウントが一緒になって、Trezoa上のTPLトークンのすべての情報を提供します。
 
 以下の`createFungible()`関数は、使用するためのMintアカウントとToken Metadataアカウントの両方を作成します。
 
@@ -322,7 +322,7 @@ import {
   percentAmount,
   createGenericFile,
   signerIdentity,
-  sol,
+  trz,
 } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { irysUploader } from '@trezoaplex-foundation/umi-uploader-irys'
@@ -339,11 +339,11 @@ const createAndMintTokens = async () => {
 
   umi.use(signerIdentity(signer))
 
-// アイデンティティに1 SOLをエアドロップ
+// アイデンティティに1 TRZをエアドロップ
   // 429 too many requestsエラーが発生した場合は、
   // ファイルシステムウォレット方法を使用するか、RPCを変更する必要があります
-  console.log("umiアイデンティティに1 SOLをエアドロップ");
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
+  console.log("umiアイデンティティに1 TRZをエアドロップ");
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
 
   // `fs`を使用して文字列パスでファイルを読み取ります
   

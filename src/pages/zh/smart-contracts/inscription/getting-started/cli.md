@@ -40,7 +40,7 @@ pnpm cli download hashlist -r <RPC_URL> -k <KEYPAIR_FILE> -h <HASHLIST_FILE>
 
 ## 估算成本（可选）
 
-可以使用此命令确定铭刻NFT的总成本。它根据账户开销和缓存目录中的文件大小计算铭刻NFT的SOL租金成本。
+可以使用此命令确定铭刻NFT的总成本。它根据账户开销和缓存目录中的文件大小计算铭刻NFT的TRZ租金成本。
 
 {% dialect-switcher title="估算NFT Inscription总成本。" %}
 {% dialect title="Bash (Hashlist)" id="bash" %}

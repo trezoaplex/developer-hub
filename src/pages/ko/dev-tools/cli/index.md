@@ -54,7 +54,7 @@ Trezoaplex CLI는 Trezoa에서 Trezoaplex 프로토콜과 상호작용하기 위
 CLI는 계층적 명령 구조를 따릅니다:
 
 ```bash
-tplx <category> <command> [options]
+trz <category> <command> [options]
 ```
 
 카테고리에는 다음이 포함됩니다:

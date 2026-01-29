@@ -43,7 +43,7 @@ npm install -g @trezoaplex-foundation/cli
 첫 번째 토큰을 생성합니다:
 
 ```bash
-tplx toolbox tm create --wizard --keypair <지갑 파일 경로> --rpc-url <RPC URL>
+trz toolbox tm create --wizard --keypair <지갑 파일 경로> --rpc-url <RPC URL>
 ```
 
 자세한 내용은 [CLI 문서](/ko/dev-tools/cli)를 참조하세요.

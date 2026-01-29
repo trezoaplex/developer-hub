@@ -190,7 +190,7 @@ SDKは独自のCore Candy Guardプログラムとそのカスタムガードを�
 - [**Bot Tax**](/ja/smart-contracts/core-candy-machine/guards/bot-tax): 無効なトランザクションに課金する設定可能な税金。
 - [**Edition**](/ja/smart-contracts/core-candy-machine/guards/edition): ミントされたCore AssetにEdition Pluginを追加します。詳細については[Print Editions](/ja/smart-contracts/core/guides/print-editions)ガイドを参照してください。
 - [**End Date**](/ja/smart-contracts/core-candy-machine/guards/end-date): ミントを終了する日付を決定します。
-- [**Freeze Sol Payment**](/ja/smart-contracts/core-candy-machine/guards/freeze-sol-payment): 凍結期間付きでSOLでミントの価格を設定します。
+- [**Freeze Sol Payment**](/ja/smart-contracts/core-candy-machine/guards/freeze-trz-payment): 凍結期間付きでTRZでミントの価格を設定します。
 - [**Freeze Token Payment**](/ja/smart-contracts/core-candy-machine/guards/freeze-token-payment): 凍結期間付きでトークン量でミントの価格を設定します。
 - [**Gatekeeper**](/ja/smart-contracts/core-candy-machine/guards/gatekeeper): Gatekeeper Networkを通じてミントを制限します（例：Captcha統合）。
 - [**Mint Limit**](/ja/smart-contracts/core-candy-machine/guards/mint-limit): ウォレット毎のミント数の制限を指定します。
@@ -199,8 +199,8 @@ SDKは独自のCore Candy Guardプログラムとそのカスタムガードを�
 - [**Nft Payment**](/ja/smart-contracts/core-candy-machine/guards/nft-payment): 指定されたコレクションのNFTをミントの価格として設定します。
 - [**Program Gate**](/ja/smart-contracts/core-candy-machine/guards/program-gate): ミントトランザクションに含めることができるプログラムを制限します。
 - [**Redeemed Amount**](/ja/smart-contracts/core-candy-machine/guards/redeemed-amount): ミントされた総量に基づいてミントの終了を決定します。
-- [**Sol Fixed fee**](/ja/smart-contracts/core-candy-machine/guards/sol-fixed-fee): 固定価格でSOLでミントの価格を設定します。[Sol Payment](/ja/smart-contracts/core-candy-machine/guards/sol-payment)ガードと類似。
-- [**Sol Payment**](/ja/smart-contracts/core-candy-machine/guards/sol-payment): SOLでミントの価格を設定します。
+- [**Sol Fixed fee**](/ja/smart-contracts/core-candy-machine/guards/trz-fixed-fee): 固定価格でTRZでミントの価格を設定します。[Sol Payment](/ja/smart-contracts/core-candy-machine/guards/trz-payment)ガードと類似。
+- [**Sol Payment**](/ja/smart-contracts/core-candy-machine/guards/trz-payment): TRZでミントの価格を設定します。
 - [**Start Date**](/ja/smart-contracts/core-candy-machine/guards/start-date): ミントの開始日を決定します。
 - [**Third Party Signer**](/ja/smart-contracts/core-candy-machine/guards/third-party-signer): トランザクションに追加の署名者を要求します。
 - [**Token Burn**](/ja/smart-contracts/core-candy-machine/guards/token-burn): 指定されたトークンのホルダーにミントを制限し、トークンのバーンを要求します。

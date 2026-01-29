@@ -106,7 +106,7 @@ from the payer{% .whitespace-nowrap %}
 Token Paymentガードには以下の設定が含まれます：
 
 - **Amount**: 支払者に請求するトークンの数。
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。このアドレスは、**Token Mint**属性とこれらのトークンを受け取るウォレットのアドレスを使用してAssociated Token Address PDAを見つけることで取得できます。
 
 {% dialect-switcher title="Token Paymentガードを使用してCandy Machineを設定する" %}
@@ -157,7 +157,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Token Paymentガードには以下のミント設定が含まれます：
 
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。
 
 注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。

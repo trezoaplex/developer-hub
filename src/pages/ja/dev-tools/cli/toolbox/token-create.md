@@ -4,18 +4,18 @@ metaTitle: トークンの作成 | Trezoaplex CLI
 description: Trezoaで新しい代替可能トークンを作成
 ---
 
-`tplx toolbox token create`コマンドを使用すると、Trezoaで新しい代替可能トークンを作成できます。トークンは2つの方法で作成できます：インタラクティブウィザードを使用するか、必要な情報をすべて直接提供します。
+`trz toolbox token create`コマンドを使用すると、Trezoaで新しい代替可能トークンを作成できます。トークンは2つの方法で作成できます：インタラクティブウィザードを使用するか、必要な情報をすべて直接提供します。
 
 ## 基本的な使用法
 
 ### インタラクティブウィザード
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ### 直接作成
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## オプション
@@ -35,12 +35,12 @@ tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 
 ### 基本情報でトークンを作成
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### すべてのオプションでトークンを作成
 ```bash
-tplx toolbox token create \
+trz toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -51,7 +51,7 @@ tplx toolbox token create \
 
 ### ウィザードを使用してトークンを作成
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ## 出力

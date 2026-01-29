@@ -42,7 +42,7 @@ pnpm add -g @trezoaplex-foundation/cli
 インストール後、CLIが正しくインストールされていることを確認します：
 
 ```bash
-tplx --version
+trz --version
 ```
 
 CLIの現在のバージョンが表示されるはずです。
@@ -51,7 +51,7 @@ CLIの現在のバージョンが表示されるはずです。
 
 ### 1. 設定ディレクトリの作成
 
-CLIは、最初に設定を行う際に`~/.config/tplx`に設定ファイルを自動的に作成します。この設定には以下が保存されます：
+CLIは、最初に設定を行う際に`~/.config/trz`に設定ファイルを自動的に作成します。この設定には以下が保存されます：
 - ウォレット設定
 - RPCエンドポイント設定
 - エクスプローラー設定
@@ -62,26 +62,26 @@ CLIは、最初に設定を行う際に`~/.config/tplx`に設定ファイルを�
 #### ウォレットの設定
 ```bash
 # 新しいウォレットを作成
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 
 # または既存のウォレットを追加
-tplx config wallets add <name> <path>
-tplx config wallets add dev1 /path/to/keypair.json
+trz config wallets add <name> <path>
+trz config wallets add dev1 /path/to/keypair.json
 
 # ウォレットを追加した後、それを設定する必要があります
-tplx config wallets set
+trz config wallets set
 ```
 
 詳細については以下を参照してください
 
 #### RPCエンドポイントの設定
 ```bash
-tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
+trz config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 推奨エクスプローラーの設定
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## 開発用インストール

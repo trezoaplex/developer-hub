@@ -1,13 +1,13 @@
 ---
-title: TrezoaでSOLを送信・転送する方法
-metaTitle: TrezoaでSOLを送信・転送する方法 | ガイド
-description: TrezoaブロックチェーンでJavaScriptを使用してSOLを送信・転送する方法を学習します。
+title: TrezoaでTRZを送信・転送する方法
+metaTitle: TrezoaでTRZを送信・転送する方法 | ガイド
+description: TrezoaブロックチェーンでJavaScriptを使用してTRZを送信・転送する方法を学習します。
 # remember to update dates also in /components/guides/index.js
 created: '06-16-2024'
 updated: '06-24-2024'
 ---
 
-このガイドでは、Trezoaplex UmiクライアントラッパーとTPL Toolboxパッケージを利用して、Trezoaブロックチェーン上であるウォレットから別のウォレットにSOLを転送するJavaScript関数を構築する方法を紹介します。
+このガイドでは、Trezoaplex UmiクライアントラッパーとTPL Toolboxパッケージを利用して、Trezoaブロックチェーン上であるウォレットから別のウォレットにTRZを転送するJavaScript関数を構築する方法を紹介します。
 
 ## 前提条件
 
@@ -53,7 +53,7 @@ import {
   generateSigner,
   publicKey,
   signerIdentity,
-  sol,
+  trz,
 } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { base58 } from '@trezoaplex-foundation/umi/serializers'
@@ -89,7 +89,7 @@ const signer = generateSigner(umi)
 // Umiに新しい署名者を使用するよう指示
 umi.use(signerIdentity(signer))
 
-// これはテスト用にdevnetでのみSOLをエアドロップします
+// これはテスト用にdevnetでのみTRZをエアドロップします
 await umi.rpc.airdrop(umi.identity.publicKey)
 ```
 
@@ -112,7 +112,7 @@ let keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(walletFile));
 umi.use(keypairIdentity(keypair));
 ```
 
-## SOLの転送
+## TRZの転送
 
 `tpl-toolbox`パッケージは、ブロックチェーンで転送を実行するために必要な命令を作成する`transferSol`というヘルパー関数を提供しています。
 
@@ -122,7 +122,7 @@ umi.use(keypairIdentity(keypair));
 const res = await transferSol(umi, {
   source: umi.identity,
   destination: publicKey('111111111111111111111111111111'),
-  amount: sol(1),
+  amount: trz(1),
 }).sendAndConfirm(umi)
 ```
 
@@ -134,7 +134,7 @@ import {
   generateSigner,
   publicKey,
   signerIdentity,
-  sol,
+  trz,
 } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { base58 } from '@trezoaplex-foundation/umi/serializers'
@@ -146,19 +146,19 @@ const transfer = async () => {
 
   umi.use(signerIdentity(signer))
 
-  // アイデンティティに1 SOLをエアドロップ
+  // アイデンティティに1 TRZをエアドロップ
   // 429 too many requestsエラーが発生した場合は、
   // ファイルシステムウォレット方法を使用するかRPCを変更する必要があります
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1))
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1))
 
   //
-  // SOLの転送
+  // TRZの転送
   //
 
   const res = await transferSol(umi, {
     source: umi.identity,
     destination: publicKey('111111111111111111111111111111'),
-    amount: sol(1),
+    amount: trz(1),
   }).sendAndConfirm(umi)
 
   // トランザクションのシグネチャをログ

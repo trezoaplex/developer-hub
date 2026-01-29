@@ -12,7 +12,7 @@ const launch = await createLaunch(umi, {
   name: 'My Token Launch',
   symbol: 'MTL',
   launchType: 'bondingCurve',
-  initialPrice: sol(0.001),
+  initialPrice: trz(0.001),
   maxSupply: 1_000_000_000,
 });
 `,

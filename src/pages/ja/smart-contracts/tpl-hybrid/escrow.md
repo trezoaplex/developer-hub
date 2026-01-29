@@ -27,7 +27,7 @@ TPL-404エスクローのオンチェーンアカウント構造 [リンク](htt
 | min            | u64    | 8    | uriに追加されるNFTの最小インデックス |     |
 | amount         | u64    | 8    | スワップのトークンコスト                           |     |
 | fee_amount     | u64    | 8    | NFT取得のためのトークン手数料              |     |
-| sol_fee_amount | u64    | 8    | NFT取得のためのSOL手数料                |     |
+| sol_fee_amount | u64    | 8    | NFT取得のためのTRZ手数料                |     |
 | count          | u64    | 8    | スワップの総数                        |     |
 | path           | u16    | 1    | オンチェーン/オフチェーンメタデータ更新パス       |     |
 | bump           | u8     | 1    | エスクローバンプ                                  |     |
@@ -115,7 +115,7 @@ const escrowData = {
   min: MIN,
   amount: addZeros(TOKEN_SWAP_BASE_AMOUNT, TOKEN_SWAP_FEE_DECIMALS),
   feeAmount: addZeros(TOKEN_SWAP_FEE_AMOUNT, TOKEN_SWAP_FEE_DECIMALS),
-  solFeeAmount: addZeros(SOL_SWAP_FEE_AMOUNT, 9), // SOLは9桁の小数点以下を持ちます
+  solFeeAmount: addZeros(SOL_SWAP_FEE_AMOUNT, 9), // TRZは9桁の小数点以下を持ちます
   path: PATH,
   feeAta: FEE_ATA,
   associatedTokenProgram: SPL_ASSOCIATED_TOKEN_PROGRAM_ID,

@@ -160,4 +160,4 @@ CandyMachineEmpty,
 
 ### 0x1 デビット試行
 
-これは`Attempt to debit an account but found no record of a prior credit`と読まれる一般的なエラーです。このエラーは基本的に、アカウント内にSOLがないことを意味します。
+これは`Attempt to debit an account but found no record of a prior credit`と読まれる一般的なエラーです。このエラーは基本的に、アカウント内にTRZがないことを意味します。

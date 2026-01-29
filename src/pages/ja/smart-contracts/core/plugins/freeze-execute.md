@@ -14,7 +14,7 @@ Freeze Executeプラグインは「オーナー管理型（Owner Managed）」�
 
 有用なシナリオの例:
 
-- バックドNFT: 基礎資産（SOLやトークン）の不正な引き出しを防ぐためにロック
+- バックドNFT: 基礎資産（TRZやトークン）の不正な引き出しを防ぐためにロック
 - エスクロー不要の資産管理: 所有権を移さずに金融処理中は実行機能を凍結
 - ステーキングプロトコル: ステーキング期間中は実行を防止
 - スマートコントラクトの安全性: 複雑な操作を実行可能なアセットに保護層を追加
@@ -419,13 +419,13 @@ import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 
 ## ユースケース例: バックドNFT
 
-Freeze Executeプラグインは、NFTが基礎資産（SOLやトークン）を保有し、execute命令で引き出せる「バックドNFT」でよく使われます。一時的にexecute操作を凍結できます。
+Freeze Executeプラグインは、NFTが基礎資産（TRZやトークン）を保有し、execute命令で引き出せる「バックドNFT」でよく使われます。一時的にexecute操作を凍結できます。
 
 {% dialect-switcher title="Backed NFTの例" %}
 {% dialect title="JavaScript" id="js" %}
 
 ```ts
-import { generateSigner, publicKey, sol, createNoopSigner, keypairIdentity } from '@trezoaplex-foundation/umi'
+import { generateSigner, publicKey, trz, createNoopSigner, keypairIdentity } from '@trezoaplex-foundation/umi'
 import { create, execute, findAssetSignerPda, updatePlugin, fetchAsset, tplCore } from '@trezoaplex-foundation/tpl-core'
 import { transferSol } from '@trezoaplex-foundation/tpl-toolbox'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
@@ -450,11 +450,11 @@ import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
   // 2. アセット署名者PDAを取得
   const [assetSignerPda] = findAssetSignerPda(umi, { asset: assetSigner.publicKey })
 
-  // 3. NFTを"裏付け"るためにSOLを預け入れ
+  // 3. NFTを"裏付け"るためにTRZを預け入れ
   await transferSol(umi, {
     source: umi.identity,
     destination: publicKey(assetSignerPda),
-    amount: sol(0.01),
+    amount: trz(0.01),
   }).sendAndConfirm(umi)
 
   // 4. 引き出し前に凍結解除
@@ -468,7 +468,7 @@ import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
   const transferIx = transferSol(umi, {
     source: createNoopSigner(publicKey(assetSignerPda)),
     destination,
-    amount: sol(0.005),
+    amount: trz(0.005),
   })
 
   await execute(umi, {

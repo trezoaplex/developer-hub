@@ -114,7 +114,7 @@ await setMintAuthority(umi, {
 因此，请确保为您想要启用的所有守卫提供设置，即使它们的设置没有变化。您可能需要先获取 candy guard 账户以回退到其当前的守卫。
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -122,7 +122,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
   groups: [
     // 如果使用组，在这里添加数据，否则为空
@@ -154,7 +154,7 @@ Umi 库的 `create` 函数已经负责为创建的每个 Candy Machine 账户创
 import {
   some,
   percentAmount,
-  sol,
+  trz,
   dateTime
 } from '@trezoaplex-foundation/umi'
 import {
@@ -196,8 +196,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard({
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

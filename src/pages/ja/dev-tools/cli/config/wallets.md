@@ -10,19 +10,19 @@ CLI内のウォレット設定を管理します。異なる目的のために�
 
 ```bash
 # 新しいウォレットを作成
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 
 # 既存のウォレットを追加
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 
 # すべてのウォレットをリスト表示
-tplx config wallets list
+trz config wallets list
 
 # ウォレットを削除
-tplx config wallets remove <name>
+trz config wallets remove <name>
 
 # アクティブなウォレットを設定
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 ## コマンド
@@ -32,7 +32,7 @@ tplx config wallets set <name>
 新しいウォレットを作成し、設定に追加します。
 
 ```bash
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 ```
 
 #### 引数
@@ -44,7 +44,7 @@ tplx config wallets new --name <name>
 #### 例
 
 ```bash
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 ```
 
 ### ウォレットを追加
@@ -52,7 +52,7 @@ tplx config wallets new --name dev1
 既存のウォレットを設定に追加します。
 
 ```bash
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 ```
 
 #### 引数
@@ -65,7 +65,7 @@ tplx config wallets add <name> <keypairPath>
 #### 例
 
 ```bash
-tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
+trz config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### ウォレットをリスト表示
@@ -73,7 +73,7 @@ tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 設定されたすべてのウォレットを表示します。
 
 ```bash
-tplx config wallets list
+trz config wallets list
 ```
 
 #### 出力
@@ -97,7 +97,7 @@ Active: false
 設定からウォレットを削除します。
 
 ```bash
-tplx config wallets remove <name>
+trz config wallets remove <name>
 ```
 
 #### 引数
@@ -109,7 +109,7 @@ tplx config wallets remove <name>
 #### 例
 
 ```bash
-tplx config wallets remove dev2
+trz config wallets remove dev2
 ```
 
 ### アクティブなウォレットを設定
@@ -117,7 +117,7 @@ tplx config wallets remove dev2
 設定のアクティブなウォレットを設定します。
 
 ```bash
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 #### 引数
@@ -129,12 +129,12 @@ tplx config wallets set <name>
 #### 例
 
 ```bash
-tplx config wallets set dev1
+trz config wallets set dev1
 ```
 
 ## 設定ファイル
 
-ウォレットは`~/.tplx/config.json`の設定ファイルに保存されます：
+ウォレットは`~/.trz/config.json`の設定ファイルに保存されます：
 
 ```json
 {

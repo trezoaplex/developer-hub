@@ -1,17 +1,17 @@
 ---
 title: "Candy Machine 命令"
-metaTitle: "TPLX CLI - Candy Machine 命令"
-description: "使用 TPLX CLI 创建和管理 TPL Core Candy Machine。交互式向导、资产上传和完整的 candy machine 生命周期管理。"
+metaTitle: "TRZ CLI - Candy Machine 命令"
+description: "使用 TRZ CLI 创建和管理 TPL Core Candy Machine。交互式向导、资产上传和完整的 candy machine 生命周期管理。"
 ---
 
-TPLX CLI 为在 Trezoa 上创建和管理 **TPL Core Candy Machine** 提供全面支持。这些命令允许您创建具有可配置铸造规则的 NFT 集合,上传资产,并通过直观的命令行界面管理整个 candy machine 生命周期。
+TRZ CLI 为在 Trezoa 上创建和管理 **TPL Core Candy Machine** 提供全面支持。这些命令允许您创建具有可配置铸造规则的 NFT 集合,上传资产,并通过直观的命令行界面管理整个 candy machine 生命周期。
 
 ## 快速开始
 
 使用交互式向导快速开始:
 
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 这个单一命令处理创建 candy machine 的所有事项:资产验证、上传、创建 candy machine(包括守卫配置)、带进度跟踪的项目插入。
@@ -75,7 +75,7 @@ my-candy-machine/
 适合初学者和大多数用例:
 
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 **它的作用:**
@@ -96,16 +96,16 @@ mkdir my-candy-machine && cd my-candy-machine
 # (创建 assets/ 目录并添加您的资产)
 
 # 2. 上传资产
-tplx cm upload
+trz cm upload
 
 # 3. 创建 candy machine
-tplx cm create
+trz cm create
 
 # 4. 插入项目
-tplx cm insert
+trz cm insert
 
 # 5. 验证(可选)
-tplx cm validate
+trz cm validate
 ```
 
 ## 守卫配置
@@ -215,7 +215,7 @@ CLI 支持所有 Core Candy Machine 守卫:
 
 - [Core Candy Machine 概述](/zh/smart-contracts/core-candy-machine) - 了解 TPL Core Candy Machine
 - [Core Candy Machine 守卫](/zh/smart-contracts/core-candy-machine/guards) - 完整守卫参考
-- [CLI 安装](/zh/dev-tools/cli/installation) - 设置 TPLX CLI
+- [CLI 安装](/zh/dev-tools/cli/installation) - 设置 TRZ CLI
 - [CLI 配置](/zh/dev-tools/cli/config/wallets) - 钱包和 RPC 设置
 
 ## 下一步

@@ -4,13 +4,13 @@ metaTitle: エクスプローラー設定 | Trezoaplex CLI
 description: 推奨ブロックチェーンエクスプローラーを設定
 ---
 
-`tplx config explorer`コマンドを使用すると、トランザクションとアカウントを表示するための推奨ブロックチェーンエクスプローラーを設定できます。
+`trz config explorer`コマンドを使用すると、トランザクションとアカウントを表示するための推奨ブロックチェーンエクスプローラーを設定できます。
 
 ## 基本的な使用法
 
 ### エクスプローラーを設定
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## コマンド
@@ -20,7 +20,7 @@ tplx config explorer set
 
 #### 例
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 #### 注意事項
@@ -34,7 +34,7 @@ tplx config explorer set
 
 ## 設定ファイル
 
-エクスプローラー設定は設定ファイル（デフォルト：`~/.tplx/config.json`）に保存されます。構造は以下のようになります：
+エクスプローラー設定は設定ファイル（デフォルト：`~/.trz/config.json`）に保存されます。構造は以下のようになります：
 
 ```json
 {

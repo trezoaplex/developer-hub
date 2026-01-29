@@ -15,7 +15,7 @@ description: ガードの動作と有効化方法を説明します。
 このドキュメントの後で利用可能なすべてのガードについて触れますが、これを説明するためにここでいくつかの例を見てみましょう。
 
 - **開始日**ガードが有効になると、事前設定された日付前のミントが禁止されます。指定された日付後のミントを禁止する**終了日**ガードもあります。
-- **SOL支払い**ガードが有効になると、ミントウォレットは設定された宛先ウォレットに設定された金額を支払う必要があります。トークンや特定のコレクションのNFTで支払う類似のガードが存在します。
+- **TRZ支払い**ガードが有効になると、ミントウォレットは設定された宛先ウォレットに設定された金額を支払う必要があります。トークンや特定のコレクションのNFTで支払う類似のガードが存在します。
 - **トークンゲート**と**NFTゲート**ガードは、それぞれ特定のトークン保有者とNFT保有者にミントを制限します。
 - **許可リスト**ガードは、ウォレットが事前定義されたウォレットのリストの一部である場合にのみミントを許可します。ミント用のゲストリストのようなものです。
 
@@ -48,7 +48,7 @@ description: ガードの動作と有効化方法を説明します。
 {% node #candy-guard-1 label="キャンディガード" theme="blue" /%}
 {% node label="所有者: キャンディガードプログラム" theme="dimmed" /%}
 {% node label="ガード" theme="mint" z=1 /%}
-{% node label="SOL支払い" /%}
+{% node label="TRZ支払い" /%}
 {% node label="トークン支払い" /%}
 {% node label="開始日" /%}
 {% node label="終了日" /%}
@@ -119,7 +119,7 @@ Aliceのみ \
 {% node #candy-guard-1 label="キャンディガード" theme="blue" /%}
 {% node label="所有者: キャンディガードプログラム" theme="dimmed" /%}
 {% node label="ガード" theme="mint" z=1 /%}
-{% node label="SOL支払い" /%}
+{% node label="TRZ支払い" /%}
 {% node label="トークン支払い" /%}
 {% node label="開始日" /%}
 {% node label="終了日" /%}
@@ -153,7 +153,7 @@ Aliceのみ \
 {% node #candy-guard-2 label="キャンディガード" theme="blue" /%}
 {% node label="所有者: カスタムキャンディガードプログラム" theme="dimmed" /%}
 {% node label="ガード" theme="mint" z=1 /%}
-{% node label="SOL支払い" /%}
+{% node label="TRZ支払い" /%}
 {% node label="トークン支払い" /%}
 {% node label="開始日" /%}
 {% node %}
@@ -186,7 +186,7 @@ SDKは、独自のキャンディガードプログラムとそのカスタム�
 - [**許可リスト**](/ja/smart-contracts/candy-machine/guards/allow-list): ウォレットアドレスリストを使用して誰がミントを許可されているかを決定します。
 - [**ボット税**](/ja/smart-contracts/candy-machine/guards/bot-tax): 無効なトランザクションに請求する設定可能な税。
 - [**終了日**](/ja/smart-contracts/candy-machine/guards/end-date): ミントを終了する日付を決定します。
-- [**フリーズSOL支払い**](/ja/smart-contracts/candy-machine/guards/freeze-sol-payment): フリーズ期間付きでミントの価格をSOLで設定します。
+- [**フリーズTRZ支払い**](/ja/smart-contracts/candy-machine/guards/freeze-trz-payment): フリーズ期間付きでミントの価格をTRZで設定します。
 - [**フリーズトークン支払い**](/ja/smart-contracts/candy-machine/guards/freeze-token-payment): フリーズ期間付きでミントの価格をトークン量で設定します。
 - [**ゲートキーパー**](/ja/smart-contracts/candy-machine/guards/gatekeeper): ゲートキーパーネットワーク経由でミントを制限します（例：Captcha統合）。
 - [**ミント制限**](/ja/smart-contracts/candy-machine/guards/mint-limit): ウォレットごとのミント数の制限を指定します。
@@ -194,7 +194,7 @@ SDKは、独自のキャンディガードプログラムとそのカスタム�
 - [**NFTゲート**](/ja/smart-contracts/candy-machine/guards/nft-gate): ミントを指定されたコレクションの保有者に制限します。
 - [**NFT支払い**](/ja/smart-contracts/candy-machine/guards/nft-payment): ミントの価格を指定されたコレクションのNFTとして設定します。
 - [**引き換え済み量**](/ja/smart-contracts/candy-machine/guards/redeemed-amount): 総ミント量に基づいてミントの終了を決定します。
-- [**SOL支払い**](/ja/smart-contracts/candy-machine/guards/sol-payment): ミントの価格をSOLで設定します。
+- [**TRZ支払い**](/ja/smart-contracts/candy-machine/guards/trz-payment): ミントの価格をTRZで設定します。
 - [**開始日**](/ja/smart-contracts/candy-machine/guards/start-date): ミントの開始日を決定します。
 - [**サードパーティ署名者**](/ja/smart-contracts/candy-machine/guards/third-party-signer): トランザクションに追加の署名者を要求します。
 - [**トークンバーン**](/ja/smart-contracts/candy-machine/guards/token-burn): ミントを指定されたトークンの保有者に制限し、トークンのバーンを要求します。
@@ -213,13 +213,13 @@ SDKは、独自のキャンディガードプログラムとそのカスタム�
 Umiライブラリを使用してガードを有効にするには、`create`関数に`guards`属性を提供し、有効にしたい各ガードの設定を渡すだけです。`none()`に設定されたり提供されなかったりしたガードは無効になります。
 
 ```ts
-import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // 他のすべてのガードは無効...
   },
@@ -247,7 +247,7 @@ APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com
 したがって、設定が変更されていない場合でも、有効にしたいすべてのガードの設定を提供してください。まずキャンディガードアカウントを取得して、現在のガードにフォールバックしたい場合があります。
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = fetchCandyGuard(umi, candyMachine.mintAuthority)
 await updateCandyGuard(umi, {
@@ -255,7 +255,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
 })
 ```
@@ -285,7 +285,7 @@ const candyGuard = await fetchCandyGuard(umi, candyMachine.mintAuthority)
 
 candyGuard.guards // すべてのガード設定。
 candyGuard.guards.botTax // ボット税設定。
-candyGuard.guards.solPayment // SOL支払い設定。
+candyGuard.guards.solPayment // TRZ支払い設定。
 // ...
 ```
 
@@ -332,7 +332,7 @@ Umiライブラリの`create`関数は、作成された各キャンディマシ
 しかし、それらを別々に作成し、手動で関連付け/関連付け解除したい場合、以下のようにします。
 
 ```ts
-import { some, percentAmount, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, percentAmount, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 // キャンディガードなしでキャンディマシンを作成します。
 const candyMachine = generateSigner(umi)
@@ -361,8 +361,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard(umi, {
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

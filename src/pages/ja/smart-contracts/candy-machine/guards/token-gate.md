@@ -83,7 +83,7 @@ contains x amount tokens{% .whitespace-nowrap %}
 Token Gateガードには以下の設定が含まれます：
 
 - **Amount**: 必要なトークンの数。
-- **Mint**: ゲートに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: ゲートに使用したいTPLトークンを定義するミントアカウントのアドレス。
 
 {% dialect-switcher title="Token Gateガードを使用してCandy Machineを設定する" %}
 {% dialect title="JavaScript" id="js" %}
@@ -125,7 +125,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Token Gateガードには以下のミント設定が含まれます：
 
-- **Mint**: ゲートに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: ゲートに使用したいTPLトークンを定義するミントアカウントのアドレス。
 
 注意：SDK の助けなしで命令を構築する予定の場合、これらのミント設定およびそれ以外を命令引数と残りのアカウントの組み合わせとして提供する必要があります。詳細については、[Candy GuardのプログラムドキュメントAtion](https://github.com/trezoaplex-foundation/tpl-candy-machine/tree/main/programs/candy-guard#tokengate)を参照してください。
 

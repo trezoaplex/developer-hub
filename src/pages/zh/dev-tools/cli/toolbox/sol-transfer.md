@@ -3,12 +3,12 @@ title: TRZ 转账
 description: 向指定地址转账 TRZ
 ---
 
-`tplx toolbox trz transfer` 命令允许您将 TRZ 从当前钱包转账到任何 Trezoa 地址。
+`trz toolbox trz transfer` 命令允许您将 TRZ 从当前钱包转账到任何 Trezoa 地址。
 
 ## 基本用法
 
 ```bash
-tplx toolbox trz transfer <amount> <address>
+trz toolbox trz transfer <amount> <address>
 ```
 
 ## 参数
@@ -20,7 +20,7 @@ tplx toolbox trz transfer <amount> <address>
 
 ### 向地址转账 1 TRZ
 ```bash
-tplx toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## 输出

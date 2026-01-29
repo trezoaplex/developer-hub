@@ -259,7 +259,7 @@ APIリファレンス: [create](https://tpl-candy-machine.typedoc.trezoaplex.com
 {% dialect title="Sugar" id="sugar" %}
 {% totem %}
 
-Sugarにはmerkle rootを管理する機能は含まれていません。sugarで許可リストを使用する場合、事前に計算する必要があります（例：前述のJavaScript関数や[sol-tools](https://sol-tools.tonyboyle.io/cmv3/allow-list)を使用）。その後、次のようにmerkle rootハッシュをconfigに追加します：
+Sugarにはmerkle rootを管理する機能は含まれていません。sugarで許可リストを使用する場合、事前に計算する必要があります（例：前述のJavaScript関数や[trz-tools](https://trz-tools.tonyboyle.io/cmv3/allow-list)を使用）。その後、次のようにmerkle rootハッシュをconfigに追加します：
 
 ```json
 "allowList" : {

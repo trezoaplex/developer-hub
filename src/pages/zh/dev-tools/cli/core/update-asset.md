@@ -3,13 +3,13 @@ title: 更新资产
 description: 更新 TPL Core 资产元数据和属性
 ---
 
-`tplx core asset update` 命令允许您通过修改元数据、名称、URI 或图片来更新 TPL Core 资产。您可以更新单个资产或一次更新多个资产。
+`trz core asset update` 命令允许您通过修改元数据、名称、URI 或图片来更新 TPL Core 资产。您可以更新单个资产或一次更新多个资产。
 
 ## 基本用法
 
 ### 更新单个资产
 ```bash
-tplx core asset update <assetId> [options]
+trz core asset update <assetId> [options]
 ```
 
 ### 更新选项
@@ -22,39 +22,39 @@ tplx core asset update <assetId> [options]
 
 ### 1. 更新名称和 URI
 ```bash
-tplx core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
+trz core asset update <assetId> --name "Updated Asset" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. 使用 JSON 文件更新
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json
+trz core asset update <assetId> --json ./asset/metadata.json
 ```
 
 ### 3. 使用图片更新
 ```bash
-tplx core asset update <assetId> --image ./asset/image.jpg
+trz core asset update <assetId> --image ./asset/image.jpg
 ```
 
 ### 4. 使用 JSON 和图片更新
 ```bash
-tplx core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
+trz core asset update <assetId> --json ./asset/metadata.json --image ./asset/image.jpg
 ```
 
 ## 示例
 
 ### 更新资产名称
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --name "New Asset Name"
 ```
 
 ### 使用新图片更新资产
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --image ./images/new-image.png
 ```
 
 ### 使用新元数据更新资产
 ```bash
-tplx core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
+trz core asset update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --json ./metadata/new-metadata.json
 ```
 
 ## 输出

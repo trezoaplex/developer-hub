@@ -58,4 +58,4 @@ Trezoaplex Foundationは手数料に関するコミュニティのフィード�
 
 すべてのプロトコル手数料は、Trezoaplexエコシステムの研究、開発、採用を促進するために設立された非営利組織であるTrezoaplex Foundationの目的を推進するために使用されます。これには、TrezoaplexプロトコルとTrezoaplex DAOの継続的な開発、セキュリティ、ガバナンス、管理のためのTrezoaplexコミュニティへのインセンティブと支援の提供が含まれます。
 
-現在、プロトコル手数料の50%が$TPLXに変換され、Trezoaplex DAOトレジャリーに拠出されます。残りの50%は、Trezoaplexエコシステムの長期的で持続可能な開発を支援するためにTrezoaplex Foundationによって確保されます。
+現在、プロトコル手数料の50%が$TRZに変換され、Trezoaplex DAOトレジャリーに拠出されます。残りの50%は、Trezoaplexエコシステムの長期的で持続可能な開発を支援するためにTrezoaplex Foundationによって確保されます。

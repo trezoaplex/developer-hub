@@ -24,7 +24,7 @@ TPL-Hybrid NFT数据的链上账户结构 [链接](https://github.com/trezoaplex
 | min            | u64    | 8    | 附加到uri的NFT的最小索引 |     |
 | amount         | u64    | 8    | 交换的代币成本                           |     |
 | fee_amount     | u64    | 8    | 捕获NFT的代币费用              |     |
-| sol_fee_amount | u64    | 8    | 捕获NFT的sol费用                |     |
+| sol_fee_amount | u64    | 8    | 捕获NFT的trz费用                |     |
 | count          | u64    | 8    | 交换总次数                        |     |
 | path           | u16    | 1    | 链上/链下元数据更新路径       |     |
 | bump           | u8     | 1    | 托管bump                                  |     |

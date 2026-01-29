@@ -44,7 +44,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Burn an NFT using the Trezoaplex CLI\n\n# Burn a single asset by its mint address\ntplx core asset burn <assetId>\n\n# Burn an asset from that is part of a collection\ntplx core asset burn <assetId> --collection <collectionId>\n\n"
+  "full": "# Burn an NFT using the Trezoaplex CLI\n\n# Burn a single asset by its mint address\ntrz core asset burn <assetId>\n\n# Burn an asset from that is part of a collection\ntrz core asset burn <assetId> --collection <collectionId>\n\n"
 }
 
 export const metadata = {

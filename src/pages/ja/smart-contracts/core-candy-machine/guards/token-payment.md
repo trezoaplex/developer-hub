@@ -1,7 +1,7 @@
 ---
 title: Token Paymentガード
 metaTitle: Token Paymentガード | Core Candy Machine
-description: "Core Candy Machineの「Token Payment」ガードは、支払者にSPLトークンの設定値を請求することでミントを許可します。"
+description: "Core Candy Machineの「Token Payment」ガードは、支払者にTPLトークンの設定値を請求することでミントを許可します。"
 ---
 
 ## 概要
@@ -106,7 +106,7 @@ Owner: System Program {% .whitespace-nowrap %}
 Token Paymentガードには以下の設定が含まれます:
 
 - **Amount**: 支払者に請求するトークンの数。
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。このアドレスは、**Token Mint**属性とこれらのトークンを受け取る任意のウォレットのアドレスを使用して、Associated Token Address PDAを見つけることで取得できます。
 
 {% dialect-switcher title="Token Paymentガードを使用してCore Candy Machineをセットアップする" %}
@@ -142,7 +142,7 @@ APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaple
 
 Token Paymentガードには以下のミント設定が含まれます:
 
-- **Mint**: 支払いに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用したいTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: トークンを送信する関連トークンアカウントのアドレス。
 
 SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenpayment)を参照してください。

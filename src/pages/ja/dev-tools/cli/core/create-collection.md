@@ -4,7 +4,7 @@ metaTitle: コレクションの作成 | Trezoaplex CLI
 description: 異なる方法を使用してTPLコアコレクションを作成
 ---
 
-`tplx core collection create`コマンドを使用すると、シンプルな作成、ファイルベースの作成、またはインタラクティブウィザードの3つの異なる方法でTPLコアコレクションを作成できます。このコマンドは、コレクション作成の方法において柔軟性を提供しながら、一貫した出力形式を維持します。
+`trz core collection create`コマンドを使用すると、シンプルな作成、ファイルベースの作成、またはインタラクティブウィザードの3つの異なる方法でTPLコアコレクションを作成できます。このコマンドは、コレクション作成の方法において柔軟性を提供しながら、一貫した出力形式を維持します。
 
 ## 方法
 
@@ -12,21 +12,21 @@ description: 異なる方法を使用してTPLコアコレクションを作成
 コマンドライン引数を通じて、メタデータの名前とURIを直接提供して単一のコレクションを作成します。
 
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. ファイルベースの作成
 画像ファイルとJSONメタデータファイルを提供して単一のコレクションを作成します。コマンドは両方のファイルのアップロードとコレクションの作成を処理します。
 
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ### 3. インタラクティブウィザード
 ファイルのアップロードとメタデータの作成を含む全プロセスをガイドするインタラクティブウィザードを使用してコレクションを作成します。
 
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 ## オプション
@@ -48,17 +48,17 @@ tplx core collection create --wizard
 
 1. インタラクティブウィザードを使用してコレクションを作成：
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 2. 名前とURIを使用してコレクションを作成：
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 3. ファイルからコレクションを作成：
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ## 出力

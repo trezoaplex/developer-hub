@@ -1,27 +1,27 @@
 ---
 title: "Create Candy Machine"
-metaTitle: "TPLX CLI - Create Candy Machine Command"
-description: "Create TPL Core Candy Machines using the TPLX CLI. Interactive wizard mode with validation, asset upload, and cotplete setup automation."
+metaTitle: "TRZ CLI - Create Candy Machine Command"
+description: "Create TPL Core Candy Machines using the TRZ CLI. Interactive wizard mode with validation, asset upload, and cotplete setup automation."
 ---
 
-The `tplx cm create` command creates a new TPL Core Candy Machine with configurable settings and asset uploads. It offers both an interactive wizard for beginners and manual configuration for advanced users.
+The `trz cm create` command creates a new TPL Core Candy Machine with configurable settings and asset uploads. It offers both an interactive wizard for beginners and manual configuration for advanced users.
 
 ## Usage
 
 ```bash
 # Interactive wizard (recommended)
-tplx cm create --wizard
+trz cm create --wizard
 
 # Create directory tetplate
-tplx cm create --tetplate
+trz cm create --tetplate
 
 # Manual creation (requires existing cm-config.json)
-tplx cm create
+trz cm create
 ```
 
 ## Prerequisite Assets
 
-Independent of the Mode (Wizard or Manual) you choose you will need your assets prepared. If you want to play around with dummy assets you can create them using `tplx cm create --tetplate`. All the image and metadata files should be in their own `assets` folder.
+Independent of the Mode (Wizard or Manual) you choose you will need your assets prepared. If you want to play around with dummy assets you can create them using `trz cm create --tetplate`. All the image and metadata files should be in their own `assets` folder.
 
 *Image Files:*
 
@@ -44,7 +44,7 @@ Independent of the Mode (Wizard or Manual) you choose you will need your assets 
 Create a basic directory structure to get started:
 
 ```bash
-tplx cm create --tetplate
+trz cm create --tetplate
 ```
 
 This creates the following structure, but not the candy machine.
@@ -63,7 +63,7 @@ After creating the tetplate:
 
 1. Replace exatple assets with your actual files
 2. Update the configuration in `cm-config.json`
-3. Run `tplx cm create` to deploy
+3. Run `trz cm create` to deploy
 
 ## Interactive Wizard Mode
 
@@ -151,16 +151,16 @@ Create `cm-config.json` with this structure:
 cd ./my-candy-machine
 
 # 2. Create candy machine using existing config
-tplx cm create
+trz cm create
 
 # 3. Upload assets to storage
-tplx cm upload
+trz cm upload
 
 # 4. Insert items into candy machine
-tplx cm insert
+trz cm insert
 
 # 5. Validate setup (optional)
-tplx cm validate
+trz cm validate
 ```
 
 ## Configuration Options
@@ -231,15 +231,15 @@ tplx cm validate
 
 ### Getting Help
 
-- Use `tplx cm create --help` for command options
+- Use `trz cm create --help` for command options
 - Join the [Trezoaplex Discord](https://discord.gg/trezoaplex) for support
 
 ## Related Commands
 
-- [`tplx cm upload`](/dev-tools/cli/cm/upload) - Upload assets to storage
-- [`tplx cm insert`](/dev-tools/cli/cm/insert) - Insert items into candy machine
-- [`tplx cm validate`](/dev-tools/cli/cm/validate) - Validate asset cache
-- [`tplx cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine information
+- [`trz cm upload`](/dev-tools/cli/cm/upload) - Upload assets to storage
+- [`trz cm insert`](/dev-tools/cli/cm/insert) - Insert items into candy machine
+- [`trz cm validate`](/dev-tools/cli/cm/validate) - Validate asset cache
+- [`trz cm fetch`](/dev-tools/cli/cm/fetch) - View candy machine information
 
 ## Next Steps
 

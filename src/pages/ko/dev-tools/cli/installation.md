@@ -42,7 +42,7 @@ pnpm add -g @trezoaplex-foundation/cli
 설치 후 CLI가 올바르게 설치되었는지 확인:
 
 ```bash
-tplx --version
+trz --version
 ```
 
 현재 CLI 버전이 표시되어야 합니다.
@@ -51,7 +51,7 @@ tplx --version
 
 ### 1. 구성 디렉토리 생성
 
-CLI는 처음 구성 설정을 할 때 `~/.config/tplx`에 구성 파일을 자동으로 생성합니다. 이 구성은 다음을 저장합니다:
+CLI는 처음 구성 설정을 할 때 `~/.config/trz`에 구성 파일을 자동으로 생성합니다. 이 구성은 다음을 저장합니다:
 - 지갑 구성
 - RPC 엔드포인트 설정
 - 탐색기 기본 설정
@@ -62,26 +62,26 @@ CLI는 처음 구성 설정을 할 때 `~/.config/tplx`에 구성 파일을 자�
 #### 지갑 설정
 ```bash
 # 새 지갑 생성
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 
 # 또는 기존 지갑 추가
-tplx config wallets add <name> <path>
-tplx config wallets add dev1 /path/to/keypair.json
+trz config wallets add <name> <path>
+trz config wallets add dev1 /path/to/keypair.json
 
 # 지갑을 추가한 후 설정해야 합니다
-tplx config wallets set
+trz config wallets set
 ```
 
 추가 정보는 참조
 
 #### RPC 엔드포인트 구성
 ```bash
-tplx config set rpcUrl  https://api.mainnet-beta.trezoa.com
+trz config set rpcUrl  https://api.mainnet-beta.trezoa.com
 ```
 
 #### 선호하는 탐색기 설정
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## 개발 설치

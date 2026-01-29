@@ -237,7 +237,7 @@ We begin by initializing a Merkle tree with user data, including their claimable
 In this exatple, we generate 100 random addresses and 100 random amounts, and initialize an `isClaimed` flag for each entry, setting it to false. These details are serialized into binary format to efficiently populate the Merkle tree and we then merklize the data we just created to create the root.
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
@@ -856,14 +856,14 @@ And here is the corresponding test.ts file with code to itplement and test the M
 {% totem-accordion title="Typescript Testing Code Exatple" %}
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@trezoa-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {

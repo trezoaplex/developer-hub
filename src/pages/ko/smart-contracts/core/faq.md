@@ -15,7 +15,7 @@ Core Asset과 Collection 계정은 모두 온체인 데이터를 포함하면서
 
 ## Core 사용에 비용이 있나요?
 
-Core는 현재 호출자에게 Asset 민팅당 0.0015 SOL의 매우 적은 수수료를 부과합니다. 자세한 내용은 [Protocol Fees](/protocol-fees) 페이지에서 확인할 수 있습니다.
+Core는 현재 호출자에게 Asset 민팅당 0.0015 TRZ의 매우 적은 수수료를 부과합니다. 자세한 내용은 [Protocol Fees](/protocol-fees) 페이지에서 확인할 수 있습니다.
 
 ## Soulbound Asset을 어떻게 만드나요?
 

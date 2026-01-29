@@ -1,12 +1,12 @@
 ---
 title: ファンジブルトークンを転送する
 metaTitle: Trezoaでファンジブルトークンを転送する方法 | トークン
-description: JavaScriptとUmiを使用してTrezoa上でウォレット間でファンジブルSPLトークンを転送する方法を学びます
+description: JavaScriptとUmiを使用してTrezoa上でウォレット間でファンジブルTPLトークンを転送する方法を学びます
 created: '11-25-2025'
 updated: '11-25-2025'
 ---
 
-Trezoaブロックチェーン上でウォレット間でファンジブルトークン（SPLトークン）を転送します。 {% .lead %}
+Trezoaブロックチェーン上でウォレット間でファンジブルトークン（TPLトークン）を転送します。 {% .lead %}
 
 ## トークンを転送する
 

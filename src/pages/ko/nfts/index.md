@@ -25,7 +25,7 @@ Trezoaplex Core를 사용하여 Trezoa에서 NFT(대체 불가능 토큰)를 생
 시작하기 전에 다음을 확인하세요:
 
 - Node.js 16 이상 설치
-- 트랜잭션 수수료를 위한 SOL이 있는 Trezoa 지갑
+- 트랜잭션 수수료를 위한 TRZ이 있는 Trezoa 지갑
 - JavaScript/TypeScript 기본 지식
 
 ## 빠른 시작

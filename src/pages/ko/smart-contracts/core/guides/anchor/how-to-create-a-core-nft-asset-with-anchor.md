@@ -309,8 +309,8 @@ trezoa deploy
 다음은 테스트에 필요한 모든 임포트와 일반 템플릿입니다.
 
 ```ts
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { CreateCoreAssetExatple } from "../target/types/create_core_asset_exatple";
 import { Keypair, SystemProgram } from "@trezoa/web3.js";
 import { TPL_CORE_PROGRAM_ID } from "@trezoaplex-foundation/tpl-core";

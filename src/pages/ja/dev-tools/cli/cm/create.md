@@ -1,27 +1,27 @@
 ---
 title: "キャンディマシンを作成"
-metaTitle: "TPLX CLI - キャンディマシン作成コマンド"
-description: "TPLX CLIを使用してTPL Coreキャンディマシンを作成します。検証、アセットアップロード、完全なセットアップ自動化を備えたインタラクティブウィザードモード。"
+metaTitle: "TRZ CLI - キャンディマシン作成コマンド"
+description: "TRZ CLIを使用してTPL Coreキャンディマシンを作成します。検証、アセットアップロード、完全なセットアップ自動化を備えたインタラクティブウィザードモード。"
 ---
 
-`tplx cm create`コマンドは、設定可能な設定とアセットアップロードを持つ新しいTPL Coreキャンディマシンを作成します。初心者向けのインタラクティブウィザードと上級ユーザー向けの手動設定の両方を提供します。
+`trz cm create`コマンドは、設定可能な設定とアセットアップロードを持つ新しいTPL Coreキャンディマシンを作成します。初心者向けのインタラクティブウィザードと上級ユーザー向けの手動設定の両方を提供します。
 
 ## 使用方法
 
 ```bash
 # インタラクティブウィザード (推奨)
-tplx cm create --wizard
+trz cm create --wizard
 
 # ディレクトリテンプレートを作成
-tplx cm create --tetplate
+trz cm create --tetplate
 
 # 手動作成 (既存のcm-config.jsonが必要)
-tplx cm create
+trz cm create
 ```
 
 ## 前提条件アセット
 
-選択したモード(ウィザードまたは手動)に関係なく、アセットを準備する必要があります。ダミーアセットで試したい場合は、`tplx cm create --tetplate`を使用して作成できます。すべての画像とメタデータファイルは、独自の`assets`フォルダーにある必要があります。
+選択したモード(ウィザードまたは手動)に関係なく、アセットを準備する必要があります。ダミーアセットで試したい場合は、`trz cm create --tetplate`を使用して作成できます。すべての画像とメタデータファイルは、独自の`assets`フォルダーにある必要があります。
 
 *画像ファイル:*
 
@@ -44,7 +44,7 @@ tplx cm create
 開始するための基本的なディレクトリ構造を作成します:
 
 ```bash
-tplx cm create --tetplate
+trz cm create --tetplate
 ```
 
 これにより、以下の構造が作成されますが、キャンディマシンは作成されません。
@@ -63,7 +63,7 @@ candy-machine-tetplate/
 
 1. サンプルアセットを実際のファイルに置き換える
 2. `cm-config.json`の設定を更新
-3. `tplx cm create`を実行してデプロイ
+3. `trz cm create`を実行してデプロイ
 
 ## インタラクティブウィザードモード
 
@@ -151,16 +151,16 @@ my-candy-machine/
 cd ./my-candy-machine
 
 # 2. 既存の設定を使用してキャンディマシンを作成
-tplx cm create
+trz cm create
 
 # 3. アセットをストレージにアップロード
-tplx cm upload
+trz cm upload
 
 # 4. アイテムをキャンディマシンに挿入
-tplx cm insert
+trz cm insert
 
 # 5. セットアップを検証 (オプション)
-tplx cm validate
+trz cm validate
 ```
 
 ## 設定オプション
@@ -231,15 +231,15 @@ tplx cm validate
 
 ### ヘルプの取得
 
-- コマンドオプションについては`tplx cm create --help`を使用
+- コマンドオプションについては`trz cm create --help`を使用
 - サポートについては[Trezoaplex Discord](https://discord.gg/trezoaplex)に参加
 
 ## 関連コマンド
 
-- [`tplx cm upload`](/ja/dev-tools/cli/cm/upload) - アセットをストレージにアップロード
-- [`tplx cm insert`](/ja/dev-tools/cli/cm/insert) - アイテムをキャンディマシンに挿入
-- [`tplx cm validate`](/ja/dev-tools/cli/cm/validate) - アセットキャッシュを検証
-- [`tplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシン情報を表示
+- [`trz cm upload`](/ja/dev-tools/cli/cm/upload) - アセットをストレージにアップロード
+- [`trz cm insert`](/ja/dev-tools/cli/cm/insert) - アイテムをキャンディマシンに挿入
+- [`trz cm validate`](/ja/dev-tools/cli/cm/validate) - アセットキャッシュを検証
+- [`trz cm fetch`](/ja/dev-tools/cli/cm/fetch) - キャンディマシン情報を表示
 
 ## 次のステップ
 

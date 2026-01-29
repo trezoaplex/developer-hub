@@ -136,10 +136,10 @@ feeAmount: 100000,
 
 ```ts
 // 토큰을 NFT로 스왑할 때 지불할 선택적 수수료.
-// 이는 lamports 단위이므로 `sol()`을 사용하여
+// 이는 lamports 단위이므로 `trz()`을 사용하여
 // lamports를 계산할 수 있습니다.
 
-solFeeAmount: sol(0.5).basisPoints,
+solFeeAmount: trz(0.5).basisPoints,
 ```
 
 ### path

@@ -58,4 +58,4 @@ Trezoaplex基金会持续监控社区对费用的反馈，并可能随时间调�
 
 所有协议费用都用于推进Trezoaplex基金会的目标，这是一个非营利组织，旨在促进Trezoaplex生态系统的研究、开发和采用。这包括为Trezoaplex社区提供激励和支持，以持续开发、保护、治理和管理Trezoaplex协议和Trezoaplex DAO。
 
-目前，协议费用的50%被转换为$TPLX并贡献给Trezoaplex DAO金库。剩余的50%由Trezoaplex基金会保留，以支持Trezoaplex生态系统的长期可持续发展。
+目前，协议费用的50%被转换为$TRZ并贡献给Trezoaplex DAO金库。剩余的50%由Trezoaplex基金会保留，以支持Trezoaplex生态系统的长期可持续发展。

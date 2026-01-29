@@ -4,20 +4,20 @@ metaTitle: Fetch Asset or Collection | Trezoaplex CLI
 description: Fetch TPL Core Assets or Collections by their mint address
 ---
 
-The `tplx core fetch` command allows you to fetch TPL Core Assets or Collections by their mint address. You can view the metadata and optionally download the associated files.
+The `trz core fetch` command allows you to fetch TPL Core Assets or Collections by their mint address. You can view the metadata and optionally download the associated files.
 
 ## Fetch Asset
 
 ### Basic Usage
 ```bash
-tplx core fetch asset <assetId>
+trz core fetch asset <assetId>
 ```
 
 ### Download Options
 ```bash
-tplx core fetch asset <assetId> --download --output ./assets
-tplx core fetch asset <assetId> --download --image
-tplx core fetch asset <assetId> --download --metadata
+trz core fetch asset <assetId> --download --output ./assets
+trz core fetch asset <assetId> --download --image
+trz core fetch asset <assetId> --download --metadata
 ```
 
 ### Asset Fetch Options
@@ -31,12 +31,12 @@ tplx core fetch asset <assetId> --download --metadata
 
 ### Basic Usage
 ```bash
-tplx core fetch collection <collectionId>
+trz core fetch collection <collectionId>
 ```
 
 ### Download Options
 ```bash
-tplx core fetch collection <collectionId> --output ./collections
+trz core fetch collection <collectionId> --output ./collections
 ```
 
 ### Collection Fetch Options
@@ -47,28 +47,28 @@ tplx core fetch collection <collectionId> --output ./collections
 ### Fetch Asset Exatples
 1. Fetch a single asset:
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. Download asset files to a specific directory:
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. Download only the image:
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
 ### Fetch Collection Exatples
 1. Fetch a collection:
 ```bash
-tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. Download collection files to a specific directory:
 ```bash
-tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+trz core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## Output

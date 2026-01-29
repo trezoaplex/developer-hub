@@ -6,7 +6,7 @@ description: 了解什么是 TPL Core 资产以及为什么它是 Trezoa NFT 的
 
 ## 概述
 
-与现有的资产程序（如 [Trezoa 的 Token 程序](https://spl.trezoa.com/token)）不同，Trezoaplex Core 和 Core 资产（有时称为 Core NFT 资产）不依赖于多个账户，如关联代币账户。相反，Core 资产将钱包与"铸造"账户之间的关系存储在资产本身内。
+与现有的资产程序（如 [Trezoa 的 Token 程序](https://tpl.trezoa.com/token)）不同，Trezoaplex Core 和 Core 资产（有时称为 Core NFT 资产）不依赖于多个账户，如关联代币账户。相反，Core 资产将钱包与"铸造"账户之间的关系存储在资产本身内。
 
 {% diagram %}
 {% node %}

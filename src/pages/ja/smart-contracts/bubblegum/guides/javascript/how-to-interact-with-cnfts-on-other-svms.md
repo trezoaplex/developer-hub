@@ -32,7 +32,7 @@ const umi = createUmi('<SVM用のRPCエンドポイント>')
 ### Treeの作成
 
 {% callout title="Treeコスト" type="warning" %}
-Treeサイズと使用している特定のSVMによって異なる実際の前払いSOLコストを持つMerkle Treeを作成しています。準備ができるまで、このサンプルはdevnetでのみ試してください。Merkle Treeは閉じることも払い戻すこともできないためです。
+Treeサイズと使用している特定のSVMによって異なる実際の前払いTRZコストを持つMerkle Treeを作成しています。準備ができるまで、このサンプルはdevnetでのみ試してください。Merkle Treeは閉じることも払い戻すこともできないためです。
 {% /callout %}
 
 treeの作成は、Trezoa devnet/mainnet-betaで使用されるのと同じ`createTree`関数を使用して行うことができます。ただし、デフォルトの`logWrapper`と`compressionProgram`の値をオーバーライドする必要があります。これは次のように簡単に実現できます：

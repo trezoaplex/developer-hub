@@ -1,19 +1,19 @@
 ---
 title: "아이템 삽입"
-metaTitle: "TPLX CLI - 아이템 삽입 명령어"
-description: "TPLX CLI를 사용하여 업로드된 자산을 TPL Core 캔디 머신에 삽입합니다."
+metaTitle: "TRZ CLI - 아이템 삽입 명령어"
+description: "TRZ CLI를 사용하여 업로드된 자산을 TPL Core 캔디 머신에 삽입합니다."
 ---
 
-`tplx cm insert` 명령어는 캐시 파일에서 업로드된 자산을 온체인 캔디 머신에 삽입하여 민팅에 사용할 수 있도록 합니다. 스마트 로딩 감지, 효율적인 배치 처리 및 상세한 트랜잭션 추적 기능이 있습니다.
+`trz cm insert` 명령어는 캐시 파일에서 업로드된 자산을 온체인 캔디 머신에 삽입하여 민팅에 사용할 수 있도록 합니다. 스마트 로딩 감지, 효율적인 배치 처리 및 상세한 트랜잭션 추적 기능이 있습니다.
 
 ## 사용법
 
 ```bash
 # 현재 캔디 머신 디렉토리에서 아이템 삽입
-tplx cm insert
+trz cm insert
 
 # 특정 캔디 머신 디렉토리에서 아이템 삽입
-tplx cm insert <directory>
+trz cm insert <directory>
 ```
 
 ## 요구 사항
@@ -29,21 +29,21 @@ insert 명령을 실행하기 전에 다음이 있는지 확인하세요:
 
 ```bash
 # 1. 캔디 머신이 생성되어 있어야 합니다
-tplx cm create
+trz cm create
 
 # 2. 자산 업로드
-tplx cm upload
+trz cm upload
 
 # 3. 그런 다음 아이템 삽입
-tplx cm insert
+trz cm insert
 ```
 
 ## 관련 명령어
 
-- [`tplx cm upload`](/ko/dev-tools/cli/cm/upload) - 자산 업로드 (삽입 전 필요)
-- [`tplx cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성 (삽입 전 필요)
-- [`tplx cm validate`](/ko/dev-tools/cli/cm/validate) - 캐시 및 업로드 검증
-- [`tplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 삽입 상태 확인
+- [`trz cm upload`](/ko/dev-tools/cli/cm/upload) - 자산 업로드 (삽입 전 필요)
+- [`trz cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성 (삽입 전 필요)
+- [`trz cm validate`](/ko/dev-tools/cli/cm/validate) - 캐시 및 업로드 검증
+- [`trz cm fetch`](/ko/dev-tools/cli/cm/fetch) - 삽입 상태 확인
 
 ## 다음 단계
 

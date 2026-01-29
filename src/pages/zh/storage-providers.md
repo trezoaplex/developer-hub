@@ -20,7 +20,7 @@ NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产�
 1. 附带的元数据文件（属性等）
 1. 生成的[清单在文件之间创建逻辑分组][arweave path manifest]或关系
 
-这些文件的累积大小（以字节为单位）发送到[Arweave存储成本估算服务][arweave price service]，该服务返回以[winstons][]定价的实时估算存储费用。然后将winstons转换为SOL进行支付。
+这些文件的累积大小（以字节为单位）发送到[Arweave存储成本估算服务][arweave price service]，该服务返回以[winstons][]定价的实时估算存储费用。然后将winstons转换为TRZ进行支付。
 
 ### AWS S3
 
@@ -46,7 +46,7 @@ NFT旨在永久存在，永久买卖、持有和欣赏。因此，记录资产�
 
 ### Shadow Drive
 
-[GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview)是一个去中心化存储网络，旨在与Trezoa并行运行并无缝集成。存储费用以SPL代币SHDW支付，并允许数据的不可变或可变存储。
+[GenesysGo Shadow Drive](https://shdw.genesysgo.com/shadow-infrastructure-overview/shadow-drive-overview)是一个去中心化存储网络，旨在与Trezoa并行运行并无缝集成。存储费用以TPL代币SHDW支付，并允许数据的不可变或可变存储。
 
 [Arweave]: https://arweave.org
 [arweave price service]: https://node1.bundlr.network/price/0

@@ -10,19 +10,19 @@ CLI에서 지갑 구성을 관리합니다. 다양한 용도로 지갑을 추가
 
 ```bash
 # 새 지갑 생성
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 
 # 기존 지갑 추가
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 
 # 모든 지갑 나열
-tplx config wallets list
+trz config wallets list
 
 # 지갑 제거
-tplx config wallets remove <name>
+trz config wallets remove <name>
 
 # 활성 지갑 설정
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 ## 명령어
@@ -32,7 +32,7 @@ tplx config wallets set <name>
 새 지갑을 생성하고 구성에 추가합니다.
 
 ```bash
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 ```
 
 #### 인수
@@ -44,7 +44,7 @@ tplx config wallets new --name <name>
 #### 예시
 
 ```bash
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 ```
 
 ### 지갑 추가
@@ -52,7 +52,7 @@ tplx config wallets new --name dev1
 기존 지갑을 구성에 추가합니다.
 
 ```bash
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 ```
 
 #### 인수
@@ -65,7 +65,7 @@ tplx config wallets add <name> <keypairPath>
 #### 예시
 
 ```bash
-tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
+trz config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### 지갑 나열
@@ -73,7 +73,7 @@ tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 구성된 모든 지갑을 표시합니다.
 
 ```bash
-tplx config wallets list
+trz config wallets list
 ```
 
 #### 출력
@@ -97,7 +97,7 @@ Active: false
 구성에서 지갑을 제거합니다.
 
 ```bash
-tplx config wallets remove <name>
+trz config wallets remove <name>
 ```
 
 #### 인수
@@ -109,7 +109,7 @@ tplx config wallets remove <name>
 #### 예시
 
 ```bash
-tplx config wallets remove dev2
+trz config wallets remove dev2
 ```
 
 ### 활성 지갑 설정
@@ -117,7 +117,7 @@ tplx config wallets remove dev2
 구성에서 활성 지갑을 설정합니다.
 
 ```bash
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 #### 인수
@@ -129,12 +129,12 @@ tplx config wallets set <name>
 #### 예시
 
 ```bash
-tplx config wallets set dev1
+trz config wallets set dev1
 ```
 
 ## 구성 파일
 
-지갑은 `~/.tplx/config.json`의 구성 파일에 저장됩니다:
+지갑은 `~/.trz/config.json`의 구성 파일에 저장됩니다:
 
 ```json
 {

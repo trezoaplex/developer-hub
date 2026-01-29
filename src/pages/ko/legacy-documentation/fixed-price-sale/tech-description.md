@@ -135,7 +135,7 @@ description: Fixed Price Sale 프로그램의 기술 설명
 
 :::warning
 
-사용자가 네이티브 SOL로 아트를 판매하려는 경우 `treasury_mint`는 `11111111111111111111111111111111`로 설정되어야 하며 treasury_holder와 treasury_owner는 동일한 계정 PDA여야 합니다. 이는 프로그램만 해당 SOL을 사용할 수 있도록 보안상의 이유로 필요합니다.
+사용자가 네이티브 TRZ로 아트를 판매하려는 경우 `treasury_mint`는 `11111111111111111111111111111111`로 설정되어야 하며 treasury_holder와 treasury_owner는 동일한 계정 PDA여야 합니다. 이는 프로그램만 해당 TRZ을 사용할 수 있도록 보안상의 이유로 필요합니다.
 
 :::
 
@@ -177,7 +177,7 @@ Market::mutable == true인 경우에만 사용할 수 있습니다. 다음을 �
 
 :::warning
 
-사용자가 네이티브 SOL로 아트를 구매하는 경우 user_token_acc 및 user_wallet 계정은 동일해야 합니다.
+사용자가 네이티브 TRZ로 아트를 구매하는 경우 user_token_acc 및 user_wallet 계정은 동일해야 합니다.
 
 :::
 

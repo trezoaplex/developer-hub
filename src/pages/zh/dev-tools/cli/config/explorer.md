@@ -3,13 +3,13 @@ title: 浏览器配置
 description: 设置您首选的区块链浏览器
 ---
 
-`tplx config explorer` 命令允许您设置首选的区块链浏览器,用于查看交易和帐户。
+`trz config explorer` 命令允许您设置首选的区块链浏览器,用于查看交易和帐户。
 
 ## 基本用法
 
 ### 设置浏览器
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 ## 命令
@@ -19,7 +19,7 @@ tplx config explorer set
 
 #### 示例
 ```bash
-tplx config explorer set
+trz config explorer set
 ```
 
 #### 注意事项
@@ -33,7 +33,7 @@ tplx config explorer set
 
 ## 配置文件
 
-浏览器配置存储在您的配置文件中(默认: `~/.tplx/config.json`)。结构如下:
+浏览器配置存储在您的配置文件中(默认: `~/.trz/config.json`)。结构如下:
 
 ```json
 {

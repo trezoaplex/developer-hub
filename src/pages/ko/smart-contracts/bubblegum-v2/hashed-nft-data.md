@@ -242,4 +242,4 @@ itpl LeafSchema {
 }
 ```
 
-리프 변경을 포함하는 Bubblegum 작업(`transfer`, `delegate`, `burn` 등)은 머클 트리 변경을 검증하기 위해 리프 스키마 버전에 따라 `spl-account-compression` 또는 `tpl-account-compression`에 "이전" 및 "이후" 해싱된 리프 노드를 전송합니다.
+리프 변경을 포함하는 Bubblegum 작업(`transfer`, `delegate`, `burn` 등)은 머클 트리 변경을 검증하기 위해 리프 스키마 버전에 따라 `tpl-account-compression` 또는 `tpl-account-compression`에 "이전" 및 "이후" 해싱된 리프 노드를 전송합니다.

@@ -1,19 +1,19 @@
 ---
 title: "插入项目"
-metaTitle: "TPLX CLI - 插入项目命令"
-description: "使用 TPLX CLI 将上传的资产插入您的 TPL Core Candy Machine。"
+metaTitle: "TRZ CLI - 插入项目命令"
+description: "使用 TRZ CLI 将上传的资产插入您的 TPL Core Candy Machine。"
 ---
 
-`tplx cm insert` 命令将缓存文件中的上传资产插入链上 candy machine,使其可用于铸造。它具有智能加载检测、高效的批处理和详细的交易跟踪。
+`trz cm insert` 命令将缓存文件中的上传资产插入链上 candy machine,使其可用于铸造。它具有智能加载检测、高效的批处理和详细的交易跟踪。
 
 ## 用法
 
 ```bash
 # 从当前 candy machine 目录插入项目
-tplx cm insert
+trz cm insert
 
 # 从特定 candy machine 目录插入项目
-tplx cm insert <directory>
+trz cm insert <directory>
 ```
 
 ## 要求
@@ -29,21 +29,21 @@ tplx cm insert <directory>
 
 ```bash
 # 1. 必须创建 candy machine
-tplx cm create
+trz cm create
 
 # 2. 上传资产
-tplx cm upload
+trz cm upload
 
 # 3. 然后插入项目
-tplx cm insert
+trz cm insert
 ```
 
 ## 相关命令
 
-- [`tplx cm upload`](/zh/dev-tools/cli/cm/upload) - 上传资产(插入前必需)
-- [`tplx cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(插入前必需)
-- [`tplx cm validate`](/zh/dev-tools/cli/cm/validate) - 验证缓存和上传
-- [`tplx cm fetch`](/zh/dev-tools/cli/cm/fetch) - 验证插入状态
+- [`trz cm upload`](/zh/dev-tools/cli/cm/upload) - 上传资产(插入前必需)
+- [`trz cm create`](/zh/dev-tools/cli/cm/create) - 创建 candy machine(插入前必需)
+- [`trz cm validate`](/zh/dev-tools/cli/cm/validate) - 验证缓存和上传
+- [`trz cm fetch`](/zh/dev-tools/cli/cm/fetch) - 验证插入状态
 
 ## 下一步
 

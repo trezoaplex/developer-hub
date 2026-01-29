@@ -36,7 +36,7 @@ npm install \
 | `@trezoaplex-foundation/genesis` | 核心Genesis SDK，包含所有指令和辅助函数 |
 | `@trezoaplex-foundation/umi` | Trezoaplex的Trezoa框架，用于构建交易 |
 | `@trezoaplex-foundation/umi-bundle-defaults` | 默认Umi插件和配置 |
-| `@trezoaplex-foundation/tpl-toolbox` | 用于处理SPL代币的工具 |
+| `@trezoaplex-foundation/tpl-toolbox` | 用于处理TPL代币的工具 |
 | `@trezoaplex-foundation/tpl-token-metadata` | 代币元数据程序集成 |
 
 ## Umi设置
@@ -160,7 +160,7 @@ try {
   console.log('成功！');
 } catch (error) {
   if (error.message.includes('insufficient funds')) {
-    console.error('交易费用SOL不足');
+    console.error('交易费用TRZ不足');
   } else if (error.message.includes('already initialized')) {
     console.error('Genesis账户已存在');
   } else {

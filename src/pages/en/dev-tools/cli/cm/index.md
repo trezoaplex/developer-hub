@@ -1,17 +1,17 @@
 ---
 title: "Candy Machine Commands"
-metaTitle: "TPLX CLI - Candy Machine Commands"
-description: "Create and manage TPL Core Candy Machines using the TPLX CLI. Interactive wizard, asset upload, and cotplete candy machine lifecycle management."
+metaTitle: "TRZ CLI - Candy Machine Commands"
+description: "Create and manage TPL Core Candy Machines using the TRZ CLI. Interactive wizard, asset upload, and cotplete candy machine lifecycle management."
 ---
 
-The TPLX CLI provides comprehensive support for creating and managing **TPL Core Candy Machines** on Trezoa. These commands allow you to create NFT collections with configurable minting rules, upload assets, and manage the entire candy machine lifecycle through an intuitive command-line interface.
+The TRZ CLI provides comprehensive support for creating and managing **TPL Core Candy Machines** on Trezoa. These commands allow you to create NFT collections with configurable minting rules, upload assets, and manage the entire candy machine lifecycle through an intuitive command-line interface.
 
 ## Quick Start
 
 Get started quickly with the interactive wizard:
 
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 This single command handles everything to create a candy machine: asset validation, upload, candy machine creation including guard configuration, item insertion with progress tracking.
@@ -75,7 +75,7 @@ my-candy-machine/
 Perfect for beginners and most use cases:
 
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 **What it does:**
@@ -96,16 +96,16 @@ mkdir my-candy-machine && cd my-candy-machine
 # (create assets/ directory and add your assets)
 
 # 2. Upload assets
-tplx cm upload
+trz cm upload
 
 # 3. Create candy machine
-tplx cm create
+trz cm create
 
 # 4. Insert items
-tplx cm insert
+trz cm insert
 
 # 5. Validate (optional)
-tplx cm validate
+trz cm validate
 ```
 
 ## Guard Configuration
@@ -215,7 +215,7 @@ For detailed guard documentation, see the [Core Candy Machine Guards](/smart-con
 
 - [Core Candy Machine Overview](/smart-contracts/core-candy-machine) - Understanding TPL Core Candy Machines
 - [Core Candy Machine Guards](/smart-contracts/core-candy-machine/guards) - Cotplete guard reference
-- [CLI Installation](/dev-tools/cli/installation) - Setting up the TPLX CLI
+- [CLI Installation](/dev-tools/cli/installation) - Setting up the TRZ CLI
 - [CLI Configuration](/dev-tools/cli/config/wallets) - Wallet and RPC setup
 
 ## Next Steps

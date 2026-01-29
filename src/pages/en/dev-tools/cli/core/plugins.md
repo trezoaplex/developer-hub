@@ -4,7 +4,7 @@ metaTitle: Plugins | Trezoaplex CLI
 description: Manage TPL Core Asset and Collection plugins
 ---
 
-The `tplx core plugins` commands allow you to manage plugins for TPL Core Assets and Collections. Plugins extend the functionality of assets and collections with additional features and capabilities.
+The `trz core plugins` commands allow you to manage plugins for TPL Core Assets and Collections. Plugins extend the functionality of assets and collections with additional features and capabilities.
 
 ## Add Plugin
 
@@ -13,7 +13,7 @@ Add a plugin to an asset or collection.
 ### Basic Usage
 
 ```bash
-tplx core plugins add <assetId> [options]
+trz core plugins add <assetId> [options]
 ```
 
 ### Options
@@ -24,7 +24,7 @@ tplx core plugins add <assetId> [options]
 
 #### 1. Using Wizard Mode
 ```bash
-tplx core plugins add <assetId> --wizard
+trz core plugins add <assetId> --wizard
 ```
 This will:
 1. Launch an interactive wizard to select the plugin type
@@ -33,7 +33,7 @@ This will:
 
 #### 2. Using JSON File
 ```bash
-tplx core plugins add <assetId> ./plugin.json
+trz core plugins add <assetId> ./plugin.json
 ```
 The JSON file should contain the plugin configuration in the following format:
 ```json
@@ -51,17 +51,17 @@ The JSON file should contain the plugin configuration in the following format:
 
 #### Add Plugin to Asset
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### Add Plugin to Collection
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### Add Plugin Using JSON
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
 ```
 
 ## Output
@@ -95,7 +95,7 @@ Update existing plugins on an asset or collection.
 ### Basic Usage
 
 ```bash
-tplx core plugins update <assetId> [options]
+trz core plugins update <assetId> [options]
 ```
 
 ### Options
@@ -106,7 +106,7 @@ tplx core plugins update <assetId> [options]
 
 #### 1. Using Wizard Mode
 ```bash
-tplx core plugins update <assetId> --wizard
+trz core plugins update <assetId> --wizard
 ```
 This will:
 1. Launch an interactive wizard to select which plugin(s) to update
@@ -115,7 +115,7 @@ This will:
 
 #### 2. Using JSON File
 ```bash
-tplx core plugins update <assetId> ./plugin.json
+trz core plugins update <assetId> ./plugin.json
 ```
 The JSON file should contain the updated plugin configuration in the same format as the JSON file used for adding plugins.
 ```
@@ -124,23 +124,23 @@ The JSON file should contain the updated plugin configuration in the same format
 
 #### Update Plugin on Asset
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### Update Plugin on Collection
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### Update Plugin Using JSON
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./updated-plugin.json
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./updated-plugin.json
 ```
 
 ### Exatple: Update Royalties Plugin on Collection
 
 ```bash
-tplx core plugins update collectionPublicKey ./royalties.json --collection
+trz core plugins update collectionPublicKey ./royalties.json --collection
 ```
 
 Where `royalties.json` contains:

@@ -95,7 +95,7 @@ create(umi, {
 
 Candy Machine에 500개의 아이템이 포함되어 있더라도 이 가드 때문에 이 아이템 중 300개만 민팅 가능하다는 점에 주목하세요.
 
-따라서 이 가드는 [Guard Groups](/ko/smart-contracts/core-candy-machine/guard-groups)를 사용할 때 더욱 유용해집니다. 다음은 처음 300개의 Asset은 1 SOL로 민팅할 수 있지만 마지막 200개는 민팅하는 데 2 SOL이 필요하도록 두 개의 그룹을 사용하는 또 다른 예시입니다.
+따라서 이 가드는 [Guard Groups](/ko/smart-contracts/core-candy-machine/guard-groups)를 사용할 때 더욱 유용해집니다. 다음은 처음 300개의 Asset은 1 TRZ로 민팅할 수 있지만 마지막 200개는 민팅하는 데 2 TRZ이 필요하도록 두 개의 그룹을 사용하는 또 다른 예시입니다.
 
 {% dialect-switcher title="그룹 예시와 함께 Redeemed Amount Guard 사용하기" %}
 {% dialect title="JavaScript" id="js" %}
@@ -110,13 +110,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

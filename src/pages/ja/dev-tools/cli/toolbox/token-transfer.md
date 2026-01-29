@@ -9,7 +9,7 @@ description: 宛先アドレスにトークンを転送
 ## 基本的な使用法
 
 ```bash
-tplx toolbox token transfer <mintAddress> <amount> <destination>
+trz toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 引数
@@ -25,7 +25,7 @@ tplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 宛先アドレスに100トークンを転送
 
 ```bash
-tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+trz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 出力
@@ -48,7 +48,7 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 
 - コマンドは、宛先アドレスが存在しない場合、自動的にトークンアカウントを作成します
 - 量はベーシスポイントで指定されます（1トークン = 1,000,000,000ベーシスポイント）
-- 新しいトークンアカウントを作成する場合、トランザクションには賃料免除のためのSOLが必要です
+- 新しいトークンアカウントを作成する場合、トランザクションには賃料免除のためのTRZが必要です
 - 転送前にウォレットに十分なトークンがあることを確認してください
 
 ## エラーハンドリング
@@ -63,5 +63,5 @@ Signature: 2xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ## 関連コマンド
 
 - [トークン作成](/ja/dev-tools/cli/toolbox/token-create) - 新しいトークンを作成
-- [残高確認](/ja/dev-tools/cli/toolbox/sol-balance) - トークン残高を確認
-- [SOL転送](/ja/dev-tools/cli/toolbox/sol-transfer) - アドレス間でSOLを転送
+- [残高確認](/ja/dev-tools/cli/toolbox/trz-balance) - トークン残高を確認
+- [TRZ転送](/ja/dev-tools/cli/toolbox/trz-transfer) - アドレス間でTRZを転送

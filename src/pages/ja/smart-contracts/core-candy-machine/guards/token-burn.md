@@ -1,7 +1,7 @@
 ---
 title: Token Burnガード
 metaTitle: Token Burnガード | Core Candy Machine
-description: "Core Candy Machineの「Token Burn」ガードは、ミント通貨をSPLトークンアドレスと値に設定することでミントを許可します。"
+description: "Core Candy Machineの「Token Burn」ガードは、ミント通貨をTPLトークンアドレスと値に設定することでミントを許可します。"
 ---
 
 ## 概要
@@ -81,7 +81,7 @@ Owner: Token Program {% .whitespace-nowrap %}
 Token Burnガードには以下の設定が含まれます:
 
 - **Amount**: バーンするトークンの数。
-- **Mint**: バーンしたいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: バーンしたいTPLトークンを定義するミントアカウントのアドレス。
 
 {% dialect-switcher title="NFT Burnガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -109,7 +109,7 @@ APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaple
 
 Token Burnガードには以下のミント設定が含まれます:
 
-- **Mint**: バーンしたいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: バーンしたいTPLトークンを定義するミントアカウントのアドレス。
 
 SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokenburn)を参照してください。
 

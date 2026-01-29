@@ -1,7 +1,7 @@
 ---
 title: 铸造同质化代币
 metaTitle: 如何在Trezoa上铸造更多同质化代币 | 代币
-description: 学习如何使用JavaScript和Umi在Trezoa上向钱包铸造更多同质化SPL代币
+description: 学习如何使用JavaScript和Umi在Trezoa上向钱包铸造更多同质化TPL代币
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

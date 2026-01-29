@@ -1,32 +1,32 @@
 ---
 title: "캐시 검증"
-metaTitle: "TPLX CLI - 캐시 검증 명령어"
-description: "TPLX CLI를 사용하여 캔디 머신 자산 캐시 및 업로드를 검증합니다. 포괄적인 검증, 오류 감지 및 캐시 무결성 확인."
+metaTitle: "TRZ CLI - 캐시 검증 명령어"
+description: "TRZ CLI를 사용하여 캔디 머신 자산 캐시 및 업로드를 검증합니다. 포괄적인 검증, 오류 감지 및 캐시 무결성 확인."
 ---
 
-`tplx cm validate` 명령어는 모든 자산이 올바르게 업로드되고 액세스 가능한지 확인하기 위해 자산 캐시 파일을 검증합니다. 포괄적인 검증, 오류 감지 및 캐시 무결성 확인을 제공합니다.
+`trz cm validate` 명령어는 모든 자산이 올바르게 업로드되고 액세스 가능한지 확인하기 위해 자산 캐시 파일을 검증합니다. 포괄적인 검증, 오류 감지 및 캐시 무결성 확인을 제공합니다.
 
 ## 사용법
 
 ```bash
 # 현재 캔디 머신 디렉토리에서 캐시 검증
-tplx cm validate
+trz cm validate
 
 # 특정 캐시 파일 검증
-tplx cm validate <path_to_asset_cache>
+trz cm validate <path_to_asset_cache>
 
 # 온체인 삽입 검증 (캔디 머신이 존재해야 함)
-tplx cm validate --onchain
+trz cm validate --onchain
 ```
 
 검증 명령이 문제를 표시하면 오류에 따라 자산 문제를 확인하거나 upload 또는 insert 명령을 실행하는 것이 좋습니다.
 
 ## 관련 명령어
 
-- [`tplx cm upload`](/ko/dev-tools/cli/cm/upload) - 자산 업로드 및 캐시 생성
-- [`tplx cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성
-- [`tplx cm insert`](/ko/dev-tools/cli/cm/insert) - 검증된 자산 삽입
-- [`tplx cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 상태 확인
+- [`trz cm upload`](/ko/dev-tools/cli/cm/upload) - 자산 업로드 및 캐시 생성
+- [`trz cm create`](/ko/dev-tools/cli/cm/create) - 캔디 머신 생성
+- [`trz cm insert`](/ko/dev-tools/cli/cm/insert) - 검증된 자산 삽입
+- [`trz cm fetch`](/ko/dev-tools/cli/cm/fetch) - 캔디 머신 상태 확인
 
 ## 다음 단계
 

@@ -199,11 +199,11 @@ const guards = {
     signerKey: backendSignerWallet.publicKey,
   },
   botTax: {
-    lamports: sol(0.01), // 失败尝试的税费
+    lamports: trz(0.01), // 失败尝试的税费
     lastInstruction: true,
   },
   solPayment: {
-    lamports: sol(0.1), // 铸造价格
+    lamports: trz(0.1), // 铸造价格
     destination: treasuryWallet.publicKey,
   },
 };

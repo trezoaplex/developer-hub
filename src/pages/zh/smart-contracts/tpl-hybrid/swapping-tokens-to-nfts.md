@@ -1,7 +1,7 @@
 ---
 title: 将代币交换为NFT
 metaTitle: 使用TPL-Hybrid 404将代币交换为NFT | TPL-Hybrid
-description: 学习在TPL-Hybrid程序中将您的SPL代币交换为NFT。
+description: 学习在TPL-Hybrid程序中将您的TPL代币交换为NFT。
 ---
 
 在TPL-Hybrid程序中，将代币交换为托管中NFT的操作称为`capture`（捕获）。该过程涉及用户通过支付一定数量的代币从托管中捕获NFT。
@@ -16,7 +16,7 @@ await captureV1(umi, {
   owner: umi.identity,
   // 托管配置地址。
   escrow: publicKey('11111111111111111111111111111111'),
-  // 将被交换为SPL代币的资产。
+  // 将被交换为TPL代币的资产。
   asset: publicKey('22222222222222222222222222222222'),
   // 分配给托管配置的集合。
   collection: publicKey('33333333333333333333333333333333'),

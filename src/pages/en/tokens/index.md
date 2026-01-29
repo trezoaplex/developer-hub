@@ -43,7 +43,7 @@ npm install -g @trezoaplex-foundation/cli
 Then create your first token:
 
 ```bash
-tplx toolbox tm create --wizard --keypair <path to your wallet file> --rpc-url <your RPC URL>
+trz toolbox tm create --wizard --keypair <path to your wallet file> --rpc-url <your RPC URL>
 ```
 
 For more details, see the [CLI documentation](/dev-tools/cli).

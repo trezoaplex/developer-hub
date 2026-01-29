@@ -64,7 +64,7 @@ export const candyMachine = {
             { title: 'End Date', href: '/smart-contracts/candy-machine/guards/end-date' },
             {
               title: 'Freeze Sol Payment',
-              href: '/smart-contracts/candy-machine/guards/freeze-sol-payment',
+              href: '/smart-contracts/candy-machine/guards/freeze-trz-payment',
             },
             {
               title: 'Freeze Token Payment',
@@ -83,7 +83,7 @@ export const candyMachine = {
               title: 'Redeemed Amount',
               href: '/smart-contracts/candy-machine/guards/redeemed-amount',
             },
-            { title: 'Sol Payment', href: '/smart-contracts/candy-machine/guards/sol-payment' },
+            { title: 'Sol Payment', href: '/smart-contracts/candy-machine/guards/trz-payment' },
             { title: 'Start Date', href: '/smart-contracts/candy-machine/guards/start-date' },
             {
               title: 'Third Party Signer',

@@ -3,7 +3,7 @@ title: 插件
 description: 管理 TPL Core 资产和集合插件
 ---
 
-`tplx core plugins` 命令允许您管理 TPL Core 资产和集合的插件。插件通过附加功能和能力扩展资产和集合的功能。
+`trz core plugins` 命令允许您管理 TPL Core 资产和集合的插件。插件通过附加功能和能力扩展资产和集合的功能。
 
 ## 添加插件
 
@@ -12,7 +12,7 @@ description: 管理 TPL Core 资产和集合插件
 ### 基本用法
 
 ```bash
-tplx core plugins add <assetId> [options]
+trz core plugins add <assetId> [options]
 ```
 
 ### 选项
@@ -23,7 +23,7 @@ tplx core plugins add <assetId> [options]
 
 #### 1. 使用向导模式
 ```bash
-tplx core plugins add <assetId> --wizard
+trz core plugins add <assetId> --wizard
 ```
 这将：
 1. 启动交互式向导以选择插件类型
@@ -32,7 +32,7 @@ tplx core plugins add <assetId> --wizard
 
 #### 2. 使用 JSON 文件
 ```bash
-tplx core plugins add <assetId> ./plugin.json
+trz core plugins add <assetId> ./plugin.json
 ```
 JSON 文件应包含以下格式的插件配置：
 ```json
@@ -50,17 +50,17 @@ JSON 文件应包含以下格式的插件配置：
 
 #### 为资产添加插件
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### 为集合添加插件
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### 使用 JSON 添加插件
 ```bash
-tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
+trz core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.json
 ```
 
 ## 输出
@@ -94,7 +94,7 @@ tplx core plugins add 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./my-plugin.j
 ### 基本用法
 
 ```bash
-tplx core plugins update <assetId> [options]
+trz core plugins update <assetId> [options]
 ```
 
 ### 选项
@@ -105,7 +105,7 @@ tplx core plugins update <assetId> [options]
 
 #### 1. 使用向导模式
 ```bash
-tplx core plugins update <assetId> --wizard
+trz core plugins update <assetId> --wizard
 ```
 这将：
 1. 启动交互式向导以选择要更新的插件
@@ -114,7 +114,7 @@ tplx core plugins update <assetId> --wizard
 
 #### 2. 使用 JSON 文件
 ```bash
-tplx core plugins update <assetId> ./plugin.json
+trz core plugins update <assetId> ./plugin.json
 ```
 JSON 文件应包含与添加插件时相同格式的更新插件配置。
 ```
@@ -123,23 +123,23 @@ JSON 文件应包含与添加插件时相同格式的更新插件配置。
 
 #### 更新资产上的插件
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard
 ```
 
 #### 更新集合上的插件
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --wizard --collection
 ```
 
 #### 使用 JSON 更新插件
 ```bash
-tplx core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./updated-plugin.json
+trz core plugins update 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa ./updated-plugin.json
 ```
 
 ### 示例：更新集合上的版税插件
 
 ```bash
-tplx core plugins update collectionPublicKey ./royalties.json --collection
+trz core plugins update collectionPublicKey ./royalties.json --collection
 ```
 
 其中 `royalties.json` 包含：

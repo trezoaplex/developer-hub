@@ -4,9 +4,9 @@ import { Hero } from './Hero';
 
 export const cli = {
   name: 'CLI',
-  headline: 'TPLX CLI',
+  headline: 'TRZ CLI',
   description:
-    'A CLI for the TPLX ecosystem',
+    'A CLI for the TRZ ecosystem',
   navigationMenuCatergory: 'Dev Tools',
   path: 'dev-tools/cli',
   icon: <CommandLineIcon />,
@@ -144,8 +144,8 @@ export const cli = {
   ],
   localizedNavigation: {
     en: {
-      headline: 'TPLX CLI',
-      description: 'A CLI for the TPLX ecosystem',
+      headline: 'TRZ CLI',
+      description: 'A CLI for the TRZ ecosystem',
       sections: {
         'Introduction': 'Introduction',
         'Configuration': 'Configuration',
@@ -161,8 +161,8 @@ export const cli = {
       }
     },
     ja: {
-      headline: 'TPLX CLI',
-      description: 'TPLXエコシステム用のCLI',
+      headline: 'TRZ CLI',
+      description: 'TRZエコシステム用のCLI',
       sections: {
         'Introduction': '紹介',
         'Configuration': '設定',
@@ -178,8 +178,8 @@ export const cli = {
       }
     },
     ko: {
-      headline: 'TPLX CLI',
-      description: 'TPLX 에코시스템을 위한 CLI',
+      headline: 'TRZ CLI',
+      description: 'TRZ 에코시스템을 위한 CLI',
       sections: {
         'Introduction': '소개',
         'Configuration': '구성',
@@ -195,8 +195,8 @@ export const cli = {
       }
     },
     zh: {
-      headline: 'TPLX CLI',
-      description: 'TPLX生态系统的命令行工具',
+      headline: 'TRZ CLI',
+      description: 'TRZ生态系统的命令行工具',
       sections: {
         'Getting Started': '快速入门',
         'Configuration': '配置',

@@ -27,7 +27,7 @@ TPL-404托管的链上账户结构 [链接](https://github.com/trezoaplex-founda
 | min            | u64    | 8    | 附加到uri的NFT的最小索引 |     |
 | amount         | u64    | 8    | 交换的代币成本                           |     |
 | fee_amount     | u64    | 8    | 捕获NFT的代币费用              |     |
-| sol_fee_amount | u64    | 8    | 捕获NFT的sol费用                |     |
+| sol_fee_amount | u64    | 8    | 捕获NFT的trz费用                |     |
 | count          | u64    | 8    | 交换总次数                        |     |
 | path           | u16    | 1    | 链上/链下元数据更新路径       |     |
 | bump           | u8     | 1    | 托管bump                                  |     |
@@ -115,7 +115,7 @@ const escrowData = {
   min: MIN,
   amount: addZeros(TOKEN_SWAP_BASE_AMOUNT, TOKEN_SWAP_FEE_DECIMALS),
   feeAmount: addZeros(TOKEN_SWAP_FEE_AMOUNT, TOKEN_SWAP_FEE_DECIMALS),
-  solFeeAmount: addZeros(SOL_SWAP_FEE_AMOUNT, 9), // SOL有9位小数
+  solFeeAmount: addZeros(SOL_SWAP_FEE_AMOUNT, 9), // TRZ有9位小数
   path: PATH,
   feeAta: FEE_ATA,
   associatedTokenProgram: SPL_ASSOCIATED_TOKEN_PROGRAM_ID,

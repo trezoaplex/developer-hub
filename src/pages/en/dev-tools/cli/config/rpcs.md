@@ -10,16 +10,16 @@ Manage RPC endpoints in your configuration. You can add, list, remove, and set a
 
 ```bash
 # Add a new RPC endpoint
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 
 # List all RPC endpoints
-tplx config rpcs list
+trz config rpcs list
 
 # Remove an RPC endpoint
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 
 # Set active RPC endpoint
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 ## Commands
@@ -29,7 +29,7 @@ tplx config rpcs set <name>
 Add a new RPC endpoint to your configuration.
 
 ```bash
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 ```
 
 #### Arguments
@@ -42,7 +42,7 @@ tplx config rpcs add <name> <endpoint>
 #### Exatple
 
 ```bash
-tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
+trz config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### List RPCs
@@ -50,7 +50,7 @@ tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 Display all configured RPC endpoints.
 
 ```bash
-tplx config rpcs list
+trz config rpcs list
 ```
 
 #### Output
@@ -74,7 +74,7 @@ Active: false
 Remove an RPC endpoint from your configuration.
 
 ```bash
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 ```
 
 #### Arguments
@@ -86,7 +86,7 @@ tplx config rpcs remove <name>
 #### Exatple
 
 ```bash
-tplx config rpcs remove devnet
+trz config rpcs remove devnet
 ```
 
 ### Set Active RPC
@@ -94,7 +94,7 @@ tplx config rpcs remove devnet
 Set the active RPC endpoint for your configuration.
 
 ```bash
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 #### Arguments
@@ -106,12 +106,12 @@ tplx config rpcs set <name>
 #### Exatple
 
 ```bash
-tplx config rpcs set mainnet
+trz config rpcs set mainnet
 ```
 
 ## Configuration File
 
-RPCs are stored in your configuration file at `~/.tplx/config.json`:
+RPCs are stored in your configuration file at `~/.trz/config.json`:
 
 ```json
 {

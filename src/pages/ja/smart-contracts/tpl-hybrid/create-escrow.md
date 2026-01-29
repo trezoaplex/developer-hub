@@ -8,7 +8,7 @@ description: 404スワップを可能にするTPL 404 Hybridエスクローア�
 
 - TPL Coreコレクション - [リンク](/ja/smart-contracts/core/guides/javascript/how-to-create-a-core-collection-with-javascript)
 - コレクションにミントされたCore NFTアセット - [リンク](/ja/smart-contracts/core/guides/javascript/how-to-create-a-core-nft-asset-with-javascript)
-- 必要なトークン量で作成されたSPLトークン。 - [リンク](/ja/guides/javascript/how-to-create-a-trezoa-token)
+- 必要なトークン量で作成されたTPLトークン。 - [リンク](/ja/guides/javascript/how-to-create-a-trezoa-token)
 - 一貫したゲートウェイ/uriでの連続メタデータJSONファイルのオンラインストレージ。
 
 エスクローの初期化は、NFTコレクションと代替可能トークンをリンクする重要なステップです。このステップを開始する前に、Coreコレクションアドレス、代替可能トークンミントアドレス、そして数値的に命名された連続ファイルを使用するオフチェーンメタデータURIの範囲を準備しておく必要があります。Base URI文字列の一貫性の必要性により、一部のオフチェーンメタデータオプションが制限されます。メタデータの更新を実行するには、エスクローのオーソリティがコレクションのオーソリティと一致する必要があることに注意してください。また、エスクローが資金提供されるため、トークンオーソリティである必要がなく、コレクションを既存のミームコインや他の代替可能アセットで裏付けることが可能です。
@@ -34,7 +34,7 @@ TPL-404エスクローのオンチェーンアカウント構造 [リンク](htt
 | min            | u64    | 8    | uriに追加されるNFTの最小インデックス |     |
 | amount         | u64    | 8    | スワップのトークンコスト                           |     |
 | fee_amount     | u64    | 8    | NFT取得のためのトークン手数料              |     |
-| sol_fee_amount | u64    | 8    | NFT取得のためのSOL手数料                |     |
+| sol_fee_amount | u64    | 8    | NFT取得のためのTRZ手数料                |     |
 | count          | u64    | 8    | スワップの総数                        |     |
 | path           | u16    | 1    | オンチェーン/オフチェーンメタデータ更新パス       |     |
 | bump           | u8     | 1    | エスクローバンプ                                  |     |
@@ -158,9 +158,9 @@ feeAmount: swapToNftTokenFee,
 ```ts
 // トークンからNFTにスワップする際に支払うオプション手数料。
 // これはラムポートなので、ラムポートを計算するために
-// `sol()`を使用できます。
+// `trz()`を使用できます。
 
-solFeeAmount: sol(0.5).basisPoints,
+solFeeAmount: trz(0.5).basisPoints,
 ```
 
 #### path
@@ -212,7 +212,7 @@ const initTx = await initEscrowV1(umi, {
   // NFTにスワップする際に支払う手数料金額
   feeAmount: swapToNftTokenFee,
   // NFTにスワップする際に支払うオプションの追加手数料
-  solFeeAmount: sol(0.5).basisPoints,
+  solFeeAmount: trz(0.5).basisPoints,
   // スワップ時にメタデータをリロール 0 = true、1 = false
   path: rerollEnabled,
   // Associated Token Program ID

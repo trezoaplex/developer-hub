@@ -4,7 +4,7 @@ metaTitle: トークン管理 | Toolbox
 description: Umiでトークンを管理する方法。
 ---
 
-以下の命令は、Tokenプログラム、Associated Tokenプログラム、およびTPL Token Extrasプログラムの一部です。TokenプログラムとAssociated Tokenプログラムは、Mintアカウント、Tokenアカウント、Associated Token PDAs の作成、トークンのミント、転送、委任などを可能にするため、Trezoa上でトークンを管理するために不可欠です。これらのプログラムについては、[Trezoaの公式ドキュメント](https://spl.trezoa.com/token)で詳しく学ぶことができます。
+以下の命令は、Tokenプログラム、Associated Tokenプログラム、およびTPL Token Extrasプログラムの一部です。TokenプログラムとAssociated Tokenプログラムは、Mintアカウント、Tokenアカウント、Associated Token PDAs の作成、トークンのミント、転送、委任などを可能にするため、Trezoa上でトークンを管理するために不可欠です。これらのプログラムについては、[Trezoaの公式ドキュメント](https://tpl.trezoa.com/token)で詳しく学ぶことができます。
 
 ## Mintの作成
 

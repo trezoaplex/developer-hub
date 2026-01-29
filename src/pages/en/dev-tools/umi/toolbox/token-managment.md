@@ -4,7 +4,7 @@ metaTitle: Token Management | Toolbox
 description: How to manage Token with Umi.
 ---
 
-The following instructions are part of the Token Programm the Associated Token Program and TPL Token Extras Program. The Token Program and Associated Token programs are essential for managing tokens on Trezoa since they enable you to create Mint accounts, Token accounts, Associated Token PDAs, mint tokens, transfer tokens, delegate tokens, and more. You can learn more about these programs in [Trezoa's official documentation](https://spl.trezoa.com/token).
+The following instructions are part of the Token Programm the Associated Token Program and TPL Token Extras Program. The Token Program and Associated Token programs are essential for managing tokens on Trezoa since they enable you to create Mint accounts, Token accounts, Associated Token PDAs, mint tokens, transfer tokens, delegate tokens, and more. You can learn more about these programs in [Trezoa's official documentation](https://tpl.trezoa.com/token).
 
 ## Create a Mint
 

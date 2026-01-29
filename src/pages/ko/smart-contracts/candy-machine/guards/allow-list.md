@@ -259,7 +259,7 @@ API 참조: [create](https://tpl-candy-machine.typedoc.trezoaplex.com/functions/
 {% dialect title="Sugar" id="sugar" %}
 {% totem %}
 
-Sugar에는 merkle root를 생성하고 관리하는 함수가 포함되어 있지 않습니다. sugar와 함께 허용 목록을 사용할 때는 앞서 설명한 JavaScript 함수나 [sol-tools](https://sol-tools.tonyboyle.io/cmv3/allow-list) 등을 사용하여 미리 계산한 다음, 다음과 같이 config에 merkle root 해시를 추가해야 합니다:
+Sugar에는 merkle root를 생성하고 관리하는 함수가 포함되어 있지 않습니다. sugar와 함께 허용 목록을 사용할 때는 앞서 설명한 JavaScript 함수나 [trz-tools](https://trz-tools.tonyboyle.io/cmv3/allow-list) 등을 사용하여 미리 계산한 다음, 다음과 같이 config에 merkle root 해시를 추가해야 합니다:
 
 ```json
 "allowList" : {

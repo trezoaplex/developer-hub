@@ -4,18 +4,18 @@ metaTitle: TRZ Airdrop | Trezoaplex CLI
 description: Airdrop TRZ to a specified address
 ---
 
-The `tplx toolbox trz airdrop` command allows you to airdrop TRZ to a specified address. This is useful for testing and development purposes.
+The `trz toolbox trz airdrop` command allows you to airdrop TRZ to a specified address. This is useful for testing and development purposes.
 
 ## Basic Usage
 
 ### Airdrop to Current Wallet
 ```bash
-tplx toolbox trz airdrop <amount>
+trz toolbox trz airdrop <amount>
 ```
 
 ### Airdrop to Specific Address
 ```bash
-tplx toolbox trz airdrop <amount> <address>
+trz toolbox trz airdrop <amount> <address>
 ```
 
 ## Arguments
@@ -27,12 +27,12 @@ tplx toolbox trz airdrop <amount> <address>
 
 ### Airdrop 1 TRZ to Current Wallet
 ```bash
-tplx toolbox trz airdrop 1
+trz toolbox trz airdrop 1
 ```
 
 ### Airdrop 2 TRZ to Specific Address
 ```bash
-tplx toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## Output

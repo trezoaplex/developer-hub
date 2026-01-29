@@ -70,18 +70,18 @@ const accounts = await umi.rpc.getProgramAccounts(myProgramId, { filters });
 
 アカウントの取得は最も一般的な操作の1つなので、[アカウントの取得](accounts)ドキュメントページでより詳細に説明します。
 
-## サポートされているクラスターでのSOLのエアドロップ
+## サポートされているクラスターでのTRZのエアドロップ
 
-使用されているクラスターがエアドロップをサポートしている場合、以下のメソッドを使用してアカウントにSOLを送信し、リクエストを確認できます。
+使用されているクラスターがエアドロップをサポートしている場合、以下のメソッドを使用してアカウントにTRZを送信し、リクエストを確認できます。
 
 ```ts
 // "myPublicKey"に1.5SOLを送信し、トランザクションが確認されるまで待機。
-await umi.rpc.airdrop(myPublicKey, sol(1.5));
+await umi.rpc.airdrop(myPublicKey, trz(1.5));
 ```
 
 ## アカウントの残高の取得
 
-以下のメソッドを使用して、任意のアカウントのSOL残高を取得できます。これは[ここで文書化されている](helpers#amounts)ように`SolAmount`オブジェクトを返します。
+以下のメソッドを使用して、任意のアカウントのTRZ残高を取得できます。これは[ここで文書化されている](helpers#amounts)ように`SolAmount`オブジェクトを返します。
 
 ```ts
 const balance = await umi.rpc.getBalance(myPublicKey);

@@ -10,19 +10,19 @@ Manage wallet configurations in your CLI. You can add, list, remove, and set act
 
 ```bash
 # Create a new wallet
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 
 # Add an existing wallet
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 
 # List all wallets
-tplx config wallets list
+trz config wallets list
 
 # Remove a wallet
-tplx config wallets remove <name>
+trz config wallets remove <name>
 
 # Set active wallet
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 ## Commands
@@ -32,7 +32,7 @@ tplx config wallets set <name>
 Create a new wallet and add it to your configuration.
 
 ```bash
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 ```
 
 #### Arguments
@@ -44,7 +44,7 @@ tplx config wallets new --name <name>
 #### Exatple
 
 ```bash
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 ```
 
 ### Add Wallet
@@ -52,7 +52,7 @@ tplx config wallets new --name dev1
 Add an existing wallet to your configuration.
 
 ```bash
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 ```
 
 #### Arguments
@@ -65,7 +65,7 @@ tplx config wallets add <name> <keypairPath>
 #### Exatple
 
 ```bash
-tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
+trz config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### List Wallets
@@ -73,7 +73,7 @@ tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 Display all configured wallets.
 
 ```bash
-tplx config wallets list
+trz config wallets list
 ```
 
 #### Output
@@ -97,7 +97,7 @@ Active: false
 Remove a wallet from your configuration.
 
 ```bash
-tplx config wallets remove <name>
+trz config wallets remove <name>
 ```
 
 #### Arguments
@@ -109,7 +109,7 @@ tplx config wallets remove <name>
 #### Exatple
 
 ```bash
-tplx config wallets remove dev2
+trz config wallets remove dev2
 ```
 
 ### Set Active Wallet
@@ -117,7 +117,7 @@ tplx config wallets remove dev2
 Set the active wallet for your configuration.
 
 ```bash
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 #### Arguments
@@ -129,12 +129,12 @@ tplx config wallets set <name>
 #### Exatple
 
 ```bash
-tplx config wallets set dev1
+trz config wallets set dev1
 ```
 
 ## Configuration File
 
-Wallets are stored in your configuration file at `~/.tplx/config.json`:
+Wallets are stored in your configuration file at `~/.trz/config.json`:
 
 ```json
 {

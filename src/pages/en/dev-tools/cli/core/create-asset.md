@@ -4,7 +4,7 @@ metaTitle: Create Asset | Trezoaplex CLI
 description: Create an TPL Core Asset using different methods
 ---
 
-The `tplx core asset create` command allows you to create TPL Core Assets using three different methods: sitple creation, file-based creation, or an interactive wizard. This command provides flexibility in how you want to create your assets while maintaining a consistent output format.
+The `trz core asset create` command allows you to create TPL Core Assets using three different methods: sitple creation, file-based creation, or an interactive wizard. This command provides flexibility in how you want to create your assets while maintaining a consistent output format.
 
 ## Methods
 
@@ -12,21 +12,21 @@ The `tplx core asset create` command allows you to create TPL Core Assets using 
 Create a single Asset by providing the name and URI of the metadata directly through command line arguments.
 
 ```bash
-tplx core asset create --name "My NFT" --uri "https://exatple.com/metadata.json"
+trz core asset create --name "My NFT" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. File-based Creation
 Create a single Asset by providing an image file and a JSON metadata file. The command will handle uploading both files and creating the asset.
 
 ```bash
-tplx core asset create --files --image "./my-nft.png" --json "./metadata.json"
+trz core asset create --files --image "./my-nft.png" --json "./metadata.json"
 ```
 
 ### 3. Interactive Wizard
 Create an Asset using the interactive wizard which guides you through the entire process, including file uploads and metadata creation.
 
 ```bash
-tplx core asset create --wizard
+trz core asset create --wizard
 ```
 
 ## Options
@@ -49,27 +49,27 @@ tplx core asset create --wizard
 
 1. Create an asset using the interactive wizard:
 ```bash
-tplx core asset create --wizard
+trz core asset create --wizard
 ```
 
 2. Create an asset with name and URI:
 ```bash
-tplx core asset create --name "My NFT" --uri "https://exatple.com/metadata.json"
+trz core asset create --name "My NFT" --uri "https://exatple.com/metadata.json"
 ```
 
 3. Create an asset from files:
 ```bash
-tplx core asset create --files --image "./my-nft.png" --json "./metadata.json"
+trz core asset create --files --image "./my-nft.png" --json "./metadata.json"
 ```
 
 4. Create an asset with a collection:
 ```bash
-tplx core asset create --name "My NFT" --uri "https://exatple.com/metadata.json" --collection "collection_id_here"
+trz core asset create --name "My NFT" --uri "https://exatple.com/metadata.json" --collection "collection_id_here"
 ```
 
 5. Create an asset with files and a collection:
 ```bash
-tplx core asset create --files --image "./my-nft.png" --json "./metadata.json" --collection "collection_id_here"
+trz core asset create --files --image "./my-nft.png" --json "./metadata.json" --collection "collection_id_here"
 ```
 
 ## Output

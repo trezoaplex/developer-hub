@@ -114,7 +114,7 @@ Core Candy Machine의 가드를 생성했던 것과 동일한 방식으로 업�
 따라서 설정이 변경되지 않더라도 활성화하려는 모든 가드에 대한 설정을 제공해야 합니다. 현재 가드로 폴백하기 위해 먼저 candy guard 계정을 가져오고 싶을 수 있습니다.
 
 ```tsx
-import { some, none, sol } from '@trezoaplex-foundation/umi'
+import { some, none, trz } from '@trezoaplex-foundation/umi'
 
 const candyGuard = await fetchCandyGuard(umi, candyGuardId)
 await updateCandyGuard(umi, {
@@ -122,7 +122,7 @@ await updateCandyGuard(umi, {
   guards: {
     ...candyGuard.guards,
     botTax: none(),
-    solPayment: some({ lamports: sol(3), destination: treasury }),
+    solPayment: some({ lamports: trz(3), destination: treasury }),
   },
   groups: [
     // 비어있거나, 그룹을 사용하는 경우 여기에 데이터를 추가하세요
@@ -154,7 +154,7 @@ Umi 라이브러리의 `create` 함수는 이미 생성된 모든 Candy Machine 
 import {
   some,
   percentAmount,
-  sol,
+  trz,
   dateTime
 } from '@trezoaplex-foundation/umi'
 import {
@@ -196,8 +196,8 @@ const candyGuard = findCandyGuardPda(umi, { base: base.publicKey })
 await createCandyGuard({
   base,
   guards: {
-    botTax: { lamports: sol(0.01), lastInstruction: false },
-    solPayment: { lamports: sol(1.5), destination: treasury },
+    botTax: { lamports: trz(0.01), lastInstruction: false },
+    solPayment: { lamports: trz(1.5), destination: treasury },
     startDate: { date: dateTime('2022-10-17T16:00:00Z') },
   },
 }).sendAndConfirm(umi)

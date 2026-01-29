@@ -4,12 +4,12 @@ metaTitle: TRZ Transfer | Trezoaplex CLI
 description: Transfer TRZ to a specified address
 ---
 
-The `tplx toolbox trz transfer` command allows you to transfer TRZ from your current wallet to any Trezoa address.
+The `trz toolbox trz transfer` command allows you to transfer TRZ from your current wallet to any Trezoa address.
 
 ## Basic Usage
 
 ```bash
-tplx toolbox trz transfer <amount> <address>
+trz toolbox trz transfer <amount> <address>
 ```
 
 ## Arguments
@@ -21,7 +21,7 @@ tplx toolbox trz transfer <amount> <address>
 
 ### Transfer 1 TRZ to an Address
 ```bash
-tplx toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## Output

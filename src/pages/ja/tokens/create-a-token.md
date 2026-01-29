@@ -1,7 +1,7 @@
 ---
 title: ファンジブルトークンを作成する
 metaTitle: ファンジブルトークンを作成する | トークン
-description: Trezoa上でメタデータ付きのファンジブルSPLトークンを作成する方法を学びます
+description: Trezoa上でメタデータ付きのファンジブルTPLトークンを作成する方法を学びます
 created: '11-25-2025'
 updated: '11-25-2025'
 ---

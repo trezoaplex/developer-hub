@@ -58,7 +58,7 @@ The Trezoaplex CLI is a powerful command-line tool that provides a comprehensive
 The CLI follows a hierarchical command structure:
 
 ```bash
-tplx <category> <command> [options]
+trz <category> <command> [options]
 ```
 
 Categories include:
@@ -88,11 +88,11 @@ Categories include:
 Get started with the interactive wizard:
 ```bash
 # Install and configure the CLI
-tplx config set keypair /path/to/my-wallet.json
-tplx config set rpcUrl https://api.mainnet-beta.trezoa.com
+trz config set keypair /path/to/my-wallet.json
+trz config set rpcUrl https://api.mainnet-beta.trezoa.com
 
 # Create a candy machine with guided setup
-tplx cm create --wizard
+trz cm create --wizard
 ```
 
 ### Create Individual Assets
@@ -100,10 +100,10 @@ tplx cm create --wizard
 For single assets or custom collections:
 ```bash
 # Create a collection
-tplx core create-collection
+trz core create-collection
 
 # Create an asset in the collection
-tplx core create-asset
+trz core create-asset
 ```
 
 ## Next Steps

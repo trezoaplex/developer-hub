@@ -1,7 +1,7 @@
 ---
 title: Token Gateガード
 metaTitle: Token Gateガード | Core Candy Machine
-description: "Core Candy Machineの「Token Gate」ガードは、設定されたSPLトークンの保有者へのミントを制限します。"
+description: "Core Candy Machineの「Token Gate」ガードは、設定されたTPLトークンの保有者へのミントを制限します。"
 ---
 
 ## 概要
@@ -83,7 +83,7 @@ x量のトークンが含まれて
 Token Gateガードには以下の設定が含まれます:
 
 - **Amount**: 必要なトークンの数。
-- **Mint**: ゲートに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: ゲートに使用したいTPLトークンを定義するミントアカウントのアドレス。
 
 {% dialect-switcher title="Token Gateガードを使用してCandy Machineをセットアップする" %}
 {% dialect title="JavaScript" id="js" %}
@@ -111,7 +111,7 @@ APIリファレンス: [create](https://tpl-core-candy-machine.typedoc.trezoaple
 
 Token Gateガードには以下のミント設定が含まれます:
 
-- **Mint**: ゲートに使用したいSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: ゲートに使用したいTPLトークンを定義するミントアカウントのアドレス。
 
 SDKを使用せずに手動で命令を構築する場合は、これらのミント設定などを命令の引数と残りのアカウントの組み合わせとして提供する必要があることに注意してください。詳細については、[Core Candy Guardのプログラムドキュメント](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/tree/main/programs/candy-guard#tokengate)を参照してください。
 

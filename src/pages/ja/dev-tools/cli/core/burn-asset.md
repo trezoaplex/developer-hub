@@ -4,23 +4,23 @@ metaTitle: アセットをバーン | Trezoaplex CLI
 description: Trezoaplex CLIを使用してTPL Coreアセットをバーンする
 ---
 
-`tplx core asset burn`コマンドを使用すると、TPL Coreアセットを永久に破棄し、レント手数料を回収できます。単一のアセットをバーンすることも、JSONリストファイルを使用して複数のアセットを一度にバーンすることもできます。
+`trz core asset burn`コマンドを使用すると、TPL Coreアセットを永久に破棄し、レント手数料を回収できます。単一のアセットをバーンすることも、JSONリストファイルを使用して複数のアセットを一度にバーンすることもできます。
 
 ## 基本的な使い方
 
 ### 単一アセットをバーン
 ```bash
-tplx core asset burn <assetId>
+trz core asset burn <assetId>
 ```
 
 ### コレクションからアセットをバーン
 ```bash
-tplx core asset burn <assetId> --collection <collectionId>
+trz core asset burn <assetId> --collection <collectionId>
 ```
 
 ### 複数アセットをバーン
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 引数
@@ -40,7 +40,7 @@ tplx core asset burn --list ./assets-to-burn.json
 
 | フラグ | 説明 |
 |------|-------------|
-| `-c, --config <value>` | 設定ファイルへのパス。デフォルトは `~/.config/tplx/config.json` |
+| `-c, --config <value>` | 設定ファイルへのパス。デフォルトは `~/.config/trz/config.json` |
 | `-k, --keypair <value>` | キーペアファイルまたはLedgerへのパス（例：`usb://ledger?key=0`） |
 | `-p, --payer <value>` | 支払者キーペアファイルまたはLedgerへのパス |
 | `-r, --rpc <value>` | クラスターのRPC URL |
@@ -52,12 +52,12 @@ tplx core asset burn --list ./assets-to-burn.json
 
 ### 単一アセットをバーン
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ### コレクションからアセットをバーン
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 ### リストから複数アセットをバーン
@@ -71,7 +71,7 @@ JSONファイル `assets-to-burn.json` を作成：
 
 次に実行：
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 注意事項

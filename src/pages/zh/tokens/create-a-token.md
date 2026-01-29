@@ -1,7 +1,7 @@
 ---
 title: 创建同质化代币
 metaTitle: 创建同质化代币 | 代币
-description: 学习如何在Trezoa上创建带元数据的同质化SPL代币
+description: 学习如何在Trezoa上创建带元数据的同质化TPL代币
 created: '11-25-2025'
 updated: '11-25-2025'
 ---

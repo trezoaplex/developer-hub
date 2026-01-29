@@ -14,9 +14,9 @@ If you wish to create your Core Candy Machine Assets into a collection (new or e
 ## Creating a Candy Machine
 
 {% callout title="CLI Alternative" type="note" %}
-You can also create Core Candy Machines using the TPLX CLI with an interactive wizard:
+You can also create Core Candy Machines using the TRZ CLI with an interactive wizard:
 ```bash
-tplx cm create --wizard
+trz cm create --wizard
 ```
 This provides step-by-step guidance, asset validation, and automatic deployment. See the [CLI Candy Machine documentation](/dev-tools/cli/cm) for detailed instructions.
 {% /callout %}
@@ -428,13 +428,13 @@ The concrete itplementation will depend on which SDK you are using (see below) b
 <!-- To enable guards using the Umi library, sitply provides the `guards` attribute to the `create` function and pass in the settings of every guard you want to enable. Any guard set to `none()` or not provided will be disabled. -->
 
 ```ts
-import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // All other guards are disabled...
   },

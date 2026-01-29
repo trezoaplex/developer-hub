@@ -20,7 +20,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Transfer Tokens using the Trezoaplex CLI\n\n# Usage: tplx toolbox token transfer <MINT_ADDRESS> <AMOUNT> <DESTINATION>\ntplx toolbox token transfer <MINT_ADDRESS> <AMOUNT> <DESTINATION_ADDRESS>\n\n# Exatple: Transfer 100 tokens (0 decimals)\ntplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 100 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\n\n# Exatple: Transfer 100 tokens (9 decimals)\n# Amount is in smallest units: 100 * 10^9 = 100000000000\ntplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 100000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\n\n# Note: If the destination doesn't have a token account, it will be created automatically\n"
+  "full": "# Transfer Tokens using the Trezoaplex CLI\n\n# Usage: trz toolbox token transfer <MINT_ADDRESS> <AMOUNT> <DESTINATION>\ntrz toolbox token transfer <MINT_ADDRESS> <AMOUNT> <DESTINATION_ADDRESS>\n\n# Exatple: Transfer 100 tokens (0 decimals)\ntrz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 100 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\n\n# Exatple: Transfer 100 tokens (9 decimals)\n# Amount is in smallest units: 100 * 10^9 = 100000000000\ntrz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 100000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\n\n# Note: If the destination doesn't have a token account, it will be created automatically\n"
 }
 
 export const metadata = {

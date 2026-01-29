@@ -6,7 +6,7 @@ description: TPL Core 자산이 무엇이며 왜 Trezoa NFT의 미래인지 알�
 
 ## 개요
 
-[Trezoa의 Token 프로그램](https://spl.trezoa.com/token)과 같은 기존 자산 프로그램과 구별되는 점은, Trezoaplex Core와 Core 자산(때때로 Core NFT 자산이라고 불림)은 연관 토큰 계정과 같은 여러 계정에 의존하지 않는다는 것입니다. 대신 Core 자산은 지갑과 "민트" 계정 간의 관계를 자산 자체 내에 저장합니다.
+[Trezoa의 Token 프로그램](https://tpl.trezoa.com/token)과 같은 기존 자산 프로그램과 구별되는 점은, Trezoaplex Core와 Core 자산(때때로 Core NFT 자산이라고 불림)은 연관 토큰 계정과 같은 여러 계정에 의존하지 않는다는 것입니다. 대신 Core 자산은 지갑과 "민트" 계정 간의 관계를 자산 자체 내에 저장합니다.
 
 {% diagram %}
 {% node %}

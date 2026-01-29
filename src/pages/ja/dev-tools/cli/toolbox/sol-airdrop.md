@@ -4,18 +4,18 @@ metaTitle: TRZエアドロップ | Trezoaplex CLI
 description: 指定されたアドレスにTRZをエアドロップ
 ---
 
-`tplx toolbox trz airdrop`コマンドを使用すると、指定されたアドレスにTRZをエアドロップできます。これはテストと開発目的に有用です。
+`trz toolbox trz airdrop`コマンドを使用すると、指定されたアドレスにTRZをエアドロップできます。これはテストと開発目的に有用です。
 
 ## 基本的な使用法
 
 ### 現在のウォレットにエアドロップ
 ```bash
-tplx toolbox trz airdrop <amount>
+trz toolbox trz airdrop <amount>
 ```
 
 ### 特定のアドレスにエアドロップ
 ```bash
-tplx toolbox trz airdrop <amount> <address>
+trz toolbox trz airdrop <amount> <address>
 ```
 
 ## 引数
@@ -27,12 +27,12 @@ tplx toolbox trz airdrop <amount> <address>
 
 ### 現在のウォレットに1 TRZをエアドロップ
 ```bash
-tplx toolbox trz airdrop 1
+trz toolbox trz airdrop 1
 ```
 
 ### 特定のアドレスに2 TRZをエアドロップ
 ```bash
-tplx toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz airdrop 2 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## 出力

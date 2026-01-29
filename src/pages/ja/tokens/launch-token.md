@@ -4,14 +4,14 @@ metaTitle: トークンをローンチする | トークン
 description: TrezoaでGenesis Launch Poolsを使用してトークンをローンチするためのエンドツーエンドガイド。
 ---
 
-[Genesis](/ja/smart-contracts/genesis) Launch Poolsを使用してトークンをローンチします。ユーザーは設定した期間中にSOLを預け入れ、総預入額に対する自分のシェアに比例してトークンを受け取ります。 {% .lead %}
+[Genesis](/ja/smart-contracts/genesis) Launch Poolsを使用してトークンをローンチします。ユーザーは設定した期間中にTRZを預け入れ、総預入額に対する自分のシェアに比例してトークンを受け取ります。 {% .lead %}
 
 ## 概要
 
 Launch Poolトークンローンチには3つのフェーズがあります：
 
 1. **セットアップ**（1回実行） - トークンを作成し、ローンチを設定して有効化
-2. **預入期間**（ユーザーが参加） - 設定した期間中にユーザーがSOLを預け入れ
+2. **預入期間**（ユーザーが参加） - 設定した期間中にユーザーがTRZを預け入れ
 3. **ローンチ後**（あなた＋ユーザー） - トランジションを実行し、ユーザーがトークンを請求、権限を取り消し
 
 このガイドでは、異なるステージで実行する**4つの別々のスクリプト**の作成方法を説明します：
@@ -19,7 +19,7 @@ Launch Poolトークンローンチには3つのフェーズがあります：
 | スクリプト | 実行タイミング | 目的 |
 |--------|-------------|---------|
 | `launch.ts` | 1回、開始時 | トークンを作成しローンチを有効化 |
-| `transition.ts` | 預入終了後 | 収集したSOLをアンロックバケットに移動 |
+| `transition.ts` | 預入終了後 | 収集したTRZをアンロックバケットに移動 |
 | `claim.ts` | トランジション後 | ユーザーがトークンを請求するために実行 |
 | `revoke.ts` | ローンチ完了時 | ミント/フリーズ権限を永久に削除 |
 
@@ -39,7 +39,7 @@ npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaple
 以下は完全な実行可能スクリプトです。各セクションには説明のコメントが付いています。このスクリプトを**1回**実行してローンチをセットアップします。
 
 {% callout type="warning" title="キーペアが必要です" %}
-トランザクションに署名するには、マシン上にTrezoaキーペアファイルが必要です。これは通常、`~/.config/trezoa/id.json`にあるTrezoa CLIウォレットです。スクリプト内の`walletFile`パスをキーペアファイルを指すように更新してください。このウォレットにトランザクション手数料用のSOLがあることを確認してください。
+トランザクションに署名するには、マシン上にTrezoaキーペアファイルが必要です。これは通常、`~/.config/trezoa/id.json`にあるTrezoa CLIウォレットです。スクリプト内の`walletFile`パスをキーペアファイルを指すように更新してください。このウォレットにトランザクション手数料用のTRZがあることを確認してください。
 {% /callout %}
 
 `launch.ts`というファイルを作成します：
@@ -123,7 +123,7 @@ async function main() {
 
   // ============================================
   // ステップ2: Launch Poolバケットを追加
-  // ここにユーザーがSOLを預け入れます
+  // ここにユーザーがTRZを預け入れます
   // ============================================
   console.log('\nステップ2: Launch Poolバケットを追加中...');
 
@@ -171,7 +171,7 @@ async function main() {
         __kind: 'SendQuoteTokenPercentage',
         padding: Array(4).fill(0),
         destinationBucket: publicKey(unlockedBucket),
-        percentageBps: 10000, // 収集したSOLの100%がアンロックバケットへ
+        percentageBps: 10000, // 収集したTRZの100%がアンロックバケットへ
         processed: false,
       },
     ],
@@ -182,7 +182,7 @@ async function main() {
 
   // ============================================
   // ステップ3: アンロックバケットを追加
-  // ここに収集したSOLがチームに送られます
+  // ここに収集したTRZがチームに送られます
   // ============================================
   console.log('\nステップ3: アンロックバケットを追加中...');
 
@@ -259,14 +259,14 @@ npx ts-node launch.ts
 
 ### 預入期間中
 
-ユーザーはフロントエンドまたはSDKを直接使用してSOLを預け入れます。各預入：
+ユーザーはフロントエンドまたはSDKを直接使用してTRZを預け入れます。各預入：
 - 2%の手数料が適用されます
 - 預入PDAで追跡されます
 - 一部または全額を引き出し可能（2%の手数料あり）
 
 ### 預入終了後
 
-預入期間が終了したら、収集したSOLをアンロックバケットに移動するために**トランジション**を実行する必要があります。`transition.ts`というファイルを作成します：
+預入期間が終了したら、収集したTRZをアンロックバケットに移動するために**トランジション**を実行する必要があります。`transition.ts`というファイルを作成します：
 
 ```typescript
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
@@ -320,7 +320,7 @@ async function main() {
     ])
     .sendAndConfirm(umi);
 
-  console.log('✓ トランジション完了！SOLがアンロックバケットに移動しました。');
+  console.log('✓ トランジション完了！TRZがアンロックバケットに移動しました。');
 }
 
 main().catch(console.error);
@@ -354,7 +354,7 @@ async function main() {
   const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
-  // ユーザーのウォレットキーペアを読み込み（SOLを預け入れた人）
+  // ユーザーのウォレットキーペアを読み込み（TRZを預け入れた人）
   const walletFile = '/path/to/your/keypair.json'; // <-- このパスを更新
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
   const keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(secretKey));

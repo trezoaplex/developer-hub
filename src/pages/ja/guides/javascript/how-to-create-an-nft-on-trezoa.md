@@ -30,7 +30,7 @@ Token Metadataは、すべてを始めたTrezoa NFT標準です。2021年に作�
 
 - 試され信頼されている：Token Metadataは、Trezoa Monkey Business、DeGods、Claynosaurusなどのプロジェクトから過去4年間Trezoaの主要なNFTトークン標準として使用されています。
 - エコシステムサポート：NFTとpNFTは、MagicEden、Tensor、Phantom、SolflareなどのマーケットプレイスとウォレットによってTrezoa全体でサポートされています。
-- SPLトークンベース：Token Metadata NFTs/pNFTsは、TrezoaのSPLトークンプログラムに基づいています。
+- TPLトークンベース：Token Metadata NFTs/pNFTsは、TrezoaのTPLトークンプログラムに基づいています。
 
 [Token MetadataでNFT/pNFTを作成](/ja/smart-contracts/token-metadata/guides/javascript/create-an-nft)
 

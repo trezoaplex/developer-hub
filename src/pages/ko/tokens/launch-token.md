@@ -4,14 +4,14 @@ metaTitle: 토큰 출시하기 | 토큰
 description: Trezoa에서 Genesis Launch Pools를 사용하여 토큰을 출시하는 전체 가이드입니다.
 ---
 
-[Genesis](/ko/smart-contracts/genesis) Launch Pools를 사용하여 토큰을 출시합니다. 사용자는 설정한 기간 동안 SOL을 예치하고, 총 예치금에서 자신의 지분 비율에 따라 토큰을 받습니다. {% .lead %}
+[Genesis](/ko/smart-contracts/genesis) Launch Pools를 사용하여 토큰을 출시합니다. 사용자는 설정한 기간 동안 TRZ을 예치하고, 총 예치금에서 자신의 지분 비율에 따라 토큰을 받습니다. {% .lead %}
 
 ## 개요
 
 Launch Pool 토큰 출시에는 세 가지 단계가 있습니다:
 
 1. **설정** (한 번 실행) - 토큰을 생성하고, 출시를 구성하고, 활성화합니다
-2. **예치 기간** (사용자 참여) - 설정한 기간 동안 사용자가 SOL을 예치합니다
+2. **예치 기간** (사용자 참여) - 설정한 기간 동안 사용자가 TRZ을 예치합니다
 3. **출시 후** (당신 + 사용자) - 전환을 실행하고, 사용자가 토큰을 청구하고, 권한을 철회합니다
 
 이 가이드에서는 서로 다른 단계에서 실행할 **4개의 별도 스크립트**를 만드는 방법을 안내합니다:
@@ -19,7 +19,7 @@ Launch Pool 토큰 출시에는 세 가지 단계가 있습니다:
 | 스크립트 | 실행 시점 | 목적 |
 |--------|-------------|---------|
 | `launch.ts` | 한 번, 시작 시 | 토큰을 생성하고 출시를 활성화 |
-| `transition.ts` | 예치 종료 후 | 수집된 SOL을 잠금 해제 버킷으로 이동 |
+| `transition.ts` | 예치 종료 후 | 수집된 TRZ을 잠금 해제 버킷으로 이동 |
 | `claim.ts` | 전환 후 | 사용자가 토큰을 청구하기 위해 실행 |
 | `revoke.ts` | 출시 완료 시 | 민트/동결 권한을 영구적으로 제거 |
 
@@ -39,7 +39,7 @@ npm install @trezoaplex-foundation/genesis @trezoaplex-foundation/umi @trezoaple
 아래는 완전하고 실행 가능한 스크립트입니다. 각 섹션에는 설명하는 주석이 있습니다. 이 스크립트를 **한 번** 실행하여 출시를 설정합니다.
 
 {% callout type="warning" title="키페어 필요" %}
-트랜잭션에 서명하려면 머신에 Trezoa 키페어 파일이 필요합니다. 이것은 일반적으로 `~/.config/trezoa/id.json`에 있는 Trezoa CLI 지갑입니다. 스크립트의 `walletFile` 경로를 키페어 파일을 가리키도록 업데이트하세요. 이 지갑에 트랜잭션 수수료를 위한 SOL이 있는지 확인하세요.
+트랜잭션에 서명하려면 머신에 Trezoa 키페어 파일이 필요합니다. 이것은 일반적으로 `~/.config/trezoa/id.json`에 있는 Trezoa CLI 지갑입니다. 스크립트의 `walletFile` 경로를 키페어 파일을 가리키도록 업데이트하세요. 이 지갑에 트랜잭션 수수료를 위한 TRZ이 있는지 확인하세요.
 {% /callout %}
 
 `launch.ts`라는 파일을 만듭니다:
@@ -123,7 +123,7 @@ async function main() {
 
   // ============================================
   // 2단계: Launch Pool 버킷 추가
-  // 사용자가 SOL을 예치하는 곳
+  // 사용자가 TRZ을 예치하는 곳
   // ============================================
   console.log('\n2단계: Launch Pool 버킷 추가 중...');
 
@@ -171,7 +171,7 @@ async function main() {
         __kind: 'SendQuoteTokenPercentage',
         padding: Array(4).fill(0),
         destinationBucket: publicKey(unlockedBucket),
-        percentageBps: 10000, // 수집된 SOL의 100%가 잠금 해제 버킷으로
+        percentageBps: 10000, // 수집된 TRZ의 100%가 잠금 해제 버킷으로
         processed: false,
       },
     ],
@@ -182,7 +182,7 @@ async function main() {
 
   // ============================================
   // 3단계: 잠금 해제 버킷 추가
-  // 수집된 SOL이 팀에게 전송되는 곳
+  // 수집된 TRZ이 팀에게 전송되는 곳
   // ============================================
   console.log('\n3단계: 잠금 해제 버킷 추가 중...');
 
@@ -259,14 +259,14 @@ npx ts-node launch.ts
 
 ### 예치 기간 동안
 
-사용자는 프론트엔드 또는 SDK를 직접 사용하여 SOL을 예치합니다. 각 예치:
+사용자는 프론트엔드 또는 SDK를 직접 사용하여 TRZ을 예치합니다. 각 예치:
 - 2% 수수료가 적용됩니다
 - 예치 PDA에서 추적됩니다
 - 부분적으로 또는 전체적으로 출금 가능 (2% 수수료 포함)
 
 ### 예치 종료 후
 
-예치 기간이 끝나면 수집된 SOL을 잠금 해제 버킷으로 이동하기 위해 **전환**을 실행해야 합니다. `transition.ts`라는 파일을 만듭니다:
+예치 기간이 끝나면 수집된 TRZ을 잠금 해제 버킷으로 이동하기 위해 **전환**을 실행해야 합니다. `transition.ts`라는 파일을 만듭니다:
 
 ```typescript
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults';
@@ -320,7 +320,7 @@ async function main() {
     ])
     .sendAndConfirm(umi);
 
-  console.log('✓ 전환 완료! SOL이 잠금 해제 버킷으로 이동했습니다.');
+  console.log('✓ 전환 완료! TRZ이 잠금 해제 버킷으로 이동했습니다.');
 }
 
 main().catch(console.error);
@@ -354,7 +354,7 @@ async function main() {
   const umi = createUmi('https://api.devnet.trezoa.com')
     .use(genesis());
 
-  // 사용자의 지갑 키페어 로드 (SOL을 예치한 사람)
+  // 사용자의 지갑 키페어 로드 (TRZ을 예치한 사람)
   const walletFile = '/path/to/your/keypair.json'; // <-- 이 경로 업데이트
   const secretKey = JSON.parse(require('fs').readFileSync(walletFile, 'utf-8'));
   const keypair = umi.eddsa.createKeypairFromSecretKey(new Uint8Array(secretKey));

@@ -3,18 +3,18 @@ title: 创建代币
 description: 在 Trezoa 上创建新的同质化代币
 ---
 
-`tplx toolbox token create` 命令允许您在 Trezoa 上创建新的同质化代币。您可以通过两种方式创建代币：使用交互式向导或直接提供所有必需信息。
+`trz toolbox token create` 命令允许您在 Trezoa 上创建新的同质化代币。您可以通过两种方式创建代币：使用交互式向导或直接提供所有必需信息。
 
 ## 基本用法
 
 ### 交互式向导
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ### 直接创建
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ## 选项
@@ -34,12 +34,12 @@ tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 10000
 
 ### 使用基本信息创建代币
 ```bash
-tplx toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
+trz toolbox token create --name "My Token" --symbol "TOKEN" --mint-amount 1000000
 ```
 
 ### 使用所有选项创建代币
 ```bash
-tplx toolbox token create \
+trz toolbox token create \
   --name "My Awesome Token" \
   --symbol "MAT" \
   --description "A token for awesome things" \
@@ -50,7 +50,7 @@ tplx toolbox token create \
 
 ### 使用向导创建代币
 ```bash
-tplx toolbox token create --wizard
+trz toolbox token create --wizard
 ```
 
 ## 输出

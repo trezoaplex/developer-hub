@@ -396,11 +396,11 @@ const guards = {
     signerKey: backendSignerWallet.publicKey,
   },
   botTax: {
-    lamports: sol(0.01), // 失敗した試行への税金
+    lamports: trz(0.01), // 失敗した試行への税金
     lastInstruction: true,
   },
   solPayment: {
-    lamports: sol(0.1), // ミント価格
+    lamports: trz(0.1), // ミント価格
     destination: treasuryWallet.publicKey,
   },
 };

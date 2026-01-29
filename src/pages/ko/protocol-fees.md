@@ -58,4 +58,4 @@ Trezoaplex Foundation은 수수료와 관련된 커뮤니티 피드백을 지속
 
 모든 프로토콜 수수료는 Trezoaplex 생태계의 연구, 개발 및 채택을 촉진하기 위해 설립된 비영리 조직인 Trezoaplex Foundation의 목표를 더욱 발전시키는 데 사용됩니다. 여기에는 Trezoaplex 프로토콜과 Trezoaplex DAO의 지속적인 개발, 보안, 거버넌스 및 관리를 위해 Trezoaplex 커뮤니티에 인센티브와 지원을 제공하는 것이 포함됩니다.
 
-현재 프로토콜 수수료의 50%는 $TPLX로 변환되어 Trezoaplex DAO 재무에 기여됩니다. 나머지 50%는 Trezoaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Trezoaplex Foundation이 보유합니다.
+현재 프로토콜 수수료의 50%는 $TRZ로 변환되어 Trezoaplex DAO 재무에 기여됩니다. 나머지 50%는 Trezoaplex 생태계의 장기적이고 지속 가능한 개발을 지원하기 위해 Trezoaplex Foundation이 보유합니다.

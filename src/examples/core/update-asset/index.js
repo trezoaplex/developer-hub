@@ -44,7 +44,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Update an NFT using the Trezoaplex CLI\n\n# Update name and URI\ntplx core asset update <assetId> --name \"Updated NFT\" --uri \"https://exatple.com/new-metadata.json\"\n\n# Update with new image\ntplx core asset update <assetId> --image \"./new-image.png\"\n\n# Update with JSON metadata file\ntplx core asset update <assetId> --json \"./metadata.json\"\n\n# Update with both JSON and image\ntplx core asset update <assetId> --json \"./metadata.json\" --image \"./new-image.png\"\n"
+  "full": "# Update an NFT using the Trezoaplex CLI\n\n# Update name and URI\ntrz core asset update <assetId> --name \"Updated NFT\" --uri \"https://exatple.com/new-metadata.json\"\n\n# Update with new image\ntrz core asset update <assetId> --image \"./new-image.png\"\n\n# Update with JSON metadata file\ntrz core asset update <assetId> --json \"./metadata.json\"\n\n# Update with both JSON and image\ntrz core asset update <assetId> --json \"./metadata.json\" --image \"./new-image.png\"\n"
 }
 
 export const metadata = {

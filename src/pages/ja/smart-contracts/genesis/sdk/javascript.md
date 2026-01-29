@@ -36,7 +36,7 @@ npm install \
 | `@trezoaplex-foundation/genesis` | すべてのインストラクションとヘルパーを含むコアGenesis SDK |
 | `@trezoaplex-foundation/umi` | トランザクション構築のためのTrezoaplexのTrezoaフレームワーク |
 | `@trezoaplex-foundation/umi-bundle-defaults` | デフォルトのUmiプラグインと設定 |
-| `@trezoaplex-foundation/tpl-toolbox` | SPLトークン操作のためのユーティリティ |
+| `@trezoaplex-foundation/tpl-toolbox` | TPLトークン操作のためのユーティリティ |
 | `@trezoaplex-foundation/tpl-token-metadata` | トークンメタデータプログラム統合 |
 
 ## Umiセットアップ
@@ -160,7 +160,7 @@ try {
   console.log('成功！');
 } catch (error) {
   if (error.message.includes('insufficient funds')) {
-    console.error('トランザクション手数料用のSOLが不足しています');
+    console.error('トランザクション手数料用のTRZが不足しています');
   } else if (error.message.includes('already initialized')) {
     console.error('Genesisアカウントは既に存在します');
   } else {

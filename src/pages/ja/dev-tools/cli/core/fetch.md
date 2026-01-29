@@ -4,20 +4,20 @@ metaTitle: アセットまたはコレクションの取得 | Trezoaplex CLI
 description: ミントアドレスによるTPLコアアセットまたはコレクションの取得
 ---
 
-`tplx core fetch`コマンドを使用すると、ミントアドレスによってTPLコアアセットまたはコレクションを取得できます。メタデータを表示し、オプションで関連ファイルをダウンロードすることができます。
+`trz core fetch`コマンドを使用すると、ミントアドレスによってTPLコアアセットまたはコレクションを取得できます。メタデータを表示し、オプションで関連ファイルをダウンロードすることができます。
 
 ## アセットの取得
 
 ### 基本的な使用法
 ```bash
-tplx core fetch asset <assetId>
+trz core fetch asset <assetId>
 ```
 
 ### ダウンロードオプション
 ```bash
-tplx core fetch asset <assetId> --download --output ./assets
-tplx core fetch asset <assetId> --download --image
-tplx core fetch asset <assetId> --download --metadata
+trz core fetch asset <assetId> --download --output ./assets
+trz core fetch asset <assetId> --download --image
+trz core fetch asset <assetId> --download --metadata
 ```
 
 ### アセット取得オプション
@@ -31,12 +31,12 @@ tplx core fetch asset <assetId> --download --metadata
 
 ### 基本的な使用法
 ```bash
-tplx core fetch collection <collectionId>
+trz core fetch collection <collectionId>
 ```
 
 ### ダウンロードオプション
 ```bash
-tplx core fetch collection <collectionId> --output ./collections
+trz core fetch collection <collectionId> --output ./collections
 ```
 
 ### コレクション取得オプション
@@ -47,28 +47,28 @@ tplx core fetch collection <collectionId> --output ./collections
 ### アセット取得の例
 1. 単一アセットを取得：
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 2. アセットファイルを特定のディレクトリにダウンロード：
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --output ./assets
 ```
 
 3. 画像のみをダウンロード：
 ```bash
-tplx core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
+trz core fetch asset 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --download --image
 ```
 
 ### コレクション取得の例
 1. コレクションを取得：
 ```bash
-tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 2. コレクションファイルを特定のディレクトリにダウンロード：
 ```bash
-tplx core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
+trz core fetch collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe --output ./collections
 ```
 
 ## 出力

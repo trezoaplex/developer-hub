@@ -1,7 +1,7 @@
 ---
 title: ファンジブルトークンをバーンする
 metaTitle: Trezoaでファンジブルトークンをバーンする方法 | トークン
-description: JavaScriptとUmiを使用してTrezoa上でファンジブルSPLトークンをバーンする方法を学びます
+description: JavaScriptとUmiを使用してTrezoa上でファンジブルTPLトークンをバーンする方法を学びます
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

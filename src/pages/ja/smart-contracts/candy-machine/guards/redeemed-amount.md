@@ -107,7 +107,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Candy Machineに500個のアイテムが含まれていても、このガードのため300個のアイテムのみがミント可能になることに注意してください。
 
-したがって、このガードは[Guard Groups](/ja/smart-contracts/candy-machine/guard-groups)を使用するときにより有用になります。最初の300個のNFTは1 SOLでミントできるが、最後の200個は2 SOLが必要になる2つのグループを使用した別の例を以下に示します。
+したがって、このガードは[Guard Groups](/ja/smart-contracts/candy-machine/guard-groups)を使用するときにより有用になります。最初の300個のNFTは1 TRZでミントできるが、最後の200個は2 TRZが必要になる2つのグループを使用した別の例を以下に示します。
 
 {% dialect-switcher title="グループでRedeemed Amountガードを使用する例" %}
 {% dialect title="JavaScript" id="js" %}
@@ -122,13 +122,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

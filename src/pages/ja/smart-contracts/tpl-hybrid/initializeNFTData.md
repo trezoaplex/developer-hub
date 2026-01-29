@@ -24,7 +24,7 @@ TPL-Hybrid NFTデータのオンチェーンアカウント構造 [リンク](ht
 | min            | u64    | 8    | uriに追加されるNFTの最小インデックス |     |
 | amount         | u64    | 8    | スワップのトークンコスト                           |     |
 | fee_amount     | u64    | 8    | NFT取得のためのトークン手数料              |     |
-| sol_fee_amount | u64    | 8    | NFT取得のためのSOL手数料                |     |
+| sol_fee_amount | u64    | 8    | NFT取得のためのTRZ手数料                |     |
 | count          | u64    | 8    | スワップの総数                        |     |
 | path           | u16    | 1    | オンチェーン/オフチェーンメタデータ更新パス       |     |
 | bump           | u8     | 1    | エスクローバンプ                                  |     |

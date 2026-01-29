@@ -107,7 +107,7 @@ config.json 파일의 guard 섹션에 다음 객체를 추가하세요:
 
 Candy Machine에 500개의 아이템이 포함되어 있더라도 이 가드로 인해 이 아이템 중 300개만 민팅할 수 있습니다.
 
-따라서 이 가드는 [가드 그룹](/ko/smart-contracts/candy-machine/guard-groups)을 사용할 때 더 유용해집니다. 다음은 처음 300개의 NFT는 1 SOL에 민팅할 수 있지만 마지막 200개는 2 SOL이 필요한 두 그룹을 사용하는 또 다른 예입니다.
+따라서 이 가드는 [가드 그룹](/ko/smart-contracts/candy-machine/guard-groups)을 사용할 때 더 유용해집니다. 다음은 처음 300개의 NFT는 1 TRZ에 민팅할 수 있지만 마지막 200개는 2 TRZ이 필요한 두 그룹을 사용하는 또 다른 예입니다.
 
 {% dialect-switcher title="그룹과 함께 상환 수량 가드를 사용하는 예" %}
 {% dialect title="JavaScript" id="js" %}
@@ -122,13 +122,13 @@ create(umi, {
       label: "early",
       guards: {
         redeemedAmount: some({ maximum: 300 }),
-        solPayment: some({ lamports: sol(1), destination: treasury }),
+        solPayment: some({ lamports: trz(1), destination: treasury }),
       },
     },
     {
       label: "late",
       guards: {
-        solPayment: some({ lamports: sol(2), destination: treasury }),
+        solPayment: some({ lamports: trz(2), destination: treasury }),
       },
     },
   ],

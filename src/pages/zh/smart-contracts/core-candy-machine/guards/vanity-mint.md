@@ -80,16 +80,16 @@ description: "Core Candy Machine '自定义铸币' 守卫要求铸造者提供�
 
 自定义铸币守卫包含以下设置：
 
-- **正则表达式**：铸币地址必须匹配的正则表达式。例如，如果您希望所有铸币以字符串 `tplx` 开头，可以将其用作 `regex` 参数。
+- **正则表达式**：铸币地址必须匹配的正则表达式。例如，如果您希望所有铸币以字符串 `trz` 开头，可以将其用作 `regex` 参数。
 
 可用于正则表达式的示例：
-- 以特定模式开头：`^tplx`
-- 以特定模式结尾：`tplx$`
-- 以特定模式开头和结尾：`^tplx*tplx$`
-- 完全匹配特定模式：`^tplx1111111111111111111111111111111111111tplx$`
-字符串 `tplx` 需要替换为预期的字符。
+- 以特定模式开头：`^trz`
+- 以特定模式结尾：`trz$`
+- 以特定模式开头和结尾：`^trz*trz$`
+- 完全匹配特定模式：`^trz1111111111111111111111111111111111111trz$`
+字符串 `trz` 需要替换为预期的字符。
 
-{% dialect-switcher title="设置 Candy Machine 使用自定义铸币守卫，铸币以 `tplx` 开头和结尾" %}
+{% dialect-switcher title="设置 Candy Machine 使用自定义铸币守卫，铸币以 `trz` 开头和结尾" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,7 +98,7 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^tplx*tplx$",
+      regex: "^trz*trz$",
     }),
   },
 });

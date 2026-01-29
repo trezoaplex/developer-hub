@@ -4,12 +4,12 @@ metaTitle: TRZ 전송 | Trezoaplex CLI
 description: 지정된 주소로 TRZ 전송
 ---
 
-`tplx toolbox trz transfer` 명령어를 사용하면 현재 지갑에서 모든 Trezoa 주소로 TRZ을 전송할 수 있습니다.
+`trz toolbox trz transfer` 명령어를 사용하면 현재 지갑에서 모든 Trezoa 주소로 TRZ을 전송할 수 있습니다.
 
 ## 기본 사용법
 
 ```bash
-tplx toolbox trz transfer <amount> <address>
+trz toolbox trz transfer <amount> <address>
 ```
 
 ## 인수
@@ -21,7 +21,7 @@ tplx toolbox trz transfer <amount> <address>
 
 ### 주소로 1 TRZ 전송
 ```bash
-tplx toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz toolbox trz transfer 1 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ## 출력

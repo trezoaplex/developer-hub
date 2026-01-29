@@ -10,16 +10,16 @@ description: 구성에서 RPC 엔드포인트 관리
 
 ```bash
 # 새 RPC 엔드포인트 추가
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 
 # 모든 RPC 엔드포인트 나열
-tplx config rpcs list
+trz config rpcs list
 
 # RPC 엔드포인트 제거
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 
 # 활성 RPC 엔드포인트 설정
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 ## 명령어
@@ -29,7 +29,7 @@ tplx config rpcs set <name>
 구성에 새 RPC 엔드포인트를 추가합니다.
 
 ```bash
-tplx config rpcs add <name> <endpoint>
+trz config rpcs add <name> <endpoint>
 ```
 
 #### 인수
@@ -42,7 +42,7 @@ tplx config rpcs add <name> <endpoint>
 #### 예시
 
 ```bash
-tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
+trz config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 ```
 
 ### RPC 나열
@@ -50,7 +50,7 @@ tplx config rpcs add mainnet https://api.mainnet-beta.trezoa.com
 구성된 모든 RPC 엔드포인트를 표시합니다.
 
 ```bash
-tplx config rpcs list
+trz config rpcs list
 ```
 
 #### 출력
@@ -74,7 +74,7 @@ Active: false
 구성에서 RPC 엔드포인트를 제거합니다.
 
 ```bash
-tplx config rpcs remove <name>
+trz config rpcs remove <name>
 ```
 
 #### 인수
@@ -86,7 +86,7 @@ tplx config rpcs remove <name>
 #### 예시
 
 ```bash
-tplx config rpcs remove devnet
+trz config rpcs remove devnet
 ```
 
 ### 활성 RPC 설정
@@ -94,7 +94,7 @@ tplx config rpcs remove devnet
 구성에서 활성 RPC 엔드포인트를 설정합니다.
 
 ```bash
-tplx config rpcs set <name>
+trz config rpcs set <name>
 ```
 
 #### 인수
@@ -106,12 +106,12 @@ tplx config rpcs set <name>
 #### 예시
 
 ```bash
-tplx config rpcs set mainnet
+trz config rpcs set mainnet
 ```
 
 ## 구성 파일
 
-RPC는 `~/.tplx/config.json`의 구성 파일에 저장됩니다:
+RPC는 `~/.trz/config.json`의 구성 파일에 저장됩니다:
 
 ```json
 {

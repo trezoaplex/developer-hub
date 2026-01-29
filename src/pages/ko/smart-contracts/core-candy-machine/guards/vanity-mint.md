@@ -80,16 +80,16 @@ matches the Regular Expression
 
 Vanity Mint guard는 다음 설정을 포함합니다:
 
-- **Regular Expression**: 민트 주소가 일치해야 하는 정규식. 예를 들어, 모든 민트가 `tplx` 문자열로 시작하길 원한다면 이를 `regex` 매개변수로 사용할 수 있습니다.
+- **Regular Expression**: 민트 주소가 일치해야 하는 정규식. 예를 들어, 모든 민트가 `trz` 문자열로 시작하길 원한다면 이를 `regex` 매개변수로 사용할 수 있습니다.
 
 사용할 수 있는 정규식 아이디어 예시:
-- 특정 패턴으로 시작: `^tplx`
-- 특정 패턴으로 끝남: `tplx$`
-- 특정 패턴으로 시작하고 끝남: `^tplx*tplx$`
-- 특정 패턴과 정확히 일치: `^tplx1111111111111111111111111111111111111tplx$`
-`tplx` 문자열은 예상되는 문자로 대체해야 합니다.
+- 특정 패턴으로 시작: `^trz`
+- 특정 패턴으로 끝남: `trz$`
+- 특정 패턴으로 시작하고 끝남: `^trz*trz$`
+- 특정 패턴과 정확히 일치: `^trz1111111111111111111111111111111111111trz$`
+`trz` 문자열은 예상되는 문자로 대체해야 합니다.
 
-{% dialect-switcher title="민트가 `tplx`로 시작하고 끝나는 Vanity Mint Guard를 사용하여 Candy Machine 설정하기" %}
+{% dialect-switcher title="민트가 `trz`로 시작하고 끝나는 Vanity Mint Guard를 사용하여 Candy Machine 설정하기" %}
 {% dialect title="JavaScript" id="js" %}
 {% totem %}
 
@@ -98,7 +98,7 @@ create(umi, {
   // ...
   guards: {
     vanityMint: some({
-      regex: "^tplx*tplx$",
+      regex: "^trz*trz$",
     }),
   },
 });

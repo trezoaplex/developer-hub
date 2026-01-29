@@ -9,7 +9,7 @@ description: ウォレットアドレスのTRZ残高を確認
 ## 基本的な使用法
 
 ```bash
-tplx toolbox trz-balance <address>
+trz toolbox trz-balance <address>
 ```
 
 ## 引数
@@ -23,13 +23,13 @@ tplx toolbox trz-balance <address>
 ### アクティブなウォレット残高を確認
 
 ```bash
-tplx toolbox trz-balance
+trz toolbox trz-balance
 ```
 
 ### 特定のウォレット残高を確認
 
 ```bash
-tplx toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
+trz toolbox trz-balance 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
 ```
 
 ## 出力

@@ -4,23 +4,23 @@ metaTitle: Burn Asset | Trezoaplex CLI
 description: Burn TPL Core Assets using the Trezoaplex CLI
 ---
 
-The `tplx core asset burn` command allows you to permanently destroy TPL Core Assets and reclaim rent fees. You can burn a single asset or multiple assets at once using a JSON list file.
+The `trz core asset burn` command allows you to permanently destroy TPL Core Assets and reclaim rent fees. You can burn a single asset or multiple assets at once using a JSON list file.
 
 ## Basic Usage
 
 ### Burn Single Asset
 ```bash
-tplx core asset burn <assetId>
+trz core asset burn <assetId>
 ```
 
 ### Burn Asset from Collection
 ```bash
-tplx core asset burn <assetId> --collection <collectionId>
+trz core asset burn <assetId> --collection <collectionId>
 ```
 
 ### Burn Multiple Assets
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## Arguments
@@ -40,7 +40,7 @@ tplx core asset burn --list ./assets-to-burn.json
 
 | Flag | Description |
 |------|-------------|
-| `-c, --config <value>` | Path to config file. Default is `~/.config/tplx/config.json` |
+| `-c, --config <value>` | Path to config file. Default is `~/.config/trz/config.json` |
 | `-k, --keypair <value>` | Path to keypair file or ledger (e.g., `usb://ledger?key=0`) |
 | `-p, --payer <value>` | Path to payer keypair file or ledger |
 | `-r, --rpc <value>` | RPC URL for the cluster |
@@ -52,12 +52,12 @@ tplx core asset burn --list ./assets-to-burn.json
 
 ### Burn a Single Asset
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ### Burn an Asset from a Collection
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 ### Burn Multiple Assets from a List
@@ -71,7 +71,7 @@ Create a JSON file `assets-to-burn.json`:
 
 Then run:
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## Notes

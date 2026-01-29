@@ -237,7 +237,7 @@ pub enum AirdropError {
 この例では、100個のランダムなアドレスと100個のランダムな金額を生成し、各エントリに対して`isClaimed`フラグを初期化し、それをfalseに設定します。これらの詳細はバイナリ形式でシリアル化され、Merkle treeを効率的に生成し、作成したデータをmerklizeしてルートを作成します。
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
 
@@ -856,14 +856,14 @@ pub enum AirdropError {
 {% totem-accordion title="Typescriptテストコード例" %}
 
 ```typescript
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { MerkleTreeTokenClaimer } from "../target/types/merkle_tree_token_claimer";
 import { expect } from "chai";
 import { Keypair, PublicKey, SystemProgram, LAMPORTS_PER_TRZ, Transaction } from "@trezoa/web3.js";
 import { getAssociatedTokenAddress, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
 import { HashingAlgorithm, MerkleTree } from "svm-merkle-tree";
-import { ASSOCIATED_PROGRAM_ID } from "@coral-xyz/trezoa/dist/cjs/utils/token";
+import { ASSOCIATED_PROGRAM_ID } from "@trezoa-xyz/trezoa/dist/cjs/utils/token";
 
 
 describe("merkle-tree-token-claimer", () => {

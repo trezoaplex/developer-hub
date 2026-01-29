@@ -4,23 +4,23 @@ metaTitle: 에셋 소각 | Trezoaplex CLI
 description: Trezoaplex CLI를 사용하여 TPL Core 에셋 소각하기
 ---
 
-`tplx core asset burn` 명령을 사용하면 TPL Core 에셋을 영구적으로 삭제하고 렌트 비용을 회수할 수 있습니다. 단일 에셋을 소각하거나 JSON 리스트 파일을 사용하여 여러 에셋을 한 번에 소각할 수 있습니다.
+`trz core asset burn` 명령을 사용하면 TPL Core 에셋을 영구적으로 삭제하고 렌트 비용을 회수할 수 있습니다. 단일 에셋을 소각하거나 JSON 리스트 파일을 사용하여 여러 에셋을 한 번에 소각할 수 있습니다.
 
 ## 기본 사용법
 
 ### 단일 에셋 소각
 ```bash
-tplx core asset burn <assetId>
+trz core asset burn <assetId>
 ```
 
 ### 컬렉션에서 에셋 소각
 ```bash
-tplx core asset burn <assetId> --collection <collectionId>
+trz core asset burn <assetId> --collection <collectionId>
 ```
 
 ### 여러 에셋 소각
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 인자
@@ -40,7 +40,7 @@ tplx core asset burn --list ./assets-to-burn.json
 
 | 플래그 | 설명 |
 |------|-------------|
-| `-c, --config <value>` | 설정 파일 경로. 기본값은 `~/.config/tplx/config.json` |
+| `-c, --config <value>` | 설정 파일 경로. 기본값은 `~/.config/trz/config.json` |
 | `-k, --keypair <value>` | 키페어 파일 또는 Ledger 경로 (예: `usb://ledger?key=0`) |
 | `-p, --payer <value>` | 지불자 키페어 파일 또는 Ledger 경로 |
 | `-r, --rpc <value>` | 클러스터의 RPC URL |
@@ -52,12 +52,12 @@ tplx core asset burn --list ./assets-to-burn.json
 
 ### 단일 에셋 소각
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ### 컬렉션에서 에셋 소각
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 ### 리스트에서 여러 에셋 소각
@@ -71,7 +71,7 @@ JSON 파일 `assets-to-burn.json` 생성:
 
 그런 다음 실행:
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 참고 사항

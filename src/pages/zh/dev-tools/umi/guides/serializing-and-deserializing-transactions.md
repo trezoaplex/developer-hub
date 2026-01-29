@@ -235,7 +235,7 @@ await umi.rpc.sendTransaction(signedDeserializedCreateAssetTx)
 如果一切不完全相同，请不要担心；后端和前端部分保持一致。
 
 ```ts
-import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
+import { generateSigner, createSignerFromKeypair, signerIdentity, trz, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { base58 } from '@trezoaplex-foundation/umi/serializers';
 import { createCollection, create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
@@ -250,8 +250,8 @@ const frontEndSigner = generateSigner(umi);
 (async () => {
 
   // 向钱包空投代币
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
-  await umi.rpc.airdrop(frontEndSigner.publicKey, sol(1));
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
+  await umi.rpc.airdrop(frontEndSigner.publicKey, trz(1));
 
   // 生成集合密钥对
   const collectionAddress = generateSigner(umi)

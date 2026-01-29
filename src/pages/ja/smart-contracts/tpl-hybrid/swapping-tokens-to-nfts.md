@@ -1,7 +1,7 @@
 ---
 title: トークンからNFTへのスワップ
 metaTitle: TPL-Hybrid 404でのトークンからNFTへのスワップ | TPL-Hybrid
-description: TPL-HybridプログラムでSPLトークンをNFTにスワップする方法を学びましょう。
+description: TPL-HybridプログラムでTPLトークンをNFTにスワップする方法を学びましょう。
 ---
 
 TPL-HybridプログラムのエスクローでトークンをNFTにスワップする行為は`capture`と呼ばれます。このプロセスでは、ユーザーが決められた量のトークンと引き換えにエスクローからNFTを取得します。
@@ -16,7 +16,7 @@ await captureV1(umi, {
   owner: umi.identity,
   // エスクロー設定アドレス。
   escrow: publicKey('11111111111111111111111111111111'),
-  // SPLトークンにスワップされるアセット。
+  // TPLトークンにスワップされるアセット。
   asset: publicKey('22222222222222222222222222222222'),
   // エスクロー設定に割り当てられたコレクション。
   collection: publicKey('33333333333333333333333333333333'),

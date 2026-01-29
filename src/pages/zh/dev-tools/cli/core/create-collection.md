@@ -3,7 +3,7 @@ title: 创建集合
 description: 使用不同方法创建 TPL Core 集合
 ---
 
-`tplx core collection create` 命令允许您使用三种不同的方法创建 TPL Core 集合：简单创建、基于文件创建或交互式向导。此命令在如何创建集合方面提供了灵活性，同时保持一致的输出格式。
+`trz core collection create` 命令允许您使用三种不同的方法创建 TPL Core 集合：简单创建、基于文件创建或交互式向导。此命令在如何创建集合方面提供了灵活性，同时保持一致的输出格式。
 
 ## 方法
 
@@ -11,21 +11,21 @@ description: 使用不同方法创建 TPL Core 集合
 通过命令行参数直接提供元数据的名称和 URI 来创建单个集合。
 
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 ### 2. 基于文件创建
 通过提供图片文件和 JSON 元数据文件来创建单个集合。命令将处理两个文件的上传并创建集合。
 
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ### 3. 交互式向导
 使用交互式向导创建集合，它会引导您完成整个过程，包括文件上传和元数据创建。
 
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 ## 选项
@@ -47,17 +47,17 @@ tplx core collection create --wizard
 
 1. 使用交互式向导创建集合：
 ```bash
-tplx core collection create --wizard
+trz core collection create --wizard
 ```
 
 2. 使用名称和 URI 创建集合：
 ```bash
-tplx core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
+trz core collection create --name "My Collection" --uri "https://exatple.com/metadata.json"
 ```
 
 3. 从文件创建集合：
 ```bash
-tplx core collection create --files --image "./my-collection.png" --json "./metadata.json"
+trz core collection create --files --image "./my-collection.png" --json "./metadata.json"
 ```
 
 ## 输出

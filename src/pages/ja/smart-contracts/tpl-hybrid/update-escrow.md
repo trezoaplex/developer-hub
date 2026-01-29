@@ -137,9 +137,9 @@ feeAmount: 100000,
 ```ts
 // トークンからNFTにスワップする際に支払うオプション手数料。
 // これはラムポートなので、ラムポートを計算するために
-// `sol()`を使用できます。
+// `trz()`を使用できます。
 
-solFeeAmount: sol(0.5).basisPoints,
+solFeeAmount: trz(0.5).basisPoints,
 ```
 
 ### path

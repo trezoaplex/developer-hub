@@ -9,7 +9,7 @@ Transfer tokens from your wallet to a destination address. If the destination wa
 ## Basic Usage
 
 ```bash
-tplx toolbox token transfer <mintAddress> <amount> <destination>
+trz toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## Arguments
@@ -25,7 +25,7 @@ tplx toolbox token transfer <mintAddress> <amount> <destination>
 ### Transfer 100 tokens to a destination address
 
 ```bash
-tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+trz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## Output

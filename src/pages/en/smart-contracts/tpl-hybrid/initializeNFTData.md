@@ -24,7 +24,7 @@ The onchain account structure of an TPL-Hybrid NFT Data [Link](https://github.co
 | min            | u64    | 8    | The minimum index of NFTs that append to the uri |     |
 | amount         | u64    | 8    | The token cost to swap                           |     |
 | fee_amount     | u64    | 8    | The token fee for capturing the NFT              |     |
-| sol_fee_amount | u64    | 8    | The sol fee for capturing the NFT                |     |
+| sol_fee_amount | u64    | 8    | The trz fee for capturing the NFT                |     |
 | count          | u64    | 8    | The total number of swaps                        |     |
 | path           | u16    | 1    | The onchain/off-chain metadata update path       |     |
 | bump           | u8     | 1    | The escrow bump                                  |     |

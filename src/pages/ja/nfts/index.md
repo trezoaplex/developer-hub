@@ -25,7 +25,7 @@ Trezoaplex Coreを使用して、Trezoa上でNFT（非代替性トークン）�
 始める前に、以下を確認してください：
 
 - Node.js 16以上がインストールされていること
-- トランザクション手数料用のSOLを持つTrezoaウォレット
+- トランザクション手数料用のTRZを持つTrezoaウォレット
 - JavaScript/TypeScriptの基本的な知識
 
 ## クイックスタート

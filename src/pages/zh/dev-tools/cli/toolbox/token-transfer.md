@@ -8,7 +8,7 @@ description: 将代币转账到目标地址
 ## 基本用法
 
 ```bash
-tplx toolbox token transfer <mintAddress> <amount> <destination>
+trz toolbox token transfer <mintAddress> <amount> <destination>
 ```
 
 ## 参数
@@ -24,7 +24,7 @@ tplx toolbox token transfer <mintAddress> <amount> <destination>
 ### 向目标地址转账 100 个代币
 
 ```bash
-tplx toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+trz toolbox token transfer 7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU 10000000000 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
 ```
 
 ## 输出

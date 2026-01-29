@@ -259,7 +259,7 @@ API 참조: [create](https://tpl-core-candy-machine.typedoc.trezoaplex.com/funct
 {% dialect title="Sugar" id="sugar" %}
 {% totem %}
 
-Sugar는 머클 루트를 생성하고 관리하는 함수를 포함하지 않습니다. Sugar와 함께 허용 목록을 사용할 때는 앞서 설명한 JavaScript 함수나 [sol-tools](https://sol-tools.tonyboyle.io/cmv3/allow-list)로 미리 계산한 다음 다음과 같이 머클 루트 해시를 설정에 추가해야 합니다:
+Sugar는 머클 루트를 생성하고 관리하는 함수를 포함하지 않습니다. Sugar와 함께 허용 목록을 사용할 때는 앞서 설명한 JavaScript 함수나 [trz-tools](https://trz-tools.tonyboyle.io/cmv3/allow-list)로 미리 계산한 다음 다음과 같이 머클 루트 해시를 설정에 추가해야 합니다:
 
 ```json
 "allowList" : {

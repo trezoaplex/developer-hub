@@ -44,7 +44,7 @@ const cliSections = {
   "setup": "",
   "main": "",
   "output": "",
-  "full": "# Create an NFT using the Trezoaplex CLI\n\n# Interactive wizard mode (recommended)\ntplx core asset create --wizard\n\n# Sitple creation with name and URI\ntplx core asset create --name \"My NFT\" --uri \"https://exatple.com/metadata.json\"\n\n# Create with files (image + metadata)\ntplx core asset create --files --image \"./my-nft.png\" --json \"./metadata.json\"\n"
+  "full": "# Create an NFT using the Trezoaplex CLI\n\n# Interactive wizard mode (recommended)\ntrz core asset create --wizard\n\n# Sitple creation with name and URI\ntrz core asset create --name \"My NFT\" --uri \"https://exatple.com/metadata.json\"\n\n# Create with files (image + metadata)\ntrz core asset create --files --image \"./my-nft.png\" --json \"./metadata.json\"\n"
 }
 
 export const metadata = {

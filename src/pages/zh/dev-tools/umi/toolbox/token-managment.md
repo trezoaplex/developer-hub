@@ -4,7 +4,7 @@ metaTitle: 代币管理 | Toolbox
 description: 如何使用 Umi 管理代币。
 ---
 
-以下指令是 Token Program、Associated Token Program 和 TPL Token Extras Program 的一部分。Token Program 和 Associated Token 程序对于在 Trezoa 上管理代币至关重要，因为它们使您能够创建 Mint 账户、Token 账户、Associated Token PDA、铸造代币、转移代币、委托代币等。您可以在 [Trezoa 官方文档](https://spl.trezoa.com/token)中了解有关这些程序的更多信息。
+以下指令是 Token Program、Associated Token Program 和 TPL Token Extras Program 的一部分。Token Program 和 Associated Token 程序对于在 Trezoa 上管理代币至关重要，因为它们使您能够创建 Mint 账户、Token 账户、Associated Token PDA、铸造代币、转移代币、委托代币等。您可以在 [Trezoa 官方文档](https://tpl.trezoa.com/token)中了解有关这些程序的更多信息。
 
 ## 创建 Mint
 

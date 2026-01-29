@@ -136,10 +136,10 @@ feeAmount: 100000,
 
 ```ts
 // Optional fee to pay when swapping from Tokens to NFT. 
-// This is in lamports so you can use `sol()` to calculate 
+// This is in lamports so you can use `trz()` to calculate 
 // the lamports.
 
-solFeeAmount: sol(0.5).basisPoints,
+solFeeAmount: trz(0.5).basisPoints,
 ```
 
 ### path

@@ -32,7 +32,7 @@ const umi = createUmi('<SVM的RPC端点>')
 ### 创建树
 
 {% callout title="树成本" type="warning" %}
-我们正在创建一个默克尔树，其真实的前期SOL成本会根据树的大小和您使用的特定SVM而有所不同。在准备好之前，请仅在devnet上尝试此示例，因为默克尔树无法关闭或退款。
+我们正在创建一个默克尔树，其真实的前期TRZ成本会根据树的大小和您使用的特定SVM而有所不同。在准备好之前，请仅在devnet上尝试此示例，因为默克尔树无法关闭或退款。
 {% /callout %}
 
 在另一个SVM上创建树可以使用与Trezoa devnet/mainnet-beta上相同的`createTree`函数。但是，我们必须覆盖默认的`logWrapper`和`compressionProgram`值。这可以简单地实现为：

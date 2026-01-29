@@ -9,19 +9,19 @@ description: 管理钱包配置
 
 ```bash
 # 创建新钱包
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 
 # 添加现有钱包
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 
 # 列出所有钱包
-tplx config wallets list
+trz config wallets list
 
 # 删除钱包
-tplx config wallets remove <name>
+trz config wallets remove <name>
 
 # 设置活动钱包
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 ## 命令
@@ -31,7 +31,7 @@ tplx config wallets set <name>
 创建一个新钱包并将其添加到您的配置中。
 
 ```bash
-tplx config wallets new --name <name>
+trz config wallets new --name <name>
 ```
 
 #### 参数
@@ -43,7 +43,7 @@ tplx config wallets new --name <name>
 #### 示例
 
 ```bash
-tplx config wallets new --name dev1
+trz config wallets new --name dev1
 ```
 
 ### 添加钱包
@@ -51,7 +51,7 @@ tplx config wallets new --name dev1
 将现有钱包添加到您的配置中。
 
 ```bash
-tplx config wallets add <name> <keypairPath>
+trz config wallets add <name> <keypairPath>
 ```
 
 #### 参数
@@ -64,7 +64,7 @@ tplx config wallets add <name> <keypairPath>
 #### 示例
 
 ```bash
-tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
+trz config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 ```
 
 ### 列出钱包
@@ -72,7 +72,7 @@ tplx config wallets add dev1 ~/.config/trezoa/devnet/dev1.json
 显示所有已配置的钱包。
 
 ```bash
-tplx config wallets list
+trz config wallets list
 ```
 
 #### 输出
@@ -96,7 +96,7 @@ Active: false
 从您的配置中删除钱包。
 
 ```bash
-tplx config wallets remove <name>
+trz config wallets remove <name>
 ```
 
 #### 参数
@@ -108,7 +108,7 @@ tplx config wallets remove <name>
 #### 示例
 
 ```bash
-tplx config wallets remove dev2
+trz config wallets remove dev2
 ```
 
 ### 设置活动钱包
@@ -116,7 +116,7 @@ tplx config wallets remove dev2
 为您的配置设置活动钱包。
 
 ```bash
-tplx config wallets set <name>
+trz config wallets set <name>
 ```
 
 #### 参数
@@ -128,12 +128,12 @@ tplx config wallets set <name>
 #### 示例
 
 ```bash
-tplx config wallets set dev1
+trz config wallets set dev1
 ```
 
 ## 配置文件
 
-钱包存储在 `~/.tplx/config.json` 的配置文件中:
+钱包存储在 `~/.trz/config.json` 的配置文件中:
 
 ```json
 {

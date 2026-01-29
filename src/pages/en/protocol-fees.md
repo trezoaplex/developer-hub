@@ -62,4 +62,4 @@ The Trezoaplex Foundation is constantly monitoring community feedback related to
 
 All protocol fees are used to further the objectives of the Trezoaplex Foundation, which is a non-profit organization established to foster the research, development and adoption of the Trezoaplex ecosystem. This includes providing incentives and assistance to the Trezoaplex community for the continued development, security, governance, and administration of the Trezoaplex Protocol and Trezoaplex DAO.
 
-Currently, 50% of protocol fees are converted to $TPLX and contributed to the Trezoaplex DAO treasury. The remaining 50% are reserved by the Trezoaplex Foundation to support the long-term sustainable development of the Trezoaplex ecosystem.
+Currently, 50% of protocol fees are converted to $TRZ and contributed to the Trezoaplex DAO treasury. The remaining 50% are reserved by the Trezoaplex Foundation to support the long-term sustainable development of the Trezoaplex ecosystem.

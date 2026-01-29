@@ -1,10 +1,10 @@
 ---
 title: "引き出し"
-metaTitle: "TPLX CLI - キャンディマシン引き出し"
-description: "TPLX CLIを使用してTPL Coreキャンディマシンを引き出して削除し、レントSOLを回収します。"
+metaTitle: "TRZ CLI - キャンディマシン引き出し"
+description: "TRZ CLIを使用してTPL Coreキャンディマシンを引き出して削除し、レントTRZを回収します。"
 ---
 
-`tplx cm withdraw`コマンドは、キャンディマシンを引き出して削除し、残っているSOL残高を回収し、オンチェーンアカウントをクリーンアップします。この操作は元に戻せず、キャンディマシンが不要になった場合に使用する必要があります。すでにミントされたNFTは影響を受けません。
+`trz cm withdraw`コマンドは、キャンディマシンを引き出して削除し、残っているTRZ残高を回収し、オンチェーンアカウントをクリーンアップします。この操作は元に戻せず、キャンディマシンが不要になった場合に使用する必要があります。すでにミントされたNFTは影響を受けません。
 
 {% callout title="元に戻せません" type="warning" %}
 このコマンドは元に戻せません。実行すると、キャンディマシンは破壊され、再作成できません。
@@ -14,10 +14,10 @@ description: "TPLX CLIを使用してTPL Coreキャンディマシンを引き�
 
 ```bash
 # 現在のディレクトリからキャンディマシンを引き出し
-tplx cm withdraw
+trz cm withdraw
 
 # アドレスで特定のキャンディマシンを引き出し
-tplx cm withdraw --address <candy_machine_address>
+trz cm withdraw --address <candy_machine_address>
 
 ```
 
@@ -47,7 +47,7 @@ tplx cm withdraw --address <candy_machine_address>
 
 ## 関連コマンド
 
-- [`tplx cm fetch`](/ja/dev-tools/cli/cm/fetch) - 引き出し前にステータスを確認
-- [`tplx cm create`](/ja/dev-tools/cli/cm/create) - 新しいキャンディマシンを作成
-- [`tplx cm validate`](/ja/dev-tools/cli/cm/validate) - 引き出し前に検証
+- [`trz cm fetch`](/ja/dev-tools/cli/cm/fetch) - 引き出し前にステータスを確認
+- [`trz cm create`](/ja/dev-tools/cli/cm/create) - 新しいキャンディマシンを作成
+- [`trz cm validate`](/ja/dev-tools/cli/cm/validate) - 引き出し前に検証
 - [`trezoa balance`](https://docs.trezoa.com/cli) - 回収された残高を確認

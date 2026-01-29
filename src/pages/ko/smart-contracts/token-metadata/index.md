@@ -22,9 +22,9 @@ Please note that certain Token Metadata instructions will require protocol fees.
 
 ## 소개
 
-Token Metadata 프로그램은 Trezoa 블록체인에서 NFT를 다룰 때 가장 중요한 프로그램 중 하나입니다. 이 프로그램의 주요 목표는 **Trezoa의 [대체 가능한](https://en.wikipedia.org/wiki/Fungibility) 또는 대체 불가능한 [토큰](https://spl.trezoa.com/token)에 추가 데이터를 첨부하는 것**입니다.
+Token Metadata 프로그램은 Trezoa 블록체인에서 NFT를 다룰 때 가장 중요한 프로그램 중 하나입니다. 이 프로그램의 주요 목표는 **Trezoa의 [대체 가능한](https://en.wikipedia.org/wiki/Fungibility) 또는 대체 불가능한 [토큰](https://tpl.trezoa.com/token)에 추가 데이터를 첨부하는 것**입니다.
 
-이는 Mint 계정의 주소에서 _파생된_ [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA)를 사용하여 달성됩니다. [Trezoa의 Token 프로그램](https://spl.trezoa.com/token)에 익숙하지 않으시다면, _Mint 계정_은 토큰의 전역 정보를 저장하는 역할을 하고 _Token 계정_은 지갑과 Mint 계정 간의 관계를 저장합니다.
+이는 Mint 계정의 주소에서 _파생된_ [Program Derived Addresses](/understanding-programs/#program-derived-addresses-pda) (PDA)를 사용하여 달성됩니다. [Trezoa의 Token 프로그램](https://tpl.trezoa.com/token)에 익숙하지 않으시다면, _Mint 계정_은 토큰의 전역 정보를 저장하는 역할을 하고 _Token 계정_은 지갑과 Mint 계정 간의 관계를 저장합니다.
 
 {% diagram %}
 {% node %}

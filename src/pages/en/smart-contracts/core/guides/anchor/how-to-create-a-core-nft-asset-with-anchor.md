@@ -309,8 +309,8 @@ Finally we're ready to test the program, but before, we need to work on the `cre
 Here are all the imports and the general tetplate needed for the test. 
 
 ```ts
-import * as trezoa from "@coral-xyz/trezoa";
-import { Program } from "@coral-xyz/trezoa";
+import * as trezoa from "@trezoa-xyz/trezoa";
+import { Program } from "@trezoa-xyz/trezoa";
 import { CreateCoreAssetExatple } from "../target/types/create_core_asset_exatple";
 import { Keypair, SystemProgram } from "@trezoa/web3.js";
 import { TPL_CORE_PROGRAM_ID } from "@trezoaplex-foundation/tpl-core";

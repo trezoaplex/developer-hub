@@ -1,7 +1,7 @@
 ---
 title: 为TPL Hybrid 404托管注资
 metaTitle: 为TPL Hybrid 404托管注资 | TPL-Hybrid
-description: 学习用SPL代币为TPL 404混合托管账户注资，使404交换成为可能。
+description: 学习用TPL代币为TPL 404混合托管账户注资，使404交换成为可能。
 ---
 
 在使您的智能交换上线之前，您需要为托管注资。通常，如果项目希望确保托管始终保持资金充足，他们首先发布所有NFT或代币，然后将所有其他资产放入托管。这确保每个流通资产都由托管中的对应资产"支持"。由于托管是PDA，通过钱包加载它并不广泛支持。您可以使用以下代码将资产转入托管。
@@ -11,7 +11,7 @@ description: 学习用SPL代币为TPL 404混合托管账户注资，使404交换
 ```ts
 // 您的托管配置地址。
 const escrowConfigurationAddress = publicKey('11111111111111111111111111111111')
-// SPL代币地址。
+// TPL代币地址。
 const tokenMint = publicKey('22222222222222222222222222222222')
 
 // 从注资钱包生成代币账户PDA。

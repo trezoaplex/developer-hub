@@ -72,7 +72,7 @@ export const umi = {
               href: '/dev-tools/umi/toolbox/create-account' },
             {
               title: 'Transfer Sol',
-              href: '/dev-tools/umi/toolbox/transfer-sol',
+              href: '/dev-tools/umi/toolbox/transfer-trz',
             },
             {
               title: 'Token Managment',

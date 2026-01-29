@@ -81,7 +81,7 @@ _When all NFTs have been thawed._
 Freeze Token Paymentガードには以下の設定が含まれます：
 
 - **Amount**: 支払者に請求するトークンの数。
-- **Mint**: 支払いに使用するSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用するTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: 最終的にトークンを送信する関連トークンアカウントのアドレス。このアドレスは、**Mint**属性とこれらのトークンを受け取るウォレットのアドレスを使用してAssociated Token Address PDAを見つけることで取得できます。
 
 {% dialect-switcher title="Freeze Token Paymentガードを使用してCandy Machineを設定する" %}
@@ -130,7 +130,7 @@ config.jsonファイルのガードセクションに以下のオブジェクト
 
 Freeze Token Paymentガードには以下のミント設定が含まれます：
 
-- **Mint**: 支払いに使用するSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用するTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: 最終的にトークンを送信する関連トークンアカウントのアドレス。
 - **NFT Rule Set** (オプション): Rule Setを持つプログラマブルNFTをミントする場合、ミントされたNFTのRule Set。
 
@@ -193,7 +193,7 @@ Freeze Escrow PDAアカウントは、以下のようないくつかのパラメ
 このFreeze Escrowアカウントを初期化する際、ガードのルート命令に以下の引数を提供する必要があります：
 
 - **Path** = `initialize`: ルート命令で実行するパスを選択します。
-- **Mint**: 支払いに使用するSPLトークンを定義するミントアカウントのアドレス。
+- **Mint**: 支払いに使用するTPLトークンを定義するミントアカウントのアドレス。
 - **Destination Associated Token Address (ATA)**: 最終的にトークンを送信する関連トークンアカウントのアドレス。
 - **Period**: フリーズ期間が持続すべき秒単位の時間。これは最大30日間（2,592,000秒）であり、このガードを介してミントされた最初のフリーズされたNFTから開始されます。フリーズ期間は、Candy Machineが決してミントアウトしなくても、フリーズされたNFTが最終的に解凍されることを保証する安全メカニズムを提供します。
 - **Candy Guard Authority**: SignerとしてのCandy GuardアカウントのAuthority。

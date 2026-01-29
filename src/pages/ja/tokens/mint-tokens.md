@@ -1,7 +1,7 @@
 ---
 title: ファンジブルトークンをミントする
 metaTitle: Trezoaで追加のファンジブルトークンをミントする方法 | トークン
-description: JavaScriptとUmiを使用してTrezoa上でウォレットに追加のファンジブルSPLトークンをミントする方法を学びます
+description: JavaScriptとUmiを使用してTrezoa上でウォレットに追加のファンジブルTPLトークンをミントする方法を学びます
 created: '11-28-2025'
 updated: '11-28-2025'
 ---

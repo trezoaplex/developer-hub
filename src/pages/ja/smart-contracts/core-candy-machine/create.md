@@ -420,13 +420,13 @@ await createIx.sendAndConfirm(umi)
 <!-- Umiライブラリでガードを有効にするには、`create`関数に`guards`属性を提供し、有効にしたいすべてのガードの設定を渡すだけです。`none()`に設定されているか、提供されていないガードは無効になります。 -->
 
 ```ts
-import { some, sol, dateTime } from '@trezoaplex-foundation/umi'
+import { some, trz, dateTime } from '@trezoaplex-foundation/umi'
 
 const createIx = await create(umi, {
   // ...
   guards: {
-    botTax: some({ lamports: sol(0.01), lastInstruction: true }),
-    solPayment: some({ lamports: sol(1.5), destination: treasury }),
+    botTax: some({ lamports: trz(0.01), lastInstruction: true }),
+    solPayment: some({ lamports: trz(1.5), destination: treasury }),
     startDate: some({ date: dateTime('2023-04-04T16:00:00Z') }),
     // 他のすべてのガードは無効...
   },

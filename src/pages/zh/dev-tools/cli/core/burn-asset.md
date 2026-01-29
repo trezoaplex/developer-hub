@@ -3,23 +3,23 @@ title: 销毁资产
 description: 使用 Trezoaplex CLI 销毁 TPL Core 资产
 ---
 
-`tplx core asset burn` 命令允许您永久销毁 TPL Core 资产并回收租金费用。您可以销毁单个资产或使用 JSON 列表文件一次销毁多个资产。
+`trz core asset burn` 命令允许您永久销毁 TPL Core 资产并回收租金费用。您可以销毁单个资产或使用 JSON 列表文件一次销毁多个资产。
 
 ## 基本用法
 
 ### 销毁单个资产
 ```bash
-tplx core asset burn <assetId>
+trz core asset burn <assetId>
 ```
 
 ### 从集合中销毁资产
 ```bash
-tplx core asset burn <assetId> --collection <collectionId>
+trz core asset burn <assetId> --collection <collectionId>
 ```
 
 ### 销毁多个资产
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 参数
@@ -39,7 +39,7 @@ tplx core asset burn --list ./assets-to-burn.json
 
 | 标志 | 描述 |
 |------|-------------|
-| `-c, --config <value>` | 配置文件路径。默认为 `~/.config/tplx/config.json` |
+| `-c, --config <value>` | 配置文件路径。默认为 `~/.config/trz/config.json` |
 | `-k, --keypair <value>` | 密钥对文件或硬件钱包路径（例如 `usb://ledger?key=0`） |
 | `-p, --payer <value>` | 付款方密钥对文件或硬件钱包路径 |
 | `-r, --rpc <value>` | 集群的 RPC URL |
@@ -51,12 +51,12 @@ tplx core asset burn --list ./assets-to-burn.json
 
 ### 销毁单个资产
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa
 ```
 
 ### 从集合中销毁资产
 ```bash
-tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
+trz core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection HaKyubAWuTS9AZkpUHtFkTKAHs1KKAJ3onZPmaP9zBpe
 ```
 
 ### 从列表批量销毁资产
@@ -70,7 +70,7 @@ tplx core asset burn 5avjMVza8SuMhgTfzEGNWJskDELMCQk9juAAc8zeQoNa --collection H
 
 然后运行：
 ```bash
-tplx core asset burn --list ./assets-to-burn.json
+trz core asset burn --list ./assets-to-burn.json
 ```
 
 ## 注意事项

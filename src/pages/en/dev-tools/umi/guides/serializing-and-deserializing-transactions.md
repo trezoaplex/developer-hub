@@ -235,7 +235,7 @@ Naturally, to have a fully reproducible exatple of the instructions in action, w
 Don't worry if everything isn't identical; the backend and frontend portions remain consistent.
 
 ```ts
-import { generateSigner, createSignerFromKeypair, signerIdentity, sol, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
+import { generateSigner, createSignerFromKeypair, signerIdentity, trz, createNoopSigner, transactionBuilder } from '@trezoaplex-foundation/umi'
 import { createUmi } from '@trezoaplex-foundation/umi-bundle-defaults'
 import { base58 } from '@trezoaplex-foundation/umi/serializers';
 import { createCollection, create, fetchCollection } from '@trezoaplex-foundation/tpl-core'
@@ -250,8 +250,8 @@ const frontEndSigner = generateSigner(umi);
 (async () => {
   
   // Airdrop Tokens inside of the wallets
-  await umi.rpc.airdrop(umi.identity.publicKey, sol(1));
-  await umi.rpc.airdrop(frontEndSigner.publicKey, sol(1));
+  await umi.rpc.airdrop(umi.identity.publicKey, trz(1));
+  await umi.rpc.airdrop(frontEndSigner.publicKey, trz(1));
 
   // Generate the Collection KeyPair
   const collectionAddress = generateSigner(umi)
