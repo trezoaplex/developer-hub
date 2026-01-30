@@ -269,7 +269,7 @@ This document outlines a comprehensive redesign of the Trezoaplex Developer Hub 
 
 ## Stakeholders & Contacts
 
-- **Project Lead:** TBD
+- **Trezoa Lead:** TBD
 - **Design:** TBD
 - **Engineering:** TBD
 - **Content:** TBD

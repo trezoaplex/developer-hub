@@ -4,7 +4,7 @@ metaTitle: 转移 TRZ | Toolbox
 description: 如何使用 Umi 转移 TRZ。
 ---
 
-以下指令是 System Program 和 TPL System Extras Program 的一部分。您可以在 [Trezoa 官方文档](https://docs.trezoalabs.com/runtime/programs#system-program)中了解有关 System Program 的更多信息。
+以下指令是 System Program 和 TPL System Extras Program 的一部分。您可以在 [Trezoa 官方文档](https://docs.trezoateam.com/runtime/programs#system-program)中了解有关 System Program 的更多信息。
 
 ## 转移 TRZ
 

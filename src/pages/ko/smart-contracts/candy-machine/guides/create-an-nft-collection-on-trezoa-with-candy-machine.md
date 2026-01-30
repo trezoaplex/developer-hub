@@ -8,7 +8,7 @@ Trezoa에서 NFT 컬렉션을 출시하려는 경우 Sugar CLI 도구 키트가 
 
 ## 사전 준비 사항
 
-- Trezoa CLI가 설치되고 구성되어 있어야 합니다. [설치](https://docs.trezoalabs.com/cli/install)
+- Trezoa CLI가 설치되고 구성되어 있어야 합니다. [설치](https://docs.trezoateam.com/cli/install)
   - CLI를 사용하여 생성된 파일 시스템 지갑
   - 메인넷 또는 데브넷 TRZ로 지갑에 자금이 있어야 함
 

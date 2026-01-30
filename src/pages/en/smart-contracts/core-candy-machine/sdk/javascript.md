@@ -1,10 +1,10 @@
 ---
 title: TPL Core Candy Machine Javascript SDK
 metaTitle: Javascript SDK | TPL Core Candy Machine
-description: Learn how to set up your project to run the TPL Core Candy Machine Javascript SDK.
+description: Learn how to set up your trezoa to run the TPL Core Candy Machine Javascript SDK.
 ---
 
-Trezoaplex provides a JavaScript library that can be used to interact with the TPL Core Candy Machine program. Thanks to the [Umi Framework](/dev-tools/umi), it ships without many opinionated dependencies thus providing a lightweight library that can be used in any JavaScript project.
+Trezoaplex provides a JavaScript library that can be used to interact with the TPL Core Candy Machine program. Thanks to the [Umi Framework](/dev-tools/umi), it ships without many opinionated dependencies thus providing a lightweight library that can be used in any JavaScript trezoa.
 
 To get started, you'll need to [install the Umi framework](/dev-tools/umi/getting-started) and the TPL-Core JavaScript library.
 

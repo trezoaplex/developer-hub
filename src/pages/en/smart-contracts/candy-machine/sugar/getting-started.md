@@ -32,15 +32,15 @@ Sugar does not require `trezoa-cli` to be installed on the system. Every command
 
 ## Preparing Your Files
 
-Create a folder for your project and within it, create a folder named `assets` to store your json metadata and image file pairs with the naming convention `0.json`, `0.png`, `1.json`, `1.png`, and so on. The metadata extension is `.json` and the image files can be `.png`, `.gif`, `.jpg` and `.jpeg`. Additionally, you will need `collection.json` and `collection.png` files containing the information for your collection NFT.
+Create a folder for your trezoa and within it, create a folder named `assets` to store your json metadata and image file pairs with the naming convention `0.json`, `0.png`, `1.json`, `1.png`, and so on. The metadata extension is `.json` and the image files can be `.png`, `.gif`, `.jpg` and `.jpeg`. Additionally, you will need `collection.json` and `collection.png` files containing the information for your collection NFT.
 
-Your project directory will then look like:
+Your trezoa directory will then look like:
 {% diagram %}
 {% node %}
-{% node #my-project label="my-project/" theme="blue" /%}
+{% node #my-trezoa label="my-trezoa/" theme="blue" /%}
 {% /node %}
 
-{% node parent="my-project" y="50" x="100" %}
+{% node parent="my-trezoa" y="50" x="100" %}
 {% node #assets label="assets/" theme="indigo" /%}
 {% /node %}
 
@@ -54,7 +54,7 @@ Your project directory will then look like:
 {% node #collection-json parent="assets" y="365" x="100" label="collection.json" theme="purple" /%}
 {% node #collection-png parent="assets" y="410" x="100" label="collection.png" theme="purple" /%}
 
-{% edge from="my-project" to="assets" fromPosition="bottom" toPosition="left" /%}
+{% edge from="my-trezoa" to="assets" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-json" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-png" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="1-json" fromPosition="bottom" toPosition="left" /%}
@@ -68,7 +68,7 @@ Your project directory will then look like:
 
 ## Running Sugar
 
-Within your project directory, use the `launch` command to start an interactive process of creating your config file and deploying a Candy Machine to Trezoa:
+Within your trezoa directory, use the `launch` command to start an interactive process of creating your config file and deploying a Candy Machine to Trezoa:
 
 ```bash
 sugar launch

@@ -30,7 +30,7 @@ As NFTs have flourished on the Trezoa blockchain, there's been an increasing nee
 
 So far, though, these types of products have been held back by the cost of rent for NFTs on Trezoa, which is relatively cheap but scales linearly. Compression for NFTs drastically reduces the cost of onchain storage of NFTs to enable creators to be as expressive with the technology as they wish.
 
-Launching a cNFT project on Trezoa using Merkle trees can be incredibly cost-effective, with costs starting as low as:
+Launching a cNFT trezoa on Trezoa using Merkle trees can be incredibly cost-effective, with costs starting as low as:
 
 | Number of cNFTs | Storage Cost | Transaction Cost | Total Cost | Cost per cNFT |
 | --------------- | ------------ | ---------------- | ---------- | ------------- |

@@ -234,7 +234,7 @@ ConfigLineSettings = {
 - 一个包含 `1000` 个项目的 candy machine。
 - 每个项目的名称是 `Exatple Asset #X`，其中 X 是从 1 开始的项目索引。
 
-... 将导致需要存储 19 个字符。15 个字符用于 "My NFT Project #"，4 个字符用于最高数字 "1000"。使用 `prefixName` 时，`nameLength` 可以减少到 4。
+... 将导致需要存储 19 个字符。15 个字符用于 "My NFT Trezoa #"，4 个字符用于最高数字 "1000"。使用 `prefixName` 时，`nameLength` 可以减少到 4。
 
 #### prefixUri
 

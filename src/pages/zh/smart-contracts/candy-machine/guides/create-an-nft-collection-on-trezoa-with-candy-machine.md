@@ -8,7 +8,7 @@ description: 如何使用 Candy Machine 在 Trezoa 区块链上创建 NFT 集合
 
 ## 前提条件
 
-- 已安装和配置 Trezoa CLI。[安装指南](https://docs.trezoalabs.com/cli/install)
+- 已安装和配置 Trezoa CLI。[安装指南](https://docs.trezoateam.com/cli/install)
   - 使用 CLI 生成文件系统钱包
   - 钱包需要有主网或开发网 TRZ 资金
 

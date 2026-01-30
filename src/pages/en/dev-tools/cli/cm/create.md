@@ -71,7 +71,7 @@ The wizard provides a guided, user-friendly experience with comprehensive valida
 
 ### Wizard Workflow
 
-1. Project Setup
+1. Trezoa Setup
 2. Asset Discovery & Validation
 3. Collection Configuration
 4. Candy Machine and Candy Guard Settings

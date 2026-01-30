@@ -172,17 +172,17 @@ const candyMachineSettings = {
 これらの**名前**と**URI**プロパティをよりよく理解するために、例を見てみましょう。以下の特徴を持つキャンディマシンを作成したいとします：
 
 - `1000`アイテムを含む。
-- 各アイテムの名前は「My NFT Project #X」で、XはアイテムのインデックスでIから開始。
+- 各アイテムの名前は「My NFT Trezoa #X」で、XはアイテムのインデックスでIから開始。
 - 各アイテムのJSONメタデータはArweaveにアップロードされているため、URIは「https://arweave.net/」で始まり、最大43文字の一意の識別子で終わる。
 
 この例では、プレフィックスなしでは以下のようになります：
 
-- 名前長 = 20。「My NFT Project #」で16文字、最高の数字「1000」で4文字。
+- 名前長 = 20。「My NFT Trezoa #」で16文字、最高の数字「1000」で4文字。
 - URI長 = 63。「https://arweave.net/」で20文字、一意の識別子で43文字。
 
 1000アイテムを挿入する際、アイテム保存だけで合計83,000文字が必要になります。しかし、プレフィックスを使用すれば、キャンディマシンの作成に必要なスペース、そしてブロックチェーンでの作成コストを大幅に削減できます。
 
-- 名前プレフィックス = 「My NFT Project #」
+- 名前プレフィックス = 「My NFT Trezoa #」
 - 名前長 = 4
 - URIプレフィックス = 「https://arweave.net/」
 - URI長 = 43
@@ -196,7 +196,7 @@ const candyMachineSettings = {
 
 上記の例では、名前プレフィックスに`$ID+1$`変数を活用できるため、すべてのアイテムで挿入する必要がありません。以下のコンフィグライン設定になります：
 
-- 名前プレフィックス = 「My NFT Project #$ID+1$」
+- 名前プレフィックス = 「My NFT Trezoa #$ID+1$」
 - 名前長 = 0
 - URIプレフィックス = 「https://arweave.net/」
 - URI長 = 43
@@ -216,7 +216,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   hiddenSettings: none(),
   configLineSettings: some({
-    prefixName: 'My NFT Project #$ID+1$',
+    prefixName: 'My NFT Trezoa #$ID+1$',
     nameLength: 0,
     prefixUri: 'https://arweave.net/',
     uriLength: 43,
@@ -282,7 +282,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
-    name: 'My NFT Project #$ID+1$',
+    name: 'My NFT Trezoa #$ID+1$',
     uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),

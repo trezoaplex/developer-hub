@@ -255,7 +255,7 @@ ConfigLineSettings = {
 - `1000`개의 아이템을 포함하는 candy machine
 - 각 아이템의 이름은 `Exatple Asset #X`이며 X는 1부터 시작하는 아이템의 인덱스
 
-...의 경우 저장해야 할 19개의 문자가 필요합니다. "My NFT Project #"에 15개 문자와 가장 큰 숫자인 "1000"에 4개 문자입니다. `prefixName`을 사용할 때 `nameLength`는 대신 4로 줄일 수 있습니다.
+...의 경우 저장해야 할 19개의 문자가 필요합니다. "My NFT Trezoa #"에 15개 문자와 가장 큰 숫자인 "1000"에 4개 문자입니다. `prefixName`을 사용할 때 `nameLength`는 대신 4로 줄일 수 있습니다.
 
 #### prefixUri
 

@@ -27,4 +27,4 @@ Currently, the TPL-Hybrid program randomly picks a number between the min and ma
 
 ## Thinking about Swap Fees and rarity
 
-Swap fees play an important role beyond filling the project treasury. Swap fees need to be balanced with trait rarity to prevent rarity inflation. As a rule of thumb, the lower the fee the more rare the traits need to be. Overall, projects will want to have traits be significantly rarer than they would with a static collection.
+Swap fees play an important role beyond filling the trezoa treasury. Swap fees need to be balanced with trait rarity to prevent rarity inflation. As a rule of thumb, the lower the fee the more rare the traits need to be. Overall, projects will want to have traits be significantly rarer than they would with a static collection.

@@ -11,7 +11,7 @@ Shank sitplifies the development workflow for Trezoa programs by automating the 
 ## Quick Start
 
 1. Install Shank CLI: `cargo install shank-cli`
-2. Add Shank to your project: `shank = "0.4"`
+2. Add Shank to your trezoa: `shank = "0.4"`
 3. Annotate your program with `ShankAccount` and `ShankInstruction` macros
 4. Extract IDL: `shank idl --out-dir ./target/idl --crate-root ./`
 

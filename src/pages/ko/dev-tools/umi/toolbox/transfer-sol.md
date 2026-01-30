@@ -4,7 +4,7 @@ metaTitle: TRZ 전송 | Toolbox
 description: Umi로 TRZ을 전송하는 방법.
 ---
 
-다음 인스트럭션들은 System Program과 TPL System Extras Program의 일부입니다. System Program에 대한 자세한 내용은 [Trezoa의 공식 문서](https://docs.trezoalabs.com/runtime/programs#system-program)에서 확인할 수 있습니다.
+다음 인스트럭션들은 System Program과 TPL System Extras Program의 일부입니다. System Program에 대한 자세한 내용은 [Trezoa의 공식 문서](https://docs.trezoateam.com/runtime/programs#system-program)에서 확인할 수 있습니다.
 
 ## TRZ 전송
 

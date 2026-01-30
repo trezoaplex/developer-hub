@@ -4,7 +4,7 @@ metaTitle: アカウント作成 | Toolbox
 description: Umiでアカウントを作成する方法。
 ---
 
-以下の命令はSystemプログラムとTPL System Extrasプログラムの一部です。Systemプログラムについては、[Trezoaの公式ドキュメント](https://docs.trezoalabs.com/runtime/programs#system-program)で詳しく学ぶことができます。
+以下の命令はSystemプログラムとTPL System Extrasプログラムの一部です。Systemプログラムについては、[Trezoaの公式ドキュメント](https://docs.trezoateam.com/runtime/programs#system-program)で詳しく学ぶことができます。
 
 ## アカウント作成
 

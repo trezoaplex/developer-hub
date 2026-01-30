@@ -673,7 +673,7 @@ console.log('Created:', asset.publicKey)
 ````markdown
 ```bash terminal
 $ pnpm create @trezoaplex-foundation/core-app
-✓ Project created successfully!
+✓ Trezoa created successfully!
 ✓ Dependencies installed
 ✓ Ready to code!
 ```

@@ -9,7 +9,7 @@ description: Trezoaplex Amman 로컬 검증자 도구 키트의 설치 및 설�
 Amman을 실행하기 전에 시스템에 몇 가지를 설치해야 합니다.
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoateam.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## 설치

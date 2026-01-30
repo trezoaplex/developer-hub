@@ -8,7 +8,7 @@ If you are looking to launch an NFT Collection on Trezoa the Sugar CLI toolkit w
 
 ## Prerequisite
 
-- Trezoa CLI installed and configured. [Installation](https://docs.trezoalabs.com/cli/install)
+- Trezoa CLI installed and configured. [Installation](https://docs.trezoateam.com/cli/install)
   - File system wallet generated using the CLI
   - Wallet to be funded either with either mainnet or devnet TRZ
 

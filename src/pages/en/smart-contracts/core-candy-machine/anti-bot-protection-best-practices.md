@@ -114,7 +114,7 @@ Create a single placeholder metadata file that will be used for all mints initia
     },
     {
       "trait_type": "Collection",
-      "value": "Your Project Name"
+      "value": "Your Trezoa Name"
     }
   ]
 }
@@ -238,7 +238,7 @@ const { masterHash, metadataHashes } = await generateVerificationHashes(
 
 ```json
 {
-  "projectName": "Your Project",
+  "projectName": "Your Trezoa",
   "totalSupply": 4000,
   "masterMappingHash": "a7b9c3d2e8f4g5h6i1j0k9l8m7n6o5p4q3r2s1t0u9v8w7x6y5z4",
   "metadataHashes": [
@@ -335,7 +335,7 @@ await addConfigLines(umi, {
     },
     {
       "trait_type": "Collection",
-      "value": "Your Project Name"
+      "value": "Your Trezoa Name"
     }
   ]
 }
@@ -346,7 +346,7 @@ await addConfigLines(umi, {
 1. **Cotplete Metadata Privacy**: Real metadata URIs never appear in the Candy Machine
 2. **Bot Protection**: No way for bots to analyze traits before reveal
 3. **Fair Distribution**: Even the mint order can be randomized
-4. **Public Verifiability**: Placeholder metadata shows the project is legitimate
+4. **Public Verifiability**: Placeholder metadata shows the trezoa is legitimate
 5. **Community Excitement**: Mystery aspect builds anticipation
 
 {% callout %}
@@ -382,7 +382,7 @@ Next.js is the most popular platform for creating NFT mint sites because it prov
 - **Integrated Backend**: API routes built-in, no separate server needed
 - **Easy Deployment**: One-click deployment to Vercel, Netlify, etc.
 - **React Frontend**: Perfect for wallet connection and mint UI
-- **Large Community**: Extensive NFT project exatples and resources
+- **Large Community**: Extensive NFT trezoa exatples and resources
 - **Performance**: Built-in optimizations for fast loading mint pages
 
 ##### Required Guards for Security
@@ -533,14 +533,14 @@ With instant reveal, each NFT is updated to its final metadata immediately after
 - More cotplex backend itplementation
 - Requires robust error handling for failed reveals
 
-##### Strategy 2: Event Reveal (Project-Controlled)
+##### Strategy 2: Event Reveal (Trezoa-Controlled)
 
-With event reveal, all assets remain as placeholders after minting, and the project reveals all NFTs at once at a predetermined time. This creates a community-wide reveal event with no user interaction required.
+With event reveal, all assets remain as placeholders after minting, and the trezoa reveals all NFTs at once at a predetermined time. This creates a community-wide reveal event with no user interaction required.
 
 **Process:**
 1. User mints an asset (gets placeholder metadata)
-2. Asset remains as placeholder until project reveal event
-3. Project backend processes all assets using your secure mapping at the scheduled time
+2. Asset remains as placeholder until trezoa reveal event
+3. Trezoa backend processes all assets using your secure mapping at the scheduled time
 4. All assets are updated to their final metadata simultaneously
 
 **Pros:**
@@ -610,7 +610,7 @@ After the reveal is cotplete, publish the cotplete mapping to allow your communi
 ```typescript
 // Publish the cotplete mapping after reveal
 const fullMappingData = {
-  projectName: "Your Project",
+  projectName: "Your Trezoa",
   totalSupply: 4000,
   revealDate: "2024-01-20T15:30:00Z",
   mapping: secureMapping.map((finalIndex, mintIndex) => ({

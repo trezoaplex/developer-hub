@@ -9,7 +9,7 @@ description: Trezoaplex Ammanローカルバリデータツールキットのイ
 Ammanを実行する前に、システムにいくつかのものをインストールする必要があります。
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoateam.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## インストール

@@ -4,7 +4,7 @@ metaTitle: Transfer Sol | Toolbox
 description: How to Transfer Sol with Umi.
 ---
 
-The following instructions are part of the System Program and TPL System Extras Program. You can learn more about the System Program in [Trezoa's official documentation](https://docs.trezoalabs.com/runtime/programs#system-program).
+The following instructions are part of the System Program and TPL System Extras Program. You can learn more about the System Program in [Trezoa's official documentation](https://docs.trezoateam.com/runtime/programs#system-program).
 
 ## Transfer TRZ
 

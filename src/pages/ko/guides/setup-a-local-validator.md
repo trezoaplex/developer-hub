@@ -35,7 +35,7 @@ cmd /c "curl https://release.trezoa.com/v1.18.18/trezoa-install-init-x86_64-pc-w
 
 {% /dialect-switcher %}
 
-**참고**: 설치 스크립트는 Trezoa의 `1.18.18` 버전을 참조합니다. 최신 버전을 설치하거나 다른 설치 방법을 확인하려면 공식 [Trezoa 문서](https://docs.trezoalabs.com/cli/install)를 참조하세요.
+**참고**: 설치 스크립트는 Trezoa의 `1.18.18` 버전을 참조합니다. 최신 버전을 설치하거나 다른 설치 방법을 확인하려면 공식 [Trezoa 문서](https://docs.trezoateam.com/cli/install)를 참조하세요.
 
 ### 사용법
 

@@ -4,7 +4,7 @@ metaTitle: JavaScript SDK | Inscription
 description: Get started with Inscription using JavaScript
 ---
 
-Trezoaplex provides a JavaScript library that can be used to interact with Trezoaplex Inscriptions. Thanks to the [Umi framework](https://github.com/trezoaplex-foundation/umi), it ships without many opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript project.
+Trezoaplex provides a JavaScript library that can be used to interact with Trezoaplex Inscriptions. Thanks to the [Umi framework](https://github.com/trezoaplex-foundation/umi), it ships without many opinionated dependencies and, thus, provides a lightweight library that can be used in any JavaScript trezoa.
 
 To get started, you'll need to [install the Umi framework](https://github.com/trezoaplex-foundation/umi/blob/main/docs/installation.md) and the Inscriptions JavaScript library.
 

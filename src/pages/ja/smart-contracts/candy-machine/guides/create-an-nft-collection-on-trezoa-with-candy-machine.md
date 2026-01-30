@@ -8,7 +8,7 @@ TrezoaでNFTコレクションをローンチしたい場合、Sugar CLIツー�
 
 ## 前提条件
 
-- Trezoa CLIがインストールされ、設定されていること。[インストール](https://docs.trezoalabs.com/cli/install)
+- Trezoa CLIがインストールされ、設定されていること。[インストール](https://docs.trezoateam.com/cli/install)
   - CLIを使用して生成されたファイルシステムウォレット
   - メインネットまたはdevnet TRZで資金調達されたウォレット
 

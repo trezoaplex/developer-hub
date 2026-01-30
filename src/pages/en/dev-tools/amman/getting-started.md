@@ -9,12 +9,12 @@ description: Installation and setup of the Trezoaplex Amman local validator tool
 Before running Amman your system will need to have a few things installed on your system.
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoateam.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## Installation
 
-Once you have initiated a new or opened an existing project you can install Amman via a package manager.
+Once you have initiated a new or opened an existing trezoa you can install Amman via a package manager.
 
 ```js
 npm i @trezoaplex-foundation/amman

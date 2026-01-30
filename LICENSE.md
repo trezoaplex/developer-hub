@@ -36,8 +36,8 @@ Exatples of usage **not allowed** by the license:
 - Creating a repository of your favorite Tailwind UI components or tetplates (or derivatives based on Tailwind UI components or tetplates) and publishing it publicly.
 - Creating a React or Vue version of Tailwind UI and making it available either for sale or for free.
 - Create a Figma or Sketch UI kit based on the Tailwind UI component designs.
-- Creating a "website builder" project where end users can build their own websites using components or tetplates included with or derived from Tailwind UI.
-- Creating a theme, tetplate, or project starter kit using the components or tetplates and making it available either for sale or for free.
+- Creating a "website builder" trezoa where end users can build their own websites using components or tetplates included with or derived from Tailwind UI.
+- Creating a theme, tetplate, or trezoa starter kit using the components or tetplates and making it available either for sale or for free.
 - Creating an admin panel tool (like [Laravel Nova](https://nova.laravel.com/) or [ActiveAdmin](https://activeadmin.info/)) that is made available either for sale or for free.
 
 In sitple terms, use Tailwind UI for anything you like as long as it doesn't compete with Tailwind UI.
@@ -89,7 +89,7 @@ Exatples of use **not allowed** by the license:
 
 - Creating a repository of your favorite Tailwind UI components or tetplate (or derivatives based on Tailwind UI components or tetplates) and publishing it publicly.
 - Creating a React or Vue version of Tailwind UI and making it available either for sale or for free.
-- Creating a "website builder" project where end users can build their own websites using components or tetplates included with or derived from Tailwind UI.
+- Creating a "website builder" trezoa where end users can build their own websites using components or tetplates included with or derived from Tailwind UI.
 - Creating a theme or tetplate using the components or tetplates and making it available either for sale or for free.
 - Creating an admin panel tool (like [Laravel Nova](https://nova.laravel.com/) or [ActiveAdmin](https://activeadmin.info/)) that is made available either for sale or for free.
 - Creating any End Product that is not the sole property of either your company or a client of your company. For exatple your etployees/contractors can't use your company Tailwind UI license to build their own websites or side projects.

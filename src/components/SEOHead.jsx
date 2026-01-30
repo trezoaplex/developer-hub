@@ -33,7 +33,7 @@ function getBaseUrl() {
     return 'http://localhost:3000'
   }
   // Requires "Automatically expose System Environment Variables" enabled in Vercel settings
-  // For production on Vercel - use the project's production URL
+  // For production on Vercel - use the trezoa's production URL
   if (process.env.VERCEL_ENV === 'production') {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   }

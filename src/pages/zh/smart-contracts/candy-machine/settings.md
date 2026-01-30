@@ -172,17 +172,17 @@ const candyMachineSettings = {
 为了更好地理解这些**名称**和**URI**属性,让我们通过一个示例。假设您想创建一个具有以下特征的Candy Machine:
 
 - 它包含`1000`个项目。
-- 每个项目的名称是"My NFT Project #X",其中X是从1开始的项目索引。
+- 每个项目的名称是"My NFT Trezoa #X",其中X是从1开始的项目索引。
 - 每个项目的JSON元数据已上传到Arweave,因此它们的URI以"https://arweave.net/"开头,以最大长度为43个字符的唯一标识符结束。
 
 在此示例中,如果没有前缀,我们将得到:
 
-- Name Length = 20。"My NFT Project #"有16个字符,最高数字"1000"有4个字符。
+- Name Length = 20。"My NFT Trezoa #"有16个字符,最高数字"1000"有4个字符。
 - URI Length = 63。"https://arweave.net/"有20个字符,唯一标识符有43个字符。
 
 插入1000个项目时,总共需要83'000个字符来存储项目。但是,如果我们使用前缀,我们可以显著减少创建Candy Machine所需的空间,从而降低在区块链上创建它的成本。
 
-- Name Prefix = "My NFT Project #"
+- Name Prefix = "My NFT Trezoa #"
 - Name Length = 4
 - URI Prefix = "https://arweave.net/"
 - URI Length = 43
@@ -196,7 +196,7 @@ const candyMachineSettings = {
 
 在我们上面的示例中,我们可以利用`$ID+1$`变量作为名称前缀,这样我们就不需要在每个项目上插入它。我们最终得到以下Config Line Settings:
 
-- Name Prefix = "My NFT Project #$ID+1$"
+- Name Prefix = "My NFT Trezoa #$ID+1$"
 - Name Length = 0
 - URI Prefix = "https://arweave.net/"
 - URI Length = 43
@@ -216,7 +216,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   hiddenSettings: none(),
   configLineSettings: some({
-    prefixName: 'My NFT Project #$ID+1$',
+    prefixName: 'My NFT Trezoa #$ID+1$',
     nameLength: 0,
     prefixUri: 'https://arweave.net/',
     uriLength: 43,
@@ -282,7 +282,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
-    name: 'My NFT Project #$ID+1$',
+    name: 'My NFT Trezoa #$ID+1$',
     uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),

@@ -62,7 +62,7 @@ Both of these images are used to save fetching the collection and token Metadata
 
 ### Change RPC
 
-You can configure the RPC URL for your project in any way you prefer, using one of the following methods:
+You can configure the RPC URL for your trezoa in any way you prefer, using one of the following methods:
 
 - .env
 - constants.ts file

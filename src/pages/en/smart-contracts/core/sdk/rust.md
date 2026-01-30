@@ -1,7 +1,7 @@
 ---
 title: TPL-Core Rust SDK
 metaTitle: Rust SDK | TPL-Core
-description: Learn how to set up your project to run the TPL-Core Rust SDK.
+description: Learn how to set up your trezoa to run the TPL-Core Rust SDK.
 ---
 
 Trezoaplex provides a Rust library that can be used to interact with the TPL-Core program. The Rust library can be used in rust scripts/builds as well as onchain programs via CPI instructions.

@@ -9,7 +9,7 @@ description: Trezoaplex Amman 本地验证器工具包的安装和设置。
 在运行 Amman 之前,您的系统需要安装一些东西。
 
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Trezoa CLI](https://docs.trezoalabs.com/cli/install)
+- [Trezoa CLI](https://docs.trezoateam.com/cli/install)
 - [NodeJs](https://nodejs.org/en/download)
 
 ## 安装

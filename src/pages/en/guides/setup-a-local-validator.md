@@ -35,7 +35,7 @@ cmd /c "curl https://release.trezoa.com/v1.18.18/trezoa-install-init-x86_64-pc-w
 
 {% /dialect-switcher %}
 
-**Note**: The installation script references the `1.18.18` version of Trezoa. To install the latest version or discover different installation methods, refer to the official [Trezoa documentation](https://docs.trezoalabs.com/cli/install).
+**Note**: The installation script references the `1.18.18` version of Trezoa. To install the latest version or discover different installation methods, refer to the official [Trezoa documentation](https://docs.trezoateam.com/cli/install).
 
 ### Usage
 
@@ -229,7 +229,7 @@ Once your script is ready, modify its permissions so it can be executed:
 sudo chmod +x /usr/local/bin/trezoaplex-local-validator
 ```
 
-Finally, test your new validator within your project folder:
+Finally, test your new validator within your trezoa folder:
 
 ```
 trezoaplex-local-validator

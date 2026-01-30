@@ -114,7 +114,7 @@ await securelyStoreUris(uploadedUris);
     },
     {
       "trait_type": "Collection",
-      "value": "Your Project Name"
+      "value": "Your Trezoa Name"
     }
   ]
 }
@@ -238,7 +238,7 @@ const { masterHash, metadataHashes } = await generateVerificationHashes(
 
 ```json
 {
-  "projectName": "Your Project",
+  "projectName": "Your Trezoa",
   "totalSupply": 4000,
   "masterMappingHash": "a7b9c3d2e8f4g5h6i1j0k9l8m7n6o5p4q3r2s1t0u9v8w7x6y5z4",
   "metadataHashes": [
@@ -335,7 +335,7 @@ await addConfigLines(umi, {
     },
     {
       "trait_type": "Collection",
-      "value": "Your Project Name"
+      "value": "Your Trezoa Name"
     }
   ]
 }
@@ -610,7 +610,7 @@ app.post('/api/mint', async (req, res) => {
 ```typescript
 // リビール後に完全なマッピングを公開
 const fullMappingData = {
-  projectName: "Your Project",
+  projectName: "Your Trezoa",
   totalSupply: 4000,
   revealDate: "2024-01-20T15:30:00Z",
   mapping: secureMapping.map((finalIndex, mintIndex) => ({

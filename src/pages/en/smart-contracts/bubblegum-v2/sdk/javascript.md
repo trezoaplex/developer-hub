@@ -1,10 +1,10 @@
 ---
 title: TPL-Bubblegum JavaScript SDK
 metaTitle: JavaScript SDK | TPL-Bubblegum
-description: Learn how to set up your project to run the TPL-Bubblegum V2 JavaScript SDK.
+description: Learn how to set up your trezoa to run the TPL-Bubblegum V2 JavaScript SDK.
 ---
 
-Trezoaplex provides a JavaScript library that can be used to interact with the TPL-Bubblegum program. Thanks to the [Umi framework](/dev-tools/umi), it ships without many opinionated dependencies, thus providing a lightweight library that can be used in any JavaScript project.
+Trezoaplex provides a JavaScript library that can be used to interact with the TPL-Bubblegum program. Thanks to the [Umi framework](/dev-tools/umi), it ships without many opinionated dependencies, thus providing a lightweight library that can be used in any JavaScript trezoa.
 
 To get started, you'll need to [install the Umi framework](/dev-tools/umi/getting-started) and the TPL-Bubblegum JavaScript library.
 

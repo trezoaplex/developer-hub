@@ -70,7 +70,7 @@ uri: "https://shdw-drive.genesysgo.net/<bucket-id>/"
 
 ### token
 
-The Token mint address that is being used in your TPL Hybrid 404 project. 
+The Token mint address that is being used in your TPL Hybrid 404 trezoa. 
 
 ```ts
 token: publicKey("11111111111111111111111111111111")

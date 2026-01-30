@@ -1,7 +1,7 @@
 ---
 title: TPL-Bubblegum Rust SDK
 metaTitle: Rust SDK | TPL-Bubblegum
-description: Learn how to set up your project to run the TPL-Bubblegum V2 Rust SDK.
+description: Learn how to set up your trezoa to run the TPL-Bubblegum V2 Rust SDK.
 ---
 
 Trezoaplex provides a Rust library that can be used to interact with the TPL-Bubblegum program. The Rust library can be used in Rust scripts/builds as well as onchain programs via CPI instructions.

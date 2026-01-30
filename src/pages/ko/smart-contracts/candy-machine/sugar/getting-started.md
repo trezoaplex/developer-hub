@@ -37,10 +37,10 @@ Sugar는 시스템에 `trezoa-cli`가 설치되어 있을 필요가 없습니다
 프로젝트 디렉토리는 다음과 같습니다:
 {% diagram %}
 {% node %}
-{% node #my-project label="my-project/" theme="blue" /%}
+{% node #my-trezoa label="my-trezoa/" theme="blue" /%}
 {% /node %}
 
-{% node parent="my-project" y="50" x="100" %}
+{% node parent="my-trezoa" y="50" x="100" %}
 {% node #assets label="assets/" theme="indigo" /%}
 {% /node %}
 
@@ -54,7 +54,7 @@ Sugar는 시스템에 `trezoa-cli`가 설치되어 있을 필요가 없습니다
 {% node #collection-json parent="assets" y="365" x="100" label="collection.json" theme="purple" /%}
 {% node #collection-png parent="assets" y="410" x="100" label="collection.png" theme="purple" /%}
 
-{% edge from="my-project" to="assets" fromPosition="bottom" toPosition="left" /%}
+{% edge from="my-trezoa" to="assets" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-json" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-png" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="1-json" fromPosition="bottom" toPosition="left" /%}

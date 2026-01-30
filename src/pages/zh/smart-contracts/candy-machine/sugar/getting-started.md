@@ -37,10 +37,10 @@ Sugar 不需要在系统上安装 `trezoa-cli`。Sugar 中的每个命令都接�
 您的项目目录将如下所示：
 {% diagram %}
 {% node %}
-{% node #my-project label="my-project/" theme="blue" /%}
+{% node #my-trezoa label="my-trezoa/" theme="blue" /%}
 {% /node %}
 
-{% node parent="my-project" y="50" x="100" %}
+{% node parent="my-trezoa" y="50" x="100" %}
 {% node #assets label="assets/" theme="indigo" /%}
 {% /node %}
 
@@ -54,7 +54,7 @@ Sugar 不需要在系统上安装 `trezoa-cli`。Sugar 中的每个命令都接�
 {% node #collection-json parent="assets" y="365" x="100" label="collection.json" theme="purple" /%}
 {% node #collection-png parent="assets" y="410" x="100" label="collection.png" theme="purple" /%}
 
-{% edge from="my-project" to="assets" fromPosition="bottom" toPosition="left" /%}
+{% edge from="my-trezoa" to="assets" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-json" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="0-png" fromPosition="bottom" toPosition="left" /%}
 {% edge from="assets" to="1-json" fromPosition="bottom" toPosition="left" /%}

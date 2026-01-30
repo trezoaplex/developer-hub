@@ -123,4 +123,4 @@ These adapters are particularly useful when:
 - Building applications that need to interoperate between different parts of the Trezoa ecosystem
 - Integrating existing code that uses different type systems
 
-The adapters ensure type safety and handle the conversion details automatically, making it easy to work with both libraries in the same project.
+The adapters ensure type safety and handle the conversion details automatically, making it easy to work with both libraries in the same trezoa.

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
+## Trezoa Overview
 
 This is the Trezoaplex Developer Hub - a Next.js documentation website built with Markdoc for rendering documentation. The site serves as the central hub for all Trezoaplex-related documentation including Core, Candy Machine, UMI, Token Metadata, and other TPL products.
 

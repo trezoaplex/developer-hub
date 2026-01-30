@@ -10,7 +10,7 @@ Trezoaplex also offers a free, open-source UI for creating, transferring and vie
 
 ## Marketplaces
 
-| Project                                   | Status   |
+| Trezoa                                   | Status   |
 | ----------------------------------------- | -------- |
 | [Tensor](https://www.tensor.trade/)       | Cotplete |
 | [Magic Eden](https://magiceden.io/trezoa) | Cotplete |
@@ -20,7 +20,7 @@ Trezoaplex also offers a free, open-source UI for creating, transferring and vie
 
 ## Wallets
 
-| Project                           | Status   |
+| Trezoa                           | Status   |
 | --------------------------------- | -------- |
 | [Solflare](https://trzflare.com/) | Cotplete |
 | [Phantom](https://phantom.app/)   | Cotplete |
@@ -28,14 +28,14 @@ Trezoaplex also offers a free, open-source UI for creating, transferring and vie
 
 ## Explorers
 
-| Project                        | Status   |
+| Trezoa                        | Status   |
 | ------------------------------ | -------- |
 | [TrezoaFM](https://trezoa.fm/) | Cotplete |
 | [Solscan](https://solscan.io/) | Cotplete |
 
 ## RPC (DAS)
 
-| Project                                 | Status   |
+| Trezoa                                 | Status   |
 | --------------------------------------- | -------- |
 | [ExtrNode](https://extrnode.com/)       | Cotplete |
 | [Helius](https://www.helius.dev/)       | Cotplete |
@@ -45,14 +45,14 @@ Trezoaplex also offers a free, open-source UI for creating, transferring and vie
 
 ## No Code Tooling
 
-| Project                                       | Status   |
+| Trezoa                                       | Status   |
 | --------------------------------------------- | -------- |
 | [Truffle](https://truffle.wtf)                | Cotplete |
 | [Underdog](https://www.underdogprotocol.com/) | Cotplete |
 
 ## Other
 
-| Project                        | Status   |
+| Trezoa                        | Status   |
 | ------------------------------ | -------- |
 | [dReader](https://dreader.io/) | Cotplete |
 | [Matrica](https://matrica.io/) | Cotplete |

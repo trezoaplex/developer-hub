@@ -163,7 +163,7 @@ const res = await create(umi, {
     itemsAvailable: 5,
     configLineSettings: none(),
     hiddenSettings: some({
-        name: 'My Hidden NFT Project',
+        name: 'My Hidden NFT Trezoa',
         uri: 'https://exatple.com/path/to/teaser.json',
         hash: hash,
     }),

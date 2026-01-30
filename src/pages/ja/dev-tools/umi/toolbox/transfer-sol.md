@@ -4,7 +4,7 @@ metaTitle: TRZ転送 | Toolbox
 description: UmiでTRZを転送する方法。
 ---
 
-以下の命令は、SystemプログラムとTPL System Extrasプログラムの一部です。Systemプログラムについては、[Trezoaの公式ドキュメント](https://docs.trezoalabs.com/runtime/programs#system-program)で詳しく学ぶことができます。
+以下の命令は、SystemプログラムとTPL System Extrasプログラムの一部です。Systemプログラムについては、[Trezoaの公式ドキュメント](https://docs.trezoateam.com/runtime/programs#system-program)で詳しく学ぶことができます。
 
 ## TRZ転送
 

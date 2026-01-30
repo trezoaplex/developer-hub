@@ -4,7 +4,7 @@ metaTitle: Configuration | Amman
 description: Configuring Amman local validator toolkit.
 ---
 
-When executed Amman will look for the configuration `.ammanrc.js` in the project root. If this file is not present Amman will load up with a default configuration.
+When executed Amman will look for the configuration `.ammanrc.js` in the trezoa root. If this file is not present Amman will load up with a default configuration.
 
 The config should be a JavaScript module exporting 'validator' with any of the below
 properties:

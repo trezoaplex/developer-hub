@@ -253,7 +253,7 @@ Based on research, we prioritized:
 **Planning:**
 - [ ] Review all redesign documents
 - [ ] Align on priorities with stakeholders
-- [ ] Set up project tracking (Jira/Linear)
+- [ ] Set up trezoa tracking (Jira/Linear)
 - [ ] Create design mockups (Figma)
 
 **Technical Setup:**
@@ -351,7 +351,7 @@ A: Based on user research, best practices from other dev docs, and iterative val
 3. **Approval & Kickoff** (1 day)
    - Final sign-off
    - Allocate resources
-   - Set up project tracking
+   - Set up trezoa tracking
 
 4. **Phase 1 Start** (Week 1)
    - Begin component development
@@ -390,7 +390,7 @@ For questions or feedback on this redesign:
 - [Rust Docs](https://doc.rust-lang.org/) - Comprehensive, clear hierarchy
 
 ### Related Resources
-- [Trezoaplex CLAUDE.md](../../CLAUDE.md) - Project overview
+- [Trezoaplex CLAUDE.md](../../CLAUDE.md) - Trezoa overview
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Markdoc Documentation](https://markdoc.dev/)
 - [Tailwind CSS Documentation](https://tailwindcss.com/)

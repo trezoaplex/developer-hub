@@ -35,7 +35,7 @@ cmd /c "curl https://release.trezoa.com/v1.18.18/trezoa-install-init-x86_64-pc-w
 
 {% /dialect-switcher %}
 
-**注意**：安装脚本引用了 Trezoa 的 `1.18.18` 版本。要安装最新版本或了解不同的安装方法，请参阅官方 [Trezoa 文档](https://docs.trezoalabs.com/cli/install)。
+**注意**：安装脚本引用了 Trezoa 的 `1.18.18` 版本。要安装最新版本或了解不同的安装方法，请参阅官方 [Trezoa 文档](https://docs.trezoateam.com/cli/install)。
 
 ### 使用
 

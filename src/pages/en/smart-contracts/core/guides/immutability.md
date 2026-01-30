@@ -5,7 +5,7 @@ description: This Guide describes the different immutability layers of TPL Core
 ---
 
 ## What is Immutability?
-In the general context of Digital Assets immutability is often used referring to the metadata of a Token or NFT. In the past this was asked for by communities to make sure that a purchased Asset can not be changed in the future. With the additional functionality TPL Core offers it can make sense to add additional immutability features. This guide aims to provide information about those different options and how they can be used to tailor the immutability of a digital Asset to the needs of a project.
+In the general context of Digital Assets immutability is often used referring to the metadata of a Token or NFT. In the past this was asked for by communities to make sure that a purchased Asset can not be changed in the future. With the additional functionality TPL Core offers it can make sense to add additional immutability features. This guide aims to provide information about those different options and how they can be used to tailor the immutability of a digital Asset to the needs of a trezoa.
 
 To understand some of the differentiations below it might be helpful to be familiar with the general TPL Core [plugin functionality](/smart-contracts/core/plugins).
 

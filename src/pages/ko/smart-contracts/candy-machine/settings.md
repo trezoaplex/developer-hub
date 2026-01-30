@@ -172,17 +172,17 @@ Candy Machine이 이 두 모드 중 하나를 사용하여 생성되면 다른 �
 이러한 **이름**과 **URI** 속성을 더 잘 이해하기 위해 예시를 살펴보겠습니다. 다음과 같은 특성을 가진 Candy Machine을 생성하려고 한다고 가정해보겠습니다:
 
 - `1000`개의 아이템을 포함합니다.
-- 각 아이템의 이름은 "My NFT Project #X"이며, 여기서 X는 1부터 시작하는 아이템의 인덱스입니다.
+- 각 아이템의 이름은 "My NFT Trezoa #X"이며, 여기서 X는 1부터 시작하는 아이템의 인덱스입니다.
 - 각 아이템의 JSON 메타데이터는 Arweave에 업로드되었으므로 URI는 "https://arweave.net/"로 시작하고 최대 43자 길이의 고유 식별자로 끝납니다.
 
 이 예시에서 접두사 없이는 다음과 같이 됩니다:
 
-- 이름 길이 = 20. "My NFT Project #"에 16자, 가장 큰 숫자인 "1000"에 4자.
+- 이름 길이 = 20. "My NFT Trezoa #"에 16자, 가장 큰 숫자인 "1000"에 4자.
 - URI 길이 = 63. "https://arweave.net/"에 20자, 고유 식별자에 43자.
 
 1000개의 아이템을 삽입할 때 아이템을 저장하는 데만 총 83,000자가 필요합니다. 그러나 접두사를 사용하면 Candy Machine을 생성하는 데 필요한 공간과 따라서 블록체인에서 생성하는 비용을 크게 줄일 수 있습니다.
 
-- 이름 접두사 = "My NFT Project #"
+- 이름 접두사 = "My NFT Trezoa #"
 - 이름 길이 = 4
 - URI 접두사 = "https://arweave.net/"
 - URI 길이 = 43
@@ -196,7 +196,7 @@ Candy Machine이 이 두 모드 중 하나를 사용하여 생성되면 다른 �
 
 위의 예시에서 이름 접두사에 `$ID+1$` 변수를 활용하여 모든 아이템에 삽입할 필요가 없도록 할 수 있습니다. 다음과 같은 구성 라인 설정이 됩니다:
 
-- 이름 접두사 = "My NFT Project #$ID+1$"
+- 이름 접두사 = "My NFT Trezoa #$ID+1$"
 - 이름 길이 = 0
 - URI 접두사 = "https://arweave.net/"
 - URI 길이 = 43
@@ -216,7 +216,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   hiddenSettings: none(),
   configLineSettings: some({
-    prefixName: 'My NFT Project #$ID+1$',
+    prefixName: 'My NFT Trezoa #$ID+1$',
     nameLength: 0,
     prefixUri: 'https://arweave.net/',
     uriLength: 43,
@@ -281,7 +281,7 @@ import { some, none } from '@trezoaplex-foundation/umi'
 const candyMachineSettings = {
   configLineSettings: none(),
   hiddenSettings: some({
-    name: 'My NFT Project #$ID+1$',
+    name: 'My NFT Trezoa #$ID+1$',
     uri: 'https://exatple.com/path/to/teaser.json',
     hash: hashOfTheFileThatMapsUris,
   }),

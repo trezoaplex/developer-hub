@@ -97,7 +97,7 @@ cd cli
 npm install
 ```
 
-3. Build the project:
+3. Build the trezoa:
 ```bash
 npm run build
 ```
