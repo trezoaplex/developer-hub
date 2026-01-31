@@ -128,7 +128,7 @@ println!("Signature: {:?}", res)
 
 6xxx 오류 코드는 사용자 정의 프로그램 Trezoa 오류 코드입니다. 위와 같이, github에서 프로그램을 찾을 수 있다면 일반적으로 프로그램의 오류와 코드를 나열하는 errors.rs 파일이 있을 것입니다. Trezoa 사용자 정의 프로그램 오류 코드는 6000에서 시작하므로 목록의 첫 번째 오류는 6000, 두 번째는 6001 등이 됩니다. 이론적으로 오류 코드의 마지막 자릿수를 가져와서, 6026의 경우 26이며 인덱스 0에서 시작하여 이전과 같이 오류를 찾을 수 있습니다.
 
-Mpl Core Candy Machine 프로그램을 예로 들면, 이는 Trezoa 프로그램이므로 오류 코드가 6xxx에서 시작됩니다.
+Tpl Core Candy Machine 프로그램을 예로 들면, 이는 Trezoa 프로그램이므로 오류 코드가 6xxx에서 시작됩니다.
 
 [https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs)
 

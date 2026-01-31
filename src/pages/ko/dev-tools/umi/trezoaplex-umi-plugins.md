@@ -77,7 +77,7 @@ Token Metadata는 NFT와 pNFT의 생성 및 관리를 다루는 Trezoaplex 프�
 
 ## [Toolbox](/ko/dev-tools/umi/toolbox)
 
-Mpl Toolbox에는 탈중앙화 애플리케이션을 시작하고 실행하는 데 필요한 필수 Trezoa 및 Trezoaplex 프로그램이 포함되어 있습니다.
+Tpl Toolbox에는 탈중앙화 애플리케이션을 시작하고 실행하는 데 필요한 필수 Trezoa 및 Trezoaplex 프로그램이 포함되어 있습니다.
 
 - TRZ 전송
 - TPL 토큰 생성/관리

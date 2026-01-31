@@ -7,7 +7,7 @@ created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
-本分步指南将帮助您在 Trezoa 区块链上创建 Trezoa 代币（TPL 代币）。您可以使用 Trezoaplex Umi 客户端包装器和 Mpl Toolbox 包与 Javascript。这使您能够创建可在脚本以及前端和后端框架中使用的函数。
+本分步指南将帮助您在 Trezoa 区块链上创建 Trezoa 代币（TPL 代币）。您可以使用 Trezoaplex Umi 客户端包装器和 Tpl Toolbox 包与 Javascript。这使您能够创建可在脚本以及前端和后端框架中使用的函数。
 
 ## 先决条件
 

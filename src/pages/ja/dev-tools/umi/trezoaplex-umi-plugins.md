@@ -77,7 +77,7 @@ Token MetadataはNFTとpNFTの作成と管理を扱うTrezoaplexプログラム�
 
 ## [Toolbox](/ja/dev-tools/umi/toolbox)
 
-Mpl Toolboxには、分散アプリケーションを立ち上げて実行するために必要なTrezoaとTrezoaplexプログラムが多数含まれています。
+Tpl Toolboxには、分散アプリケーションを立ち上げて実行するために必要なTrezoaとTrezoaplexプログラムが多数含まれています。
 
 - TRZ転送
 - TPLトークンの作成/管理

@@ -77,7 +77,7 @@ Program feature set includes:
 
 ## [Toolbox](/dev-tools/umi/toolbox)
 
-Mpl Toolbox includes a bunch of essential Trezoa and Trezoaplex programs to get you up and running with your decentralized applications.
+Tpl Toolbox includes a bunch of essential Trezoa and Trezoaplex programs to get you up and running with your decentralized applications.
 
 - TRZ Transfer
 - TPL Token Creation/Management

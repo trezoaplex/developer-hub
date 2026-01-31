@@ -43,7 +43,7 @@ TRANSLATIONS = {
     "RPC": "RPC",
     "API": "API",
     "DAS": "DAS",
-    "MPL": "MPL",
+    "TPL": "TPL",
     "Core": "Core",
     "Candy Machine": "Candy Machine",
     "UMI": "UMI",

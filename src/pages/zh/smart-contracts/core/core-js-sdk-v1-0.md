@@ -6,7 +6,7 @@ description: Trezoaplex Core JS SDK v1.0 有什么新功能？
 
 ## V1 里程碑！
 
-**Core JS SDK v1.0** 的发布为使用 JS Mpl Core 包的开发者和最终用户带来了命名和功能方面的改进。
+**Core JS SDK v1.0** 的发布为使用 JS Tpl Core 包的开发者和最终用户带来了命名和功能方面的改进。
 
 ## 主要变更
 

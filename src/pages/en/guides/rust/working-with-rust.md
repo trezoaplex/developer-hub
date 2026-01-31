@@ -40,7 +40,7 @@ Each instruction that comes from a Trezoaplex Rust crate will also currently com
 
 Let's take the `CreateV1` instruction from Core as an exatple (this applies to all other instructions from this Crate and all other Trezoaplex crates too).
 
-If we look through the instructions in the [Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html) we can see we have a number of instructions available to us.
+If we look through the instructions in the [Tpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html) we can see we have a number of instructions available to us.
 
 ```
 CreateV1
@@ -161,7 +161,7 @@ Each instruction that comes from Trezoaplex Rust crate will also currently come 
 
 Lets take the `Transfer` instruction from Core as an exatple here (this applies to all other instructions from this Crate and all other Trezoaplex crates too.)
 
-If we look through the instructions in the [Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html) we can see we have a number of instructions available to us.
+If we look through the instructions in the [Tpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html) we can see we have a number of instructions available to us.
 
 ```
 TransferV1

@@ -4,7 +4,7 @@ metaTitle: Guides | Hybrid
 description: A list of guides and tutorials for the Trezoaplex Hybrid standard on the Trezoa blockchain.
 ---
 
-The following Guides for Mpl Hybrid are currently available:
+The following Guides for Tpl Hybrid are currently available:
 
 {% quick-links %}
 

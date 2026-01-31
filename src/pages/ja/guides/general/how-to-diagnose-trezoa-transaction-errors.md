@@ -128,7 +128,7 @@ println!("Signature: {:?}", res)
 
 6xxxエラーコードは、カスタムプログラムAnchorエラーコードです。上記と同様に、プログラムをgithubで見つけることができる場合、通常はプログラムのエラーとコードをリストアップするerrors.rsファイルがあります。Anchorカスタムプログラムエラーコードは6000から開始されるため、リストの最初のエラーは6000、2番目は6001などになります。理論的には、エラーコードの最後の桁を取ることができます。6026の場合、これは26で、インデックス0から開始して前述のようにエラーを下っていきます。
 
-Mpl Core Candy Machineプログラムを例にすると、これはAnchorプログラムなので、エラーコードは6xxxから始まります。
+Tpl Core Candy Machineプログラムを例にすると、これはAnchorプログラムなので、エラーコードは6xxxから始まります。
 
 [https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs)
 

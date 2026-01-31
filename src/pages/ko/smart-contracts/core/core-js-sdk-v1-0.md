@@ -6,7 +6,7 @@ description: Trezoaplex Core JS SDK v1.0의 새로운 기능은 무엇인가요?
 
 ## V1 마일스톤!
 
-**Core JS SDK v1.0** 출시는 JS Mpl Core 패키지를 사용하는 개발자와 최종 사용자를 위한 이름 지정 및 기능 면에서 새로운 개선 사항을 제공합니다.
+**Core JS SDK v1.0** 출시는 JS Tpl Core 패키지를 사용하는 개발자와 최종 사용자를 위한 이름 지정 및 기능 면에서 새로운 개선 사항을 제공합니다.
 
 ## 주요 변경 사항
 

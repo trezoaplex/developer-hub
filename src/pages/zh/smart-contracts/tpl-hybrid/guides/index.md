@@ -4,7 +4,7 @@ metaTitle: 指南 | Hybrid
 description: Trezoaplex Hybrid标准在Trezoa区块链上的指南和教程列表。
 ---
 
-以下是Mpl Hybrid当前可用的指南：
+以下是Tpl Hybrid当前可用的指南：
 
 {% quick-links %}
 

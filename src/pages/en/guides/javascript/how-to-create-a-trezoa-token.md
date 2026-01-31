@@ -7,7 +7,7 @@ created: '04-19-2024'
 updated: '04-19-2025'
 ---
 
-This step by step guide will assist you in creating a Trezoa token (TPL Token) on the Trezoa blockchain. You can use the Trezoaplex Umi client wrapper and Mpl Toolbox package with Javascript. This enables you to create a function that you can use in scripts as well as frontend and backend frameworks.
+This step by step guide will assist you in creating a Trezoa token (TPL Token) on the Trezoa blockchain. You can use the Trezoaplex Umi client wrapper and Tpl Toolbox package with Javascript. This enables you to create a function that you can use in scripts as well as frontend and backend frameworks.
 
 ## Prerequisite
 

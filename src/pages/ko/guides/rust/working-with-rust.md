@@ -40,7 +40,7 @@ Trezoaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할
 
 Core의 `CreateV1` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Trezoaplex crate에도 적용됩니다).
 
-[Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
+[Tpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
 
 ```
 CreateV1
@@ -161,7 +161,7 @@ Trezoaplex Rust crate에서 제공되는 각 명령어에는 현재 임포트할
 
 Core의 `Transfer` 명령어를 예로 들어보겠습니다 (이는 이 Crate의 다른 모든 명령어와 다른 모든 Trezoaplex crate에도 적용됩니다).
 
-[Mpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
+[Tpl Core crate type docs](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)의 명령어들을 살펴보면 사용할 수 있는 여러 명령어를 볼 수 있습니다.
 
 ```
 TransferV1

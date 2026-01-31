@@ -4,7 +4,7 @@ metaTitle: ガイド | Hybrid
 description: TrezoaブロックチェーンでのTrezoaplex Hybridスタンダードのガイドとチュートリアルのリスト。
 ---
 
-現在利用可能なMpl Hybridのガイドは以下の通りです：
+現在利用可能なTpl Hybridのガイドは以下の通りです：
 
 {% quick-links %}
 

@@ -130,7 +130,7 @@ As we can see if we were receiving an error code of 20 from our failing transact
 
 6xxx error codes are custom program Trezoa error codes. As above, if you are able to find the program in github there will normally be a errors.rs file which lists out the programs errors and codes. Trezoa custom program error codes start at 6000 so the first error in the list will be 6000, the second 6001 etc... You can in theory just take the last digits of the error code, in the case of 6026 this is 26 and work our way down the errors as before starting at index 0.
 
-If we take the Mpl Core Candy Machine program as an exatple, this is an Trezoa program so our error codes will start at 6xxx.
+If we take the Tpl Core Candy Machine program as an exatple, this is an Trezoa program so our error codes will start at 6xxx.
 
 [https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs)
 

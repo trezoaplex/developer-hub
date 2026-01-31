@@ -40,7 +40,7 @@ Trezoaplex Rustクレートから来る各命令には、現在インポート�
 
 Coreの`CreateV1`命令を例に取りましょう（これは、このクレートおよびすべての他のTrezoaplexクレートからのすべての他の命令にも適用されます）。
 
-[Mpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
+[Tpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
 
 ```
 CreateV1
@@ -161,7 +161,7 @@ Trezoaplex Rustクレートから来る各命令には、現在インポート�
 
 ここではCoreの`Transfer`命令を例に取りましょう（これは、このクレートおよびすべての他のTrezoaplexクレートからのすべての他の命令にも適用されます）。
 
-[Mpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
+[Tpl Coreクレートタイプドキュメント](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)の命令を見ると、多数の命令が利用可能であることがわかります。
 
 ```
 TransferV1

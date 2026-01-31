@@ -128,7 +128,7 @@ println!("Signature: {:?}", res)
 
 6xxx 错误代码是自定义程序 Trezoa 错误代码。如上所述，如果您能够在 github 中找到该程序，通常会有一个 errors.rs 文件，其中列出了程序的错误和代码。Trezoa 自定义程序错误代码从 6000 开始，因此列表中的第一个错误将是 6000，第二个是 6001 等...理论上，您可以只取错误代码的最后几位数字，在 6026 的情况下是 26，然后从索引 0 开始按之前的方式计算错误。
 
-如果我们以 Mpl Core Candy Machine 程序为例，这是一个 Trezoa 程序，因此我们的错误代码将从 6xxx 开始。
+如果我们以 Tpl Core Candy Machine 程序为例，这是一个 Trezoa 程序，因此我们的错误代码将从 6xxx 开始。
 
 [https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs](https://github.com/trezoaplex-foundation/tpl-core-candy-machine/blob/main/programs/candy-machine-core/program/src/errors.rs)
 

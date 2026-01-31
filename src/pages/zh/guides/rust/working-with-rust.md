@@ -40,7 +40,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_s
 
 让我们以 Core 中的 `CreateV1` 指令为例（这也适用于此 Crate 和所有其他 Trezoaplex crate 的所有其他指令）。
 
-如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
+如果我们查看 [Tpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
 
 ```
 CreateV1
@@ -161,7 +161,7 @@ let rpc_client = rpc_client::RpcClient::new("https://api.devnet.trezoa.com".to_s
 
 让我们以 Core 中的 `Transfer` 指令为例（这也适用于此 Crate 和所有其他 Trezoaplex crate 的所有其他指令。）
 
-如果我们查看 [Mpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
+如果我们查看 [Tpl Core crate 类型文档](https://docs.rs/tpl-core/0.7.0/tpl_core/instructions/index.html)中的指令，我们可以看到我们有许多可用的指令。
 
 ```
 TransferV1

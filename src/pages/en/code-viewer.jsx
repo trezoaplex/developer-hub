@@ -4,7 +4,7 @@ import { InteractiveCodeViewer } from '@/components/code/InteractiveCodeViewer'
 
 const PROGRAMS = {
   core: {
-    label: 'MPL Core',
+    label: 'TPL Core',
     examples: ['create-asset', 'transfer-asset', 'update-asset', 'burn-asset'],
   },
   'token-metadata': {

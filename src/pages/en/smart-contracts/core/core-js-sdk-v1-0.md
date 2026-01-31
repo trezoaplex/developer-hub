@@ -6,7 +6,7 @@ description: Whats new in the Trezoaplex Core JS SDK v1.0?
 
 ## The V1 Milestone!
 
-Launching the **Core JS SDK v1.0** welcomes new improvements to both naming and functionality for devs and end users working with the JS Mpl Core package.
+Launching the **Core JS SDK v1.0** welcomes new improvements to both naming and functionality for devs and end users working with the JS Tpl Core package.
 
 ## Major Changes
 
